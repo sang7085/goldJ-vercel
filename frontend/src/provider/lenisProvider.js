@@ -1,0 +1,141 @@
+'use client';
+
+import { createContext, useContext, useEffect, useRef, useState, ReactNode } from 'react';
+import Lenis from 'lenis';
+import { usePathname } from 'next/navigation';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+}
+export const LenisContext = createContext({
+  lenis: null,
+  smoothScrollTo: () => {},
+});
+
+export function useLenis() {
+  return useContext(LenisContext).lenis;
+}
+
+export function useSmoothScrollTo() {
+  return useContext(LenisContext).smoothScrollTo;
+}
+
+export default function LenisProvider({ children, options }) {
+  const [lenis, setLenis] = useState(null);
+  const rafCallbackRef = useRef(null);
+  const pathname = usePathname();
+
+  // Lenis & GSAP 초기화
+  useEffect(() => {
+    const lenisInstance = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      smoothTouch: false,
+      ...options,
+    });
+
+    setLenis(lenisInstance);
+
+    // RAF 콜백을 ref에 저장 (cleanup 시 정확히 제거하기 위해)
+    rafCallbackRef.current = (time) => {
+      lenisInstance.raf(time * 1000);
+    };
+
+    gsap.ticker.add(rafCallbackRef.current);
+    gsap.ticker.lagSmoothing(0);
+
+    // Lenis 스크롤 이벤트 → ScrollTrigger 업데이트
+    const handleScroll = () => {
+      ScrollTrigger.update();
+    };
+    lenisInstance.on('scroll', handleScroll);
+
+    // ScrollTrigger scrollerProxy 설정  (ScrollTrigger가 lenis의 위치를 사용)
+    const scroller = document.documentElement;
+    ScrollTrigger.scrollerProxy(scroller, {
+      scrollTop(value) {
+        if (arguments.length && typeof value === 'number') {
+          lenisInstance.scrollTo(value, { immediate: false });
+          return value;
+        }
+        return window.scrollY;
+      },
+      getBoundingClientRect() {
+        return {
+          top: 0,
+          left: 0,
+          width: window.innerWidth,
+          height: window.innerHeight,
+        };
+      },
+      pinType: 'fixed',
+    });
+
+    ScrollTrigger.defaults({ scroller });
+
+    // 리사이즈 핸들러
+    const handleResize = () => {
+      lenisInstance.resize();
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener('resize', handleResize);
+
+    // Cleanup
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      lenisInstance.off('scroll', handleScroll);
+
+      // RAF 콜백 정확히 제거
+      if (rafCallbackRef.current) {
+        gsap.ticker.remove(rafCallbackRef.current);
+      }
+
+      lenisInstance.destroy();
+      setLenis(null);
+      rafCallbackRef.current = null;
+    };
+  }, [options]);
+
+  // 라우트 변경 시 초기화
+  useEffect(() => {
+    if (!lenis) return;
+
+    // 스크롤 메모리 클리어
+    if (ScrollTrigger.clearScrollMemory) {
+      ScrollTrigger.clearScrollMemory();
+    }
+
+    // 최상단으로 즉시 이동
+    lenis.scrollTo(0, { immediate: true });
+
+    // DOM 업데이트 후 레이아웃 갱신
+    const timeoutId = setTimeout(() => {
+      lenis.resize();
+      ScrollTrigger.refresh();
+    }, 100);
+
+    return () => clearTimeout(timeoutId);
+  }, [pathname, lenis]);
+
+  // 부드러운 스크롤 헬퍼 함수
+  const smoothScrollTo = (target, opts) => {
+    if (!lenis) return;
+    lenis.scrollTo(target, {
+      duration: 1.2,
+      offset: 0,
+      immediate: false,
+      ...opts,
+    });
+  };
+
+  const contextValue = {
+    lenis,
+    smoothScrollTo,
+  };
+
+  return <LenisContext.Provider value={contextValue}>{children}</LenisContext.Provider>;
+}
