@@ -1,0 +1,5 @@
+@use "./base/reset" as *;
+@use "../components/header/header" as *;
+@use "../app/[lng]/\(main\)/home/sections/hero/heroSec" as *;
+
+

@@ -1,0 +1,28 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+
+.point-btn {
+  @include dis-flex-center();
+  width: 18.2rem;
+  height: 4.8rem;
+  color: $color-white;
+  background: url("/images/common/bg-point-btn.png") no-repeat 0 / cover;
+  
+  p {
+    padding-right: 2.4rem;
+    background: url("/images/icons/icon-circle-arrow.svg") no-repeat center right / 1.5rem 1.5rem;
+  }
+}
+
+// 2. 태블릿
+@media (max-width: 1023px) {
+  .point-btn {
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+}
+
+// 3. 모바일용
+@media (max-width: 767px) {
+  
+}

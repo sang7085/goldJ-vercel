@@ -15,7 +15,11 @@
   }
 }
 
-body {
+body, html {
+  // font-size: clamp(10px, 0.52vw, 16px);
+  font-family: var(--font-pretendard);
+  font-weight: 400;
+  font-size: 0.52vw;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -81,4 +85,18 @@ button {
   text-align: inherit;
   box-shadow: none;
   cursor: pointer;
+}
+
+// 2.태블릿용
+@media (max-width: 1023px) {
+  html,body {
+    font-size: clamp(10px, 0.98vw, 16px);
+  }
+}
+  
+// 3. 모바일용
+@media (max-width: 767px){
+	html,body {
+    font-size: clamp(10px, 1.302vw, 16px);
+  }
 }

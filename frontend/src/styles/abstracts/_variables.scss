@@ -1,0 +1,51 @@
+// ===========================================
+// Color Tokens
+// ===========================================
+
+// Primary Colors
+
+
+// Neutral Colors
+$color-shadow: #8D7052;
+$color-sand: #A69A84;
+$color-cotton: #C0BDB4;
+$color-ivory: #F1EEE7;
+$color-sienna: #3F1918;
+$color-wineBlack: #170605;
+
+$color-white: #ffffff;
+$color-black: #0D0D0D;
+$color-gray-100: #F5F5F5;
+$color-gray-200: #E5E5E5;
+$color-gray-300: #dee2e6;
+$color-gray-400: #ced4da;
+$color-gray-500: #adb5bd;
+$color-gray-600: #6c757d;
+$color-gray-700: #495057;
+$color-gray-800: #343a40;
+$color-gray-900: #212529;
+
+// border Tokens
+$border-gray-100: #f8f9fa;
+$border-gray-200: #E5E5E5;
+$border-gray-300: #dee2e6;
+$border-gray-400: #ced4da;
+$border-gray-500: #adb5bd;
+$border-gray-600: #6c757d;
+$border-gray-700: #495057;
+$border-gray-800: #343a40;
+$border-gray-900: #212529;
+
+// ===========================================
+// Z-index Tokens
+// ===========================================
+$z-index-1: 1;
+$z-index-2: 2;
+$z-index-front: 9999;
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal-backdrop: 1040;
+$z-index-modal: 1050;
+$z-index-popover: 1060;
+$z-index-tooltip: 1070;

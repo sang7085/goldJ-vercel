@@ -1,0 +1,316 @@
+@use "../../styles/abstracts/mixins" as *;
+@use "../../styles/abstracts/variables" as *;
+@use "../../styles/base/common" as *;
+
+header {
+    @include pos-fixed();
+    width: 100%;
+    height: 9rem;
+    border-bottom: 1px solid $border-gray-200;
+
+    .header-pc {
+      display: block;
+      height: 100%;
+    }
+
+    .header-mob {
+      display: none;
+      height: 100%;
+    }
+
+    .logo {
+      position: absolute;
+      top: 50%;
+      left: 6.4rem;
+      transform: translateY(-50%);
+      width: 15.6rem;
+    }
+    
+    .gnb  {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 3.6rem;
+        width: 100%;
+        height: 100%;
+        a {
+          font-size: 1.5rem;
+          font-weight: 500;
+          
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+    }
+    .utils {
+      
+    }
+    .sub-menu {
+      position: absolute;
+      padding: 2rem 11rem 4rem 0;
+      display: none;
+      width: 100%;
+      min-height: 30rem;
+      border-bottom: 1px solid $border-gray-200;
+
+      &.active {
+        display: flex;
+      }
+
+      .sub-menu-list {
+        position: absolute;
+        left: 53rem;
+        display: none;
+        gap: 3.6rem;
+        min-width: 81.7rem;
+        
+        &.active {
+          display: flex;
+        }
+
+        ul {
+          display: flex;
+          flex-direction: column;
+          gap: 1.2rem;
+        }
+
+        li {
+          font-size: 1.5rem;
+        }
+
+        .title {
+          color: #A69A84;
+        }
+      }
+
+      .head-promo {
+        position: absolute;
+        top: 2rem;
+        right: 11rem;
+        width: 40rem;
+        .promo-wrap {
+          position: relative;
+        }
+
+        .swiper-prev {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          right: -2.8rem;
+          width: 1.8rem;
+          height: 3.6rem;
+          background: url("/images/icons/icon-swiper-arrow.svg")no-repeat 0 center / 1.8rem 3.6rem;
+        }
+
+        .swiper-next {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%) rotate(180deg);
+          left: -2.8rem;
+          width: 1.8rem;
+          height: 3.6rem;
+          background: url("/images/icons/icon-swiper-arrow.svg")no-repeat 0 center / 1.8rem 3.6rem;
+        }
+
+        .swiper {
+          position: relative;
+          direction: ltr;
+        }
+      }
+    }
+
+    // ----------------------- mobile settings -----------------------
+
+    .dimd {
+      @include pos-absolute-left(0, 0);
+      z-index: $z-index-1;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      background: rgba(0, 0, 0, 0.70);
+      transition: opacity .6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &.active {
+      .dimd {
+        opacity: .7;
+        pointer-events: auto;
+      }
+      .slide-menu {
+        @include dis-flex-column();
+        @include pos-absolute-right(0, 0);
+        pointer-events: auto;
+      }
+     }
+
+    .header-wrap {
+      z-index: $z-index-1;
+      position: relative;
+      padding: 1.3rem 1.6rem;
+      width: 100%;
+      height: 5.2rem;
+      background: $color-white;
+      border-bottom: 1px solid $border-gray-200;
+    }
+
+    .hamberger-menu {
+      @include pos-absolute-right(.6rem, 1.6rem); 
+    }
+
+    .slide-menu {
+      @include pos-absolute-right(0, -75.7%);
+      scrollbar-width: none;
+      z-index: $z-index-2;
+      overflow: auto;
+      padding: 0 1.6rem;
+      pointer-events: none;
+      width: 75.7%;
+      height: 100%;
+      background: #fff;
+      transition: right .6s cubic-bezier(0.22, 1, 0.36, 1);
+      
+      .profile {
+        @include dis-flex-center-val(flex-start, center);
+        padding: 2rem 0 2rem 1.6rem;
+      }
+
+      .profile-box {
+        margin: .6rem 0;
+        width: 4rem;
+        height: 4rem;
+        border-radius: 9999px;
+        background: $color-gray-100;
+      }
+
+      .login {
+        margin-left: 1.2rem;
+        padding-right: 2.4rem;
+        font-size: 1.4rem;
+        font-weight: 500;
+        background: url("/images/icons/icon-login-arrow.svg") no-repeat right / 2rem 2rem;
+      }
+
+      .promo-box {
+        @include dis-flex-center();
+        margin: .6rem 0;
+      }
+
+      .menu-wrap {
+        .list {
+          &.active {
+            .list-tit {
+              background: url("/images/icons/icon-arrow-up.svg")no-repeat center right / 2.4rem 2.4rem;
+
+              &.none {
+                background: none;
+              }
+            }
+            
+            .depth2 {
+              max-height: 100rem;
+              opacity: 1;
+            }
+          }
+        }
+
+        .list-tit {
+          position: relative;
+          padding: 1rem 1.6rem;
+          width: 100%;
+          font-size: 1.5rem;
+          font-weight: 500;
+          background: url("/images/icons/icon-arrow-down.svg")no-repeat center right / 2.4rem 2.4rem;
+          
+          &.none {
+            background: none;
+          }
+        }
+
+        .depth2 {
+          max-height: 0;
+          opacity: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease, opacity 0.3s ease;
+          ul {
+            padding: 1rem 3rem;
+            li {
+              font-size: 1.5rem;
+              &:first-child {
+                margin-bottom: 1rem;
+              }
+
+              & + li {
+                margin-bottom: .6rem;
+              }
+
+              &:last-child {
+                margin-bottom: 0;
+              }
+              .title {
+                color: $color-shadow;
+              }
+            }
+          }
+        }
+      }
+
+      .sns-box {
+        @include dis-flex-between();
+        margin-top: auto;
+        padding: 4rem 1.6rem;
+        width: 100%;
+        background: $color-white;
+        
+        a {
+          @include dis-flex-column-center();
+        }
+
+        li {
+          width: 25%;
+        }
+
+        span {
+          margin-top: .4rem;
+          font-size: 1.3rem;
+          font-weight: 500;
+          color: $color-shadow;
+        }
+      }
+    }
+}
+
+// 2.태블릿용
+@media (max-width: 1023px) {
+  header {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+
+    .header-pc {
+      display: none;
+    }
+
+    .header-mob {
+      display: block;
+    }
+
+    .logo {
+      left: 1.6rem;
+      width: 10.1rem;
+    }
+    .gnb {
+      gap: 2.4rem;
+    }
+    .sub-menu {
+      .sub-menu-list {
+        left: 25rem;
+      }
+    }
+  }
+}
+  
+// 3. 모바일용
+@media (max-width: 767px){
+	
+}

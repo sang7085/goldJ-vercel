@@ -1,6 +1,6 @@
 import LenisProvider from '@/provider/lenisProvider';
 import { fahkwang, nanumMyeongjo, pretendard, yleeMHIM } from './fonts';
-import './globals.css';
+import '../styles/main.scss';
 
 export default function RootLayout({ children }) {
   return (
