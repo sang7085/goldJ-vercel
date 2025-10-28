@@ -9,6 +9,10 @@
   margin: 0;
 }
 
+a {
+  display: block;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     interpolate-size: allow-keywords;
@@ -20,7 +24,7 @@ body, html {
   font-family: var(--font-pretendard);
   font-weight: 400;
   font-size: 0.52vw;
-  line-height: 1.5;
+  // line-height: 150%;
   -webkit-font-smoothing: antialiased;
 }
 

@@ -1,8 +1,29 @@
 @use "../abstracts/mixins" as *;
 @use "../abstracts/variables" as *;
 
-.point-btn {
-  @include dis-flex-center();
+// ------------------- input -------------------
+input {
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border-radius: 0;
+  outline: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.inp-wrap {
+  
+}
+
+
+.primary-btn {
+  @include flex-center();
   width: 18.2rem;
   height: 4.8rem;
   color: $color-white;
@@ -16,7 +37,7 @@
 
 // 2. 태블릿
 @media (max-width: 1023px) {
-  .point-btn {
+  .primary-btn {
     font-size: 1.2rem;
     font-weight: 500;
   }
