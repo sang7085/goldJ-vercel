@@ -1,0 +1,35 @@
+@use "../../../../../../styles/abstracts/mixins" as *;
+@use "../../../../../../styles/abstracts/variables" as *;
+@use "../../../../../../styles/base/common" as *;
+
+.sketch-video-sec {
+  @include pos($type: relative);
+  height: 100vh;
+  background: $color-black;
+
+  .slogan {
+    @include pos($type: absolute, $left: 50%, $bottom: 6rem, $transX: -50%);
+    text-align: center;
+    .tit {
+      font-family: Fahkwang;
+      font-size: 4.8rem;
+      font-weight: 400;
+      color: $color-white;
+    }
+    .txt {
+      font-size: 1.8rem;
+      color: $color-white;
+    }
+  }
+}
+
+
+// 2.태블릿용
+@media (max-width: 1023px) {
+
+}
+  
+// 3. 모바일용
+@media (max-width: 767px){
+	
+}

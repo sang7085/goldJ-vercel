@@ -125,7 +125,7 @@ export default function Header({ isMobile, isOpen, setIsOpen }) {
               <div className="login">LOGIN</div>
             </div>
             <div className="promo-box">
-              <Link href="#" className="point-btn">
+              <Link href="#" className="primary-btn">
                 <p>PROMOTION</p>
               </Link>
             </div>
@@ -158,7 +158,7 @@ export default function Header({ isMobile, isOpen, setIsOpen }) {
               <li>
                 <Link href="#">
                   <div className="img-box">
-                    <img src="/images/icons/icon-sns01.svg" alt="" />
+                    <img src="/images/icons/icon-sns01-mo.svg" alt="" />
                   </div>
                   <span>프로모션</span>
                 </Link>
@@ -166,7 +166,7 @@ export default function Header({ isMobile, isOpen, setIsOpen }) {
               <li>
                 <Link href="#">
                   <div className="img-box">
-                    <img src="/images/icons/icon-sns02.svg" alt="" />
+                    <img src="/images/icons/icon-sns02-mo.svg" alt="" />
                   </div>
                   <span>카톡 상담</span>
                 </Link>
@@ -174,7 +174,7 @@ export default function Header({ isMobile, isOpen, setIsOpen }) {
               <li>
                 <Link href="#">
                   <div className="img-box">
-                    <img src="/images/icons/icon-sns03.svg" alt="" />
+                    <img src="/images/icons/icon-sns03-mo.svg" alt="" />
                   </div>
                   <span>시술 예약</span>
                 </Link>
@@ -182,7 +182,7 @@ export default function Header({ isMobile, isOpen, setIsOpen }) {
               <li>
                 <Link href="#">
                   <div className="img-box">
-                    <img src="/images/icons/icon-sns04.svg" alt="" />
+                    <img src="/images/icons/icon-sns04-mo.svg" alt="" />
                   </div>
                   <span>전후 사진</span>
                 </Link>

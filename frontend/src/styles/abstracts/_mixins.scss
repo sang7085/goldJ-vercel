@@ -1,81 +1,36 @@
-@mixin pos-absolute-left($top, $left) {
-    position: absolute;
-    top: $top;
-    left: $left;
-}
-
-@mixin pos-absolute-right($top, $right) {
-    position: absolute;
-    top: $top;
-    right: $right;
-}
-
-@mixin pos-absolute-bottom-left($bottom, $left) {
-    position: absolute;
-    bottom: $bottom;
-    left: $left;
-}
-
-@mixin pos-absolute-bottom-right($bottom, $right) {
-    position: absolute;
-    bottom: $bottom;
-    right: $right;
-}
-
-@mixin pos-fixed() {
-    position: fixed;
-    top: 0;
-    left: 0;
-}
-
-@mixin pos-absolute-center() {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-@mixin dis-grid($columns, $rows, $columnGap, $rowGap) {
-    display: grid;
-    grid-template-columns: repeat($columns, 1fr);
-    grid-template-rows: repeat($rows, 1fr);
-    column-gap: $columnGap;
-    row-gap: $rowGap;
-    width: auto;
-    height: auto;
-}
-
-@mixin dis-flex {
-    display: flex;
-}
-
-@mixin dis-flex-column {
-    display: flex;
-    flex-direction: column;
-}
-
-@mixin dis-flex-column-center {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-@mixin dis-flex-center() {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+@mixin pos( $type: absolute, $top: null, $right: null, $bottom: null, $left: null, $transX: 0, $transY: 0) {
+  position: $type;
+  @if $top != null { top: $top; }
+  @if $right != null { right: $right; }
+  @if $bottom != null { bottom: $bottom; }
+  @if $left != null { left: $left; }
+  
+  @if $transX != null and $transY != null {
+    transform: translate($transX, $transY);
+  } @else if $transX != null {
+    transform: translateX($transX);
+  } @else if $transY != null {
+    transform: translateY($transY);
+  }
 }
 
 
-@mixin dis-flex-center-val($justify, $align) {
-    display: flex;
-    justify-content: $justify;
-    align-items: $align;
+@mixin flex($direction: row, $justify: flex-start, $align: stretch, $wrap: nowrap) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  flex-wrap: $wrap;
 }
 
-@mixin dis-flex-between() {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+@mixin flex-center {
+  @include flex(row, center, center);
+}
+
+@mixin flex-between {
+  @include flex(row, space-between, center);
+}
+
+@mixin flex-column-center {
+  @include flex(column, center, center);
 }
