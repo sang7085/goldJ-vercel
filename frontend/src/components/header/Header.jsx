@@ -126,7 +126,7 @@ export default function Header({ isMobile, isOpen, setIsOpen }) {
             </div>
             <div className="promo-box">
               <Link href="#" className="primary-btn">
-                <p>PROMOTION</p>
+                <span>PROMOTION</span>
               </Link>
             </div>
             <div className="menu-wrap">
