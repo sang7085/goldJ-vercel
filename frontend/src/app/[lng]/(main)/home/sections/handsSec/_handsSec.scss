@@ -1,0 +1,14 @@
+@use "../../../../../../styles/abstracts/mixins" as *;
+@use "../../../../../../styles/abstracts/variables" as *;
+@use "../../../../../../styles/base/common" as *;
+
+
+// 2.태블릿용
+@media (max-width: 1023px) {
+
+}
+  
+// 3. 모바일용
+@media (max-width: 767px){
+	
+}

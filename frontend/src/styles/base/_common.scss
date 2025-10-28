@@ -29,7 +29,14 @@ input {
   color: $color-white;
   background: url("/images/common/bg-point-btn.png") no-repeat 0 / cover;
   
-  p {
+  &.big {
+    width: 24.3rem;
+    height: 6.4rem;
+    font-size: 1.6rem;
+  }
+
+  span {
+    display: inline-block;
     padding-right: 2.4rem;
     background: url("/images/icons/icon-circle-arrow.svg") no-repeat center right / 1.5rem 1.5rem;
   }

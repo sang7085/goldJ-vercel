@@ -1,3 +1,6 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+
 *,
 *::before,
 *::after {
@@ -24,6 +27,7 @@ body, html {
   font-family: var(--font-pretendard);
   font-weight: 400;
   font-size: 0.52vw;
+  background: $color-gj-white;
   // line-height: 150%;
   -webkit-font-smoothing: antialiased;
 }

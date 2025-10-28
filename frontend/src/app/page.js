@@ -26,6 +26,7 @@ export default function Home() {
     const checkDevice = () => window.innerWidth <= 1023;
     let current = checkDevice();
     setIsMobile(current);
+    console.log("Fsdfsd")
 
     // 📡 리사이즈 핸들러
     const handleResize = () => {
