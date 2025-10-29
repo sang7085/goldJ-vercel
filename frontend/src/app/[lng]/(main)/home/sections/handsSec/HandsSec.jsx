@@ -9,7 +9,7 @@ export default function HandsSec() {
 
   useEffect(() => {
     gsap.to(pin.current, {
-      clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
+      // clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
       scrollTrigger: {
         trigger: sectionRef.current,
         start: "top top",
@@ -17,6 +17,12 @@ export default function HandsSec() {
         markers: true,
         pin: true,
         scrub: 1,
+        onUpdate: (self) => {
+          const progress = self.progress * 200; // ← 200% → 0% 이동용
+          const current = 200 - progress;
+          pin.current.style.maskPosition = `${current}% 0%`;
+          pin.current.style.webkitMaskPosition = `${current}% 0%`;
+        },
       }
     });
 
@@ -32,7 +38,7 @@ export default function HandsSec() {
           <h2 className="tit">Gold J doctors</h2>
           <h3 className="sub-tit">숙련된 금손 원장들이 모인 골드제이의원</h3>
           <div className="img-box">
-            <img src="/images/common/img-hands-on.png" alt="" className="path-out" ref={pin}/>
+            <img src="/images/common/img-hands-on.png" alt="" className="path-out" ref={pin} />
             <img src="/images/common/img-hands-off.png" alt="" />
           </div>
           <ul className="path-txt">
