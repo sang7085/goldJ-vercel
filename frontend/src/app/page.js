@@ -4,8 +4,6 @@ import Header from '../components/header/Header';
 import Footer from '../components/footer/Footer';
 import HomePage from './[lng]/(main)/home/page';
 
-
-
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false); // header에서 overflow 여부 넘겨받기
   const [isMobile, setIsMobile] = useState(false);
@@ -26,7 +24,6 @@ export default function Home() {
     const checkDevice = () => window.innerWidth <= 1023;
     let current = checkDevice();
     setIsMobile(current);
-    console.log("Fsdfsd")
 
     // 📡 리사이즈 핸들러
     const handleResize = () => {

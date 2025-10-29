@@ -1,7 +1,45 @@
-export default function HandsSec() {
-  return (
-    <section className="">
+'use client';
+import { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+export default function HandsSec() {
+  const sectionRef = useRef(null);
+  const pin = useRef();
+
+  useEffect(() => {
+    gsap.to(pin.current, {
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top top",
+        end: "bottom+=100%",
+        markers: true,
+        pin: true,
+        // scroller: document.documentElement,
+      }
+    });
+
+    // return () => {
+    //   ScrollTrigger.getAll().forEach((t) => t.kill());
+    // };
+  }, []);
+
+  return (
+    <section className="hands-sec" ref={sectionRef}>
+      <div className="hands-info" ref={pin}>
+        <div className="hands-wrap">
+          <h2 className="tit">Gold J doctors</h2>
+          <h3 className="sub-tit">숙련된 금손 원장들이 모인 골드제이의원</h3>
+          <div className="img-box">
+            <img src="/images/common/img-hands-off.png" alt="" />
+          </div>
+          <ul className="path-txt">
+            <li>오랜 임상 경험과 정품 · 정량 원칙을 바탕으로,</li>
+            <li>환자 개개인의 본연의 아름다움을 존중하는 시술을 추구합니다.</li>
+            <li>자연스럽고 오래가는 결과, 골드제이에서 만나보세요.</li>
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }
