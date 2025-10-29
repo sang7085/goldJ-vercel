@@ -26,11 +26,7 @@ export default function HandsSec() {
       scrollTrigger: {
         trigger: sectionRef.current,
         start: "top top",
-        end: "bottom+=100%",
-        pin: true,
-        // pinType: "transform",
-        // pinSpacing: false,
-        anticipatePin: 1,
+        end: "bottom bottom",
         scrub: 1,
         onUpdate: (self) => {
           const progress = self.progress * 100;
@@ -44,8 +40,8 @@ export default function HandsSec() {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: sectionRef.current,
-        start: "top center",
-        end: "bottom+=100%",
+        start: "top top",
+        end: "bottom bottom",
         scrub: 1,
       },
     });
