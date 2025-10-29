@@ -28,7 +28,7 @@ export default function HandsSec() {
         start: "top top",
         end: "bottom+=100%",
         pin: true,
-        pinType: "transform",
+        // pinType: "transform",
         // pinSpacing: false,
         anticipatePin: 1,
         scrub: 1,
