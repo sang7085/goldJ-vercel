@@ -21,7 +21,7 @@ export default function Header({ isMobile, isOpen, setIsOpen }) {
 
   const mouseLeave = () => {
     setHoverIndex(null);
-};
+  };
 
   const toggleMenu = () => {
     isOpen ? setIsOpen(false) : setIsOpen(true);
@@ -56,13 +56,7 @@ export default function Header({ isMobile, isOpen, setIsOpen }) {
       },
       {
         title: '( STANDARD )',
-        items: [
-          '티탸늄리프팅',
-          '튠페이스 리프팅',
-          '올리지오 리프팅',
-          '레비나스',
-          '인모드',
-          '리니어지',
+        items: ['티탸늄리프팅', '튠페이스 리프팅', '올리지오 리프팅', '레비나스', '인모드', '리니어지',
         ],
       },
     ],
@@ -83,21 +77,18 @@ export default function Header({ isMobile, isOpen, setIsOpen }) {
       },
       {
         title: '( STANDARD )',
-        items: ['GJ 콜라겐센터', '스컬트라', '레디어스', '쥬베룩', '셀안티에이징'],
+        items: ['GJ 콜라겐센터', '스컬트라', '레디어스', '쥬베룩', '엘라비에 리투오', '셀안티에이징',
+        ],
       },
     ],
     [
-      { title: '( SIGNATURE )', items: ['트리플글로우', '옴니보어 프로그램'] },
+      {
+        title: '( SIGNATURE )',
+        items: ['트리플글로우', '옴니보어 프로그램', '하이드라페이셜', '제네오엑스'],
+      },
       {
         title: '( STANDARD )',
-        items: [
-          '커스텀스킨부스터',
-          '커스텀 색소',
-          '여드름',
-          '새살솔루션',
-          '하이드라페이셜',
-          '제네오엑스',
-        ],
+        items: ['커스텀스킨부스터', '커스텀 색소', '여드름 / 흉터'],
       },
     ],
     [{ items: ['프로미엄지방분해솔루션'] }],
@@ -229,8 +220,8 @@ export default function Header({ isMobile, isOpen, setIsOpen }) {
                   spaceBetween={0}
                   slidesPerView={1}
                   navigation={{
-                    prevEl: ".swiper-next",
-                    nextEl: ".swiper-prev",
+                    prevEl: '.swiper-next',
+                    nextEl: '.swiper-prev',
                   }}
                   autoplay={{ delay: 2500, disableOnInteraction: false }}
                   loop={true}

@@ -72,7 +72,7 @@ export default function LenisProvider({ children, options }) {
           height: window.innerHeight,
         };
       },
-      pinType: 'fixed',
+      pinType: document.body.style.transform ? "transform" : "fixed",
     });
 
     ScrollTrigger.defaults({ scroller });
