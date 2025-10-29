@@ -20,15 +20,31 @@
       font-weight: 300;
       color: $color-gray-800;
     }
-    .sub-tit {}
+    .sub-tit {
+      margin-top: 1rem;
+      font-size: 3.8rem;
+      font-weight: 400;
+      line-height: 150%;
+      color: $color-gray-900;
+      span {
+        color: $color-shadow;
+      }
+    }
     .img-box {
       @include pos($type: relative);
-      margin: 0 auto;
+      margin: 5rem auto;
       width: 30rem;
 
       .path-out {
         @include pos($type: absolute, $top: 0);
-        clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+        // clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+        mask-image: url('/images/common/img-test3.png');
+        -webkit-mask-image: url('/images/common/img-test3.png');
+        mask-size: 200% 100%;
+        -webkit-mask-size: 200% 100%;
+        mask-repeat: no-repeat;
+        mask-position: 200% 0;
+        -webkit-mask-position: 200% 0;
       }
     }
   }
