@@ -78,7 +78,7 @@ export default function Footer({ isMobile, isOpen, setIsOpen }) {
                 <label htmlFor="phone"></label>
                 <input type="tel" id="phone" name="phone" placeholder="연락처" />
               </div>
-              <button className="primary-btn">
+              <button className="agree-btn">
                 <span>상담 신청</span>
               </button>
             </div>
