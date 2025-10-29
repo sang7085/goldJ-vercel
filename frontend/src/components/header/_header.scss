@@ -74,7 +74,7 @@ header {
       }
 
       .title {
-        color: #a69a84;
+        color: $color-shadow;
       }
     }
 
@@ -157,7 +157,7 @@ header {
     pointer-events: none;
     width: 75.7%;
     height: 100vh;
-    height: 100lvh;
+    height: 100dvh;
     background: #fff;
     transition: right 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -179,6 +179,8 @@ header {
       padding-right: 2.4rem;
       font-size: 1.4rem;
       font-weight: 500;
+      color: $color-gray-800;
+      line-height: 160%;
       background: url('/images/icons/icon-login-arrow.svg') no-repeat right / 2rem 2rem;
     }
 
@@ -211,7 +213,9 @@ header {
         padding: 1rem 1.6rem;
         width: 100%;
         font-size: 1.5rem;
-        font-weight: 500;
+        font-weight: 400;
+        line-height: 160%;
+        color: $color-gray-700;
         background: url('/images/icons/icon-arrow-down.svg') no-repeat center right / 2.4rem 2.4rem;
 
         &.none {
@@ -230,8 +234,10 @@ header {
           padding: 1rem 3rem;
           li {
             font-size: 1.5rem;
+            color: $color-gray-600;
+            line-height: 160%;
             &:first-child {
-              margin-bottom: 1rem;
+              margin-bottom: 1.2rem;
             }
 
             & + li {
@@ -299,6 +305,26 @@ header {
     .sub-menu {
       .sub-menu-list {
         left: 25rem;
+      }
+    }
+
+    .slide-menu {
+      .menu-wrap {
+        .list-tit {
+          color: $color-gray-800;
+        }
+        .depth2 {
+          ul {
+            li {
+              font-size: 1.5rem;
+              color: $color-gray-500;
+            
+              &.title {
+                color: $color-shadow;
+              }
+            }
+          }
+        }
       }
     }
   }

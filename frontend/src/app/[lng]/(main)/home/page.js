@@ -2,6 +2,7 @@ import HeroSection from './sections/hero/Hero';
 import SketchVideoSection from './sections/sketch-video/SketchVideo';
 import HandsSec from './sections/handsSec/HandsSec';
 import DoctorsTeam from './sections/doctorsTeam/DoctorsTeam';
+import PromotionSec from './sections/promotionSec/PromotionSec';
 
 export default function HomePage({ isMobile }) {
   return (
@@ -10,6 +11,7 @@ export default function HomePage({ isMobile }) {
       <SketchVideoSection />
       <HandsSec />
       <DoctorsTeam isMobile={isMobile} />
+      <PromotionSec isMobile={isMobile} />
     </>
   );
 }
