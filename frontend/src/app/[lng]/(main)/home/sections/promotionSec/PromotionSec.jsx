@@ -70,6 +70,10 @@ export default function HandsSec() {
 
   return (
     <section className="promotion-sec" ref={sectionRef}>
+			<div className="promo-tit-wrap">
+				<h2 className="promo-tit">Gold J Promotion</h2>
+				<h3 className="promo-sub-tit">골드제이가 엄선한 특별한 프로그램을 소개합니다</h3>
+			</div>
       <div className="promo-info">
         <div className="promo-list-wrap">
           {listData.map((list, i) => (
