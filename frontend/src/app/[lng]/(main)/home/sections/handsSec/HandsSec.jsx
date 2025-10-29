@@ -47,15 +47,12 @@ export default function HandsSec() {
     });
   
     liRefs.current.forEach((el, i) => {
-      tl.to(
-        el,
-        {
-          duration: 1,
-          maskPositionX: "0",
-        },
-        i
-      );
+      tl.to(el,{
+        duration: 1,
+        maskPositionX: "0",
+      }, i);
     });
+    
   }, []);
 
   return (
