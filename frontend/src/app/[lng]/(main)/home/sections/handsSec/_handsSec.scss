@@ -23,6 +23,13 @@
     .sub-tit {}
     .img-box {
       @include pos($type: relative);
+      margin: 0 auto;
+      width: 30rem;
+
+      .path-out {
+        @include pos($type: absolute, $top: 0);
+        clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+      }
     }
   }
 }

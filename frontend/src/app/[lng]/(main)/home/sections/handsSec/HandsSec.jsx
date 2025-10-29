@@ -9,13 +9,14 @@ export default function HandsSec() {
 
   useEffect(() => {
     gsap.to(pin.current, {
+      clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
       scrollTrigger: {
         trigger: sectionRef.current,
         start: "top top",
         end: "bottom+=100%",
         markers: true,
         pin: true,
-        // scroller: document.documentElement,
+        scrub: 1,
       }
     });
 
@@ -26,11 +27,12 @@ export default function HandsSec() {
 
   return (
     <section className="hands-sec" ref={sectionRef}>
-      <div className="hands-info" ref={pin}>
+      <div className="hands-info">
         <div className="hands-wrap">
           <h2 className="tit">Gold J doctors</h2>
           <h3 className="sub-tit">숙련된 금손 원장들이 모인 골드제이의원</h3>
           <div className="img-box">
+            <img src="/images/common/img-hands-on.png" alt="" className="path-out" ref={pin}/>
             <img src="/images/common/img-hands-off.png" alt="" />
           </div>
           <ul className="path-txt">
