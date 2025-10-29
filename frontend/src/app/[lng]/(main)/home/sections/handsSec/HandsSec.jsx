@@ -6,29 +6,51 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 export default function HandsSec() {
   const sectionRef = useRef(null);
   const pin = useRef();
+  const liRefs = useRef([]);
+
+  const pencilTxt = [
+    "오랜 임상 경험과 정품 · 정량 원칙을 바탕으로,",
+    "환자 개개인의 본연의 아름다움을 존중하는 시술을 추구합니다.",
+    "자연스럽고 오래가는 결과, 골드제이에서 만나보세요."
+  ]
+  
 
   useEffect(() => {
     gsap.to(pin.current, {
-      // clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
       scrollTrigger: {
         trigger: sectionRef.current,
         start: "top top",
         end: "bottom+=100%",
-        markers: true,
         pin: true,
         scrub: 1,
         onUpdate: (self) => {
-          const progress = self.progress * 200; // ← 200% → 0% 이동용
-          const current = 200 - progress;
+          const progress = self.progress * 100;
+          const current = 100 - progress;
           pin.current.style.maskPosition = `${current}% 0%`;
           pin.current.style.webkitMaskPosition = `${current}% 0%`;
         },
       }
     });
 
-    // return () => {
-    //   ScrollTrigger.getAll().forEach((t) => t.kill());
-    // };
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top center",
+        end: "bottom+=100%",
+        scrub: 1,
+      },
+    });
+  
+    liRefs.current.forEach((el, i) => {
+      tl.to(
+        el,
+        {
+          duration: 1,
+          maskPositionX: "0",
+        },
+        i
+      );
+    });
   }, []);
 
   return (
@@ -36,15 +58,15 @@ export default function HandsSec() {
       <div className="hands-info">
         <div className="hands-wrap">
           <h2 className="tit">Gold J doctors</h2>
-          <h3 className="sub-tit">숙련된 금손 원장들이 모인 골드제이의원</h3>
+          <h3 className="sub-tit"><span>숙련된 금손</span> 원장들이 모인 골드제이의원</h3>
           <div className="img-box">
             <img src="/images/common/img-hands-on.png" alt="" className="path-out" ref={pin} />
             <img src="/images/common/img-hands-off.png" alt="" />
           </div>
           <ul className="path-txt">
-            <li>오랜 임상 경험과 정품 · 정량 원칙을 바탕으로,</li>
-            <li>환자 개개인의 본연의 아름다움을 존중하는 시술을 추구합니다.</li>
-            <li>자연스럽고 오래가는 결과, 골드제이에서 만나보세요.</li>
+            {pencilTxt.map((txt, i) => (
+              <li key={i} ref={(el) => (liRefs.current[i] = el)}>{txt}</li>
+            ))}
           </ul>
         </div>
       </div>
