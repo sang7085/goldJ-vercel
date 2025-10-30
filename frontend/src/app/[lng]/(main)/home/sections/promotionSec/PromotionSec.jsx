@@ -31,6 +31,21 @@ export default function HandsSec({ isDevice }) {
       tit: '에이지 리셋 솔루션',
       date: '2025.090.1~',
     },
+    {
+      img: '/images/common/img-promo01.jpg',
+      tit: '에이지 리셋 솔루션',
+      date: '2025.090.1~',
+    },
+    {
+      img: '/images/common/img-promo02.jpg',
+      tit: '에이지 리셋 솔루션',
+      date: '2025.090.1~',
+    },
+    {
+      img: '/images/common/img-promo03.jpg',
+      tit: '에이지 리셋 솔루션',
+      date: '2025.090.1~',
+    },
   ];
 
   useEffect(() => {
@@ -38,119 +53,117 @@ export default function HandsSec({ isDevice }) {
     const tl = gsap.timeline({ paused: true });
     const slides = document.querySelectorAll('.promo-list');
     
-    ScrollTrigger.create({
-      trigger: sectionRef.current,
-      start: 'top top',
-      end: 'bottom bottom',
-      onUpdate: (self) => {
-        if (self.progress >= 0.5 && !tl.isActive()) {
-          tl.play();
-        } else if (self.progress < 0.5 && tl.progress() > 0) {
-          tl.reverse();
-        }
-      },
-    });
+    if (isDevice === "pc" || isDevice === "tablet") {
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top top',
+        end: 'bottom bottom',
+        onUpdate: (self) => {
+          if (self.progress >= 0.5 && !tl.isActive()) {
+            tl.play();
+          } else if (self.progress < 0.5 && tl.progress() > 0) {
+            tl.reverse();
+          }
+        },
+      });
+
+      if(isDevice === "pc") {
+        gsap.set(slides, { left: "50%", top: "50%", xPercent: -50, yPercent: -50 });
+        gsap.set(slides[0], { rotate: -10 });
+        tl.to(slides[0], {
+          rotate: 0,
+          left: '32.5rem',
+          top: '60%',
+          xPercent: 0,
+          ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+        });
+        tl.to(slides[1],{
+            left: '50%',
+            top: '60%',
+            ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+          },'<');
+        tl.to(slides[2],{
+            rotate: 0,
+            left: 'unset',
+            top: '60%',
+            right: '32.5rem',
+            xPercent: 0,
+            ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+          },'<');
+        tl.to(
+          promoTxt.current,
+          {
+            opacity: 0,
+            ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+          },
+          '<'
+        );
+        tl.to(
+          promoTxt.current,
+          {
+            opacity: 0,
+            ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+          },
+          '<'
+        );
+        tl.to(
+          promoTit.current,
+          {
+            opacity: 1,
+            ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+          },
+          '<'
+        );
+      } else if (isDevice === "tablet") {
+        gsap.set(slides, { left: "50%", top: "50%", xPercent: -50, yPercent: -50 });
+        gsap.set(slides[0], { rotate: -10 });
+        gsap.set(slides[2], { rotate: 10 });
   
-    if(isDevice && isDevice === "pc") {
-      gsap.set(slides, { left: "50%", top: "50%", xPercent: -50, yPercent: -50 });
-      gsap.set(slides[0], { rotate: -10 });
-      gsap.set(slides[2], { rotate: 10 });
-
-      tl.to(slides[0], {
-        rotate: 0,
-        left: '32.5rem',
-        top: '60%',
-        xPercent: 0,
-        ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-      });
-      tl.to(slides[1],{
-          left: '50%',
-          top: '60%',
-          ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-        },'<');
-      tl.to(slides[2],{
+        tl.to(slides[0], {
           rotate: 0,
-          left: 'unset',
-          top: '60%',
-          right: '32.5rem',
+          left: '17%',
+          top: '50%',
           xPercent: 0,
           ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-        },'<');
-      tl.to(
-        promoTxt.current,
-        {
-          opacity: 0,
-          ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-        },
-        '<'
-      );
-      tl.to(
-        promoTxt.current,
-        {
-          opacity: 0,
-          ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-        },
-        '<'
-      );
-      tl.to(
-        promoTit.current,
-        {
-          opacity: 1,
-          ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-        },
-        '<'
-      );
-    } else if (isDevice && isDevice === "tablet") {
-      gsap.set(slides, { left: "50%", top: "50%", xPercent: -50, yPercent: -50 });
-      gsap.set(slides[0], { rotate: -10 });
-      gsap.set(slides[2], { rotate: 10 });
-
-      tl.to(slides[0], {
-        rotate: 0,
-        left: '17%',
-        top: '50%',
-        xPercent: 0,
-        ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-      });
-      tl.to(slides[1],{
-          left: '50%',
-          top: '50%',
-          ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-        },'<');
-      tl.to(slides[2],{
-          rotate: 0,
-          left: 'unset',
-          top: '50%',
-          right: '17%',
-          xPercent: 0,
-          ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-        },'<');
-      tl.to(
-        promoTxt.current,
-        {
-          opacity: 0,
-          ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-        },
-        '<'
-      );
-      tl.to(
-        promoTxt.current,
-        {
-          opacity: 0,
-          ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-        },
-        '<'
-      );
-      tl.to(
-        promoTit.current,
-        {
-          opacity: 1,
-          ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-        },
-        '<'
-      );
-    } else {
-      console.log("Sdfsdf")
+        });
+        tl.to(slides[1],{
+            left: '50%',
+            top: '50%',
+            ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+          },'<');
+        tl.to(slides[2],{
+            rotate: 0,
+            left: 'unset',
+            top: '50%',
+            right: '17%',
+            xPercent: 0,
+            ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+          },'<');
+        tl.to(
+          promoTxt.current,
+          {
+            opacity: 0,
+            ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+          },
+          '<'
+        );
+        tl.to(
+          promoTxt.current,
+          {
+            opacity: 0,
+            ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+          },
+          '<'
+        );
+        tl.to(
+          promoTit.current,
+          {
+            opacity: 1,
+            ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+          },
+          '<'
+        );
+      }
     }
 
   }, [isDevice]);
@@ -169,8 +182,8 @@ export default function HandsSec({ isDevice }) {
               // swiper.slideToLoop(1, 0);
             }}
             modules={[Navigation, Autoplay]}
-            spaceBetween={14}
-            centeredSlides={true}
+            spaceBetween={isDevice === "mobile" ? 14 : 0}
+            centeredSlides={isDevice === "mobile" ? true : false}
             // initialSlide={1} // 버그있음
             slidesPerView="auto"
             loop={isDevice === "mobile"}
