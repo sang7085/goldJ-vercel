@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
 import Link from 'next/link';
 
-export default function Footer({ isMobile, isOpen, setIsOpen }) {
+export default function Footer({ isDevice, isOpen, setIsOpen }) {
   const [isClose, setIsClose] = useState(false);
 
   const toggleClose = () => {
@@ -66,7 +66,7 @@ export default function Footer({ isMobile, isOpen, setIsOpen }) {
           <img src="/images/common/img-footer-demo.png" alt="" />
         </div>
       </footer>
-      {isMobile ? (
+      {isDevice && (isDevice === "tablet" || isDevice === "mobile") ? (
         <>
           <div className="footer-fixed-menu">
             <div className="inp-con">
@@ -87,7 +87,7 @@ export default function Footer({ isMobile, isOpen, setIsOpen }) {
                 <input type="checkbox" id="agree" name="agree" required />
                 <label htmlFor="agree">
                   <span>[필수] 개인정보 수집·이용 및 활용에 동의합니다</span>
-                </label>
+                </label> 
               </div>
             </div>
           </div>

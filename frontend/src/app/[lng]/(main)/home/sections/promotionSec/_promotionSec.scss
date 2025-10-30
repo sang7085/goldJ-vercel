@@ -4,7 +4,7 @@
 
 .promotion-sec {
   @include pos($type: relative);
-  padding: 0 32.5rem;
+  // padding: 0 32.5rem;
   width: 100%;
   height: 500vh;
 
@@ -102,7 +102,7 @@
     }
 
     .promo-txt {
-			@include pos($type: absolute, $bottom: 8rem, $left: 50%, $transX: -50%);
+			@include pos($type: absolute, $bottom: 8%, $left: 50%, $transX: -50%);
       font-family: 'ylee MHIM';
       font-size: 4.6rem;
       line-height: 160%;
@@ -115,14 +115,10 @@
 @media (max-width: 1023px) {
   .promotion-sec {
     padding: 6rem 0;
-    height: 300vh;
-
     .promo-tit-wrap {
-
       .promo-tit {
         font-size: 2.8rem;
       }
-
       .promo-sub-tit {
         margin-top: 1.2rem;
         font-size: 1.5rem;
@@ -133,27 +129,11 @@
       .swiper {
         margin-top: 3rem;
       }
-
-      .swiper-wrapper {
-        @include flex-center();
-      }
-
       .swiper-slide {
-        width: 20rem;
+        width: clamp(14rem, 20vw, 20rem);
         max-height: 26.1rem;
-        &:nth-child(1) {
-          z-index: 1;
-        }
-        &:nth-child(2) {
-          z-index: 2;
-        }
-        &:nth-child(3) {
-          z-index: 3;
-        }
-        .img-box {
-          width: 100%;
-        }
         .hover-info {
+          display: none;
           .tit {
             font-size: 1.6rem;
           }
@@ -162,14 +142,40 @@
           }
         }
       }
+
+      .promo-txt {
+        @include pos($type: absolute, $bottom: 20%, $left: 50%, $transX: -50%);
+      }
     }
 
-    .promo-txt {
-      display: none;
-    }
   }
 }
 
 // 3. 모바일용
 @media (max-width: 767px) {
+  .promotion-sec{
+    padding: 0;
+    height: 100vh;
+    .promo-info {
+      @include pos($type: unset);
+      
+      .swiper {
+        margin: 0;
+      }
+
+      .swiper-wrapper {
+        width: 100%;
+      }
+
+      .swiper-slide {
+        @include pos($type: unset);
+        width: calc(100% - 9rem);
+        max-height: auto;
+
+        // & + .swiper-slide {
+        //   margin-right: 4.5rem;
+        // }
+      }
+    }
+  }
 }

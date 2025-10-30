@@ -7,7 +7,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import Link from "next/link";
 
-export default function DoctorsTeam({ isMobile }) {
+export default function DoctorsTeam({ isDevice }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const doctors = [
@@ -52,10 +52,10 @@ export default function DoctorsTeam({ isMobile }) {
           modules={[Navigation, Autoplay]}
           spaceBetween={0}
           slidesPerView="auto"
-          loop={isMobile}
-          autoplay={isMobile ? { delay: 2500, disableOnInteraction: false } : false}
-          allowTouchMove={isMobile}
-          navigation={isMobile ? { prevEl: ".swiper-prev", nextEl: ".swiper-next" } : false}
+          // loop={isDevice}
+          // autoplay={isDevice ? { delay: 2500, disableOnInteraction: false } : false}
+          // allowTouchMove={isDevice}
+          // navigation={isDevice ? { prevEl: ".swiper-prev", nextEl: ".swiper-next" } : false}
         >
           {doctors.map((doctor, i) => (
             <SwiperSlide key={i} className={activeIndex === i ? "active" : ""}>

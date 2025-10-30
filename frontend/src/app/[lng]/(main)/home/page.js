@@ -4,14 +4,14 @@ import HandsSec from './sections/handsSec/HandsSec';
 import DoctorsTeam from './sections/doctorsTeam/DoctorsTeam';
 import PromotionSec from './sections/promotionSec/PromotionSec';
 
-export default function HomePage({ isMobile }) {
+export default function HomePage({ isDevice }) {
   return (
     <>
       <HeroSection />
       <SketchVideoSection />
       <HandsSec />
-      <DoctorsTeam isMobile={isMobile} />
-      <PromotionSec isMobile={isMobile} />
+      <DoctorsTeam isDevice={isDevice} />
+      <PromotionSec isDevice={isDevice} />
     </>
   );
 }

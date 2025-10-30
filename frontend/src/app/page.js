@@ -1,50 +1,58 @@
-"use client";
-import { useEffect, useState } from "react";
+'use client';
+import { useEffect, useState, useRef } from 'react';
 import Header from '../components/header/Header';
 import Footer from '../components/footer/Footer';
 import HomePage from './[lng]/(main)/home/page';
 
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false); // header에서 overflow 여부 넘겨받기
-  const [isMobile, setIsMobile] = useState(null);
-	
+  const [isDevice, setDevice] = useState(null);
+  const once = useRef(false);
+
   // header 메뉴 overflow
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = "hidden";
+      document.body.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = "";
+      document.body.style.overflow = '';
     }
   }, [isOpen]);
 
   useEffect(() => {
-    
-    if (typeof window === "undefined") return;
+    if (once.current) return;
+    once.current = true;
+    if (typeof window === 'undefined') return;
 
     // 📏 초기 체크
-    const checkDevice = () => window.innerWidth <= 1023;
+    const checkDevice = () => {
+      const w = window.innerWidth;
+      if (w <= 767) return 'mobile';
+      if (w <= 1023) return 'tablet';
+      return 'pc';
+    };
     let current = checkDevice();
-    setIsMobile(current);
+    setDevice(current);
 
     // 📡 리사이즈 핸들러
     const handleResize = () => {
       const next = checkDevice();
-
       if (next !== current) {
         current = next;
-        setIsMobile(next);
+        setDevice(next);
       }
+      console.log(
+        next === 'mobile' ? '📱 모바일 전환됨' : next === 'tablet' ? '💊 태블릿 전환됨' : '💻 PC 전환됨'
+      );
     };
-    console.log(next ? "📱 모바일 전환됨" : "💻 PC 전환됨");
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-	return (
-		<>
-			<Header isMobile={isMobile} isOpen={isOpen} setIsOpen={setIsOpen} />
-			<HomePage isMobile={isMobile} />
-			<Footer isMobile={isMobile} />
-		</>
-	);
+  return (
+    <>
+      <Header isDevice={isDevice} isOpen={isOpen} setIsOpen={setIsOpen} />
+      <HomePage isDevice={isDevice} />
+      <Footer isDevice={isDevice} />
+    </>
+  );
 }
