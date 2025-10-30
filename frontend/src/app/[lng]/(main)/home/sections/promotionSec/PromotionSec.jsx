@@ -167,8 +167,8 @@ export default function HandsSec({ isDevice }) {
               // swiper.slideToLoop(1, 0);
             }}
             modules={[Navigation, Autoplay]}
-            spaceBetween={14}
-            centeredSlides={true}
+            spaceBetween={isDevice === "mobile" ? 14 : 0}
+            centeredSlides={isDevice === "mobile" ? true : false}
             // initialSlide={1} // 버그있음
             slidesPerView="auto"
             loop={isDevice === "mobile"}
