@@ -6,7 +6,7 @@ import HomePage from './[lng]/(main)/home/page';
 
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false); // header에서 overflow 여부 넘겨받기
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(null);
 	
   // header 메뉴 overflow
   useEffect(() => {
@@ -18,6 +18,7 @@ export default function Home() {
   }, [isOpen]);
 
   useEffect(() => {
+    
     if (typeof window === "undefined") return;
 
     // 📏 초기 체크
@@ -32,10 +33,9 @@ export default function Home() {
       if (next !== current) {
         current = next;
         setIsMobile(next);
-        console.log(next ? "📱 모바일 전환됨" : "💻 PC 전환됨");
       }
     };
-
+    console.log(next ? "📱 모바일 전환됨" : "💻 PC 전환됨");
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
