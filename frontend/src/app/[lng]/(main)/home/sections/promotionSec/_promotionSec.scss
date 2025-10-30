@@ -114,13 +114,10 @@
 // 2.태블릿용
 @media (max-width: 1023px) {
   .promotion-sec {
-    overflow: hidden;
     padding: 6rem 0;
-    height: 100vh;
+    height: 300vh;
 
     .promo-tit-wrap {
-      @include pos($type: unset);
-      opacity: 1 !important;
 
       .promo-tit {
         font-size: 2.8rem;
@@ -133,13 +130,8 @@
     }
     
     .promo-info {
-      @include pos($type: relative);
-
       .swiper {
-        @include flex-center();
         margin-top: 3rem;
-        width: auto;
-        height: auto;
       }
 
       .swiper-wrapper {
@@ -147,9 +139,17 @@
       }
 
       .swiper-slide {
-        @include pos($type: unset);
         width: 20rem;
         max-height: 26.1rem;
+        &:nth-child(1) {
+          z-index: 1;
+        }
+        &:nth-child(2) {
+          z-index: 2;
+        }
+        &:nth-child(3) {
+          z-index: 3;
+        }
         .img-box {
           width: 100%;
         }

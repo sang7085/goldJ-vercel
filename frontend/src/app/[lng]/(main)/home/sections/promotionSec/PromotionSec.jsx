@@ -52,60 +52,61 @@ export default function HandsSec({ isMobile }) {
         }
       },
     });
+
+    gsap.set(slides, { xPercent: -50, yPercent: -50 });
+    gsap.set(slides[0], { rotate: -10 });
+    gsap.set(slides[2], { rotate: 10 });
+  
+    tl.to(slides[0], {
+      rotate: 0,
+      left: '0',
+      top: '60%',
+      xPercent: 0,
+      ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+    });
+    tl.to(slides[1],{
+        left: '50%',
+        top: '60%',
+        ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+      },'<');
+    tl.to(slides[2],{
+        rotate: 0,
+        left: 'unset',
+        top: '60%',
+        right: '0',
+        xPercent: 0,
+        ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+      },'<');
+    tl.to(
+      promoTxt.current,
+      {
+        opacity: 0,
+        ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+      },
+      '<'
+    );
+    tl.to(
+      promoTxt.current,
+      {
+        opacity: 0,
+        ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+      },
+      '<'
+    );
+    tl.to(
+      promoTit.current,
+      {
+        opacity: 1,
+        ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
+      },
+      '<'
+    );
     
     if(isMobile) {
       console.log("mobile")
 
     } else {
       console.log("pc")
-      gsap.set(slides, { xPercent: -50, yPercent: -50 });
-      gsap.set(slides[0], { rotate: -10 });
-      gsap.set(slides[2], { rotate: 10 });
-    
-      tl.to(slides[0], {
-        rotate: 0,
-        left: '0',
-        top: '60%',
-        xPercent: 0,
-        ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-      });
-      tl.to(slides[1],{
-          left: '50%',
-          top: '60%',
-          ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-        },'<');
-      tl.to(slides[2],{
-          rotate: 0,
-          left: 'unset',
-          top: '60%',
-          right: '0',
-          xPercent: 0,
-          ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-        },'<');
-      tl.to(
-        promoTxt.current,
-        {
-          opacity: 0,
-          ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-        },
-        '<'
-      );
-      tl.to(
-        promoTxt.current,
-        {
-          opacity: 0,
-          ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-        },
-        '<'
-      );
-      tl.to(
-        promoTit.current,
-        {
-          opacity: 1,
-          ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
-        },
-        '<'
-      );
     }
 
   }, [isMobile]);
