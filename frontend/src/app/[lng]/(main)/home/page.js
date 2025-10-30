@@ -11,7 +11,7 @@ export default function HomePage({ isDevice }) {
       <SketchVideoSection />
       <HandsSec />
       <DoctorsTeam isDevice={isDevice} />
-      {/* <PromotionSec isDevice={isDevice} /> */}
+      <PromotionSec isDevice={isDevice} />
     </>
   );
 }
