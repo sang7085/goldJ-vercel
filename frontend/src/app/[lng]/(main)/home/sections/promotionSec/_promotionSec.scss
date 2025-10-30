@@ -4,13 +4,14 @@
 
 .promotion-sec {
   @include pos($type: relative);
-  padding: 32.5rem;
+  padding: 0 32.5rem;
   width: 100%;
-  height: 300vh;
+  height: 500vh;
 
 	.promo-tit-wrap {
-		@include pos($type: absolute, $top: 8rem, $left: 50%, $transX: -50%);
+		@include pos($type: absolute, $top: 13rem, $left: 50%, $transX: -50%);
 		text-align: center;
+    opacity: 0;
 		.promo-tit {
 			font-family: Fahkwang;
 			font-size: 6.8rem;
@@ -31,9 +32,15 @@
 
     .promo-list-wrap {
       width: 100%;
+      height: 100%;
     }
 
-    .promo-list {
+    .swiper {
+      width: 100%;
+      height: 100%;
+    }
+
+    .swiper-slide {
       position: absolute;
       top: 50%;
       left: 50%;
@@ -48,10 +55,50 @@
         z-index: 1;
       }
 
+      &:hover {
+        .hover-info {
+          opacity: 1;
+        }
+      }
+
+      width: 38.3rem;
+      height: auto;
+      
+      a {
+        width: 100%;
+      }
+
 			.img-box {
-				width: 38.3rem;
 				box-shadow: 0 0.4rem 2rem 0 rgba(0, 0, 0, 0.2);
+        img {
+          width: 100%;
+        }
 			}
+
+      .hover-info {
+        @include pos($type: absolute, $top: 0, $left: 0);
+        @include flex-center($direction: column);
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        opacity: 0;
+        transition: opacity .6s cubic-bezier(0.25, 1.5, 0.5, 1);
+
+        .tit {
+          font-size: 2.8rem;
+          font-weight: 500;
+          line-height: 150%;
+          color: $color-white;
+        }
+        .date {
+          margin-top: 0.4rem;
+          font-family: Fahkwang;
+          font-size: 1.6rem;
+          font-weight: 500;
+          line-height: 150%;
+          color: $color-white;
+        }
+      }
     }
 
     .promo-txt {
@@ -66,6 +113,61 @@
 
 // 2.태블릿용
 @media (max-width: 1023px) {
+  .promotion-sec {
+    overflow: hidden;
+    padding: 6rem 0;
+    height: 100vh;
+
+    .promo-tit-wrap {
+      @include pos($type: unset);
+      opacity: 1 !important;
+
+      .promo-tit {
+        font-size: 2.8rem;
+      }
+
+      .promo-sub-tit {
+        margin-top: 1.2rem;
+        font-size: 1.5rem;
+      }
+    }
+    
+    .promo-info {
+      @include pos($type: relative);
+
+      .swiper {
+        @include flex-center();
+        margin-top: 3rem;
+        width: auto;
+        height: auto;
+      }
+
+      .swiper-wrapper {
+        @include flex-center();
+      }
+
+      .swiper-slide {
+        @include pos($type: unset);
+        width: 20rem;
+        max-height: 26.1rem;
+        .img-box {
+          width: 100%;
+        }
+        .hover-info {
+          .tit {
+            font-size: 1.6rem;
+          }
+          .date {
+            font-size: 1.2rem;
+          }
+        }
+      }
+    }
+
+    .promo-txt {
+      display: none;
+    }
+  }
 }
 
 // 3. 모바일용
