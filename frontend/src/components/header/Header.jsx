@@ -7,7 +7,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Link from 'next/link';
 
-export default function Header({ isMobile, isOpen, setIsOpen }) {
+export default function Header({ isDevice, isOpen, setIsOpen }) {
   const [hoverIndex, setHoverIndex] = useState(null);
   const [isDown, setIsDown] = useState(null);
 
@@ -97,7 +97,7 @@ export default function Header({ isMobile, isOpen, setIsOpen }) {
 
   return (
     <header onMouseLeave={mouseLeave} className={`${isOpen ? 'active' : ''}`}>
-      {isMobile ? (
+      {isDevice === "tablet" || isDevice === "mobile" ? (
         <div className="header-mob">
           <div className="header-wrap">
             <h1 className="logo">
