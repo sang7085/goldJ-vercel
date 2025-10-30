@@ -79,7 +79,7 @@ export default function LenisProvider({ children, options }) {
 
     // 리사이즈 핸들러
     const handleResize = () => {
-      // lenisInstance.resize();
+      lenisInstance.resize();
       ScrollTrigger.refresh();
     };
     window.addEventListener('resize', handleResize);
