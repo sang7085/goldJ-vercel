@@ -131,9 +131,8 @@
       }
       .swiper-slide {
         width: clamp(14rem, 20vw, 20rem);
-        max-height: 26.1rem;
+        // max-height: 26.1rem;
         .hover-info {
-          display: none;
           .tit {
             font-size: 1.6rem;
           }
@@ -149,18 +148,27 @@
     }
 
   }
-}
+}           
 
 // 3. 모바일용
 @media (max-width: 767px) {
   .promotion-sec{
     padding: 0;
-    height: 100vh;
+    height: auto;
+
+    .promo-tit-wrap {
+      @include pos($type: unset);
+      opacity: 1 !important;
+    }  
+    
     .promo-info {
       @include pos($type: unset);
+      height: auto;
       
       .swiper {
         margin: 0;
+        padding: 3rem 0 0;
+        height: auto;
       }
 
       .swiper-wrapper {
@@ -170,11 +178,46 @@
       .swiper-slide {
         @include pos($type: unset);
         width: calc(100% - 9rem);
-        max-height: auto;
+        .hover-info {
+          @include pos($type: unset);
+          margin-top: 1.6rem;
+          opacity: 1;
+          background: 0;
+        
+          .tit {
+            font-size: 1.5rem;
+            color: $color-gray-800;
+          }
+          .date {
+            font-size: 1.4rem;
+            color: $color-gray-800;
+          }
+        }
+      }
 
-        // & + .swiper-slide {
-        //   margin-right: 4.5rem;
-        // }
+      .promo-txt {
+        display: none;
+      }
+
+
+      .custom-pagination {
+        @include flex-center();
+        margin: 4rem auto 0;
+        width: calc(100% - 4rem);
+        background: $color-gray-200;
+      
+        .swiper-pagination-bullet {
+          width: calc(100% / 3);
+          height: .3rem;
+          opacity: 1;
+          background: none;
+          transition: background 0.3s;
+          border-radius: 0;
+        }
+      
+        .swiper-pagination-bullet-active {
+          background: $color-shadow;
+        }
       }
     }
   }
