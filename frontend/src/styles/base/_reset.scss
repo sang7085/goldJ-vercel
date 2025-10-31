@@ -29,6 +29,7 @@ body, html {
   font-size: 0.52vw;
   background: $color-gj-white;
   // line-height: 150%;
+  word-break: keep-all;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -93,6 +94,33 @@ button {
   text-align: inherit;
   box-shadow: none;
   cursor: pointer;
+}
+
+.img-box {
+  // position: relative;
+  // overflow: hidden;
+  // width: 100%;
+  // height: auto;
+  // aspect-ratio: 16 / 9;
+
+  // &.vertical {
+  //   aspect-ratio: 3 / 4;
+  // }
+
+  // &.square {
+  //   spect-ratio: 1 / 1
+  // }
+}
+
+img {
+  max-width: 100%;
+  width: 100%;
+  object-fit: cover;
+  // display: block;
+  // width: 100%;
+  // height: auto;
+  // object-fit: cover;
+  // vertical-align: middle;
 }
 
 // 2.태블릿용

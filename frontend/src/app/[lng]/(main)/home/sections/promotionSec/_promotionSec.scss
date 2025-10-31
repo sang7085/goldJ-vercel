@@ -8,23 +8,23 @@
   width: 100%;
   height: 500vh;
 
-	.promo-tit-wrap {
-		@include pos($type: absolute, $top: 13rem, $left: 50%, $transX: -50%);
-		text-align: center;
+  .promo-tit-wrap {
+    @include pos($type: absolute, $top: 13rem, $left: 50%, $transX: -50%);
+    text-align: center;
     opacity: 0;
-		.promo-tit {
-			font-family: Fahkwang;
-			font-size: 6.8rem;
-			font-weight: 300;
-			color: $color-gray-800;
-		}
-		.promo-sub-tit {
-			margin-top: 0.8rem;
-			font-size: 1.8rem;
-			line-height: 160%;
-			color: $color-gray-700;
-		}
-	}
+    .promo-tit {
+      font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+      font-size: 6.8rem;
+      font-weight: 300;
+      color: $color-gray-800;
+    }
+    .promo-sub-tit {
+      margin-top: 0.8rem;
+      font-size: 1.8rem;
+      line-height: 160%;
+      color: $color-gray-700;
+    }
+  }
 
   .promo-info {
     @include pos($type: sticky, $top: 0);
@@ -63,17 +63,17 @@
 
       width: 38.3rem;
       height: auto;
-      
+
       a {
         width: 100%;
       }
 
-			.img-box {
-				box-shadow: 0 0.4rem 2rem 0 rgba(0, 0, 0, 0.2);
+      .img-box {
+        box-shadow: 0 0.4rem 2rem 0 rgba(0, 0, 0, 0.2);
         img {
           width: 100%;
         }
-			}
+      }
 
       .hover-info {
         @include pos($type: absolute, $top: 0, $left: 0);
@@ -82,7 +82,7 @@
         height: 100%;
         background: rgba(0, 0, 0, 0.4);
         opacity: 0;
-        transition: opacity .6s cubic-bezier(0.25, 1.5, 0.5, 1);
+        transition: opacity 0.6s cubic-bezier(0.25, 1.5, 0.5, 1);
 
         .tit {
           font-size: 2.8rem;
@@ -92,7 +92,7 @@
         }
         .date {
           margin-top: 0.4rem;
-          font-family: Fahkwang;
+          font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
           font-size: 1.6rem;
           font-weight: 500;
           line-height: 150%;
@@ -102,7 +102,7 @@
     }
 
     .promo-txt {
-			@include pos($type: absolute, $bottom: 8%, $left: 50%, $transX: -50%);
+      @include pos($type: absolute, $bottom: 8%, $left: 50%, $transX: -50%);
       font-family: 'ylee MHIM';
       font-size: 4.6rem;
       line-height: 160%;
@@ -124,7 +124,7 @@
         font-size: 1.5rem;
       }
     }
-    
+
     .promo-info {
       .swiper {
         margin-top: 3rem;
@@ -146,25 +146,24 @@
         @include pos($type: absolute, $bottom: 20%, $left: 50%, $transX: -50%);
       }
     }
-
   }
-}           
+}
 
 // 3. 모바일용
 @media (max-width: 767px) {
-  .promotion-sec{
+  .promotion-sec {
     padding: 0;
     height: auto;
 
     .promo-tit-wrap {
       @include pos($type: unset);
       opacity: 1 !important;
-    }  
-    
+    }
+
     .promo-info {
       @include pos($type: unset);
       height: auto;
-      
+
       .swiper {
         margin: 0;
         padding: 3rem 0 0;
@@ -183,7 +182,7 @@
           margin-top: 1.6rem;
           opacity: 1;
           background: 0;
-        
+
           .tit {
             font-size: 1.5rem;
             color: $color-gray-800;
@@ -199,22 +198,21 @@
         display: none;
       }
 
-
       .custom-pagination {
         @include flex-center();
         margin: 4rem auto 0;
         width: calc(100% - 4rem);
         background: $color-gray-200;
-      
+
         .swiper-pagination-bullet {
           width: calc(100% / 3);
-          height: .3rem;
+          height: 0.3rem;
           opacity: 1;
           background: none;
           transition: background 0.3s;
           border-radius: 0;
         }
-      
+
         .swiper-pagination-bullet-active {
           background: $color-shadow;
         }

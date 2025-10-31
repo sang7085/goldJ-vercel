@@ -8,28 +8,48 @@
   height: 100rem;
   overflow: hidden;
   
-  .swiper {
-    overflow: visible;
-    .swiper-wrapper {
-      display: flex;
-      gap: 3rem;
-      .swiper-slide {
-        width: 28.9rem !important;
-        transition: all .6s ease;
+  .tab-wrap {
+    @include flex();
+    .tab-list {
+      padding: 2rem 0;
+      width: 25%;
+      text-align: center;
+      transition: color .6s ease;
 
-        &.active {
-          margin-right: 10.5rem;
-          width: 76.9rem !important;
+      button {
+        font-size: 1.4rem;
+        font-weight: 500;
+        line-height: 150%;
+        color: $color-gray-400;
+      }
 
-          .doctor-info {
-            opacity: 1;
-          }
+      &.active {
+        button {
+          color: $color-shadow;
         }
+      }
+    }
+  }
 
-        &:not(.active) {
-          &:hover {
-            transform: translateY(-4rem);
-          }
+  .list-wrap {
+    @include flex($justify: space-between);
+    gap: 3rem;
+    .doctor-list {
+      width: 28.9rem !important;
+      transition: all .6s ease;
+
+      &.active {
+        margin-right: 10.5rem;
+        width: 76.9rem !important;
+
+        .doctor-info {
+          opacity: 1;
+        }
+      }
+
+      &:not(.active) {
+        &:hover {
+          transform: translateY(-4rem);
         }
       }
     }
@@ -42,6 +62,7 @@
       position: relative;
       width: 28.9rem;
       flex-shrink: 0;
+      cursor: pointer;
     }
 
     .doctor-info {
@@ -59,10 +80,16 @@
         @include flex($align: center);
         margin-top: 2.2rem;
         span {
-          font-family: NanumMyeongjoOTF;
+          display: inline-block;
+          font-family: var(--font-nanumMyeongjo), system-ui, arial, sans-serif;
           font-size: 3.8rem;
+          font-weight: 400;
           line-height: 130%;
           color: $color-gray-900;
+          & + span {
+            margin-left: 0.6rem;
+            font-size: 2.6rem;
+          }
         }
       }
       .sub-tit {
@@ -115,7 +142,65 @@
 
 // 2.태블릿용
 @media (max-width: 1023px) {
+  .doctors-sec {
+    padding: 6rem 2rem;
+    height: auto;
+    .doctor-wrap {
+      @include flex($direction: column, $align: center);
+      gap: 4rem;
+      .img-box {
+        @include flex-center();
+        width: 100%;
+        cursor: unset;
+      }
+      .doctor-info {
+        text-align: center;
+        .logo-box {
+          display: none;
+        }
+        .tit {
+          @include flex-center();
+          span {
+            font-size: 2.8rem;
 
+            & + span {
+              font-size: 1.8rem;
+            }
+          }
+        }
+        .sub-tit {
+          margin-top: 0.4rem;
+          font-size: 1.4rem;
+        }
+        .txt {
+          margin: 3rem 0;
+        }
+      }
+    }
+
+    .list-wrap {
+      @include pos($type: relative);
+      display: grid;
+      justify-content: unset;
+      width: 100%;
+      .doctor-list {
+        grid-area: 1 / 1;
+        width: 100% !important;
+        opacity: 0;
+        visibility: hidden;
+        &.active {
+          margin-right: 0;
+          width: 100% !important;
+          opacity: 1;
+          visibility: visible;
+        }
+      }
+    }
+
+    .under-info {
+      display: none;
+    }
+  }
 }
   
 // 3. 모바일용

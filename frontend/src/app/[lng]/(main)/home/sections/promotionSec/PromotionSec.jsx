@@ -188,7 +188,7 @@ export default function HandsSec({ isDevice }) {
                 return (
                   <SwiperSlide className="promo-list" key={i}>
                     <Link href="#">
-                      <div className="img-box">
+                      <div className="img-box vertical">
                         <img src={list.img} alt="" />
                       </div>
                       <div className="hover-info">

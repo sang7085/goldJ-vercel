@@ -40,6 +40,11 @@ input {
     width: 24.3rem;
     height: 6.4rem;
     font-size: 1.6rem;
+    line-height: 160%;
+  }
+
+  &.center {
+    margin: 0 auto;
   }
 
   span {
@@ -54,6 +59,12 @@ input {
   .primary-btn {
     font-size: 1.2rem;
     font-weight: 500;
+    
+    &.big {
+      width: 18.3rem;
+      height: 4.8rem;
+      font-size: 1.2rem;
+    }
   }
 }
 
