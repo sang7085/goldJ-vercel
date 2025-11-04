@@ -227,26 +227,26 @@ export default function ClinicMap({ isDevice }) {
   //   },
   // ];
   
-  useEffect(() => {
-    gsap.to(pathRefs.current, {
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 1,
-        markers: true,
-        onUpdate(self) {
-          if (self.progress >= 0.3) {
-            setIsBlur(true);
-            setIsBgStatus(true);
-          } else {
-            setIsBlur(false);
-            setIsBgStatus(false);
-          }
-        },
-      },
-    });
-  }, [isDevice]);
+  // useEffect(() => {
+  //   gsap.to(pathRefs.current, {
+  //     scrollTrigger: {
+  //       trigger: sectionRef.current,
+  //       start: 'top top',
+  //       end: 'bottom bottom',
+  //       scrub: 1,
+  //       markers: true,
+  //       onUpdate(self) {
+  //         if (self.progress >= 0.3) {
+  //           setIsBlur(true);
+  //           setIsBgStatus(true);
+  //         } else {
+  //           setIsBlur(false);
+  //           setIsBgStatus(false);
+  //         }
+  //       },
+  //     },
+  //   });
+  // }, [isDevice]);
 
   return (
     <>
