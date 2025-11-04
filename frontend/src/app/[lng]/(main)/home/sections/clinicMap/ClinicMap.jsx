@@ -251,7 +251,7 @@ export default function ClinicMap({ isDevice }) {
   return (
     <>
       <section className="clinic-sec" ref={sectionRef}>
-        <div className="clinic-wrap">
+        {/* <div className="clinic-wrap">
           <div className={`bg-wrap ${isBgStatus ? "active" : ""}`}>
             {pathTxtData.map((item, i) => (
               <div
@@ -281,7 +281,7 @@ export default function ClinicMap({ isDevice }) {
               <div className="view-con">
                   {mapData.map((maps, i) => (
                     <div className={`view-list ${isActive === i ? "active" : ""}`} key={i}>
-                        {/* <Swiper
+                        <Swiper
                           key={i}
                           modules={[Navigation, Autoplay, Pagination]}
                           slidesPerView="auto"
@@ -311,16 +311,14 @@ export default function ClinicMap({ isDevice }) {
                               <img src={isDevice === "mobile" ? items.mobImg : items.img} alt="" />
                             </SwiperSlide>
                           ))}
-                        </Swiper> */}
-                        {/* <button className="clinic-prev" aria-label="이전 슬라이드" ref={(el) => (swiperPrevRef.current[i] = el)}></button>
-                        <button className="clinic-next" aria-label="다음 슬라이드" ref={(el) => (swiperNextRef.current[i] = el)}></button> */}
+                        </Swiper>
                         <div className="custom-pagination" ref={(el) => (paginationRef.current[i] = el)}></div>
                     </div>
                   ))}
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
       </section>
     </>
   );
