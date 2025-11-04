@@ -10,10 +10,10 @@ export default function HomePage({ isDevice }) {
     <>
       <HeroSection />
       <SketchVideoSection />
-      <HandsSec />
+      {/* <HandsSec />
       <DoctorsTeam isDevice={isDevice} />
-      <PromotionSec isDevice={isDevice} />
-      {/* <ClinicMap isDevice={isDevice} /> */}
+      <PromotionSec isDevice={isDevice} /> */}
+      <ClinicMap isDevice={isDevice} />
     </>
   );
 }
