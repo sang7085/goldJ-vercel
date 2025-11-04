@@ -270,6 +270,11 @@
 // 3. 모바일용
 @media (max-width: 767px) {
   .clinic-sec {
+    .clinic-view-con {
+      .view-tabs {
+        background: none
+      }
+    }
     .bg-wrap {
       @include posAbsolCenter();
       height: auto;

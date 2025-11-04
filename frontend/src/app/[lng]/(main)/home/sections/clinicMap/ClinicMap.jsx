@@ -72,6 +72,7 @@ export default function ClinicMap({ isDevice }) {
   const mapData = [
     {
       id : "1",
+      tabTit: "Lobby",
       items: [
         {
           img: "/images/common/img-clinic-map1-01.jpg",
@@ -97,6 +98,7 @@ export default function ClinicMap({ isDevice }) {
     },
     {
       id : "2",
+      tabTit: "Lobby",
       items: [
         {
           img: "/images/common/img-clinic-map1-02.jpg"
@@ -121,6 +123,7 @@ export default function ClinicMap({ isDevice }) {
     },
     {
       id : "3",
+      tabTit: "Lobby",
       items: [
         {
           img: "/images/common/img-clinic-map1-01.jpg",
@@ -146,6 +149,7 @@ export default function ClinicMap({ isDevice }) {
     },
     {
       id : "4",
+      tabTit: "Lobby",
       items: [
         {
           img: "/images/common/img-clinic-map1-01.jpg",
@@ -171,6 +175,7 @@ export default function ClinicMap({ isDevice }) {
     },
     {
       id : "5",
+      tabTit: "Lobby",
       items: [
         {
           img: "/images/common/img-clinic-map1-01.jpg",
@@ -196,6 +201,7 @@ export default function ClinicMap({ isDevice }) {
     },
     {
       id : "6",
+      tabTit: "Lobby",
       items: [
         {
           img: "/images/common/img-clinic-map1-01.jpg",
@@ -268,7 +274,7 @@ export default function ClinicMap({ isDevice }) {
               <ul className="view-tabs">
                 <div className="tab-wrap">
                   {mapData.map((tabs, i) => (
-                    <li className={`tab-list ${isActive === i ? "active" : ""}`} key={i}><button onClick={() => setIsActive(i)}>{tabs.id}</button></li>
+                    <li className={`tab-list ${isActive === i ? "active" : ""}`} key={i}><button onClick={() => setIsActive(i)}>{isDevice === "mobile" ? tabs.tabTit : tabs.id}</button></li>
                   ))}
                 </div>
               </ul>
