@@ -43,7 +43,7 @@ export default function DoctorsTeam({ isDevice }) {
     },
     {
       id: 4,
-      name: '이도윤',
+      name: '유정수',
       title: '원장',
       desc: '레이저, 필러 중점진료',
       txt: '섬세한 기술과 정교한 감각으로 가장 조화로운 변화를 경험해보세요. 균형 잡힌 디자인과 섬세한 손길로, 자연스럽지만 확실한 아름다움을 완성해 드리겠습니다.',
@@ -64,7 +64,7 @@ export default function DoctorsTeam({ isDevice }) {
       tit: '도승연 원장',
     },
     {
-      tit: '이도윤 원장',
+      tit: '유정수 원장',
     },
   ];
 

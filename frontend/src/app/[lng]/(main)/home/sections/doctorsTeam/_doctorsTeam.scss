@@ -150,7 +150,7 @@
       gap: 4rem;
       .img-box {
         @include flex-center();
-        width: 100%;
+        width: 50%;
         cursor: unset;
       }
       .doctor-info {
@@ -174,6 +174,7 @@
         }
         .txt {
           margin: 3rem 0;
+          font-size: 1.5rem;
         }
       }
     }
@@ -205,5 +206,19 @@
   
 // 3. 모바일용
 @media (max-width: 767px){
-	
+	.doctors-sec {
+    .tab-wrap {
+      gap: 2rem;
+      .tab-list {
+        white-space: nowrap;
+        width: auto;
+      }
+    }
+    .doctor-wrap {
+      .img-box {
+        width: 100%;
+        max-height: 24rem;
+      }
+    }
+  }
 }

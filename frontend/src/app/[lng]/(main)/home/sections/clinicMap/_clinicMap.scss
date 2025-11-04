@@ -1,0 +1,288 @@
+@use '../../../../../../styles/abstracts/mixins' as *;
+@use '../../../../../../styles/abstracts/variables' as *;
+@use '../../../../../../styles/base/common' as *;
+
+.clinic-sec {
+  @include pos($type: relative);
+  position: relative;
+  width: 100%;
+  height: 300vh;
+  .clinic-wrap {
+    @include pos($type: sticky, $top: 0, $left: 0);
+    width: 100%;
+    height: 100vh;
+  }
+  .bg-wrap {
+    @include pos($type: absolute, $top: 0, $left: 0);
+    @include flex();
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    z-index: 1;
+    // display: grid;
+    // grid-template-columns: repeat(2, 1fr);
+    // grid-template-rows: repeat(2, 1fr);
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    visibility: visible;
+    transition:
+    opacity 0.6s ease,
+    visibility 0.6s ease;
+
+    &.active {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .bg-list {
+      @include pos($type: relative);
+      @include flex($direction: column, $align: center, $justify: center);
+      width: calc((100% / 2) - 0.2rem);
+      height: 50%;
+      background: url('/images/common/img-clinic-bg.png') no-repeat center / 100% 100%;
+      visibility: visible;
+      transition:
+        opacity 0.6s ease,
+        visibility 0.6s ease;
+
+      &:nth-child(n + 3) {
+        background: url('/images/common/img-clinic-bg-reverse.png') no-repeat center / 100% 100%;
+      }
+
+      &:nth-child(1) {
+      }
+      &:nth-child(2) {
+      }
+      &:nth-child(3) {
+      }
+      &:nth-child(4) {
+      }
+
+      &.active {
+        opacity: 0;
+        visibility: hidden;
+        // &:nth-child(1) {
+        //   animation: clipSlide 1.6s ease-in-out forwards;
+        // }
+        // &:nth-child(2) {
+        //   border: 1px solid pink;
+        // }
+        // &:nth-child(3) {
+        //   border: 1px solid blue;
+        // }
+        // &:nth-child(4) {
+        //   border: 1px solid orange;
+        // }
+      }
+
+      .img-box {
+        width: 7rem;
+      }
+      
+      .tit {
+        margin: 2rem;
+        font-size: 4.8rem;
+        font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+        color: $color-gray-900;
+      }
+      .txt {
+        margin-top: 1.6rem;
+        font-size: 1.8rem;
+        line-height: 160%;
+        color: $color-gray-700;
+      }
+    }
+  }
+
+  .clinic-view-con {
+    @include pos($type: relative);
+    overflow: hidden;
+    width: 100%;
+    height: 100vh;
+
+    &.active {
+      .clinic-view-wrap {
+        filter: blur(0);
+      }
+    }
+    .clinic-view-wrap {
+      position: relative;
+      filter: blur(10px);
+      width: 100%;
+      height: 100%;
+      // background: url("/images/common/img-clinic-map1-01.jpg")no-repeat 0 / cover;
+      transition: filter 0.6s ease;
+    }
+    .view-tabs {
+      @include posAbsolCenter();
+      width: 21.6rem;
+      height: 21.6rem;
+      background: url("/images/common/img-clinic-pagenation.png")no-repeat 0 / cover;
+      z-index: 10;
+    }
+    
+    .tab-wrap {
+      @include pos($type: relative);
+      width: 100%;
+      height: 100%;
+      
+      .tab-list {
+        &.active {
+          button {
+            color: $color-white;
+            background: $color-shadow;
+          }
+        }
+        button {
+          padding: 0 0.3rem;
+          font-size: 1.6rem;
+          font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+          font-weight: 500;
+          color: $color-shadow;
+          transition: color .6s ease;
+        }
+        
+        &:nth-child(1) {
+          @include pos($type: absolute, $top: 7.7rem, $right: 4.1rem);
+        }
+        &:nth-child(2) {
+          @include pos($type: absolute, $top: 3.9rem, $right: 3.9rem);
+        }
+        &:nth-child(3) {
+          @include pos($type: absolute, $bottom: 5rem, $right: 3.7rem);
+        }
+        &:nth-child(4) {
+          @include pos($type: absolute, $bottom: 7.5rem, $left: 8.2rem);
+        }
+        &:nth-child(5) {
+          @include pos($type: absolute, $top: 3.9rem, $left: 8.2rem);
+        }
+        &:nth-child(6) {
+          @include pos($type: absolute, $top: 2.5rem, $left: 4.5rem);
+        }
+      }
+    }
+
+    .view-con {
+      width: 100%;
+      height: 100%;
+      .view-list {
+        @include pos($type: absolute, $top: 0, $left: 0);
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+        opacity 0.6s ease,
+        visibility 0.6s ease;
+        
+        &.active {
+          opacity: 1;
+          visibility: visible;
+        }
+      }
+
+      .swiper {
+        width: 100%;
+        height: 100%;
+      }
+      .swiper-slide {
+        width: 100%;
+        height: 100%;
+      }
+
+      .custom-pagination {
+        @include pos($type: absolute, $bottom: 4.5rem, $left: 0);
+        @include flex($justify: center);
+        z-index: 11;
+        gap: 0.8rem;
+      
+        .swiper-pagination-bullet {
+          width: .5rem;
+          height: .5rem;
+          border-radius: 9999;
+          background: $color-white;
+          opacity: .6;
+          transition: all 0.6s ease;
+      
+          &-active {
+            opacity: 1;
+          }
+        }
+      }
+
+      .clinic-prev {
+        @include pos($top: 50%, $left: 8rem);
+        z-index: 11;
+        transform: translateY(-50%) rotate(180deg);
+        width: 4.8rem;
+        height: 4.8rem;
+        background: url("/images/icons/icon-clinic-map-arrow.svg")no-repeat 0 / 4.8rem 4.8rem;
+      }
+
+      .clinic-next {
+        @include pos($top: 50%, $right: 8rem);
+        transform: translateY(-50%);
+        z-index: 11;
+        width: 4.8rem;
+        height: 4.8rem;
+        background: url("/images/icons/icon-clinic-map-arrow.svg")no-repeat 0 / 4.8rem 4.8rem;
+      }
+      
+    }
+  }
+}
+
+// 2.태블릿용
+@media (max-width: 1023px) {
+  .clinic-sec {
+    .clinic-view-con {
+      .view-con {
+        .swiper-slide {
+          img {
+            height: 100%;
+          }
+        }
+        .custom-pagination {
+          bottom: 12rem;
+        }
+      }
+    }
+    .bg-wrap {
+      .bg-list {
+        
+        .img-box {
+          width: 3.2rem;
+        }
+        .tit {
+          margin: 0.6rem 0 0.4rem;
+          font-size: 2rem;
+          font-weight: 300;
+        }
+        .txt {
+          font-size: 1.3rem;
+        }
+      }
+    }
+  }
+}
+
+// 3. 모바일용
+@media (max-width: 767px) {
+  .clinic-sec {
+    .bg-wrap {
+      @include posAbsolCenter();
+      height: auto;
+      .bg-list {
+        padding: 0 1.7rem;
+        height: 29.8rem;
+        text-align: center;
+        background: url('/images/common/img-clinic-bg-tablet.png') no-repeat center / 100% 100%;
+        
+        &:nth-child(n + 3) {
+          background: url('/images/common/img-clinic-bg-tablet.png') no-repeat center / 100% 100%;
+        }        
+      }
+    }
+  }
+}
