@@ -101,7 +101,7 @@ export default function ClinicMap({ isDevice }) {
       tabTit: "Lobby",
       items: [
         {
-          img: "/images/common/img-clinic-map1-02.jpg"
+          img: "/images/common/img-clinic-map1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
