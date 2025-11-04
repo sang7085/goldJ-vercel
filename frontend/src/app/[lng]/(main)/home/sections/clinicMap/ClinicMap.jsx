@@ -236,14 +236,12 @@ export default function ClinicMap({ isDevice }) {
         scrub: .3,
         markers: true,
         onUpdate(self) {
-          if (self.progress >= 0.3) {
-            setIsBlur(true);
-            setIsBgStatus(true);
-          } else {
-            setIsBlur(false);
-            setIsBgStatus(false);
+          const active = self.progress >= 0.3;
+          if (active !== isBlur) {
+            setIsBlur(active);
+            setIsBgStatus(active);
           }
-        },
+        }
       },
     });
   }, [isDevice]);
