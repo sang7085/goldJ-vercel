@@ -234,14 +234,16 @@ export default function ClinicMap({ isDevice }) {
         start: 'top top',
         end: 'bottom bottom',
         scrub: 1,
-        // markers: true,
+        markers: true,
         onUpdate(self) {
-          const active = self.progress >= 0.3;
-          if (active !== isBlur) {
-            setIsBlur(active);
-            setIsBgStatus(active);
+          if (self.progress >= 0.3) {
+            setIsBlur(true);
+            setIsBgStatus(true);
+          } else {
+            setIsBlur(false);
+            setIsBgStatus(false);
           }
-        }
+        },
       },
     });
   }, [isDevice]);
@@ -277,33 +279,44 @@ export default function ClinicMap({ isDevice }) {
                 </div>
               </ul>
               <div className="view-con">
-                {mapData.map((maps, i) => (
-                  isActive === i && (
-                    <div className="view-list active" key={i}>
-                      <Swiper
-                        key={i}
-                        modules={[Navigation, Autoplay, Pagination]}
-                        slidesPerView="auto"
-                        allowTouchMove
-                        pagination={isDevice === "mobile" ? false : { el: paginationRef.current[i], clickable: true }}
-                        autoplay={false}
-                        loop={false}
-                        onSwiper={(swiper) => {
-                          swiper.params.pagination.el = paginationRef.current[i];
-                          swiper.navigation.init();
-                          swiper.pagination.init();
-                        }}
-                      >
-                        {maps.items.map((items, j) => (
-                          <SwiperSlide key={j}>
-                            <img src={isDevice === "mobile" ? items.mobImg : items.img} alt="" />
-                          </SwiperSlide>
-                        ))}
-                      </Swiper>
-                      <div className="custom-pagination" ref={(el) => (paginationRef.current[i] = el)}></div>
+                  {mapData.map((maps, i) => (
+                    <div className={`view-list ${isActive === i ? "active" : ""}`} key={i}>
+                        {/* <Swiper
+                          key={i}
+                          modules={[Navigation, Autoplay, Pagination]}
+                          slidesPerView="auto"
+                          allowTouchMove={true}
+                          pagination={isDevice === "mobile" ? false : {el: paginationRef.current[i], clickable: true}}
+                          autoplay={{
+                            delay: 3000,
+                            disableOnInteraction: false,
+                          }}
+                          loop={true}
+                          onSwiper={(swiper) => {
+                            swiper.params.pagination.el = paginationRef.current[i];
+                            swiper.params.navigation.prevEl = swiperPrevRef.current[i];
+                            swiper.params.navigation.nextEl = swiperNextRef.current[i];
+                            swiper.navigation.init();
+                            swiper.navigation.update();
+                            swiper.pagination.init();
+                            swiper.pagination.update();
+                          }}
+                          // navigation={{
+                          //   prevEl: swiperPrevRef.current[i],
+                          //   nextEl: swiperNextRef.current[i],
+                          // }}
+                        >
+                          {maps.items.map((items, i) => (
+                            <SwiperSlide key={i}>
+                              <img src={isDevice === "mobile" ? items.mobImg : items.img} alt="" />
+                            </SwiperSlide>
+                          ))}
+                        </Swiper> */}
+                        {/* <button className="clinic-prev" aria-label="이전 슬라이드" ref={(el) => (swiperPrevRef.current[i] = el)}></button>
+                        <button className="clinic-next" aria-label="다음 슬라이드" ref={(el) => (swiperNextRef.current[i] = el)}></button> */}
+                        <div className="custom-pagination" ref={(el) => (paginationRef.current[i] = el)}></div>
                     </div>
-                  )
-                ))}
+                  ))}
               </div>
             </div>
           </div>
