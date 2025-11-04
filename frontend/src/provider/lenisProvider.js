@@ -110,13 +110,13 @@ export default function LenisProvider({ children, options }) {
     }
 
     // 최상단으로 즉시 이동
-    // lenis.scrollTo(0, { immediate: true });
+    lenis.scrollTo(0, { immediate: true });
 
     // DOM 업데이트 후 레이아웃 갱신
     const timeoutId = setTimeout(() => {
       lenis.resize();
       ScrollTrigger.refresh();
-    }, 10);
+    }, 100);
 
     return () => clearTimeout(timeoutId);
   }, [pathname, lenis]);
