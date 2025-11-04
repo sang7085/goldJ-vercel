@@ -228,6 +228,7 @@ export default function ClinicMap({ isDevice }) {
   ]
   
   useEffect(() => {
+    ScrollTrigger.getAll().forEach(trigger => trigger.kill());
     gsap.to(pathRefs.current, {
       scrollTrigger: {
         trigger: sectionRef.current,
@@ -246,7 +247,10 @@ export default function ClinicMap({ isDevice }) {
         },
       },
     });
-  }, []);
+    return () => {
+      tween.scrollTrigger?.kill();
+    };
+  }, [isDevice]);
 
   return (
     <>
@@ -297,8 +301,6 @@ export default function ClinicMap({ isDevice }) {
                             swiper.params.navigation.prevEl = swiperPrevRef.current[i];
                             swiper.params.navigation.nextEl = swiperNextRef.current[i];
                             swiper.navigation.init();
-                            swiper.navigation.update();
-                            swiper.pagination.init();
                             swiper.pagination.update();
                           }}
                           // navigation={{
@@ -308,7 +310,7 @@ export default function ClinicMap({ isDevice }) {
                         >
                           {maps.items.map((items, i) => (
                             <SwiperSlide key={i}>
-                              {items.mobImg}
+                              {/* {items.mobImg} */}
                               <img src={isDevice === "mobile" ? items.mobImg : items.img} alt="" />
                             </SwiperSlide>
                           ))}
