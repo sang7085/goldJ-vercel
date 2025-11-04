@@ -247,9 +247,6 @@ export default function ClinicMap({ isDevice }) {
         },
       },
     });
-    return () => {
-      tween.scrollTrigger?.kill();
-    };
   }, [isDevice]);
 
   return (
