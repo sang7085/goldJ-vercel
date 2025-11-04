@@ -233,16 +233,15 @@ export default function ClinicMap({ isDevice }) {
         trigger: sectionRef.current,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: .3,
+        scrub: 1,
         // markers: true,
-        anticipatePin: 1,
-        onUpdate(self) {
-          const active = self.progress >= 0.3;
-          if (active !== isBlur) {
-            setIsBlur(active);
-            setIsBgStatus(active);
-          }
-        }
+        // onUpdate(self) {
+        //   const active = self.progress >= 0.3;
+        //   if (active !== isBlur) {
+        //     setIsBlur(active);
+        //     setIsBgStatus(active);
+        //   }
+        // }
       },
     });
   }, [isDevice]);
