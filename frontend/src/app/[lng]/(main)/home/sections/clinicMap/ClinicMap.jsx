@@ -233,7 +233,7 @@ export default function ClinicMap({ isDevice }) {
         trigger: sectionRef.current,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 1,
+        scrub: .3,
         markers: true,
         onUpdate(self) {
           if (self.progress >= 0.3) {
@@ -287,10 +287,10 @@ export default function ClinicMap({ isDevice }) {
                           slidesPerView="auto"
                           allowTouchMove={true}
                           pagination={isDevice === "mobile" ? false : {el: paginationRef.current[i], clickable: true}}
-                          autoplay={{
-                            delay: 3000,
-                            disableOnInteraction: false,
-                          }}
+                          autoplay={
+                            false
+                            // {delay: 3000,disableOnInteraction: false}
+                          }
                           loop={true}
                           onSwiper={(swiper) => {
                             swiper.params.pagination.el = paginationRef.current[i];
