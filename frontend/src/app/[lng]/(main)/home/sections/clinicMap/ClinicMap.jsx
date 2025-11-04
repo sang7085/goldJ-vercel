@@ -76,23 +76,23 @@ export default function ClinicMap({ isDevice }) {
       items: [
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
       ],
     },
@@ -105,19 +105,19 @@ export default function ClinicMap({ isDevice }) {
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
       ],
     },
@@ -127,23 +127,23 @@ export default function ClinicMap({ isDevice }) {
       items: [
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
       ],
     },
@@ -153,23 +153,23 @@ export default function ClinicMap({ isDevice }) {
       items: [
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
       ],
     },
@@ -179,23 +179,23 @@ export default function ClinicMap({ isDevice }) {
       items: [
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
       ],
     },
@@ -205,23 +205,23 @@ export default function ClinicMap({ isDevice }) {
       items: [
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map1-01.jpg"
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
       ],
     },
@@ -286,7 +286,7 @@ export default function ClinicMap({ isDevice }) {
                           modules={[Navigation, Autoplay, Pagination]}
                           slidesPerView="auto"
                           allowTouchMove={true}
-                          pagination={isDevice === "mobile" ? {el: paginationRef.current[i], clickable: true} : false}
+                          pagination={isDevice === "mobile" ? false : {el: paginationRef.current[i], clickable: true}}
                           autoplay={{
                             delay: 3000,
                             disableOnInteraction: false,
@@ -304,7 +304,7 @@ export default function ClinicMap({ isDevice }) {
                         >
                           {maps.items.map((items, i) => (
                             <SwiperSlide key={i}>
-                              <img src={items.img} alt="" />
+                              <img src={isDevice === "mobile" ? items.mobImg : items.img} alt="" />
                             </SwiperSlide>
                           ))}
                         </Swiper>
