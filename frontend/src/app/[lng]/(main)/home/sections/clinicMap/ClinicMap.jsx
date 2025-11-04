@@ -292,10 +292,14 @@ export default function ClinicMap({ isDevice }) {
                             disableOnInteraction: false,
                           }}
                           loop={true}
-                          onBeforeInit={(swiper) => {
+                          onSwiper={(swiper) => {
                             swiper.params.pagination.el = paginationRef.current[i];
                             swiper.params.navigation.prevEl = swiperPrevRef.current[i];
                             swiper.params.navigation.nextEl = swiperNextRef.current[i];
+                            swiper.navigation.init();
+                            swiper.navigation.update();
+                            swiper.pagination.init();
+                            swiper.pagination.update();
                           }}
                           // navigation={{
                           //   prevEl: swiperPrevRef.current[i],
