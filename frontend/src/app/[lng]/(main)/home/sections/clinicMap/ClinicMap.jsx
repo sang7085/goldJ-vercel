@@ -234,7 +234,8 @@ export default function ClinicMap({ isDevice }) {
         start: 'top top',
         end: 'bottom bottom',
         scrub: .3,
-        markers: true,
+        // markers: true,
+        anticipatePin,
         onUpdate(self) {
           const active = self.progress >= 0.3;
           if (active !== isBlur) {
