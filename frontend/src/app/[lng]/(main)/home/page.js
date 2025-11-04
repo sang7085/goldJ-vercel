@@ -1,5 +1,6 @@
 import HeroSection from './sections/hero/Hero';
 import SketchVideoSection from './sections/sketch-video/SketchVideo';
+import LiftingFillerSec from "./sections/liftingFillerSec/LiftingFillerSec"
 import HandsSec from './sections/handsSec/HandsSec';
 import DoctorsTeam from './sections/doctorsTeam/DoctorsTeam';
 import PromotionSec from './sections/promotionSec/PromotionSec';
@@ -10,9 +11,10 @@ export default function HomePage({ isDevice }) {
     <>
       <HeroSection />
       <SketchVideoSection />
-      {/* <HandsSec />
+      <LiftingFillerSec />
+      <HandsSec />
       <DoctorsTeam isDevice={isDevice} />
-      <PromotionSec isDevice={isDevice} /> */}
+      <PromotionSec isDevice={isDevice} />
       <ClinicMap isDevice={isDevice} />
     </>
   );
