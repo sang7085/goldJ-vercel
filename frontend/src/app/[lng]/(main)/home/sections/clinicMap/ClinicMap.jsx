@@ -19,239 +19,239 @@ export default function ClinicMap({ isDevice }) {
   const [isActive, setIsActive] = useState(0);
   const [isBgStatus, setIsBgStatus] = useState(false);
 
-  // const pathTxtData = [
-  //   {
-  //     img: '/images/icons/icon-diamond-num1.svg',
-  //     bgImg: "/images/common/img-clinic-bg-tablet.png",
-  //     tit: 'Gold Hyun Joo',
-  //     txt: (
-  //       <>
-  //         골드제이는 반짝이고 광채가 나는 피부를 위해 <br /> 금손 닥터 이현주 원장님이 직접
-  //         진단하고 <br /> 원장님의 노하우로 최적의 피부 솔루션을 제공합니다.
-  //       </>
-  //     ),
-  //   },
-  //   {
-  //     img: '/images/icons/icon-diamond-num2.svg',
-  //     bgImg: "/images/common/img-clinic-bg.png",
-  //     tit: 'Give Joy',
-  //     txt: (
-  //       <>
-  //         골드제이는 고객의 피부관리를 통해 <br />
-  //         사회적으로 성공적인 삶을 <br />살 수 있도록 도움을 드리고자 합니다.
-  //       </>
-  //     ),
-  //   },
+  const pathTxtData = [
+    {
+      img: '/images/icons/icon-diamond-num1.svg',
+      bgImg: "/images/common/img-clinic-bg-tablet.png",
+      tit: 'Gold Hyun Joo',
+      txt: (
+        <>
+          골드제이는 반짝이고 광채가 나는 피부를 위해 <br /> 금손 닥터 이현주 원장님이 직접
+          진단하고 <br /> 원장님의 노하우로 최적의 피부 솔루션을 제공합니다.
+        </>
+      ),
+    },
+    {
+      img: '/images/icons/icon-diamond-num2.svg',
+      bgImg: "/images/common/img-clinic-bg.png",
+      tit: 'Give Joy',
+      txt: (
+        <>
+          골드제이는 고객의 피부관리를 통해 <br />
+          사회적으로 성공적인 삶을 <br />살 수 있도록 도움을 드리고자 합니다.
+        </>
+      ),
+    },
 
-  //   {
-  //     img: '/images/icons/icon-diamond-num3.svg',
-  //     bgImg: "/images/common/img-clinic-bg-reverse.png",
-  //     tit: 'Gift Justly',
-  //     txt: (
-  //       <>
-  //         골드제이는 피부 뿐만이 아닌
-  //         <br />
-  //         마음도 삶도 예뻐지는 가치를 제공합니다.
-  //       </>
-  //     ),
-  //   },
-  //   {
-  //     img: '/images/icons/icon-diamond-num4.svg',
-  //     bgImg: "/images/common/img-clinic-bg-reverse.png",
-  //     tit: 'Gold J Clinic',
-  //     txt: (
-  //       <>
-  //         프리미엄 감각이 담긴 프라이빗 공간에서
-  //         <br />
-  //         편안하고 안심할 수 있는 치료 환경을 제공합니다.
-  //       </>
-  //     ),
-  //   },
-  // ];
+    {
+      img: '/images/icons/icon-diamond-num3.svg',
+      bgImg: "/images/common/img-clinic-bg-reverse.png",
+      tit: 'Gift Justly',
+      txt: (
+        <>
+          골드제이는 피부 뿐만이 아닌
+          <br />
+          마음도 삶도 예뻐지는 가치를 제공합니다.
+        </>
+      ),
+    },
+    {
+      img: '/images/icons/icon-diamond-num4.svg',
+      bgImg: "/images/common/img-clinic-bg-reverse.png",
+      tit: 'Gold J Clinic',
+      txt: (
+        <>
+          프리미엄 감각이 담긴 프라이빗 공간에서
+          <br />
+          편안하고 안심할 수 있는 치료 환경을 제공합니다.
+        </>
+      ),
+    },
+  ];
 
-  // const mapData = [
-  //   {
-  //     id : "1",
-  //     tabTit: "Lobby",
-  //     items: [
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //     ],
-  //   },
-  //   {
-  //     id : "2",
-  //     tabTit: "Lobby",
-  //     items: [
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //     ],
-  //   },
-  //   {
-  //     id : "3",
-  //     tabTit: "Lobby",
-  //     items: [
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //     ],
-  //   },
-  //   {
-  //     id : "4",
-  //     tabTit: "Lobby",
-  //     items: [
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //     ],
-  //   },
-  //   {
-  //     id : "5",
-  //     tabTit: "Lobby",
-  //     items: [
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //     ],
-  //   },
-  //   {
-  //     id : "6",
-  //     tabTit: "Lobby",
-  //     items: [
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //       {
-  //         img: "/images/common/img-clinic-map1-01.jpg",
-  //         mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-  //       },
-  //     ],
-  //   },
-  // ];
+  const mapData = [
+    {
+      id : "1",
+      tabTit: "Lobby",
+      items: [
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+      ],
+    },
+    {
+      id : "2",
+      tabTit: "Lobby",
+      items: [
+        {
+          img: "/images/common/img-clinic-map1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+      ],
+    },
+    {
+      id : "3",
+      tabTit: "Lobby",
+      items: [
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+      ],
+    },
+    {
+      id : "4",
+      tabTit: "Lobby",
+      items: [
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+      ],
+    },
+    {
+      id : "5",
+      tabTit: "Lobby",
+      items: [
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+      ],
+    },
+    {
+      id : "6",
+      tabTit: "Lobby",
+      items: [
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+        {
+          img: "/images/common/img-clinic-map1-01.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
+        },
+      ],
+    },
+  ]
   
-  // useEffect(() => {
-  //   gsap.to(pathRefs.current, {
-  //     scrollTrigger: {
-  //       trigger: sectionRef.current,
-  //       start: 'top top',
-  //       end: 'bottom bottom',
-  //       scrub: 1,
-  //       markers: true,
-  //       onUpdate(self) {
-  //         if (self.progress >= 0.3) {
-  //           setIsBlur(true);
-  //           setIsBgStatus(true);
-  //         } else {
-  //           setIsBlur(false);
-  //           setIsBgStatus(false);
-  //         }
-  //       },
-  //     },
-  //   });
-  // }, [isDevice]);
+  useEffect(() => {
+    gsap.to(pathRefs.current, {
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 1,
+        markers: true,
+        onUpdate(self) {
+          if (self.progress >= 0.3) {
+            setIsBlur(true);
+            setIsBgStatus(true);
+          } else {
+            setIsBlur(false);
+            setIsBgStatus(false);
+          }
+        },
+      },
+    });
+  }, []);
 
   return (
     <>
       <section className="clinic-sec" ref={sectionRef}>
-        {/* <div className="clinic-wrap">
+        <div className="clinic-wrap">
           <div className={`bg-wrap ${isBgStatus ? "active" : ""}`}>
             {pathTxtData.map((item, i) => (
               <div
@@ -308,17 +308,20 @@ export default function ClinicMap({ isDevice }) {
                         >
                           {maps.items.map((items, i) => (
                             <SwiperSlide key={i}>
+                              {items.mobImg}
                               <img src={isDevice === "mobile" ? items.mobImg : items.img} alt="" />
                             </SwiperSlide>
                           ))}
                         </Swiper>
+                        {/* <button className="clinic-prev" aria-label="이전 슬라이드" ref={(el) => (swiperPrevRef.current[i] = el)}></button>
+                        <button className="clinic-next" aria-label="다음 슬라이드" ref={(el) => (swiperNextRef.current[i] = el)}></button> */}
                         <div className="custom-pagination" ref={(el) => (paginationRef.current[i] = el)}></div>
                     </div>
                   ))}
               </div>
             </div>
           </div>
-        </div> */}
+        </div>
       </section>
     </>
   );
