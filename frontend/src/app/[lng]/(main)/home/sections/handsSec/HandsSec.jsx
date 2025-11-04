@@ -9,24 +9,19 @@ export default function HandsSec() {
   const liRefs = useRef([]);
 
   const pencilTxt = [
-<>
-    오랜 임상 경험과 정품 · 정량 원칙을 바탕으로,
-  </>,
-  <>
-    환자 개개인의 본연의 아름다움을 <br className="only-mob" /> 존중하는 시술을 추구합니다.
-  </>,
-  <>
-    자연스럽고 오래가는 결과, 골드제이에서 만나보세요.
-  </>,
-  ]
-  
+    <>오랜 임상 경험과 정품 · 정량 원칙을 바탕으로,</>,
+    <>
+      환자 개개인의 본연의 아름다움을 <br className="only-mob" /> 존중하는 시술을 추구합니다.
+    </>,
+    <>자연스럽고 오래가는 결과, 골드제이에서 만나보세요.</>,
+  ];
 
   useEffect(() => {
     gsap.to(pin.current, {
       scrollTrigger: {
         trigger: sectionRef.current,
-        start: "top top",
-        end: "bottom bottom",
+        start: 'top top',
+        end: 'bottom bottom',
         scrub: 1,
         onUpdate: (self) => {
           const progress = self.progress * 100;
@@ -34,25 +29,28 @@ export default function HandsSec() {
           pin.current.style.maskPosition = `${current}% 0%`;
           pin.current.style.webkitMaskPosition = `${current}% 0%`;
         },
-      }
+      },
     });
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: sectionRef.current,
-        start: "top top",
-        end: "bottom bottom",
+        start: 'top top',
+        end: 'bottom bottom',
         scrub: 1,
       },
     });
-  
+
     liRefs.current.forEach((el, i) => {
-      tl.to(el,{
-        duration: 1,
-        maskPositionX: "0",
-      }, i);
+      tl.to(
+        el,
+        {
+          duration: 1,
+          maskPositionX: '0',
+        },
+        i
+      );
     });
-    
   }, []);
 
   return (
@@ -60,14 +58,18 @@ export default function HandsSec() {
       <div className="hands-info">
         <div className="hands-wrap">
           <h2 className="tit">Gold J doctors</h2>
-          <h3 className="sub-tit"><span>숙련된 금손</span> 원장들이 모인 골드제이의원</h3>
+          <h3 className="sub-tit">
+            <span>숙련된 금손</span> 원장들이 모인 골드제이의원
+          </h3>
           <div className="img-box">
             <img src="/images/common/img-hands-on.png" alt="" className="path-out" ref={pin} />
             <img src="/images/common/img-hands-off.png" alt="" />
           </div>
           <ul className="path-txt">
             {pencilTxt.map((txt, i) => (
-              <li key={i} ref={(el) => (liRefs.current[i] = el)}>{txt}</li>
+              <li key={i} ref={(el) => (liRefs.current[i] = el)}>
+                {txt}
+              </li>
             ))}
           </ul>
         </div>

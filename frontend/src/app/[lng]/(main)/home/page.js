@@ -3,6 +3,7 @@ import SketchVideoSection from './sections/sketch-video/SketchVideo';
 import HandsSec from './sections/handsSec/HandsSec';
 import DoctorsTeam from './sections/doctorsTeam/DoctorsTeam';
 import PromotionSec from './sections/promotionSec/PromotionSec';
+import ClinicMap from "./sections/ClinicMap/ClinicMap"
 
 export default function HomePage({ isDevice }) {
   return (
@@ -12,6 +13,7 @@ export default function HomePage({ isDevice }) {
       <HandsSec />
       <DoctorsTeam isDevice={isDevice} />
       <PromotionSec isDevice={isDevice} />
+      <ClinicMap isDevice={isDevice} />
     </>
   );
 }

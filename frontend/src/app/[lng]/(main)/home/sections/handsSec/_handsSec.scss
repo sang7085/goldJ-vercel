@@ -42,7 +42,6 @@
 
       .path-out {
         @include pos($type: absolute, $top: 0);
-        // clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
         mask-image: url('/images/common/img-test3.png');
         -webkit-mask-image: url('/images/common/img-test3.png');
         mask-size: 200% 100%;
