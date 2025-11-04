@@ -8,7 +8,7 @@
   width: 100%;
   height: 300vh;
   .clinic-wrap {
-    @include pos($type: sticky, $top: 0, $left: 0);
+    // @include pos($type: sticky, $top: 0, $left: 0);
     width: 100%;
     height: 100vh;
   }
@@ -104,12 +104,12 @@
 
     &.active {
       .clinic-view-wrap {
-        // filter: blur(0);
+        filter: blur(0);
       }
     }
     .clinic-view-wrap {
       position: relative;
-      // filter: blur(10px);
+      filter: blur(10px);
       width: 100%;
       height: 100%;
       // background: url("/images/common/img-clinic-map1-01.jpg")no-repeat 0 / cover;
