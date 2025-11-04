@@ -17,7 +17,7 @@ export default function ClinicMap({ isDevice }) {
   const swiperNextRef = useRef([]);
   const [isBlur, setIsBlur] = useState(false);
   const [isActive, setIsActive] = useState(0);
-  const [isBgStatus, setIsBgStatus] = useState(true);
+  const [isBgStatus, setIsBgStatus] = useState(false);
 
   const pathTxtData = [
     {
@@ -308,6 +308,7 @@ export default function ClinicMap({ isDevice }) {
                         >
                           {maps.items.map((items, i) => (
                             <SwiperSlide key={i}>
+                              {/* {items.mobImg} */}
                               <img src={isDevice === "mobile" ? items.mobImg : items.img} alt="" />
                             </SwiperSlide>
                           ))}
