@@ -228,7 +228,6 @@ export default function ClinicMap({ isDevice }) {
   ]
   
   useEffect(() => {
-    ScrollTrigger.getAll().forEach(trigger => trigger.kill());
     gsap.to(pathRefs.current, {
       scrollTrigger: {
         trigger: sectionRef.current,
@@ -247,7 +246,7 @@ export default function ClinicMap({ isDevice }) {
         },
       },
     });
-  }, [isDevice]);
+  }, []);
 
   return (
     <>
