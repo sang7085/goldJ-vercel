@@ -234,7 +234,7 @@ export default function ClinicMap({ isDevice }) {
         start: 'top top',
         end: 'bottom bottom',
         scrub: 1,
-        markers: true,
+        // markers: true,
         onUpdate(self) {
           if (self.progress >= 0.3) {
             setIsBlur(true);
