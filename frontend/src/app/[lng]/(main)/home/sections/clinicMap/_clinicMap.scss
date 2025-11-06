@@ -84,6 +84,12 @@
         font-size: 1.8rem;
         line-height: 160%;
         color: $color-gray-700;
+        .pc-only {
+          display: block;
+        }
+        .mobile-only {
+          display: none;
+        }
       }
     }
   }
@@ -248,6 +254,24 @@
     }
     .bg-wrap {
       .bg-list {
+
+        &:nth-child(1) {
+          @include pos($type: absolute, $top: -1px, $left: -1px);
+          clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6rem), calc(100% - 6rem) 100%, 6rem 100%, 0 calc(100% - 6rem));
+        }
+        &:nth-child(2) {
+          @include pos($type: absolute, $top: -1px, $right: -1px);
+          clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6rem), calc(100% - 6rem) 100%, 6rem 100%, 0 calc(100% - 6rem));
+        }
+        &:nth-child(3) {
+          @include pos($type: absolute, $left: -1px, $bottom: -1px);
+          clip-path: polygon(6rem 0, calc(100% - 6rem) 0, 100% 6rem, 100% 100%, 0 100%, 0 6rem);
+        }
+        &:nth-child(4) {
+          @include pos($type: absolute, $right: -1px, $bottom: -1px);
+          clip-path: polygon(6rem 0, calc(100% - 6rem) 0, 100% 6rem, 100% 100%, 0 100%, 0 6rem);
+        }
+
         .img-box {
           width: 3.2rem;
         }
@@ -302,16 +326,35 @@
       }
     }
     .bg-wrap {
-      @include posAbsolCenter();
-      height: auto;
       .bg-list {
-        padding: 0 1.7rem;
-        height: 29.8rem;
-        text-align: center;
-        background: url('/images/common/img-clinic-bg-tablet.png') no-repeat center / 100% 100%;
-
-        &:nth-child(n + 3) {
-          background: url('/images/common/img-clinic-bg-tablet.png') no-repeat center / 100% 100%;
+        height: calc(50% - 10rem);
+        &:nth-child(1) {
+          @include pos($type: absolute, $top: calc(10rem - 1px), $left: -1px);
+          padding: 1.5rem;
+          clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
+        }
+        &:nth-child(2) {
+          @include pos($type: absolute, $top: calc(10rem - 1px), $right: -1px);
+          padding: 3rem;
+          clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
+        }
+        &:nth-child(3) {
+          @include pos($type: absolute, $left: -1px, $bottom: calc(10rem - 1px));
+          padding: 4rem;
+          clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
+        }
+        &:nth-child(4) {
+          padding: 2rem;
+          @include pos($type: absolute, $right: -1px, $bottom: calc(10rem - 1px));
+          clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
+        }
+        .txt {
+          .pc-only {
+            display: none;
+          }
+          .mobile-only {
+            display: block;
+          }
         }
       }
     }
