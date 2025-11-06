@@ -15,6 +15,7 @@
   .bg-wrap {
     @include pos($type: absolute, $top: 0, $left: 0);
     @include flex();
+    overflow: hidden;
     flex-wrap: wrap;
     gap: 0.2rem;
     z-index: 1;
@@ -22,9 +23,7 @@
     height: 100%;
     opacity: 1;
     visibility: visible;
-    transition:
-    opacity 0.6s ease,
-    visibility 0.6s ease;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
 
     &.active {
       opacity: 0;
@@ -32,51 +31,56 @@
     }
 
     .bg-list {
-      @include pos($type: relative);
       @include flex($direction: column, $align: center, $justify: center);
-      width: calc((100% / 2) - 0.2rem);
+      width: 50%;
       height: 50%;
-      background: url('/images/common/img-clinic-bg.png') no-repeat center / 100% 100%;
+      background: #fdfcf9;
       visibility: visible;
-      transition:
-        opacity 0.6s ease,
-        visibility 0.6s ease;
-
-      &:nth-child(n + 3) {
-        background: url('/images/common/img-clinic-bg-reverse.png') no-repeat center / 100% 100%;
-      }
+      opacity: 1;
+      transition: all .6s ease;
 
       &:nth-child(1) {
-        clip-path: polygon(2rem 0, calc(100% - 2rem) 0, 100% 2rem, 100% calc(100% - 2rem), calc(100% - 2rem) 100%, 2rem 100%, 0 calc(100% - 2rem), 0 2rem);
+        @include pos($type: absolute, $top: -1px, $left: -1px);
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10rem), calc(100% - 10rem) 100%, 10rem 100%, 0 calc(100% - 10rem));
       }
       &:nth-child(2) {
+        @include pos($type: absolute, $top: -1px, $right: -1px);
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10rem), calc(100% - 10rem) 100%, 10rem 100%, 0 calc(100% - 10rem));
       }
       &:nth-child(3) {
+        @include pos($type: absolute, $left: -1px, $bottom: -1px);
+        clip-path: polygon(10rem 0, calc(100% - 10rem) 0, 100% 10rem, 100% 100%, 0 100%, 0 10rem);
       }
       &:nth-child(4) {
+        @include pos($type: absolute, $right: -1px, $bottom: -1px);
+        clip-path: polygon(10rem 0, calc(100% - 10rem) 0, 100% 10rem, 100% 100%, 0 100%, 0 10rem);
       }
 
       &.active {
+        transition: all .6s ease;
         opacity: 0;
-        visibility: hidden;
-        // &:nth-child(1) {
-        //   animation: clipSlide 1.6s ease-in-out forwards;
-        // }
-        // &:nth-child(2) {
-        //   border: 1px solid pink;
-        // }
-        // &:nth-child(3) {
-        //   border: 1px solid blue;
-        // }
-        // &:nth-child(4) {
-        //   border: 1px solid orange;
-        // }
+        &:nth-child(1) {
+          top: -50%;
+          left: -50%;
+        }
+        &:nth-child(2) {
+          top: -50%;
+          right: -50%;
+        }
+        &:nth-child(3) {
+          bottom: -50%;
+          left: -50%;
+        }
+        &:nth-child(4) {
+          bottom: -50%;
+          right: -50%;
+        }
       }
 
       .img-box {
         width: 7rem;
       }
-      
+
       .tit {
         margin: 2rem;
         font-size: 4.8rem;
@@ -105,29 +109,32 @@
     &.active {
       .clinic-view-wrap {
         filter: blur(0);
+        transform: scale(1);
+        transition: all .6s ease;
       }
     }
     .clinic-view-wrap {
       position: relative;
+      will-change: transform, filter;
+      transform: scale(1.05);
       filter: blur(10px);
       width: 100%;
       height: 100%;
-      // background: url("/images/common/img-clinic-map1-01.jpg")no-repeat 0 / cover;
-      transition: filter 0.6s ease;
+      transition: all .6s ease;
     }
     .view-tabs {
       @include posAbsolCenter();
       width: 21.6rem;
       height: 21.6rem;
-      background: url("/images/common/img-clinic-pagenation.png")no-repeat 0 / cover;
+      background: url('/images/common/img-clinic-pagenation.png') no-repeat 0 / cover;
       z-index: 10;
     }
-    
+
     .tab-wrap {
       @include pos($type: relative);
       width: 100%;
       height: 100%;
-      
+
       .tab-list {
         &.active {
           button {
@@ -141,9 +148,9 @@
           font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
           font-weight: 500;
           color: $color-shadow;
-          transition: color .6s ease;
+          transition: color 0.6s ease;
         }
-        
+
         &:nth-child(1) {
           @include pos($type: absolute, $top: 7.7rem, $right: 4.1rem);
         }
@@ -175,9 +182,9 @@
         opacity: 0;
         visibility: hidden;
         transition:
-        opacity 0.6s ease,
-        visibility 0.6s ease;
-        
+          opacity 0.6s ease,
+          visibility 0.6s ease;
+
         &.active {
           opacity: 1;
           visibility: visible;
@@ -201,15 +208,15 @@
         @include flex($justify: center);
         z-index: 11;
         gap: 0.8rem;
-      
+
         .swiper-pagination-bullet {
-          width: .5rem;
-          height: .5rem;
+          width: 0.5rem;
+          height: 0.5rem;
           border-radius: 9999;
           background: $color-white;
-          opacity: .6;
+          opacity: 0.6;
           transition: all 0.6s ease;
-      
+
           &-active {
             opacity: 1;
           }
@@ -222,7 +229,7 @@
         transform: translateY(-50%) rotate(180deg);
         width: 4.8rem;
         height: 4.8rem;
-        background: url("/images/icons/icon-clinic-map-arrow.svg")no-repeat 0 / 4.8rem 4.8rem;
+        background: url('/images/icons/icon-clinic-map-arrow.svg') no-repeat 0 / 4.8rem 4.8rem;
       }
 
       .clinic-next {
@@ -231,9 +238,8 @@
         z-index: 11;
         width: 4.8rem;
         height: 4.8rem;
-        background: url("/images/icons/icon-clinic-map-arrow.svg")no-repeat 0 / 4.8rem 4.8rem;
+        background: url('/images/icons/icon-clinic-map-arrow.svg') no-repeat 0 / 4.8rem 4.8rem;
       }
-      
     }
   }
 }
@@ -244,7 +250,6 @@
     .clinic-view-con {
       .view-con {
         .swiper-slide {
-          
         }
         .custom-pagination {
           bottom: 12rem;
@@ -253,7 +258,6 @@
     }
     .bg-wrap {
       .bg-list {
-        
         .img-box {
           width: 3.2rem;
         }
@@ -278,7 +282,7 @@
         @include pos($bottom: 11.7rem, $top: unset, $left: 2rem);
         width: calc(100% - 4rem);
         height: auto;
-        background: rgba(248, 248, 248, 0.70);
+        background: rgba(248, 248, 248, 0.7);
       }
       .tab-wrap {
         @include flex();
@@ -315,10 +319,10 @@
         height: 29.8rem;
         text-align: center;
         background: url('/images/common/img-clinic-bg-tablet.png') no-repeat center / 100% 100%;
-        
+
         &:nth-child(n + 3) {
           background: url('/images/common/img-clinic-bg-tablet.png') no-repeat center / 100% 100%;
-        }        
+        }
       }
     }
   }
