@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
+import { useLenis } from '@/provider/lenisProvider';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -10,6 +11,9 @@ import Link from 'next/link';
 export default function Header({ isDevice, isOpen, setIsOpen, isHeaderActive }) {
   const [hoverIndex, setHoverIndex] = useState(null);
   const [isDown, setIsDown] = useState(null);
+
+  const lenis = useLenis();
+
 
   const mouseEnter = (index) => {
     if (subMenus[index]) {
@@ -24,7 +28,16 @@ export default function Header({ isDevice, isOpen, setIsOpen, isHeaderActive }) 
   };
 
   const toggleMenu = () => {
-    isOpen ? setIsOpen(false) : setIsOpen(true);
+    if(!isOpen) {
+      lenis?.stop();
+      setIsOpen(true);
+      console.log("열림");
+    } else {
+      lenis?.start();
+      setIsOpen(false);
+      console.log("닫힘");
+    }
+    // isOpen ? setIsOpen(false) : setIsOpen(true);
   };
 
   const downMenu = (index) => {
