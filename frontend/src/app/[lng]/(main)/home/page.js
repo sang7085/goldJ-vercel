@@ -17,7 +17,7 @@ export default function HomePage({ isDevice }) {
       <DoctorsTeam isDevice={isDevice} />
       <PromotionSec isDevice={isDevice} />
       <ClinicMap isDevice={isDevice} />
-      <BeforeAfterSec isDevice={isDevice} />
+      <BeforeAfterSec isDevice= {isDevice} />
     </>
   );
 }

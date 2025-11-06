@@ -37,7 +37,7 @@
       &.active {
         .swiper-slide {
           &:hover {
-            .hover-info {
+              .hover-info {
               opacity: 1;
             }
           }
@@ -49,7 +49,7 @@
       width: 100%;
       height: 100%;
     }
-
+    
     .swiper-slide {
       position: absolute;
       top: 50%;

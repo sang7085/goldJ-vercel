@@ -7,7 +7,9 @@ import HomePage from './[lng]/(main)/home/page';
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false); // header에서 overflow 여부 넘겨받기
   const [isDevice, setDevice] = useState(null);
+  const [isHeaderActive, setIsHeaderActive] = useState(false);
   const once = useRef(false);
+  const lastScroll = useRef(0);
 
   // header 메뉴 overflow
   useEffect(() => {
@@ -18,6 +20,7 @@ export default function Home() {
     }
   }, [isOpen]);
 
+  // device 체크
   useEffect(() => {
     if (once.current) return;
     once.current = true;
@@ -48,9 +51,28 @@ export default function Home() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScroll = window.scrollY;
+
+      if (currentScroll > lastScroll.current) {
+        console.log("👇 아래로 스크롤 중");
+        setIsHeaderActive(true);
+      } else if (currentScroll < lastScroll.current) {
+        console.log("👆 위로 스크롤 중");
+        setIsHeaderActive(false);
+      }
+
+      lastScroll.current = currentScroll;
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <>
-      <Header isDevice={isDevice} isOpen={isOpen} setIsOpen={setIsOpen} />
+      <Header isDevice={isDevice} isOpen={isOpen} setIsOpen={setIsOpen} isHeaderActive={isHeaderActive} />
       <HomePage isDevice={isDevice} />
       <Footer isDevice={isDevice} />
     </>

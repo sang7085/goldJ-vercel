@@ -7,7 +7,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Link from 'next/link';
 
-export default function Header({ isDevice, isOpen, setIsOpen }) {
+export default function Header({ isDevice, isOpen, setIsOpen, isHeaderActive }) {
   const [hoverIndex, setHoverIndex] = useState(null);
   const [isDown, setIsDown] = useState(null);
 
@@ -96,9 +96,9 @@ export default function Header({ isDevice, isOpen, setIsOpen }) {
   ];
 
   return (
-    <header onMouseLeave={mouseLeave} className={`${isOpen ? 'active' : ''}`}>
-      {/* tablet or mobile */}
+    <header onMouseLeave={mouseLeave} className={`${isOpen ? 'active' : ''} ${isHeaderActive && isOpen !== true ? "scroll-down" : ""}`}>
       {isDevice === "tablet" || isDevice === "mobile" ? (
+      // tablet or mobile
         <div className="header-mob">
           <div className="header-wrap">
             <h1 className="logo">
@@ -160,7 +160,7 @@ export default function Header({ isDevice, isOpen, setIsOpen }) {
                   <div className="img-box">
                     <img src="/images/icons/icon-sns02-mo.svg" alt="" />
                   </div>
-                  <span>카톡 상담</span>
+                  <span>카톡상담</span>
                 </Link>
               </li>
               <li>
@@ -168,7 +168,7 @@ export default function Header({ isDevice, isOpen, setIsOpen }) {
                   <div className="img-box">
                     <img src="/images/icons/icon-sns03-mo.svg" alt="" />
                   </div>
-                  <span>시술 예약</span>
+                  <span>시술예약</span>
                 </Link>
               </li>
               <li>
@@ -176,14 +176,14 @@ export default function Header({ isDevice, isOpen, setIsOpen }) {
                   <div className="img-box">
                     <img src="/images/icons/icon-sns04-mo.svg" alt="" />
                   </div>
-                  <span>전후 사진</span>
+                  <span>전후사진</span>
                 </Link>
               </li>
             </ul>
           </div>
         </div>
       ) : (
-        <div className="header-pc">
+        <div className={`header-pc`}>
           <h1 className="logo">
             <Link href="/">
               <img src="/images/common/logo.svg" alt="골드제이 로고" />
@@ -198,7 +198,7 @@ export default function Header({ isDevice, isOpen, setIsOpen }) {
             ))}
           </ul>
 
-          <div className={`sub-menu ${hoverIndex !== null ? 'active' : ''}`}>
+          <div className={`sub-menu ${hoverIndex !== null && isHeaderActive === false ? 'active' : ''}`}>
             {subMenus.map((menuWrap, i) => (
               <div className={`sub-menu-list ${hoverIndex === i ? 'active' : ''}`} key={i}>
                 {menuWrap.map((list, i) => (
