@@ -57,10 +57,10 @@ export default function HandsSec() {
     <section className="hands-sec" ref={sectionRef}>
       <div className="hands-info">
         <div className="hands-wrap">
-          <h2 className="tit">Gold J doctors</h2>
-          <h3 className="sub-tit">
+          <div className="tit">Gold J doctors</div>
+          <div className="sub-tit">
             <span>숙련된 금손</span> 원장들이 모인 골드제이의원
-          </h3>
+          </div>
           <div className="img-box">
             <img src="/images/common/img-hands-on.png" alt="" className="path-out" ref={pin} />
             <img src="/images/common/img-hands-off.png" alt="" />

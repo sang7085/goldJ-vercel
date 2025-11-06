@@ -22,7 +22,7 @@ export default function Footer({ isDevice, isOpen, setIsOpen }) {
               <li>외국인환자유치등록번호. M-2024-01-08-7624호</li>
             </ul>
             <div className="footer-time">
-              <h3 className="tit">( Clinic Hours )</h3>
+              <div className="tit">( Clinic Hours )</div>
               <dl>
                 <dt>평&nbsp;&nbsp;&nbsp;일</dt> 
                 <dd>10:00 - 19:30</dd>
@@ -136,7 +136,7 @@ export default function Footer({ isDevice, isOpen, setIsOpen }) {
             </button>
             <div className="card back"></div>
             <div className="card inner">
-              <h3 className="tit">금손닥터에게 빠른 상담하기</h3>
+              <div className="tit">금손닥터에게 빠른 상담하기</div>
               <div className="inp-con">
                 <div className="inp-wrap name">
                   <label htmlFor="name"></label>
