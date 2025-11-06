@@ -97,6 +97,7 @@ export default function Header({ isDevice, isOpen, setIsOpen }) {
 
   return (
     <header onMouseLeave={mouseLeave} className={`${isOpen ? 'active' : ''}`}>
+      {/* tablet or mobile */}
       {isDevice === "tablet" || isDevice === "mobile" ? (
         <div className="header-mob">
           <div className="header-wrap">

@@ -30,12 +30,27 @@ header {
     gap: 3.6rem;
     width: 100%;
     height: 100%;
+
     a {
+      @include pos($type: relative);
+      padding: 0.2rem 0;
       font-size: 1.5rem;
       font-weight: 500;
+      line-height: 160%;
+      color: $color-gray-700;
 
       &:hover {
-        text-decoration: underline;
+        &::before {
+          width: 100%;
+        }
+      }
+      &::before {
+        @include pos($type: absolute, $bottom: 0, $left: 0);
+        content: "";
+        width: 0;
+        height: 1px;
+        background: $color-black;
+        transition: width .3s ease;
       }
     }
   }
@@ -43,15 +58,22 @@ header {
   }
   .sub-menu {
     @include pos($type: absolute);
-    padding: 2rem 11rem 4rem 0;
-    display: none;
+    padding: 0;
+    // display: none;
+    @include flex();
     width: 100%;
-    min-height: 30rem;
+    max-height: 0;
+    height: 0;
     background: $color-white;
     border-bottom: 1px solid $border-gray-200;
-
+    transition: all .3s ease;
+    overflow: hidden;
+    
     &.active {
       @include flex();
+      max-height: 100rem;
+      height: 30rem;
+      padding: 2rem 11rem 4rem 0;
     }
 
     .sub-menu-list {
@@ -71,6 +93,8 @@ header {
 
       li {
         font-size: 1.5rem;
+        line-height: 160%;
+        color: $color-gray-600;
       }
 
       .title {
