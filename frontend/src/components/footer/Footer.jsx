@@ -103,6 +103,7 @@ export default function Footer({ isDevice, isOpen, setIsOpen }) {
                   </div>
                   <span>프로모션</span>
                 </Link>
+                <div className="quick-hr"></div>
               </li>
               <li className="quick-list">
                 <Link href="#">
@@ -111,6 +112,7 @@ export default function Footer({ isDevice, isOpen, setIsOpen }) {
                   </div>
                   <span>카톡상담</span>
                 </Link>
+                <div className="quick-hr"></div>
               </li>
               <li className="quick-list">
                 <Link href="#">
@@ -119,6 +121,7 @@ export default function Footer({ isDevice, isOpen, setIsOpen }) {
                   </div>
                   <span>시술 예약</span>
                 </Link>
+                <div className="quick-hr"></div>
               </li>
               <li className="quick-list">
                 <Link href="#">

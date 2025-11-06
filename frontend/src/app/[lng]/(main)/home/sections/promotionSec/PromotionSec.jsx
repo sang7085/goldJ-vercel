@@ -37,6 +37,7 @@ export default function HandsSec({ isDevice }) {
     if (!isDevice) return;
     const tl = gsap.timeline({ paused: true });
     const slides = document.querySelectorAll('.promo-list');
+    const promoWrap = document.querySelector(".promo-list-wrap");
 
     if (isDevice === 'pc' || isDevice === 'tablet') {
       ScrollTrigger.create({
@@ -45,9 +46,11 @@ export default function HandsSec({ isDevice }) {
         end: 'bottom bottom',
         onUpdate: (self) => {
           if (self.progress >= 0.5 && !tl.isActive()) {
+            promoWrap.classList.add("active");
             tl.play();
           } else if (self.progress < 0.5 && tl.progress() > 0) {
             tl.reverse();
+            promoWrap.classList.remove("active");
           }
         },
       });
