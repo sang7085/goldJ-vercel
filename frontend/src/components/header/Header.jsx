@@ -11,7 +11,7 @@ import Link from 'next/link';
 export default function Header({ isDevice, isOpen, setIsOpen, isHeaderActive }) {
   const [hoverIndex, setHoverIndex] = useState(null);
   const [isDown, setIsDown] = useState(null);
-
+  const [isLenisPrevent, setIsLenisPrevent] = useState(false);
   const lenis = useLenis();
 
 
@@ -30,10 +30,12 @@ export default function Header({ isDevice, isOpen, setIsOpen, isHeaderActive }) 
   const toggleMenu = () => {
     if(!isOpen) {
       lenis?.stop();
+      setIsLenisPrevent(true);
       setIsOpen(true);
       console.log("열림");
     } else {
       lenis?.start();
+      setIsLenisPrevent(false);
       setIsOpen(false);
       console.log("닫힘");
     }
@@ -124,7 +126,7 @@ export default function Header({ isDevice, isOpen, setIsOpen, isHeaderActive }) 
             </button>
           </div>
           <div className="dimd" onClick={toggleMenu}></div>
-          <div className="slide-menu">
+          <div className="slide-menu" data-lenis-prevent={isLenisPrevent}>
             <div className="profile">
               <div className="profile-box"></div>
               <div className="login">LOGIN</div>
