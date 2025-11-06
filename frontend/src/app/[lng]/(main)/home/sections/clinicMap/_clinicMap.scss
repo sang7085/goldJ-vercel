@@ -47,6 +47,7 @@
       }
 
       &:nth-child(1) {
+        clip-path: polygon(2rem 0, calc(100% - 2rem) 0, 100% 2rem, 100% calc(100% - 2rem), calc(100% - 2rem) 100%, 2rem 100%, 0 calc(100% - 2rem), 0 2rem);
       }
       &:nth-child(2) {
       }
@@ -79,6 +80,7 @@
       .tit {
         margin: 2rem;
         font-size: 4.8rem;
+        font-weight: 300;
         font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
         color: $color-gray-900;
       }

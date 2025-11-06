@@ -127,7 +127,7 @@ export default function BeforeAfterSec() {
               <SwiperSlide key={i}>
                 <div className="img-box">
                   <div className="before-wrap">
-                    <div className="filter-txt">골드제이의원은 의료법를 준수합니다.
+                    <div className="filter-txt">골드제이의원은 의료법을 준수합니다. <br />
                     로그인 후 확인할 수 있습니다.</div>
                     <img src={item.before} alt="" />
                   </div>

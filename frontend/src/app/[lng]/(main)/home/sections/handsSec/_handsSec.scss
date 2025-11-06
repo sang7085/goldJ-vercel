@@ -1,12 +1,12 @@
-@use "../../../../../../styles/abstracts/mixins" as *;
-@use "../../../../../../styles/abstracts/variables" as *;
-@use "../../../../../../styles/base/common" as *;
+@use '../../../../../../styles/abstracts/mixins' as *;
+@use '../../../../../../styles/abstracts/variables' as *;
+@use '../../../../../../styles/base/common' as *;
 
 .hands-sec {
   position: relative;
   width: 100%;
   height: 300vh;
-  
+
   .hands-info {
     position: sticky;
     top: 0;
@@ -59,7 +59,7 @@
         padding: 1.6rem;
         font-size: 1.8rem;
         line-height: 160%;
-        background: url("/images/common/img-pencil-line.png") no-repeat center bottom / contain;
+        background: url('/images/common/img-pencil-line.png') no-repeat center bottom / contain;
         mask-image: url('/images/common/img-test4.png');
         -webkit-mask-image: url('/images/common/img-test4.png');
         mask-size: 200% 100%;
@@ -79,7 +79,6 @@
 // 2.태블릿용
 @media (max-width: 1023px) {
   .hands-sec {
-    
     .hands-wrap {
       .tit {
         font-size: 2.8rem;
@@ -91,9 +90,8 @@
       .img-box {
         margin: 3rem auto;
         width: 20rem;
-  
       }
-  
+
       .path-txt {
         li {
           padding: 1rem;
@@ -103,8 +101,14 @@
     }
   }
 }
-  
+
 // 3. 모바일용
-@media (max-width: 767px){
-	
+@media (max-width: 767px) {
+  .hands-sec {
+    .hands-wrap {
+      .path-txt {
+        width: 33.2rem;
+      }
+    }
+  }
 }

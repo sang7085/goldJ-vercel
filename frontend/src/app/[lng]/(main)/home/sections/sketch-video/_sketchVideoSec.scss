@@ -34,12 +34,16 @@
 
 // 2.태블릿용
 @media (max-width: 1023px) {
-  .slogan {
-    .tit {
-      font-size: 2.8rem;
-    }
-    .txt {
-      font-size: 1.5rem;
+  .sketch-video-sec {
+    .slogan {
+      width: 100%;
+      .tit {
+        font-size: 2.8rem;
+        font-weight: 300;
+      }
+      .txt {
+        font-size: 1.5rem;
+      }
     }
   }
 }

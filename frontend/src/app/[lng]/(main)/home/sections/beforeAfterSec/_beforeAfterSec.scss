@@ -44,6 +44,9 @@
 					img {
 						filter: blur(20px);
 					}
+					br {
+						display: none;
+					}
 				}
 				
 				img {
@@ -125,6 +128,20 @@
 				}
 				.img-box {
 					height: 19.8rem;
+					.before-wrap {
+						width: 15rem;
+						.filter-txt {
+							padding: 2.5rem 2rem;
+							font-size: 1.2rem;
+							line-height: 140%;
+						}
+						br {
+							display: block;
+						}
+					}
+					.after-wrap {
+						width: 15rem;
+					}
 				}
 			}
 		}
