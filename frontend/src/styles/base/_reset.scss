@@ -28,6 +28,7 @@ body, html {
   font-weight: 400;
   font-size: 0.52vw;
   background: $color-gj-white;
+  overscroll-behavior: none;
   // line-height: 150%;
   word-break: keep-all;
   -webkit-font-smoothing: antialiased;
