@@ -10,7 +10,7 @@ import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLigh
 
 function Model() {
   // const { scene } = useGLTF('/models/GJ_test1.glb');
-  const { scene, animations  } = useGLTF('/models/animation_setting.glb');
+  const { scene, animations  } = useGLTF('/models/test1.glb');
   const { actions, mixer } = useAnimations(animations, scene);
   // scene.position.y = -1.9; // 임의로 중앙정렬
   // useEffect(() => {
@@ -25,7 +25,7 @@ function Model() {
   //   // };
   // }, []);
   useEffect(() => {
-  console.log(scene.children);
+    console.log(scene.children);
 
     // ✅ RectAreaLight 사용할 때 반드시 이거 먼저 초기화
     RectAreaLightUniformsLib.init();

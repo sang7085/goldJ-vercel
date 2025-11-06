@@ -37,7 +37,7 @@ footer {
     .tit {
       font-weight: 400;
     }
-    
+
     dl {
       @include flex();
       gap: 3.4rem;
@@ -82,8 +82,9 @@ footer {
   padding: 1.6rem 1.2rem;
   width: 7.8rem;
   height: 30rem;
-  // box-shadow: 0 .4rem 1rem 0 rgba(0, 0, 0, 0.20);
+  box-shadow: 0 0.4rem 1rem 0 rgba(0, 0, 0, 0.2);
   background: url('/images/common/img-quick-bg.png') no-repeat 0 / cover;
+  clip-path: polygon(0 3px, 3px 0, calc(100% - 3px) 0, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 0 calc(100% - 3px));
 
   ul {
     @include flex($direction: column, $justify: space-between);
@@ -109,7 +110,7 @@ footer {
   z-index: 99;
   width: 36.4rem;
   height: 30rem;
-  
+
   &.close {
     display: none;
   }

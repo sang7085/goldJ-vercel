@@ -286,18 +286,23 @@ export default function ClinicMap({ isDevice }) {
                           modules={[Navigation, Autoplay, Pagination]}
                           slidesPerView="auto"
                           allowTouchMove={true}
-                          pagination={isDevice === "mobile" ? false : {el: paginationRef.current[i], clickable: true}}
+                          // pagination={isDevice === "mobile" ? false : {el: paginationRef.current[i], clickable: true}}
+                          pagination={{el: paginationRef.current[i], clickable: true}}
                           autoplay={{
                             delay: 3000,
                             disableOnInteraction: false,
                           }}
                           loop={true}
                           onSwiper={(swiper) => {
-                            swiper.params.pagination.el = paginationRef.current[i];
-                            swiper.params.navigation.prevEl = swiperPrevRef.current[i];
-                            swiper.params.navigation.nextEl = swiperNextRef.current[i];
-                            swiper.navigation.init();
-                            swiper.pagination.update();
+                            requestAnimationFrame(() => {
+                              if (paginationRef.current[i]) {
+                                swiper.params.pagination.el = paginationRef.current[i];
+                                swiper.pagination.destroy();
+                                swiper.pagination.init();
+                                swiper.pagination.render();
+                                swiper.pagination.update();
+                              }
+                            });
                           }}
                           // navigation={{
                           //   prevEl: swiperPrevRef.current[i],

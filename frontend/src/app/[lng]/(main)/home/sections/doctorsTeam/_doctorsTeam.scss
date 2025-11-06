@@ -14,7 +14,7 @@
       padding: 2rem 0;
       width: 25%;
       text-align: center;
-      transition: color .6s ease;
+      transition: color .3s ease;
 
       button {
         font-size: 1.4rem;
@@ -36,11 +36,10 @@
     gap: 3rem;
     .doctor-list {
       width: 28.9rem !important;
-      transition: all .6s ease;
+      transition: transform .3s ease;
 
       &.active {
-        margin-right: 10.5rem;
-        width: 76.9rem !important;
+        width: 90.4rem !important;
 
         .doctor-info {
           opacity: 1;
@@ -68,9 +67,9 @@
     .doctor-info {
       @include flex($direction: column, $justify: center);
       flex-shrink: 0;
-      max-width: 40rem;
+      width: 40rem;
       opacity: 0;
-      transition: opacity .6s ease;
+      transition: opacity .3s ease;
 
       .logo-box {
         width: 10rem;
