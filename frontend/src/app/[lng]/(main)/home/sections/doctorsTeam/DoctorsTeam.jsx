@@ -96,7 +96,7 @@ export default function DoctorsTeam({ isDevice }) {
                     <span>{doctor.name}</span>
                     <span>{doctor.title}</span>
                   </h2>
-                  <h3 className="sub-tit">{doctor.desc}</h3>
+                  <div className="sub-tit">{doctor.desc}</div>
                   <div className="txt">{doctor.txt}</div>
                   <Link href={doctor.path} className={`primary-btn big ${isDevice !== "pc" ? "center" : ""}`}>
                     <span>원장님 더 알아보기</span>
@@ -109,7 +109,7 @@ export default function DoctorsTeam({ isDevice }) {
                   <span>|</span>
                   {doctor.title}
                 </h2>
-                <h3 className="sub-tit">{doctor.desc}</h3>
+                <div className="sub-tit">{doctor.desc}</div>
               </div>
             </div>
           ))}

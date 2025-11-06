@@ -264,7 +264,7 @@ export default function ClinicMap({ isDevice }) {
                 <div className="img-box">
                   <img src={item.img} alt="" />
                 </div>
-                <h3 className="tit">{item.tit}</h3>
+                <div className="tit">{item.tit}</div>
                 <p className="txt">{item.txt}</p>
               </div>
             ))}

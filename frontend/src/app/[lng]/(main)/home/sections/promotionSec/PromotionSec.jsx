@@ -159,8 +159,8 @@ export default function HandsSec({ isDevice }) {
     <section className="promotion-sec" ref={sectionRef}>
       <div className="promo-info">
         <div className="promo-tit-wrap" ref={promoTit}>
-          <h2 className="promo-tit">Gold J Promotion</h2>
-          <h3 className="promo-sub-tit">골드제이가 엄선한 특별한 프로그램을 소개합니다</h3>
+          <div className="promo-tit">Gold J Promotion</div>
+          <div className="promo-sub-tit">골드제이가 엄선한 특별한 프로그램을 소개합니다</div>
         </div>
         <div className="promo-list-wrap">
           <Swiper
@@ -191,7 +191,7 @@ export default function HandsSec({ isDevice }) {
                         <img src={list.img} alt="" />
                       </div>
                       <div className="hover-info">
-                        <h3 className="tit">{list.tit}</h3>
+                        <div className="tit">{list.tit}</div>
                         <p className="date">{list.date}</p>
                       </div>
                     </Link>

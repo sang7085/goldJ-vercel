@@ -135,7 +135,7 @@ export default function BeforeAfterSec() {
                     <img src={item.after} alt="" />
                   </div>
                 </div>
-                <h3 className="tit">{item.tit}</h3>
+                <div className="tit">{item.tit}</div>
               </SwiperSlide>
             </>
           ))}
