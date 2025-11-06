@@ -96,7 +96,7 @@ export default function Header({ isDevice, isOpen, setIsOpen, isHeaderActive }) 
   ];
 
   return (
-    <header onMouseLeave={mouseLeave} className={`${isOpen ? 'active' : ''} ${isHeaderActive && isOpen !== true ? "scroll-down" : ""}`}>
+    <header onMouseLeave={mouseLeave} className={`${isOpen ? 'active' : ''} ${isHeaderActive === false && isOpen !== true ? "scroll-down" : ""}`}>
       {isDevice === "tablet" || isDevice === "mobile" ? (
       // tablet or mobile
         <div className="header-mob">
@@ -198,7 +198,7 @@ export default function Header({ isDevice, isOpen, setIsOpen, isHeaderActive }) 
             ))}
           </ul>
 
-          <div className={`sub-menu ${hoverIndex !== null && isHeaderActive === false ? 'active' : ''}`}>
+          <div className={`sub-menu ${hoverIndex !== null && isHeaderActive === true ? 'active' : ''}`}>
             {subMenus.map((menuWrap, i) => (
               <div className={`sub-menu-list ${hoverIndex === i ? 'active' : ''}`} key={i}>
                 {menuWrap.map((list, i) => (
