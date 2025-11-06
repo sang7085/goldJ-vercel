@@ -32,12 +32,10 @@ export default function Header({ isDevice, isOpen, setIsOpen, isHeaderActive }) 
       lenis?.stop();
       setIsLenisPrevent(true);
       setIsOpen(true);
-      console.log("열림");
     } else {
       lenis?.start();
       setIsLenisPrevent(false);
       setIsOpen(false);
-      console.log("닫힘");
     }
     // isOpen ? setIsOpen(false) : setIsOpen(true);
   };

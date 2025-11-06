@@ -13,6 +13,7 @@ export default function ClinicMap({ isDevice }) {
   const sectionRef = useRef();
   const pathRefs = useRef([]);
   const paginationRef = useRef([]);
+  const swiperRef = useRef([]);
   const swiperPrevRef = useRef([]);
   const swiperNextRef = useRef([]);
   const [isBlur, setIsBlur] = useState(false);
@@ -239,9 +240,11 @@ export default function ClinicMap({ isDevice }) {
           if (self.progress >= 0.3) {
             setIsBlur(true);
             setIsBgStatus(true);
+            swiperRef.current.forEach(swiper => swiper?.autoplay?.start());
           } else {
             setIsBlur(false);
             setIsBgStatus(false);
+            swiperRef.current.forEach(swiper => swiper?.autoplay?.stop());
           }
         },
       },
@@ -282,11 +285,11 @@ export default function ClinicMap({ isDevice }) {
                   {mapData.map((maps, i) => (
                     <div className={`view-list ${isActive === i ? "active" : ""}`} key={i}>
                         <Swiper
+                          ref={swiperRef.current}
                           key={i}
                           modules={[Navigation, Autoplay, Pagination]}
                           slidesPerView="auto"
                           allowTouchMove={true}
-                          // pagination={isDevice === "mobile" ? false : {el: paginationRef.current[i], clickable: true}}
                           pagination={{el: paginationRef.current[i], clickable: true}}
                           autoplay={{
                             delay: 3000,
@@ -294,6 +297,7 @@ export default function ClinicMap({ isDevice }) {
                           }}
                           loop={true}
                           onSwiper={(swiper) => {
+                            swiperRef.current[i] = swiper;
                             requestAnimationFrame(() => {
                               if (paginationRef.current[i]) {
                                 swiper.params.pagination.el = paginationRef.current[i];
