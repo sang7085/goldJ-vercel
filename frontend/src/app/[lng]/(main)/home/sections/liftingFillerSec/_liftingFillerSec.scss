@@ -3,8 +3,146 @@
 @use '../../../../../../styles/base/common' as *;
 
 .lifting-filler-sec {
+  position: relative;
   width: 100%;
-  height: 100vh;
+  height: 600vh;
+  .canvas-wrap {
+    @include pos($type: sticky, $top: 0, $left: 0);
+    z-index: 3;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+  }
+  
+  .signature-lifting {
+    @include pos($type: absolute, $top: 0);
+    z-index: 1;
+    width: 100%;
+    height: 300vh;
+    
+    .lifting-wrap {
+      @include pos($type: relative, $top: 0, $left: 0);
+      width: 100%;
+      height: 100%;
+    }
+
+    .info-wrap {
+      @include pos($type: absolute, $top: 16.5rem, $right: 17.6rem);
+    }
+  
+    .bg {
+      @include pos($type: absolute, $top: 0, $left: 0);
+      width: 100%;
+      height: 100%;
+      background: url("/images/icons/icon-bg-pattern.png") no-repeat, linear-gradient(180deg, #EDE7DD 10.54%, #B7A686 100%);
+      background-blend-mode: overlay;
+      opacity: 0.25;
+    }
+    
+  }
+  
+  .signature-filler {
+    @include pos($type: absolute, $top: 300vh);
+    z-index: 1;
+    width: 100%;
+    height: 300vh;
+    
+    .info-wrap {
+      @include pos($type: absolute, $top: 16.5rem, $left: 17.6rem);
+    }
+
+    .filler-wrap {
+      @include pos($type: relative, $top: 0, $left: 0);
+      width: 100%;
+      height: 100%;
+    }
+
+    .tit-wrap {
+      .tit {
+        color: $color-white;
+      }
+      .sub-tit {
+        color: $color-white;
+      }
+      .txt {
+        color: $color-white;
+      }
+    }
+  
+    .bg {
+      @include pos($type: absolute, $top: 0, $left: 0);
+      width: 100%;
+      height: 100%;
+      background: url("/images/icons/icon-bg-pattern.png") no-repeat, linear-gradient(180deg, #EDE7DD 10.54%, #B7A686 100%);
+      background-blend-mode: overlay;
+      opacity: 0.25;
+    }
+    
+  }
+
+  .info-wrap {
+    max-width: 66rem;
+  }
+
+  .tit-wrap {
+    .tit {
+      font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+      font-size: 5.8rem;
+      font-weight: 300;
+      color: $color-gray-800;
+    }
+    .sub-tit {
+      font-family: var(--font-nanumMyeongjo), system-ui, arial, sans-serif;
+      font-size: 3.8rem;
+      font-weight: 400;
+      line-height: 150%;
+      color: $color-gray-800;
+    }
+    .txt {
+      margin: 1.8rem 0 0; 
+      font-size: 1.8rem;
+      line-height: 160%;
+      color: $color-gray-800;
+    }
+  }
+
+  .item-wrap {
+    @include flex();
+    gap: 2rem;
+    margin-top: 5rem;
+    max-width: 602rem;
+    .item {
+      @include pos($type: relative);
+      flex-shrink: 0;
+      width: 25%;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.1));
+
+      &:hover {
+        img {
+          &.on {
+            opacity: 1;
+          } 
+        }
+      }
+
+      img {
+        width: 100%;
+        opacity: 1;
+        transition: opacity .6s ease;
+
+        &.on {
+          @include pos($type: absolute, $top: 0, $left: 0);
+          opacity: 0;
+        } 
+      }
+    }
+  }
+  
+  .sticky-wrap {
+    @include pos($type: sticky, $top: 0, $left: 0);
+    width: 100%;
+    height: 50%;
+  }
 }
 
 
