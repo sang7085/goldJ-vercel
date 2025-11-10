@@ -115,7 +115,7 @@ export default function LiftingFillerSec({ isDevice }) {
       //   },
       // });
 
-      return () => st.kill();
+      // return () => st.kill();
     }, []);
 
     return <primitive object={scene} />;
