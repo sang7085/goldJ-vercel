@@ -47,6 +47,7 @@ export default function LiftingFillerSec() {
         start: "top -=50%",
         end: 'bottom bottom',
         onEnter: () => {
+          console.log("실행");
           if (action.timeScale > 0) return;
           action.timeScale = 2;
           action.play();
@@ -55,6 +56,7 @@ export default function LiftingFillerSec() {
           });
         },
         onLeaveBack: () => {
+          console.log("되돌리기");
           if (action.timeScale < 0) return;
           action.timeScale = -.5;
           action.play();
