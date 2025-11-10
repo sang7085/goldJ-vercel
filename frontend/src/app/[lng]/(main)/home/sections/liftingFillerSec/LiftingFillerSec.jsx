@@ -44,7 +44,7 @@ export default function LiftingFillerSec() {
     
       ScrollTrigger.create({
         trigger: '.signature-filler',
-        start: 'top top',
+        start: "top -=50%",
         end: 'bottom bottom',
         onEnter: () => {
           console.log('▶️ scroll in → 정방향 재생');
