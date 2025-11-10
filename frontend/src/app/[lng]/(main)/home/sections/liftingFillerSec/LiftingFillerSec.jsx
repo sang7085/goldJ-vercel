@@ -25,21 +25,25 @@ const liftingData = [
     img: '/images/common/img-lifting-01.png',
     imgOn: '/images/common/img-lifting-01-on.png',
     mobImg: '/images/common/img-lifting-01-mob.png',
+    mobTxt: "써마지FLX",
   },
   {
     img: '/images/common/img-lifting-02.png',
     imgOn: '/images/common/img-lifting-02-on.png',
     mobImg: '/images/common/img-lifting-02-mob.png',
+    mobTxt: "스캔울쎄라",
   },
   {
     img: '/images/common/img-lifting-03.png',
     imgOn: '/images/common/img-lifting-03-on.png',
     mobImg: '/images/common/img-lifting-03-mob.png',
+    mobTxt: "티타늄",
   },
   {
     img: '/images/common/img-lifting-04.png',
     imgOn: '/images/common/img-lifting-04-on.png',
     mobImg: '/images/common/img-lifting-04-mob.png',
+    mobTxt: "올리지오",
   },
 ];
 
@@ -73,56 +77,56 @@ export default function LiftingFillerSec({ isDevice }) {
   const canvasRef = useRef(null);
   const camRef = useRef();
 
-  // function Model() {
-  //   const { scene, animations } = useGLTF('/models/animation_setting.glb');
-  //   const { actions, mixer } = useAnimations(animations, scene);
+  function Model() {
+    const { scene, animations } = useGLTF('/models/animation_setting.glb');
+    const { actions, mixer } = useAnimations(animations, scene);
 
-  //   useEffect(() => {
-  //     const action = Object.values(actions)[0];
-  //     if (!action) return;
-  //     // 기본값: 되감기(-1)
-  //     action.reset();
-  //     action.setLoop(THREE.LoopOnce, 1);
-  //     action.clampWhenFinished = true;
-  //     action.timeScale = -0.5;
+    useEffect(() => {
+      const action = Object.values(actions)[0];
+      if (!action) return;
+      // 기본값: 되감기(-1)
+      action.reset();
+      action.setLoop(THREE.LoopOnce, 1);
+      action.clampWhenFinished = true;
+      action.timeScale = -0.5;
 
-  //     const st = ScrollTrigger.create({
-  //       trigger: '.signature-filler',
-  //       start: 'top top',
-  //       markers: true,
-  //       onToggle: (self) => {
-  //         if (self.isActive) {
-  //           // 👇 활성화될 때 (처음 1회)
-  //           if (action.timeScale !== 2) {
-  //             action.timeScale = 2;
-  //             action.play();
-  //             // gsap.to(camRef.current.position, { x: -3, y: 1.8, z: 50 });
-  //             console.log('▶️ enter 1회 실행');
-  //           }
-  //         } else {
-  //           // 👇 비활성화될 때 (다시 위로 돌아갈 때 1회)
-  //           if (action.timeScale !== -0.5) {
-  //             action.timeScale = -0.5;
-  //             action.play();
-  //             // gsap.to(camRef.current.position, { x: 3.5, y: 1.8, z: 50 });
-  //             console.log('⏪ leaveBack 1회 실행');
-  //           }
-  //         }
-  //       },
-  //     });
+      // const st = ScrollTrigger.create({
+      //   trigger: '.signature-filler',
+      //   start: 'top top',
+      //   markers: true,
+      //   onToggle: (self) => {
+      //     if (self.isActive) {
+      //       // 👇 활성화될 때 (처음 1회)
+      //       if (action.timeScale !== 2) {
+      //         action.timeScale = 2;
+      //         action.play();
+      //         // gsap.to(camRef.current.position, { x: -3, y: 1.8, z: 50 });
+      //         console.log('▶️ enter 1회 실행');
+      //       }
+      //     } else {
+      //       // 👇 비활성화될 때 (다시 위로 돌아갈 때 1회)
+      //       if (action.timeScale !== -0.5) {
+      //         action.timeScale = -0.5;
+      //         action.play();
+      //         // gsap.to(camRef.current.position, { x: 3.5, y: 1.8, z: 50 });
+      //         console.log('⏪ leaveBack 1회 실행');
+      //       }
+      //     }
+      //   },
+      // });
 
-  //     return () => st.kill();
-  //   }, []);
+      return () => st.kill();
+    }, []);
 
-  //   return <primitive object={scene} />;
-  // }
+    return <primitive object={scene} />;
+  }
 
   return (
     <section className="lifting-filler-sec" ref={sectionRef}>
       <div className="signature-wrap">
         <div className="mob-bg"></div>
         <div className="canvas-wrap" ref={canvasRef}>
-          {/* <Canvas
+          <Canvas
             frameloop="demand"
             style={{
               width: '100%',
@@ -151,7 +155,7 @@ export default function LiftingFillerSec({ isDevice }) {
             <Suspense fallback={null}>
               <Model />
             </Suspense>
-          </Canvas> */}
+          </Canvas>
         </div>
         <div className="signature-lifting" ref={liftingRef}>
           <div className="lifting-wrap">
@@ -179,22 +183,11 @@ export default function LiftingFillerSec({ isDevice }) {
                       ) : (
                         <div className="mob-item">
                           <img className="mob-img" src={item.mobImg} />
+                          <p className="mob-txt">{item.mobTxt}</p>
                         </div>
                       )}
                     </Link>
                   ))}
-                  {/* <Link href="#" className="item">
-                    <img src="/images/common/img-lifting-02.png" alt="" />
-                    <img className="on" src="/images/common/img-lifting-02-on.png" alt="" />
-                  </Link>
-                  <Link href="#" className="item">
-                    <img src="/images/common/img-lifting-03.png" alt="" />
-                    <img className="on" src="/images/common/img-lifting-03-on.png" alt="" />
-                  </Link>
-                  <Link href="#" className="item">
-                    <img src="/images/common/img-lifting-04.png" alt="" />
-                    <img className="on" src="/images/common/img-lifting-04-on.png" alt="" />
-                  </Link> */}
                 </div>
               </div>
             </div>
@@ -215,18 +208,21 @@ export default function LiftingFillerSec({ isDevice }) {
                   </p>
                 </div>
                 <div className="item-wrap">
-                  <Link href="#" className="item">
-                    <img src="/images/common/img-lifting-01.png" alt="" />
-                    <img className="on" src="/images/common/img-lifting-01-on.png" alt="" />
-                  </Link>
-                  <Link href="#" className="item">
-                    <img src="/images/common/img-lifting-02.png" alt="" />
-                    <img className="on" src="/images/common/img-lifting-02-on.png" alt="" />
-                  </Link>
-                  <Link href="#" className="item">
-                    <img src="/images/common/img-lifting-03.png" alt="" />
-                    <img className="on" src="/images/common/img-lifting-03-on.png" alt="" />
-                  </Link>
+                  {liftingData.map((item, i) => (
+                    <Link href="#" className="item" key={i}>
+                      {isDevice === 'pc' ? (
+                        <>
+                          <img src={item.img} alt="" />
+                          <img className="on" src={item.imgOn} alt="" />
+                        </>
+                      ) : (
+                        <div className="mob-item">
+                          <img className="mob-img" src={item.mobImg} />
+                          <p className="mob-txt">{item.mobTxt}</p>
+                        </div>
+                      )}
+                    </Link>
+                  ))}
                 </div>
               </div>
             </div>
