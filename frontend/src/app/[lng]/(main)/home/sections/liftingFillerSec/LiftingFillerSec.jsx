@@ -67,7 +67,6 @@ function Model() {
       onLeaveBack: () => {
         console.log('⏪ scroll out → 되감기');
         action.paused = false;
-        action.time = clip.duration;
         action.timeScale = -1;
         action.play();
       },
