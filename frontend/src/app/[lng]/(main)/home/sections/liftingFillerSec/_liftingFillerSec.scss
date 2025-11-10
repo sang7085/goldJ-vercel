@@ -172,7 +172,7 @@
     }
     .signature-lifting {
       height: 150vh;
-      display: none;
+      border: 1px solid red;
       .tit-wrap {
         .tit {
           font-size: 2.8rem;
@@ -199,6 +199,7 @@
           flex-shrink: 1;
         }
       }
+
       .info-wrap {
         @include pos($type: absolute, $top: 33rem, $left: 0, $right: unset);
         padding: 0 2rem;
@@ -209,7 +210,46 @@
     }
 
     .signature-filler {
-      display: none;
+      top: 150vh;
+      height: 150vh;
+      border: 1px solid blue;
+
+      .tit-wrap {
+        .tit {
+          font-size: 2.8rem;
+          font-weight: 300;
+          line-height: 140%;
+          color: $color-white;
+        }
+        .sub-tit {
+          font-size: 2rem;
+          font-weight: 400;
+          line-height: 150%;
+          color: $color-white;
+        }
+        .txt {
+          font-size: 1.5rem;
+          font-weight: 400;
+          line-height: 160%;
+          color: $color-white;
+        }
+      }
+
+      .item-wrap {
+        width: 100%;
+        .item {
+          flex-shrink: 1;
+        }
+      }
+
+      .info-wrap {
+        @include pos($type: absolute, $top: 33rem, $left: 0, $right: unset);
+        padding: 0 2rem;
+      }
+
+      .bg{
+        display: none;
+      }
     }
   }
 }
