@@ -12,7 +12,7 @@ export default function HomePage({ isDevice }) {
     <>
       <HeroSection />
       <SketchVideoSection />
-      <LiftingFillerSec />
+      <LiftingFillerSec isDevice={isDevice} />
       <HandsSec />
       <DoctorsTeam isDevice={isDevice} />
       <PromotionSec isDevice={isDevice} />

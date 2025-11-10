@@ -20,7 +20,53 @@ import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLigh
 useGLTF.preload('/models/animation_setting.glb');
 RectAreaLightUniformsLib.init();
 
-export default function LiftingFillerSec() {
+const liftingData = [
+  {
+    img: '/images/common/img-lifting-01.png',
+    imgOn: '/images/common/img-lifting-01-on.png',
+    mobImg: '/images/common/img-lifting-01-mob.png',
+  },
+  {
+    img: '/images/common/img-lifting-02.png',
+    imgOn: '/images/common/img-lifting-02-on.png',
+    mobImg: '/images/common/img-lifting-02-mob.png',
+  },
+  {
+    img: '/images/common/img-lifting-03.png',
+    imgOn: '/images/common/img-lifting-03-on.png',
+    mobImg: '/images/common/img-lifting-03-mob.png',
+  },
+  {
+    img: '/images/common/img-lifting-04.png',
+    imgOn: '/images/common/img-lifting-04-on.png',
+    mobImg: '/images/common/img-lifting-04-mob.png',
+  },
+];
+
+// const fillerData = [
+//   {
+//     img: "/images/common/img-lifting-01.png",
+//     imgOn: "/images/common/img-lifting-01-on.png",
+//     mobImg: "",
+//   },
+//   {
+//     img: "/images/common/img-lifting-02.png",
+//     imgOn: "/images/common/img-lifting-02-on.png",
+//     mobImg: "",
+//   },
+//   {
+//     img: "/images/common/img-lifting-03.png",
+//     imgOn: "/images/common/img-lifting-03-on.png",
+//     mobImg: "",
+//   },
+//   {
+//     img: "/images/common/img-lifting-04.png",
+//     imgOn: "/images/common/img-lifting-04-on.png",
+//     mobImg: "",
+//   },
+// ]
+
+export default function LiftingFillerSec({ isDevice }) {
   const liftingRef = useRef(null);
   const fillerRef = useRef(null);
   const sectionRef = useRef(null);
@@ -118,16 +164,26 @@ export default function LiftingFillerSec() {
                   <p className="txt">
                     골드제이의원의 시그니처 리프팅은 스캔 울쎄라, 웜업써마지 FLX 등 프리미엄 장비
                     풀라인업을 갖췄으며, 울쎄라 2대 동시 운용, Thermage FLX 정품 팁 사용, 예열
-                    시스템을 통한 유효샷 증대, 진단용 초음파 가이드 기반 정밀 타겟팅으로 효과를 극대화
-                    하였습니다.
+                    시스템을 통한 유효샷 증대, 진단용 초음파 가이드 기반 정밀 타겟팅으로 효과를
+                    극대화 하였습니다.
                   </p>
                 </div>
                 <div className="item-wrap">
-                  <Link href="#" className="item">
-                    <img src="/images/common/img-lifting-01.png" alt="" />
-                    <img className="on" src="/images/common/img-lifting-01-on.png" alt="" />
-                  </Link>
-                  <Link href="#" className="item">
+                  {liftingData.map((item, i) => (
+                    <Link href="#" className="item" key={i}>
+                      {isDevice === 'pc' ? (
+                        <>
+                          <img src={item.img} alt="" />
+                          <img className="on" src={item.imgOn} alt="" />
+                        </>
+                      ) : (
+                        <div className="mob-item">
+                          <img className="mob-img" src={item.mobImg} />
+                        </div>
+                      )}
+                    </Link>
+                  ))}
+                  {/* <Link href="#" className="item">
                     <img src="/images/common/img-lifting-02.png" alt="" />
                     <img className="on" src="/images/common/img-lifting-02-on.png" alt="" />
                   </Link>
@@ -138,7 +194,7 @@ export default function LiftingFillerSec() {
                   <Link href="#" className="item">
                     <img src="/images/common/img-lifting-04.png" alt="" />
                     <img className="on" src="/images/common/img-lifting-04-on.png" alt="" />
-                  </Link>
+                  </Link> */}
                 </div>
               </div>
             </div>
@@ -177,9 +233,7 @@ export default function LiftingFillerSec() {
           </div>
         </div>
       </div>
-      <div className="premium-wrap">
-
-      </div>
+      <div className="premium-wrap"></div>
     </section>
   );
 }
