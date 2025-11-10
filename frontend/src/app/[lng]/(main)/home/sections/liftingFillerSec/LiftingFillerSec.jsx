@@ -47,8 +47,7 @@ export default function LiftingFillerSec() {
         start: "top -=50%",
         end: 'bottom bottom',
         onEnter: () => {
-          console.log('▶️ scroll in → 정방향 재생');
-          action.paused = false;
+          if (action.timeScale > 0) return;
           action.timeScale = 2;
           action.play();
           gsap.to(camRef.current.position, {
@@ -56,8 +55,7 @@ export default function LiftingFillerSec() {
           });
         },
         onLeaveBack: () => {
-          console.log('⏪ scroll out → 되감기');
-          action.paused = false;
+          if (action.timeScale < 0) return;
           action.timeScale = -.5;
           action.play();
           gsap.to(camRef.current.position, {
