@@ -20,68 +20,55 @@ import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLigh
 useGLTF.preload('/models/animation_setting.glb');
 RectAreaLightUniformsLib.init();
 
-function Model() {
-  const { scene, animations } = useGLTF('/models/animation_setting.glb');
-  const { actions, mixer } = useAnimations(animations, scene);
-
-  // useEffect(() => {
-  //   console.log(scene.children);
-  //   const frontLight = scene.getObjectByName('front_Light');
-  //   if (frontLight) {
-  //     const areaLight = new THREE.RectAreaLight(0xffffff, 5, 2, 2);
-
-  //     // 위치 및 회전 적용
-  //     areaLight.position.copy(frontLight.position);
-  //     areaLight.quaternion.copy(frontLight.quaternion);
-
-  //     // Helper (시각 확인용)
-  //     const helper = new RectAreaLightHelper(areaLight);
-  //     areaLight.add(helper);
-
-  //     // 씬에 추가
-  //     scene.add(areaLight);
-  //   }
-  // }, [scene]);
-
-  useEffect(() => {
-    const action = Object.values(actions)[0];
-    if (!action) return;
-  
-    // 기본값: 되감기(-1)
-    action.reset();
-    action.setLoop(THREE.LoopOnce, 1);
-    action.clampWhenFinished = true;
-    action.timeScale = -1;
-    action.play();
-  
-    ScrollTrigger.create({
-      trigger: '.signature-filler',
-      start: 'top center',
-      end: 'bottom center',
-      onEnter: () => {
-        console.log('▶️ scroll in → 정방향 재생');
-        action.paused = false;
-        action.timeScale = 1;
-        action.play();
-      },
-      onLeaveBack: () => {
-        console.log('⏪ scroll out → 되감기');
-        action.paused = false;
-        action.timeScale = -1;
-        action.play();
-      },
-    });
-  }, [actions]);
-
-  return <primitive object={scene} />;
-}
-
 export default function LiftingFillerSec() {
   const liftingRef = useRef(null);
   const fillerRef = useRef(null);
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
   const camRef = useRef();
+
+  function Model() {
+    const { scene, animations } = useGLTF('/models/animation_setting.glb');
+    const { actions, mixer } = useAnimations(animations, scene);
+  
+    useEffect(() => {
+      const action = Object.values(actions)[0];
+      if (!action) return;
+    
+      // 기본값: 되감기(-1)
+      action.reset();
+      action.setLoop(THREE.LoopOnce, 1);
+      action.clampWhenFinished = true;
+      action.timeScale = -.5;
+      action.play();
+    
+      ScrollTrigger.create({
+        trigger: '.signature-filler',
+        start: 'top top',
+        end: 'bottom bottom',
+        onEnter: () => {
+          console.log('▶️ scroll in → 정방향 재생');
+          action.paused = false;
+          action.timeScale = 2;
+          action.play();
+          gsap.to(camRef.current.position, {
+            x: -3,
+          });
+        },
+        onLeaveBack: () => {
+          console.log('⏪ scroll out → 되감기');
+          action.paused = false;
+          action.timeScale = -.5;
+          action.play();
+          gsap.to(camRef.current.position, {
+            x: 3.5,
+          });
+        },
+      });
+    }, [actions]);
+  
+    return <primitive object={scene} />;
+  }
 
   return (
     <section className="lifting-filler-sec" ref={sectionRef}>
