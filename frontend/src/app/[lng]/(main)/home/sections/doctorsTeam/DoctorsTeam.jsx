@@ -2,13 +2,15 @@
 import { use, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
+import { useDevice } from '@/provider/lenisProvider';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Link from 'next/link';
 
-export default function DoctorsTeam({ isDevice }) {
+export default function DoctorsTeam({ }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const isDevice = useDevice();
 
   const doctors = [
     {

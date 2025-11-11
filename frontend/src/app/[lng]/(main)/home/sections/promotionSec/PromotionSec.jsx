@@ -4,16 +4,18 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay, Pagination } from 'swiper/modules';
+import { useDevice } from '@/provider/lenisProvider';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Link from 'next/link';
 
-export default function HandsSec({ isDevice }) {
+export default function HandsSec({ }) {
   const swiperRef = useRef(null);
   const sectionRef = useRef([]);
   const promoTit = useRef();
   const promoTxt = useRef();
+  const isDevice = useDevice();
 
   const listData = [
     {

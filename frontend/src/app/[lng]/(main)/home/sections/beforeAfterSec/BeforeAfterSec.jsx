@@ -8,6 +8,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Link from 'next/link';
+import { useDevice } from '@/provider/lenisProvider';
 
 const galleryData = [
   {
@@ -94,6 +95,7 @@ const tabData = [
 export default function BeforeAfterSec() {
   const swiperRef = useRef(null);
   const [activeTab, setActiveTab] = useState('all');
+  const isDevice = useDevice();
 
   const filteredGallery = activeTab === 'all'
     ? galleryData

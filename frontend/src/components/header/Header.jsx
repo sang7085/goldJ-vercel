@@ -2,17 +2,18 @@
 import { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
-import { useLenis } from '@/provider/lenisProvider';
+import { useLenis, useDevice } from '@/provider/lenisProvider';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Link from 'next/link';
 
-export default function Header({ isDevice, isOpen, setIsOpen, isHeaderActive }) {
+export default function Header({ isOpen, setIsOpen, isHeaderActive }) {
   const [hoverIndex, setHoverIndex] = useState(null);
   const [isDown, setIsDown] = useState(null);
   const [isLenisPrevent, setIsLenisPrevent] = useState(false);
   const lenis = useLenis();
+  const isDevice = useDevice();
 
 
   const mouseEnter = (index) => {

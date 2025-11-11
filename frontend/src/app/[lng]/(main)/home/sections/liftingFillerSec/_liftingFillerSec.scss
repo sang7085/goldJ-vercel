@@ -157,14 +157,6 @@
 // 2.태블릿용
 @media (max-width: 1023px) {
   .lifting-filler-sec {
-    .mob-bg {
-      @include pos($type: sticky, $top: 0, $left: 0);
-      display: block;
-      width: 100%;
-      height: 100vh;
-      background: url("/images/icons/icon-bg-pattern.png") repeat 4rem 0 , linear-gradient(180deg, #EDE7DD 0%, #B7A686 50%, #8D7052 100%);
-      background-blend-mode: overlay;
-    }
 
     .mob-item {
       width: 7.8rem;
@@ -183,12 +175,19 @@
       color: $color-white;
     }
 
+    .canvas-wrap {
+      @include pos($type: sticky, $top: 0, $left: 0);
+      background: url(/images/icons/icon-bg-pattern.png) repeat 4rem 0, linear-gradient(180deg, #EDE7DD 0%, #B7A686 50%, #8D7052 100%);
+      background-blend-mode: overlay;
+    }
+
     .signature-wrap {
       position: relative;
       width: 100%;
       height: 300vh;
     }
     .signature-lifting {
+      z-index: 4;
       height: 150vh;
       // border: 1px solid red;
       .tit-wrap {
@@ -222,7 +221,7 @@
       }
 
       .info-wrap {
-        @include pos($type: absolute, $top: 33rem, $left: 0, $right: unset);
+        @include pos($type: absolute, $top: 45rem, $left: 0, $right: unset);
         padding: 0 2rem;
       }
       .bg{
@@ -231,6 +230,7 @@
     }
 
     .signature-filler {
+      z-index: 4;
       top: 150vh;
       height: 150vh;
       // border: 1px solid blue;
@@ -268,7 +268,7 @@
       }
 
       .info-wrap {
-        @include pos($type: absolute, $top: 33rem, $left: 0, $right: unset);
+        @include pos($type: absolute, $top: 45rem, $left: 0, $right: unset);
         padding: 0 2rem;
       }
 

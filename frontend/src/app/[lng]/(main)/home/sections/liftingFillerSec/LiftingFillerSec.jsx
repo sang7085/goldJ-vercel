@@ -1,17 +1,12 @@
 'use client';
 import { Canvas, useThree, useFrame } from '@react-three/fiber';
 import { Suspense, useEffect, useRef } from 'react';
-import {
-  OrbitControls,
-  useGLTF,
-  Environment,
-  useAnimations,
-  OrthographicCamera,
-} from '@react-three/drei';
+import { OrbitControls, useGLTF, Environment, useAnimations, OrthographicCamera} from '@react-three/drei';
 import { useControls } from 'leva';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
+import { useDevice } from '@/provider/lenisProvider';
 
 import * as THREE from 'three';
 import { RectAreaLightHelper } from 'three/examples/jsm/helpers/RectAreaLightHelper.js';
@@ -47,35 +42,15 @@ const liftingData = [
   },
 ];
 
-// const fillerData = [
-//   {
-//     img: "/images/common/img-lifting-01.png",
-//     imgOn: "/images/common/img-lifting-01-on.png",
-//     mobImg: "",
-//   },
-//   {
-//     img: "/images/common/img-lifting-02.png",
-//     imgOn: "/images/common/img-lifting-02-on.png",
-//     mobImg: "",
-//   },
-//   {
-//     img: "/images/common/img-lifting-03.png",
-//     imgOn: "/images/common/img-lifting-03-on.png",
-//     mobImg: "",
-//   },
-//   {
-//     img: "/images/common/img-lifting-04.png",
-//     imgOn: "/images/common/img-lifting-04-on.png",
-//     mobImg: "",
-//   },
-// ]
-
-export default function LiftingFillerSec({ isDevice }) {
+export default function LiftingFillerSec() {
   const liftingRef = useRef(null);
   const fillerRef = useRef(null);
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
   const camRef = useRef();
+  const isDevice = useDevice();
+  const camPosition = isDevice === "pc" ? [3.5, 1.8, 50] : [0, 0, 50];
+  const camZoom = isDevice === "pc" ? [170] : [90];
 
   function Model() {
     const { scene, animations } = useGLTF('/models/animation_setting.glb');
@@ -84,38 +59,11 @@ export default function LiftingFillerSec({ isDevice }) {
     useEffect(() => {
       const action = Object.values(actions)[0];
       if (!action) return;
-      // 기본값: 되감기(-1)
       action.reset();
       action.setLoop(THREE.LoopOnce, 1);
       action.clampWhenFinished = true;
       action.timeScale = -0.5;
 
-      // const st = ScrollTrigger.create({
-      //   trigger: '.signature-filler',
-      //   start: 'top top',
-      //   markers: true,
-      //   onToggle: (self) => {
-      //     if (self.isActive) {
-      //       // 👇 활성화될 때 (처음 1회)
-      //       if (action.timeScale !== 2) {
-      //         action.timeScale = 2;
-      //         action.play();
-      //         // gsap.to(camRef.current.position, { x: -3, y: 1.8, z: 50 });
-      //         console.log('▶️ enter 1회 실행');
-      //       }
-      //     } else {
-      //       // 👇 비활성화될 때 (다시 위로 돌아갈 때 1회)
-      //       if (action.timeScale !== -0.5) {
-      //         action.timeScale = -0.5;
-      //         action.play();
-      //         // gsap.to(camRef.current.position, { x: 3.5, y: 1.8, z: 50 });
-      //         console.log('⏪ leaveBack 1회 실행');
-      //       }
-      //     }
-      //   },
-      // });
-
-      // return () => st.kill();
     }, []);
 
     return <primitive object={scene} />;
@@ -142,8 +90,8 @@ export default function LiftingFillerSec({ isDevice }) {
             <OrthographicCamera
               ref={camRef}
               makeDefault
-              position={[3.5, 1.8, 50]}
-              zoom={170}
+              position={camPosition}
+              zoom={camZoom}
               near={0}
               far={50}
               rotation={[0, 0, 0]}

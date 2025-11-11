@@ -8,8 +8,9 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Link from 'next/link';
+import { useDevice } from '@/provider/lenisProvider';
 
-export default function ClinicMap({ isDevice }) {
+export default function ClinicMap({ }) {
   const sectionRef = useRef();
   const pathRefs = useRef([]);
   const paginationRef = useRef([]);
@@ -19,6 +20,7 @@ export default function ClinicMap({ isDevice }) {
   const [isBlur, setIsBlur] = useState(false);
   const [isActive, setIsActive] = useState(0);
   const [isBgStatus, setIsBgStatus] = useState(false);
+  const isDevice = useDevice();
 
   const pathTxtData = [
     {

@@ -3,9 +3,12 @@ import { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
 import Link from 'next/link';
+import { useDevice } from '@/provider/lenisProvider';
 
-export default function Footer({ isDevice, isOpen, setIsOpen }) {
+
+export default function Footer({ isOpen, setIsOpen }) {
   const [isClose, setIsClose] = useState(false);
+  const isDevice = useDevice();
 
   const toggleClose = () => {
     isClose ? setIsClose(false) : setIsClose(true);

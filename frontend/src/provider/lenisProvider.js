@@ -1,6 +1,5 @@
 'use client';
-
-import { createContext, useContext, useEffect, useRef, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { usePathname } from 'next/navigation';
 import { gsap } from 'gsap';
@@ -10,9 +9,11 @@ import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 }
+
 export const LenisContext = createContext({
   lenis: null,
   smoothScrollTo: () => {},
+  isDevice: 'pc',
 });
 
 export function useLenis() {
@@ -23,12 +24,45 @@ export function useSmoothScrollTo() {
   return useContext(LenisContext).smoothScrollTo;
 }
 
+export function useDevice() {
+  return useContext(LenisContext).isDevice;
+}
+
 export default function LenisProvider({ children, options }) {
   const [lenis, setLenis] = useState(null);
+  const [isDevice, setIsDevice] = useState('pc');
   const rafCallbackRef = useRef(null);
   const pathname = usePathname();
 
-  // Lenis & GSAP 초기화
+  // 💡 디바이스 체크
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const checkDevice = () => {
+      const w = window.innerWidth;
+      if (w <= 767) return 'mobile';
+      if (w <= 1023) return 'tablet';
+      return 'pc';
+    };
+
+    let current = checkDevice();
+    setIsDevice(current);
+
+    const handleResize = () => {
+      const next = checkDevice();
+      if (next !== current) {
+        current = next;
+        setIsDevice(next);
+        console.log(`📱 디바이스 전환됨: ${next}`);
+      }
+      ScrollTrigger.refresh();
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // 🎢 Lenis 초기화
   useEffect(() => {
     const lenisInstance = new Lenis({
       duration: 1.2,
@@ -39,22 +73,14 @@ export default function LenisProvider({ children, options }) {
     });
 
     setLenis(lenisInstance);
-
-    // RAF 콜백을 ref에 저장 (cleanup 시 정확히 제거하기 위해)
-    rafCallbackRef.current = (time) => {
-      lenisInstance.raf(time * 1000);
-    };
+    rafCallbackRef.current = (time) => lenisInstance.raf(time * 1000);
 
     gsap.ticker.add(rafCallbackRef.current);
     gsap.ticker.lagSmoothing(0);
 
-    // Lenis 스크롤 이벤트 → ScrollTrigger 업데이트
-    const handleScroll = () => {
-      ScrollTrigger.update();
-    };
+    const handleScroll = () => ScrollTrigger.update();
     lenisInstance.on('scroll', handleScroll);
 
-    // ScrollTrigger scrollerProxy 설정  (ScrollTrigger가 lenis의 위치를 사용)
     const scroller = document.documentElement;
     ScrollTrigger.scrollerProxy(scroller, {
       scrollTop(value) {
@@ -65,35 +91,20 @@ export default function LenisProvider({ children, options }) {
         return window.scrollY;
       },
       getBoundingClientRect() {
-        return {
-          top: 0,
-          left: 0,
-          width: window.innerWidth,
-          height: window.innerHeight,
-        };
+        return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
       },
-      pinType: document.body.style.transform ? "transform" : "fixed",
+      pinType: document.body.style.transform ? 'transform' : 'fixed',
     });
 
     ScrollTrigger.defaults({ scroller });
 
-    // 리사이즈 핸들러
-    const handleResize = () => {
-      // lenisInstance.resize();
-      ScrollTrigger.refresh();
-    };
+    const handleResize = () => ScrollTrigger.refresh();
     window.addEventListener('resize', handleResize);
 
-    // Cleanup
     return () => {
       window.removeEventListener('resize', handleResize);
       lenisInstance.off('scroll', handleScroll);
-
-      // RAF 콜백 정확히 제거
-      if (rafCallbackRef.current) {
-        gsap.ticker.remove(rafCallbackRef.current);
-      }
-
+      if (rafCallbackRef.current) gsap.ticker.remove(rafCallbackRef.current);
       lenisInstance.destroy();
       setLenis(null);
       rafCallbackRef.current = null;
@@ -103,38 +114,24 @@ export default function LenisProvider({ children, options }) {
   // 라우트 변경 시 초기화
   useEffect(() => {
     if (!lenis) return;
-
-    // 스크롤 메모리 클리어
-    if (ScrollTrigger.clearScrollMemory) {
-      ScrollTrigger.clearScrollMemory();
-    }
-
-    // 최상단으로 즉시 이동
+    if (ScrollTrigger.clearScrollMemory) ScrollTrigger.clearScrollMemory();
     lenis.scrollTo(0, { immediate: true });
-
-    // DOM 업데이트 후 레이아웃 갱신
     const timeoutId = setTimeout(() => {
       lenis.resize();
       ScrollTrigger.refresh();
     }, 100);
-
     return () => clearTimeout(timeoutId);
   }, [pathname, lenis]);
 
-  // 부드러운 스크롤 헬퍼 함수
   const smoothScrollTo = (target, opts) => {
     if (!lenis) return;
-    lenis.scrollTo(target, {
-      duration: 1.2,
-      offset: 0,
-      immediate: false,
-      ...opts,
-    });
+    lenis.scrollTo(target, { duration: 1.2, offset: 0, immediate: false, ...opts });
   };
 
   const contextValue = {
     lenis,
     smoothScrollTo,
+    isDevice,
   };
 
   return <LenisContext.Provider value={contextValue}>{children}</LenisContext.Provider>;

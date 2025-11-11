@@ -14,10 +14,10 @@ export default function HomePage({ isDevice }) {
       <SketchVideoSection />
       <LiftingFillerSec isDevice={isDevice} />
       <HandsSec />
-      <DoctorsTeam isDevice={isDevice} />
-      <PromotionSec isDevice={isDevice} />
-      <ClinicMap isDevice={isDevice} />
-      <BeforeAfterSec isDevice= {isDevice} />
+      <DoctorsTeam />
+      <PromotionSec />
+      <ClinicMap />
+      <BeforeAfterSec />
     </>
   );
 }
