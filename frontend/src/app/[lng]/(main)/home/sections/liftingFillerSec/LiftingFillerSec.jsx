@@ -48,64 +48,80 @@ const liftingData = [
   },
 ];
 
+function Model({ actionRef }) {
+  const { scene, animations } = useGLTF('/models/animation_setting.glb');
+  const { actions } = useAnimations(animations, scene);
+
+  useEffect(() => {
+    actionRef.current = Object.values(actions)[0];
+  }, [actions]);
+
+  return <primitive object={scene} />;
+}
+
 export default function LiftingFillerSec() {
+  const actionRef = useRef();
   const liftingRef = useRef(null);
   const fillerRef = useRef(null);
   const sectionRef = useRef(null);
-  const hasPlayed = useRef(false);
   const canvasRef = useRef(null);
+  const circlePathRef = useRef();
   const camRef = useRef();
   const isDevice = useDevice();
   const camPosition = isDevice === 'pc' ? [3.5, 1.8, 50] : [0, 0, 50];
   const camZoom = isDevice === 'pc' ? [170] : [90];
 
-  function Model() {
-    const { scene, animations } = useGLTF('/models/animation_setting.glb');
-    const { actions, mixer } = useAnimations(animations, scene);
+  useEffect(() => {
+    const action = actionRef.current;
+    const camera = camRef.current;
+    if (!action) return;
 
-    useEffect(() => {
-      if (ScrollTrigger.getById("lift-trigger")) return;
-      const action = Object.values(actions)[0];
-      if (!action) return;
-      action.reset();
-      action.setLoop(THREE.LoopOnce, 1);
-      action.clampWhenFinished = true;
+    action.setLoop(THREE.LoopOnce, 1);
+    action.clampWhenFinished = true;
 
-      const st = gsap.to(liftingRef.current, {
-        scrollTrigger: {
-          id: "lift-trigger",
-          trigger: liftingRef.current,
-          start: "bottom center",
-          markers: true,
-          onEnter: () => {
-            if (!hasPlayed.current) {
-              hasPlayed.current = true;
-              action.reset();
-              action.play();
-              action.timeScale = 2;
-              console.log("▶️ 정방향 재생");
-            }
-          },
-          onLeaveBack: () => {
-            if (hasPlayed.current) {
-              hasPlayed.current = false;
-              action.reset();
-              action.play();
-              action.timeScale = -0.5;
-              console.log("⏪ 되감기");
-            }
-          },
-        },
-      });
-    
-      // cleanup
-      return () => {
-        st.scrollTrigger?.kill();
-      };
-    }, []);
+    ScrollTrigger.create({
+      trigger: liftingRef.current,
+      start: 'bottom center',
+      markers: true,
+      onEnter: () => {
+        action.reset();
+        action.timeScale = 2;
+        action.play();
+        gsap.to(camera.position, {
+          x: -3.5,
+          duration: 1,
+          onUpdate: () => camera.updateProjectionMatrix(),
+        });
+        console.log('▶️ 정방향 재생');
+      },
+      onLeaveBack: () => {
+        action.reset();
+        action.time = action.getClip().duration;
+        action.timeScale = -2;
+        action.play();
+        gsap.to(camera.position, {
+          x: 3.5,
+          duration: 1,
+          onUpdate: () => camera.updateProjectionMatrix(),
+        });
+        console.log('⏪ 되감기');
+      },
+    });
 
-    return <primitive object={scene} />;
-  }
+  }, [actionRef.current]);
+
+  useEffect(() => {
+    gsap.to(circlePathRef.current, {
+      scale: 3,
+      bottom: "-70%",
+      scrollTrigger: {
+        trigger: fillerRef.current,
+        start: "bottom-=10% bottom",
+        end: "+=200%",
+        scrub: 1,
+      }
+    })
+  }, []);
 
   return (
     <section className="lifting-filler-sec" ref={sectionRef}>
@@ -139,7 +155,7 @@ export default function LiftingFillerSec() {
             <directionalLight color="#ffd7b5" intensity={0.4} position={[-2, 1, 3]} />
             <pointLight color="#b5d9ff" intensity={0.3} position={[0, 2, -2]} />
             <Suspense fallback={null}>
-              <Model />
+              <Model actionRef={actionRef} />
             </Suspense>
           </Canvas>
         </div>
@@ -211,11 +227,13 @@ export default function LiftingFillerSec() {
                   ))}
                 </div>
               </div>
+              <div className="circle-path" ref={circlePathRef}></div>
             </div>
           </div>
         </div>
       </div>
-      <div className="premium-wrap"></div>
+      <div className="premium-wrap">
+      </div>
     </section>
   );
 }

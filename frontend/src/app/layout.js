@@ -8,8 +8,8 @@ export default function RootLayout({ children }) {
       <body
         className={`${pretendard.variable} ${nanumMyeongjo.variable} ${fahkwang.variable} ${yleeMHIM.variable}`}
       >
-        {children}
-        {/* <LenisProvider>{children}</LenisProvider> */}
+        {/* {children} */}
+        <LenisProvider>{children}</LenisProvider>
       </body>
     </html>
   );

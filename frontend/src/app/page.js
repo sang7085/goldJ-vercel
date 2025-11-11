@@ -75,7 +75,7 @@ export default function Home() {
   return (
     <>
       <Header isOpen={isOpen} setIsOpen={setIsOpen} isHeaderActive={isHeaderActive} />
-      <HomePage isDevice={isDevice} />
+      <HomePage />
       <Footer />
     </>
   );

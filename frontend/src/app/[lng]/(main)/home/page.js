@@ -7,12 +7,12 @@ import PromotionSec from './sections/promotionSec/PromotionSec';
 import ClinicMap from "./sections/clinicMap/ClinicMap"
 import BeforeAfterSec from "./sections/beforeAfterSec/BeforeAfterSec"
 
-export default function HomePage({ isDevice }) {
+export default function HomePage() {
   return (
     <>
       <HeroSection />
       <SketchVideoSection />
-      <LiftingFillerSec isDevice={isDevice} />
+      <LiftingFillerSec />
       <HandsSec />
       <DoctorsTeam />
       <PromotionSec />
