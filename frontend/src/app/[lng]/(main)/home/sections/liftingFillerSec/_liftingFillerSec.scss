@@ -99,6 +99,11 @@
         transform: scale(1);
       }
     }
+
+    .info-wrap {
+      opacity: 0;
+      transform: translateY(10rem);
+    }
   }
 
   .info-wrap {

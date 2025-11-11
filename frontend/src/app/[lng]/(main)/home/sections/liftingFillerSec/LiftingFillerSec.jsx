@@ -65,6 +65,8 @@ export default function LiftingFillerSec() {
   const fillerRef = useRef(null);
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
+  const fillerInfo = useRef();
+  const liftingInfo = useRef();
   const circlePathRef = useRef();
   const camRef = useRef();
   const isDevice = useDevice();
@@ -82,7 +84,7 @@ export default function LiftingFillerSec() {
     ScrollTrigger.create({
       trigger: liftingRef.current,
       start: 'bottom center',
-      markers: true,
+      // markers: true,
       onEnter: () => {
         action.reset();
         action.timeScale = 2;
@@ -91,6 +93,12 @@ export default function LiftingFillerSec() {
           x: -3.5,
           duration: 1,
           onUpdate: () => camera.updateProjectionMatrix(),
+        });
+        gsap.to(fillerInfo.current, {
+          opacity: 1,
+        });
+        gsap.to(liftingInfo.current, {
+          opacity: 0,
         });
         console.log('▶️ 정방향 재생');
       },
@@ -104,23 +112,36 @@ export default function LiftingFillerSec() {
           duration: 1,
           onUpdate: () => camera.updateProjectionMatrix(),
         });
+        gsap.to(fillerInfo.current, {
+          opacity: 0,
+        });
+        gsap.to(liftingInfo.current, {
+          opacity: 1,
+        });
         console.log('⏪ 되감기');
       },
     });
 
   }, [actionRef.current]);
 
+
+  // filler 진입 시
   useEffect(() => {
-    gsap.to(circlePathRef.current, {
-      scale: 3,
-      bottom: "-70%",
+    const tl = gsap.timeline({
       scrollTrigger: {
         trigger: fillerRef.current,
         start: "bottom-=10% bottom",
         end: "+=200%",
         scrub: 1,
       }
-    })
+    });
+    tl.to(circlePathRef.current, {
+      scale: 3,
+      bottom: "-80%",
+    }, )
+    .to(canvasRef.current, {
+      opacity: "0",
+    },"<")
   }, []);
 
   return (
@@ -152,7 +173,7 @@ export default function LiftingFillerSec() {
             />
             <ambientLight intensity={0.4} />
             <directionalLight color="#ffffff" intensity={0.8} position={[2, 2, 5]} />
-            <directionalLight color="#ffd7b5" intensity={0.4} position={[-2, 1, 3]} />
+            <directionalLight color="#ffffff" intensity={0.4} position={[-2, 1, 3]} />
             <pointLight color="#b5d9ff" intensity={0.3} position={[0, 2, -2]} />
             <Suspense fallback={null}>
               <Model actionRef={actionRef} />
@@ -163,7 +184,7 @@ export default function LiftingFillerSec() {
           <div className="lifting-wrap">
             <div className="sticky-wrap">
               <div className="bg"></div>
-              <div className="info-wrap">
+              <div className="info-wrap" ref={liftingInfo}>
                 <div className="tit-wrap">
                   <div className="tit">Signature Lifting</div>
                   <div className="sub-tit">골드제이의원 프리미엄 장비 풀라인</div>
@@ -199,7 +220,7 @@ export default function LiftingFillerSec() {
           <div className="filler-wrap">
             <div className="sticky-wrap">
               <div className="bg"></div>
-              <div className="info-wrap">
+              <div className="info-wrap" ref={fillerInfo}>
                 <div className="tit-wrap">
                   <div className="tit">Signature Filler</div>
                   <div className="sub-tit">단순 볼륨이 아닌 라인·입체감·조화까지</div>
