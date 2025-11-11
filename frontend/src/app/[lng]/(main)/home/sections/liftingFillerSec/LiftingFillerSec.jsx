@@ -84,7 +84,7 @@ export default function LiftingFillerSec() {
     ScrollTrigger.create({
       trigger: liftingRef.current,
       start: 'bottom center',
-      // markers: true,
+      markers: true,
       onEnter: () => {
         action.reset();
         action.timeScale = 2;
@@ -137,10 +137,12 @@ export default function LiftingFillerSec() {
     });
     tl.to(circlePathRef.current, {
       scale: 3,
-      bottom: "-80%",
+      bottom: "-70%",
+      duration: 1,
     }, )
     .to(canvasRef.current, {
       opacity: "0",
+      duration: 0.5,
     },"<")
   }, []);
 
@@ -174,7 +176,7 @@ export default function LiftingFillerSec() {
             <ambientLight intensity={0.4} />
             <directionalLight color="#ffffff" intensity={0.8} position={[2, 2, 5]} />
             <directionalLight color="#ffffff" intensity={0.4} position={[-2, 1, 3]} />
-            <pointLight color="#b5d9ff" intensity={0.3} position={[0, 2, -2]} />
+            <pointLight color="#ffffff" intensity={0.3} position={[0, 2, -2]} />
             <Suspense fallback={null}>
               <Model actionRef={actionRef} />
             </Suspense>
