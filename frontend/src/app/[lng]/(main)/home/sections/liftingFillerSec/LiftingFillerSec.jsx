@@ -102,7 +102,6 @@ export default function LiftingFillerSec() {
     ScrollTrigger.create({
       trigger: liftingRef.current,
       start: 'bottom center',
-      scrub: 1,
       // markers: true,
       onEnter: () => {
         action.reset();
@@ -191,7 +190,7 @@ export default function LiftingFillerSec() {
         <div className="mob-bg"></div>
         <div className="canvas-wrap" ref={canvasRef}>
           <Canvas
-            frameloop="always"
+            frameloop="demand"
             style={{
               width: '100%',
               height: '100%',
