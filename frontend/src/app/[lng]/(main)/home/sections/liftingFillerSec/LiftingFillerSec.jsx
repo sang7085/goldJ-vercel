@@ -48,6 +48,24 @@ const liftingData = [
   },
 ];
 
+const fillerData = [
+  {
+    img: '/images/common/img-filler-01.png',
+    imgOn: '/images/common/img-filler-01-on.png',
+    mobImg: '/images/common/img-filler-01-mob.png',
+  },
+  {
+    img: '/images/common/img-filler-02.png',
+    imgOn: '/images/common/img-filler-02-on.png',
+    mobImg: '/images/common/img-filler-02-mob.png',
+  },
+  {
+    img: '/images/common/img-filler-03.png',
+    imgOn: '/images/common/img-filler-03-on.png',
+    mobImg: '/images/common/img-filler-03-mob.png',
+  },
+];
+
 function Model({ actionRef }) {
   const { scene, animations } = useGLTF('/models/animation_setting.glb');
   const { actions } = useAnimations(animations, scene);
@@ -84,23 +102,25 @@ export default function LiftingFillerSec() {
     ScrollTrigger.create({
       trigger: liftingRef.current,
       start: 'bottom center',
+      scrub: 1,
+      // markers: true,
       onEnter: () => {
         action.reset();
         action.timeScale = 2;
         action.play();
+        const camTargetX = isDevice === 'pc' ? -3 : 0;
         gsap.to(camera.position, {
-          x: -3.5,
+          x: camTargetX,
           duration: 1,
           onUpdate: () => camera.updateProjectionMatrix(),
         });
-        gsap.to(fillerInfo.current, {
-          opacity: 1,
-          duration: 1,
-        });
-        gsap.to(liftingInfo.current, {
-          opacity: 0,
-          duration: 1,
-        });
+        if (isDevice === 'pc') {
+          gsap.to(liftingInfo.current, { opacity: 0, duration: 1 });
+          gsap.to(fillerInfo.current, { opacity: 1, duration: 1 });
+        } else {
+          // gsap.set(liftingInfo.current, { opacity: 0, duration: 0.5 });
+          // gsap.set(fillerInfo.current, { opacity: 1 });
+        }
         console.log('▶️ 정방향 재생');
       },
       onLeaveBack: () => {
@@ -108,45 +128,61 @@ export default function LiftingFillerSec() {
         action.time = action.getClip().duration;
         action.timeScale = -2;
         action.play();
+        const camTargetX = isDevice === 'pc' ? -3 : 0;
+
         gsap.to(camera.position, {
-          x: 3.5,
+          x: camTargetX,
           duration: 1,
           onUpdate: () => camera.updateProjectionMatrix(),
         });
-        gsap.to(fillerInfo.current, {
-          opacity: 0,
-          duration: 1,
-        });
-        gsap.to(liftingInfo.current, {
-          opacity: 1,
-          duration: 1,
-        });
+        if (isDevice === 'pc') {
+          gsap.to(liftingInfo.current, { opacity: 1, duration: 1 });
+          gsap.to(fillerInfo.current, { opacity: 0, duration: 1 });
+        } else {
+          // gsap.set(fillerInfo.current, { opacity: 1 });
+          // gsap.to(fillerInfo.current, { opacity: 1, duration: 0.5 });
+        }
         console.log('⏪ 되감기');
       },
     });
-
   }, [actionRef.current]);
-
 
   // filler 진입 시
   useEffect(() => {
+    gsap.set(circlePathRef.current, {
+      xPercent: -50,
+    });
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: fillerRef.current,
-        start: "bottom-=10% bottom",
-        end: "+=200%",
+        start: 'bottom-=10% bottom',
+        end: '+=200%',
         scrub: 1,
-      }
+      },
     });
     tl.to(circlePathRef.current, {
       scale: 3,
-      bottom: "-70%",
+      bottom: '-70%',
       duration: 1,
-    }, )
-    .to(canvasRef.current, {
-      opacity: "0",
-      duration: 0.5,
-    },"<")
+    });
+    if (isDevice === 'pc') {
+      tl.to(circlePathRef.current, {
+        scale: 3,
+        bottom: '-70%',
+        duration: 1,
+      }).to(
+        canvasRef.current,
+        {
+          opacity: 0,
+          duration: 0.5,
+        },
+        '<'
+      );
+    } else {
+      tl.set(canvasRef.current, {
+        opacity: 1,
+      });
+    }
   }, []);
 
   return (
@@ -155,7 +191,7 @@ export default function LiftingFillerSec() {
         <div className="mob-bg"></div>
         <div className="canvas-wrap" ref={canvasRef}>
           <Canvas
-            frameloop="always"
+            frameloop="demand"
             style={{
               width: '100%',
               height: '100%',
@@ -236,7 +272,7 @@ export default function LiftingFillerSec() {
                   </p>
                 </div>
                 <div className="item-wrap">
-                  {liftingData.map((item, i) => (
+                  {fillerData.map((item, i) => (
                     <Link href="#" className="item" key={i}>
                       {isDevice === 'pc' ? (
                         <>
@@ -246,7 +282,6 @@ export default function LiftingFillerSec() {
                       ) : (
                         <div className="mob-item">
                           <img className="mob-img" src={item.mobImg} />
-                          <p className="mob-txt">{item.mobTxt}</p>
                         </div>
                       )}
                     </Link>
@@ -255,7 +290,7 @@ export default function LiftingFillerSec() {
               </div>
               <div className="circle-path" ref={circlePathRef}></div>
             </div>
-          </div> 
+          </div>
         </div>
       </div>
       <div className="premium-wrap">
@@ -264,8 +299,10 @@ export default function LiftingFillerSec() {
             <div className="slogan">
               <div className="tit">Premium</div>
               <div className="txt">
-                골드제이의원의 자신감! 프리미엄 정품 장비 풀라인<br />
-                최신 미용 의료 장비로 더 정밀하게, 더 안전하게!<br />
+                골드제이의원의 자신감! 프리미엄 정품 장비 풀라인
+                <br />
+                최신 미용 의료 장비로 더 정밀하게, 더 안전하게!
+                <br />
                 환자분들의 자연스러운 아름다움을 위한 골드제이의원의 자신감입니다.
               </div>
             </div>
