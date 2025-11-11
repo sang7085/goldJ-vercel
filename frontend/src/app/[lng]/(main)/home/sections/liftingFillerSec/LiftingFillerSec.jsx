@@ -70,7 +70,6 @@ export default function LiftingFillerSec() {
       action.reset();
       action.setLoop(THREE.LoopOnce, 1);
       action.clampWhenFinished = true;
-      action.timeScale = -0.5;
 
       const st = gsap.to(liftingRef.current, {
         scrollTrigger: {
