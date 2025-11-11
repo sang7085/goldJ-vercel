@@ -14,6 +14,10 @@
     position: relative;
     width: 100%;
     height: 600vh;
+
+    .info-wrap {
+      max-width: 66rem;
+    }
   }
 
   .canvas-wrap {
@@ -106,10 +110,6 @@
     }
   }
 
-  .info-wrap {
-    max-width: 66rem;
-  }
-
   .tit-wrap {
     .tit {
       font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
@@ -169,13 +169,71 @@
     width: 100%;
     height: 100vh;
   }
-
+  
   .premium-wrap {
     @include pos($type: relative, $top: 0, $left: 0);
     width: 100%;
-    height: 100vh;
-  }
+    height: 400vh;
+    .premium-info {
+      @include pos($type: sticky, $top: 0, $left: 0);
+      z-index: 5;
+      width: 100%;
+      height: 100vh;
+      &::after {
+        @include pos($type: absolute, $bottom: 0, $left: 0);
+        content: "";
+        width: 100%;
+        height: 42.2rem;
+        background: linear-gradient(180deg, rgba(253, 252, 249, 0.00) 0%, #FDFCF9 100%);
+      }
+    }
+    .info-wrap {
+      @include pos($type: relative, $top: 0, $left: 0);
+      width: 100%;
+      height: 100%
+    }
+    .slogan {
+      @include posAbsolCenter();
+      width: 50rem;
+      text-align: center;
+      .tit {
+        font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+        font-size: 6.8rem;
+        font-weight: 300;
+        color: $color-gray-800;
+      }
+      .txt {
+        margin-top: 0.8rem;
+        font-size: 1.8rem;
+        font-weight: 400;
+        line-height: 160%;
+        color: $color-gray-700;
+      }
+    }
 
+    .float-img-wrap {
+      @include pos($type: relative, $top: 0, $left: 0);
+      height: calc(100% - 100vh);
+    }
+    .float-img {
+      &:nth-child(1) {
+        @include pos($type: absolute, $top: 0rem, $right: 18rem);
+        width: 30.8rem; 
+      }
+      &:nth-child(2) {
+        @include pos($type: absolute, $top: 50rem, $left: 20rem);
+        width: 46.2rem; 
+      }
+      &:nth-child(3) {
+        @include pos($type: absolute, $top: 100rem, $right: 50.8rem);
+        width: 44.7rem; 
+      }
+      &:nth-child(4) {
+        @include pos($type: absolute, $top: 150rem, $left: 37.7rem);
+        width: 30.8rem; 
+      }
+    }
+  }
 }
 
 

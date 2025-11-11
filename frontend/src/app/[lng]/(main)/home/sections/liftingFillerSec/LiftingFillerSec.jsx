@@ -84,7 +84,6 @@ export default function LiftingFillerSec() {
     ScrollTrigger.create({
       trigger: liftingRef.current,
       start: 'bottom center',
-      markers: true,
       onEnter: () => {
         action.reset();
         action.timeScale = 2;
@@ -96,9 +95,11 @@ export default function LiftingFillerSec() {
         });
         gsap.to(fillerInfo.current, {
           opacity: 1,
+          duration: 1,
         });
         gsap.to(liftingInfo.current, {
           opacity: 0,
+          duration: 1,
         });
         console.log('▶️ 정방향 재생');
       },
@@ -114,9 +115,11 @@ export default function LiftingFillerSec() {
         });
         gsap.to(fillerInfo.current, {
           opacity: 0,
+          duration: 1,
         });
         gsap.to(liftingInfo.current, {
           opacity: 1,
+          duration: 1,
         });
         console.log('⏪ 되감기');
       },
@@ -252,10 +255,36 @@ export default function LiftingFillerSec() {
               </div>
               <div className="circle-path" ref={circlePathRef}></div>
             </div>
-          </div>
+          </div> 
         </div>
       </div>
       <div className="premium-wrap">
+        <div className="premium-info">
+          <div className="info-wrap">
+            <div className="slogan">
+              <div className="tit">Premium</div>
+              <div className="txt">
+                골드제이의원의 자신감! 프리미엄 정품 장비 풀라인<br />
+                최신 미용 의료 장비로 더 정밀하게, 더 안전하게!<br />
+                환자분들의 자연스러운 아름다움을 위한 골드제이의원의 자신감입니다.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="float-img-wrap">
+          <div className="float-img">
+            <img src="/images/common/img-floating01.png" alt="" />
+          </div>
+          <div className="float-img">
+            <img src="/images/common/img-floating02.png" alt="" />
+          </div>
+          <div className="float-img">
+            <img src="/images/common/img-floating03.png" alt="" />
+          </div>
+          <div className="float-img">
+            <img src="/images/common/img-floating04.png" alt="" />
+          </div>
+        </div>
       </div>
     </section>
   );
