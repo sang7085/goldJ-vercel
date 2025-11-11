@@ -116,11 +116,11 @@ export default function LenisProvider({ children, options }) {
     if (!lenis) return;
     if (ScrollTrigger.clearScrollMemory) ScrollTrigger.clearScrollMemory();
     lenis.scrollTo(0, { immediate: true });
-    const timeoutId = setTimeout(() => {
-      lenis.resize();
-      ScrollTrigger.refresh();
-    }, 100);
-    return () => clearTimeout(timeoutId);
+    lenis.resize();
+    ScrollTrigger.refresh();
+    // const timeoutId = setTimeout(() => {
+    // }, 100);
+    // return () => clearTimeout(timeoutId);
   }, [pathname, lenis]);
 
   const smoothScrollTo = (target, opts) => {

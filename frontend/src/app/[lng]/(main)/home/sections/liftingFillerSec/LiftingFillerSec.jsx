@@ -1,7 +1,13 @@
 'use client';
 import { Canvas, useThree, useFrame } from '@react-three/fiber';
-import { Suspense, useEffect, useRef } from 'react';
-import { OrbitControls, useGLTF, Environment, useAnimations, OrthographicCamera} from '@react-three/drei';
+import { Suspense, useEffect, useRef, useState } from 'react';
+import {
+  OrbitControls,
+  useGLTF,
+  Environment,
+  useAnimations,
+  OrthographicCamera,
+} from '@react-three/drei';
 import { useControls } from 'leva';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -20,25 +26,25 @@ const liftingData = [
     img: '/images/common/img-lifting-01.png',
     imgOn: '/images/common/img-lifting-01-on.png',
     mobImg: '/images/common/img-lifting-01-mob.png',
-    mobTxt: "써마지FLX",
+    mobTxt: '써마지FLX',
   },
   {
     img: '/images/common/img-lifting-02.png',
     imgOn: '/images/common/img-lifting-02-on.png',
     mobImg: '/images/common/img-lifting-02-mob.png',
-    mobTxt: "스캔울쎄라",
+    mobTxt: '스캔울쎄라',
   },
   {
     img: '/images/common/img-lifting-03.png',
     imgOn: '/images/common/img-lifting-03-on.png',
     mobImg: '/images/common/img-lifting-03-mob.png',
-    mobTxt: "티타늄",
+    mobTxt: '티타늄',
   },
   {
     img: '/images/common/img-lifting-04.png',
     imgOn: '/images/common/img-lifting-04-on.png',
     mobImg: '/images/common/img-lifting-04-mob.png',
-    mobTxt: "올리지오",
+    mobTxt: '올리지오',
   },
 ];
 
@@ -46,17 +52,19 @@ export default function LiftingFillerSec() {
   const liftingRef = useRef(null);
   const fillerRef = useRef(null);
   const sectionRef = useRef(null);
+  const hasPlayed = useRef(false);
   const canvasRef = useRef(null);
   const camRef = useRef();
   const isDevice = useDevice();
-  const camPosition = isDevice === "pc" ? [3.5, 1.8, 50] : [0, 0, 50];
-  const camZoom = isDevice === "pc" ? [170] : [90];
+  const camPosition = isDevice === 'pc' ? [3.5, 1.8, 50] : [0, 0, 50];
+  const camZoom = isDevice === 'pc' ? [170] : [90];
 
   function Model() {
     const { scene, animations } = useGLTF('/models/animation_setting.glb');
     const { actions, mixer } = useAnimations(animations, scene);
 
     useEffect(() => {
+      if (ScrollTrigger.getById("lift-trigger")) return;
       const action = Object.values(actions)[0];
       if (!action) return;
       action.reset();
@@ -64,6 +72,37 @@ export default function LiftingFillerSec() {
       action.clampWhenFinished = true;
       action.timeScale = -0.5;
 
+      const st = gsap.to(liftingRef.current, {
+        scrollTrigger: {
+          id: "lift-trigger",
+          trigger: liftingRef.current,
+          start: "bottom center",
+          markers: true,
+          onEnter: () => {
+            if (!hasPlayed.current) {
+              hasPlayed.current = true;
+              action.reset();
+              action.play();
+              action.timeScale = 2;
+              console.log("▶️ 정방향 재생");
+            }
+          },
+          onLeaveBack: () => {
+            if (hasPlayed.current) {
+              hasPlayed.current = false;
+              action.reset();
+              action.play();
+              action.timeScale = -0.5;
+              console.log("⏪ 되감기");
+            }
+          },
+        },
+      });
+    
+      // cleanup
+      return () => {
+        st.scrollTrigger?.kill();
+      };
     }, []);
 
     return <primitive object={scene} />;
@@ -75,7 +114,7 @@ export default function LiftingFillerSec() {
         <div className="mob-bg"></div>
         <div className="canvas-wrap" ref={canvasRef}>
           <Canvas
-            frameloop="demand"
+            frameloop="always"
             style={{
               width: '100%',
               height: '100%',
