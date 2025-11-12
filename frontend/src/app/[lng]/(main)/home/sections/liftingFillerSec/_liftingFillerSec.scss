@@ -17,6 +17,7 @@
 
     .info-wrap {
       max-width: 66rem;
+      opacity: 1;
     }
   }
 
@@ -26,6 +27,31 @@
     width: 100%;
     height: 100vh;
     pointer-events: none;
+
+    .img-wrap {
+      @include pos($type: absolute, $top: 0, $left: 0);
+      width: 100%;
+      height: 100%;
+    }
+
+    .img-box {
+      &:nth-child(1) {
+        @include pos($type: absolute, $top: 44%, $left: 12%);
+        clip-path: inset(0 0 0 100%);
+      }
+      &:nth-child(2) {
+        @include pos($type: absolute, $top: 27%, $right: 28%);
+        clip-path: inset(0 100% 0 0);
+      }
+      &:nth-child(3) {
+        @include pos($type: absolute, $top: 35%, $right: 27.4%);
+        clip-path: inset(0 100% 0 0);
+      }
+      &:nth-child(4) {
+        @include pos($type: absolute, $top: 45%, $right: 28.5%);
+        clip-path: inset(0 100% 0 0);
+      }
+    }
   }
   
   .signature-lifting {
@@ -263,6 +289,28 @@
       @include pos($type: sticky, $top: 0, $left: 0);
       background: url(/images/icons/icon-bg-pattern.png) repeat 4rem 0, linear-gradient(180deg, #EDE7DD 0%, #B7A686 50%, #8D7052 100%);
       background-blend-mode: overlay;
+      .img-box {
+        &:nth-child(1) {
+          @include pos($type: absolute, $top: 26%, $left: 35.5%);
+          clip-path: inset(0 0 0 100%);
+          width: 11.2rem;
+        }
+        &:nth-child(2) {
+          @include pos($type: absolute, $top: 17%, $right: 54.5%);
+          clip-path: inset(0 100% 0 0);
+          width: 10.9rem;
+        }
+        &:nth-child(3) {
+          @include pos($type: absolute, $top: 21.5%, $right: 54%);
+          clip-path: inset(0 100% 0 0);
+          width: 10.5rem;
+        }
+        &:nth-child(4) {
+          @include pos($type: absolute, $top: 27.5%, $right: 55%);
+          clip-path: inset(0 100% 0 0);
+          width: 11.7rem;
+        }
+      }
     }
 
     .signature-wrap {
@@ -433,6 +481,34 @@
         &:nth-child(4) {
           @include pos($type: absolute, $top: 150rem, $left: 2.1rem);
           width: 12rem; 
+        }
+      }
+    }
+
+    .canvas-wrap {
+      @include pos($type: sticky, $top: 0, $left: 0);
+      background: url(/images/icons/icon-bg-pattern.png) repeat 4rem 0, linear-gradient(180deg, #EDE7DD 0%, #B7A686 50%, #8D7052 100%);
+      background-blend-mode: overlay;
+      .img-box {
+        &:nth-child(1) {
+          @include pos($type: absolute, $top: 21%, $left: 14%);
+          clip-path: inset(0 0 0 100%);
+          width: 10.1rem;
+        }
+        &:nth-child(2) {
+          @include pos($type: absolute, $top: 9%, $right: 62%);
+          clip-path: inset(0 100% 0 0);
+          width: 8.7rem;
+        }
+        &:nth-child(3) {
+          @include pos($type: absolute, $top: 15.5%, $right: 61.4%);
+          clip-path: inset(0 100% 0 0);
+          width: 8.4rem;
+        }
+        &:nth-child(4) {
+          @include pos($type: absolute, $top: 22.8%, $right: 64.5%);
+          clip-path: inset(0 100% 0 0);
+          width: 9.3rem;
         }
       }
     }

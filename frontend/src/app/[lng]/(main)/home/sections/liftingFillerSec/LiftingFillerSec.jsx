@@ -7,6 +7,7 @@ import {
   Environment,
   useAnimations,
   OrthographicCamera,
+  PerspectiveCamera,
 } from '@react-three/drei';
 import { useControls } from 'leva';
 import { gsap } from 'gsap';
@@ -18,7 +19,7 @@ import * as THREE from 'three';
 import { RectAreaLightHelper } from 'three/examples/jsm/helpers/RectAreaLightHelper.js';
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
 
-useGLTF.preload('/models/animation_setting.glb');
+useGLTF.preload('/models/camera_animation_new light.glb');
 RectAreaLightUniformsLib.init();
 
 const liftingData = [
@@ -67,10 +68,22 @@ const fillerData = [
 ];
 
 function Model({ actionRef }) {
-  const { scene, animations } = useGLTF('/models/animation_setting.glb');
+  const { scene, animations } = useGLTF('/models/camera_animation_new2.glb');
   const { actions } = useAnimations(animations, scene);
 
   useEffect(() => {
+    console.log('📦 GLB 전체 구조:', scene);
+    console.log('🔹 Children:', scene.children);
+    scene.traverse(o => {
+      if (o.isLight && o.name === 'key') {
+        const toDeg = THREE.MathUtils.radToDeg;
+        console.log({
+          x: toDeg(o.rotation.x).toFixed(2),
+          y: toDeg(o.rotation.y).toFixed(2),
+          z: toDeg(o.rotation.z).toFixed(2),
+        });
+      }
+    });
     actionRef.current = Object.values(actions)[0];
   }, [actions]);
 
@@ -79,20 +92,23 @@ function Model({ actionRef }) {
 
 export default function LiftingFillerSec() {
   const actionRef = useRef();
-  const liftingRef = useRef(null);
-  const fillerRef = useRef(null);
-  const sectionRef = useRef(null);
-  const canvasRef = useRef(null);
+  const liftingRef = useRef();
+  const fillerRef = useRef();
+  const canvasRef = useRef();
   const fillerInfo = useRef();
   const liftingInfo = useRef();
   const circlePathRef = useRef();
   const camRef = useRef();
   const isDevice = useDevice();
-  const camPosition = isDevice === 'pc' ? [3.5, 1.8, 50] : [0, 0, 50];
+  const camPosition = isDevice === 'pc' ? [2.5, 1.8, 50] : [0, 0, 50];
   const camZoom = isDevice === 'pc' ? [170] : [90];
 
+  const hideTxtRef1 = useRef();
+  const hideTxtRef2 = useRef();
+  const hideTxtRef3 = useRef();
+  const hideTxtRef4 = useRef();
+
   useEffect(() => {
-    const id = setTimeout(() => {
     const action = actionRef.current;
     const camera = camRef.current;
     if (!action) return;
@@ -116,7 +132,10 @@ export default function LiftingFillerSec() {
         if (isDevice === 'pc') {
           gsap.to(liftingInfo.current, { opacity: 0, duration: 1 });
           gsap.to(fillerInfo.current, { opacity: 1, duration: 1 });
-        } 
+        } else {
+          // gsap.set(liftingInfo.current, { opacity: 0, duration: 0.5 });
+          // gsap.set(fillerInfo.current, { opacity: 1 });
+        }
         console.log('▶️ 정방향 재생');
       },
       onLeaveBack: () => {
@@ -124,7 +143,7 @@ export default function LiftingFillerSec() {
         action.time = action.getClip().duration;
         action.timeScale = -2;
         action.play();
-        const camTargetX = isDevice === 'pc' ? -3 : 0;
+        const camTargetX = isDevice === 'pc' ? 2.5 : 0;
 
         gsap.to(camera.position, {
           x: camTargetX,
@@ -134,16 +153,49 @@ export default function LiftingFillerSec() {
         if (isDevice === 'pc') {
           gsap.to(liftingInfo.current, { opacity: 1, duration: 1 });
           gsap.to(fillerInfo.current, { opacity: 0, duration: 1 });
-        } 
+        } else {
+          // gsap.set(fillerInfo.current, { opacity: 1 });
+          // gsap.to(fillerInfo.current, { opacity: 1, duration: 0.5 });
+        }
         console.log('⏪ 되감기');
       },
     });
-
-    alert("fsdfds")
     return () => trigger.kill();
-  }, 3000); // ✅ 1.5초 정도로 넉넉하게 줘보기
-  
-  return () => clearTimeout(id);
+  }, [actionRef.current]); // 의존성 제거하고 load로 변경해야함
+
+
+  // tablet mobile info opacity 컨트롤
+  useEffect(() => {
+    if (isDevice !== 'pc') {
+      ScrollTrigger.create ({
+        trigger: liftingRef.current,
+        start: "top top",
+        end: "bottom bottom",
+        markers: true,
+        onEnterBack() {
+          gsap.to(liftingInfo.current, {
+            opacity: 1,
+          })
+        },
+        onLeave() { 
+          gsap.to(liftingInfo.current, {
+            opacity: 0,
+          })
+        }
+      })
+    }
+  }, [isDevice])
+
+  useEffect(() => {
+    gsap.to(hideTxtRef1.current, {
+      clipPath: "inset(0 0 0 0%)",
+      scrollTrigger: {
+        trigger: liftingRef.current,
+        start: "top top",
+        end: "bottom bottom-=10%",
+        toggleActions: "play reverse play reverse", 
+      },
+    });
   }, []);
 
   // filler 진입 시
@@ -188,13 +240,25 @@ export default function LiftingFillerSec() {
     };
   }, [isDevice]);
 
+  useEffect(() => {
+    gsap.to([hideTxtRef2.current, hideTxtRef3.current, hideTxtRef4.current], {
+      clipPath: "inset(0 0% 0 0)",
+      scrollTrigger: {
+        trigger: fillerRef.current,
+        start: "top top",
+        end: "bottom bottom-=10%",
+        toggleActions: "play reverse play reverse", 
+      },
+    });
+  }, []);
+
   return (
-    <section className="lifting-filler-sec" ref={sectionRef}>
+    <section className="lifting-filler-sec">
       <div className="signature-wrap">
         <div className="mob-bg"></div>
         <div className="canvas-wrap" ref={canvasRef}>
           <Canvas
-            frameloop="demand"
+            frameloop="always"
             style={{
               width: '100%',
               height: '100%',
@@ -215,14 +279,28 @@ export default function LiftingFillerSec() {
               far={50}
               rotation={[0, 0, 0]}
             />
-            <ambientLight intensity={0.4} />
+            {/* <ambientLight intensity={0.4} />
             <directionalLight color="#ffffff" intensity={0.8} position={[2, 2, 5]} />
             <directionalLight color="#ffffff" intensity={0.4} position={[-2, 1, 3]} />
-            <pointLight color="#ffffff" intensity={0.3} position={[0, 2, -2]} />
+            <pointLight color="#ffffff" intensity={0.3} position={[0, 2, -2]} /> */}
             <Suspense fallback={null}>
               <Model actionRef={actionRef} />
             </Suspense>
           </Canvas>
+          <div className="img-wrap">
+            <div className="img-box" ref={hideTxtRef1}>
+              <img src="/images/common/img-txt-01.svg" alt="" />
+            </div>
+            <div className="img-box" ref={hideTxtRef2}>
+              <img src="/images/common/img-txt-02.svg" alt="" />
+            </div>
+            <div className="img-box" ref={hideTxtRef3}>
+              <img src="/images/common/img-txt-03.svg" alt="" />
+            </div>
+            <div className="img-box" ref={hideTxtRef4}>
+              <img src="/images/common/img-txt-04.svg" alt="" />
+            </div>
+          </div>
         </div>
         <div className="signature-lifting" ref={liftingRef}>
           <div className="lifting-wrap">
