@@ -166,7 +166,7 @@ export default function LiftingFillerSec() {
 
   // tablet mobile info opacity 컨트롤
   useEffect(() => {
-    if (isDevice !== 'pc') {
+    if (isDevice === 'pc' || !liftingRef.current) return;
       ScrollTrigger.create ({
         trigger: liftingRef.current,
         start: "top top",
@@ -183,7 +183,6 @@ export default function LiftingFillerSec() {
           })
         }
       })
-    }
   }, [isDevice])
 
   useEffect(() => {
@@ -200,44 +199,49 @@ export default function LiftingFillerSec() {
 
   // filler 진입 시
   useEffect(() => {
+    if (!isDevice) return;
+    console.log(isDevice)
     gsap.set(circlePathRef.current, {
       xPercent: -50,
     });
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: fillerRef.current,
-        start: 'bottom-=10% bottom',
-        end: '+=200%',
-        scrub: 1,
-      },
-    });
-    tl.to(circlePathRef.current, {
-      scale: 3,
-      bottom: '-70%',
-      duration: 1,
-    });
+
     if (isDevice === 'pc') {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: fillerRef.current,
+          start: 'bottom-=10% bottom',
+          end: '+=200%',
+          scrub: 1,
+        },
+      });
       tl.to(circlePathRef.current, {
         scale: 3,
         bottom: '-70%',
         duration: 1,
-      }).to(
-        canvasRef.current,
-        {
+      }).to(canvasRef.current, {
           opacity: 0,
           duration: 0.5,
-        },
-        '<'
+        },'<'
       );
     } else {
-      tl.set(canvasRef.current, {
+      const tl2 = gsap.timeline({
+        scrollTrigger: {
+          trigger: fillerRef.current,
+          start: 'bottom-=10% bottom',
+          end: '+=100%',
+          // markers: true,
+          scrub: 1,
+        },
+      });
+      tl2.set(canvasRef.current, {
         opacity: 1,
       });
+      tl2.to(circlePathRef.current, {
+        scale: 3,
+        bottom: '-30%',
+        duration: 1,
+      })
     }
-    return () => {
-      tl.scrollTrigger?.kill();
-      tl.kill();
-    };
   }, [isDevice]);
 
   useEffect(() => {
@@ -279,10 +283,10 @@ export default function LiftingFillerSec() {
               far={50}
               rotation={[0, 0, 0]}
             />
-            {/* <ambientLight intensity={0.4} />
+            <ambientLight intensity={0.4} />
             <directionalLight color="#ffffff" intensity={0.8} position={[2, 2, 5]} />
             <directionalLight color="#ffffff" intensity={0.4} position={[-2, 1, 3]} />
-            <pointLight color="#ffffff" intensity={0.3} position={[0, 2, -2]} /> */}
+            <pointLight color="#ffffff" intensity={0.3} position={[0, 2, -2]} />
             <Suspense fallback={null}>
               <Model actionRef={actionRef} />
             </Suspense>

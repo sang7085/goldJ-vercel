@@ -21,35 +21,35 @@ export default function Home() {
   }, [isOpen]);
 
   // device 체크
-  useEffect(() => {
-    if (once.current) return;
-    once.current = true;
-    if (typeof window === 'undefined') return;
+  // useEffect(() => {
+  //   if (once.current) return;
+  //   once.current = true;
+  //   if (typeof window === 'undefined') return;
 
-    // 📏 초기 체크
-    const checkDevice = () => {
-      const w = window.innerWidth;
-      if (w <= 767) return 'mobile';
-      if (w <= 1023) return 'tablet';
-      return 'pc';
-    };
-    let current = checkDevice();
-    setDevice(current);
+  //   // 📏 초기 체크
+  //   const checkDevice = () => {
+  //     const w = window.innerWidth;
+  //     if (w <= 767) return 'mobile';
+  //     if (w <= 1023) return 'tablet';
+  //     return 'pc';
+  //   };
+  //   let current = checkDevice();
+  //   setDevice(current);
 
-    // 📡 리사이즈 핸들러
-    const handleResize = () => {
-      const next = checkDevice();
-      if (next !== current) {
-        current = next;
-        setDevice(next);
-      }
-      console.log(
-        next === 'mobile' ? '📱 모바일 전환됨' : next === 'tablet' ? '💊 태블릿 전환됨' : '💻 PC 전환됨'
-      );
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  //   // 📡 리사이즈 핸들러
+  //   const handleResize = () => {
+  //     const next = checkDevice();
+  //     if (next !== current) {
+  //       current = next;
+  //       setDevice(next);
+  //     }
+  //     console.log(
+  //       next === 'mobile' ? '📱 모바일 전환됨' : next === 'tablet' ? '💊 태블릿 전환됨' : '💻 PC 전환됨'
+  //     );
+  //   };
+  //   window.addEventListener('resize', handleResize);
+  //   return () => window.removeEventListener('resize', handleResize);
+  // }, []);
 
   useEffect(() => {
     const handleScroll = () => {

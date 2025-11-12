@@ -30,7 +30,7 @@ export function useDevice() {
 
 export default function LenisProvider({ children, options }) {
   const [lenis, setLenis] = useState(null);
-  const [isDevice, setIsDevice] = useState('pc');
+  const [isDevice, setIsDevice] = useState(null);
   const rafCallbackRef = useRef(null);
   const pathname = usePathname();
 
@@ -55,7 +55,9 @@ export default function LenisProvider({ children, options }) {
         setIsDevice(next);
         console.log(`📱 디바이스 전환됨: ${next}`);
       }
-      ScrollTrigger.refresh();
+      setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 250);
     };
 
     window.addEventListener('resize', handleResize);

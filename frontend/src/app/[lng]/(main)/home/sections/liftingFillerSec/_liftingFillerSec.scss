@@ -496,17 +496,17 @@
           width: 10.1rem;
         }
         &:nth-child(2) {
-          @include pos($type: absolute, $top: 9%, $right: 62%);
+          @include pos($type: absolute, $top: 16%, $right: 62%);
           clip-path: inset(0 100% 0 0);
           width: 8.7rem;
         }
         &:nth-child(3) {
-          @include pos($type: absolute, $top: 15.5%, $right: 61.4%);
+          @include pos($type: absolute, $top: 22%, $right: 61.4%);
           clip-path: inset(0 100% 0 0);
           width: 8.4rem;
         }
         &:nth-child(4) {
-          @include pos($type: absolute, $top: 22.8%, $right: 64.5%);
+          @include pos($type: absolute, $top: 27.8%, $right: 64.5%);
           clip-path: inset(0 100% 0 0);
           width: 9.3rem;
         }
