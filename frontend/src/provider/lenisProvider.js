@@ -115,7 +115,7 @@ export default function LenisProvider({ children, options }) {
   useEffect(() => {
     if (!lenis) return;
     if (ScrollTrigger.clearScrollMemory) ScrollTrigger.clearScrollMemory();
-    lenis.scrollTo(0, { immediate: true });
+    // lenis.scrollTo(0, { immediate: true });
     lenis.resize();
     ScrollTrigger.refresh();
     // const timeoutId = setTimeout(() => {
