@@ -171,7 +171,7 @@ export default function LiftingFillerSec() {
         trigger: liftingRef.current,
         start: "top top",
         end: "bottom bottom",
-        markers: true,
+        // markers: true,
         onEnterBack() {
           gsap.to(liftingInfo.current, {
             opacity: 1,
@@ -262,7 +262,7 @@ export default function LiftingFillerSec() {
         <div className="mob-bg"></div>
         <div className="canvas-wrap" ref={canvasRef}>
           <Canvas
-            frameloop="always"
+            frameloop="demand"
             style={{
               width: '100%',
               height: '100%',
