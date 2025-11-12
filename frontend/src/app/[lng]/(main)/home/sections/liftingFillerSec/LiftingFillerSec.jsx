@@ -147,42 +147,46 @@ export default function LiftingFillerSec() {
   }, [actionRef.current]);
 
   // filler 진입 시
-  useEffect(() => {
-    gsap.set(circlePathRef.current, {
-      xPercent: -50,
-    });
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: fillerRef.current,
-        start: 'bottom-=10% bottom',
-        end: '+=200%',
-        scrub: 1,
-      },
-    });
-    tl.to(circlePathRef.current, {
-      scale: 3,
-      bottom: '-70%',
-      duration: 1,
-    });
-    if (isDevice === 'pc') {
-      tl.to(circlePathRef.current, {
-        scale: 3,
-        bottom: '-70%',
-        duration: 1,
-      }).to(
-        canvasRef.current,
-        {
-          opacity: 0,
-          duration: 0.5,
-        },
-        '<'
-      );
-    } else {
-      tl.set(canvasRef.current, {
-        opacity: 1,
-      });
-    }
-  }, []);
+  // useEffect(() => {
+  //   gsap.set(circlePathRef.current, {
+  //     xPercent: -50,
+  //   });
+  //   const tl = gsap.timeline({
+  //     scrollTrigger: {
+  //       trigger: fillerRef.current,
+  //       start: 'bottom-=10% bottom',
+  //       end: '+=200%',
+  //       scrub: 1,
+  //     },
+  //   });
+  //   tl.to(circlePathRef.current, {
+  //     scale: 3,
+  //     bottom: '-70%',
+  //     duration: 1,
+  //   });
+  //   if (isDevice === 'pc') {
+  //     tl.to(circlePathRef.current, {
+  //       scale: 3,
+  //       bottom: '-70%',
+  //       duration: 1,
+  //     }).to(
+  //       canvasRef.current,
+  //       {
+  //         opacity: 0,
+  //         duration: 0.5,
+  //       },
+  //       '<'
+  //     );
+  //   } else {
+  //     tl.set(canvasRef.current, {
+  //       opacity: 1,
+  //     });
+  //   }
+  //   return () => {
+  //     tl.scrollTrigger?.kill();
+  //     tl.kill();
+  //   };
+  // }, [isDevice]);
 
   return (
     <section className="lifting-filler-sec" ref={sectionRef}>
