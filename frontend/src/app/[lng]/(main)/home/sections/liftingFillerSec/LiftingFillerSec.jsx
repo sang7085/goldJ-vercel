@@ -93,7 +93,6 @@ export default function LiftingFillerSec() {
 
   useEffect(() => {
     const id = setTimeout(() => {
-
     const action = actionRef.current;
     const camera = camRef.current;
     if (!action) return;
@@ -139,7 +138,11 @@ export default function LiftingFillerSec() {
         console.log('⏪ 되감기');
       },
     });
-  }, 100);
+
+    alert("fsdfds")
+    return () => trigger.kill();
+  }, 3000); // ✅ 1.5초 정도로 넉넉하게 줘보기
+  
   return () => clearTimeout(id);
   }, []);
 
