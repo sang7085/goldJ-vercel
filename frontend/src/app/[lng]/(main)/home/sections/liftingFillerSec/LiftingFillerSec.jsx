@@ -190,7 +190,7 @@ export default function LiftingFillerSec() {
         <div className="mob-bg"></div>
         <div className="canvas-wrap" ref={canvasRef}>
           <Canvas
-            frameloop="demand"
+            frameloop="always"
             style={{
               width: '100%',
               height: '100%',
