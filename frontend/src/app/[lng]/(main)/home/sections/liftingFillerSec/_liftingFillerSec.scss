@@ -35,21 +35,35 @@
     }
 
     .img-box {
+      @include flex();
+      gap: 2rem;
+      font-family: var(--font-yleeMHIM), system-ui, arial, sans-serif;
+      font-size: 3.7rem;
+      font-weight: 400;
+      line-height: 160%;
+      color: $color-pencil;
+      img {
+        width: 11.2rem;
+        object-fit: contain;
+      }
       &:nth-child(1) {
-        @include pos($type: absolute, $top: 44%, $left: 12%);
+        @include pos($type: absolute, $top: 44%, $left: 13%);
         clip-path: inset(0 0 0 100%);
       }
       &:nth-child(2) {
-        @include pos($type: absolute, $top: 27%, $right: 28%);
-        clip-path: inset(0 100% 0 0);
+        @include pos($type: absolute, $top: 24%, $right: 24%);
+        color: $color-white;
+        clip-path: inset(0 0 0 100%);
       }
       &:nth-child(3) {
-        @include pos($type: absolute, $top: 35%, $right: 27.4%);
-        clip-path: inset(0 100% 0 0);
+        @include pos($type: absolute, $top: 34%, $right: 23%);
+        color: $color-white;
+        clip-path: inset(0 0 0 100%);
       }
       &:nth-child(4) {
-        @include pos($type: absolute, $top: 45%, $right: 28.5%);
-        clip-path: inset(0 100% 0 0);
+        @include pos($type: absolute, $top: 45%, $right: 24.5%);
+        color: $color-white;
+        clip-path: inset(0 0 0 100%);
       }
     }
   }
@@ -74,8 +88,9 @@
       @include pos($type: absolute, $top: 0, $left: 0);
       width: 100%;
       height: 100vh;
-      background: url("/images/icons/icon-bg-pattern.png") repeat 4rem 0, linear-gradient(180deg, #EDE7DD 10.54%, #B7A686 100%);
-      background-blend-mode: overlay;
+      background: url("/images/common/img-lifting-bg.jpg") no-repeat 0 / cover;
+      // background: url("/images/icons/icon-bg-pattern.png") repeat 4rem 0, linear-gradient(180deg, #EDE7DD 10.54%, #B7A686 100%);
+      // background-blend-mode: overlay;
     }
     
   }
@@ -112,8 +127,9 @@
       @include pos($type: absolute, $top: 0, $left: 0);
       width: 100%;
       height: 100%;
-      background: url("/images/icons/icon-bg-pattern.png") repeat 4rem -8rem, linear-gradient(180deg, #B7A686 0%, #8D7052 90.52%);
-      background-blend-mode: overlay;
+      background: url("/images/common/img-filler-bg.jpg") no-repeat 0 / cover;
+      // background: url("/images/icons/icon-bg-pattern.png") repeat 4rem -8rem, linear-gradient(180deg, #B7A686 0%, #8D7052 90.52%);
+      // background-blend-mode: overlay;
     }
     
     .sticky-wrap {
@@ -287,28 +303,26 @@
 
     .canvas-wrap {
       @include pos($type: sticky, $top: 0, $left: 0);
-      background: url(/images/icons/icon-bg-pattern.png) repeat 4rem 0, linear-gradient(180deg, #EDE7DD 0%, #B7A686 50%, #8D7052 100%);
-      background-blend-mode: overlay;
+      background: url("/images/common/img-filler-bg.jpg") no-repeat 0 / cover;
+      // background: url(/images/icons/icon-bg-pattern.png) no-repeat 4rem 0, linear-gradient(180deg, #EDE7DD 0%, #B7A686 50%, #8D7052 100%);
+      // background-blend-mode: overlay;
       .img-box {
+        font-size: 2.4rem;
         &:nth-child(1) {
-          @include pos($type: absolute, $top: 26%, $left: 35.5%);
+          @include pos($type: absolute, $top: 23%, $left: 28%);
           clip-path: inset(0 0 0 100%);
-          width: 11.2rem;
         }
         &:nth-child(2) {
-          @include pos($type: absolute, $top: 17%, $right: 54.5%);
-          clip-path: inset(0 100% 0 0);
-          width: 10.9rem;
+          @include pos($type: absolute, $top: 11%, $right: 54%);
+          clip-path: inset(0 0 0 100%);
         }
         &:nth-child(3) {
-          @include pos($type: absolute, $top: 21.5%, $right: 54%);
-          clip-path: inset(0 100% 0 0);
-          width: 10.5rem;
+          @include pos($type: absolute, $top: 17.5%, $right: 54%);
+          clip-path: inset(0 0 0 100%);
         }
         &:nth-child(4) {
-          @include pos($type: absolute, $top: 27.5%, $right: 55%);
-          clip-path: inset(0 100% 0 0);
-          width: 11.7rem;
+          @include pos($type: absolute, $top: 24%, $right: 55%);
+          clip-path: inset(0 0 0 100%);
         }
       }
     }
@@ -487,28 +501,30 @@
 
     .canvas-wrap {
       @include pos($type: sticky, $top: 0, $left: 0);
-      background: url(/images/icons/icon-bg-pattern.png) repeat 4rem 0, linear-gradient(180deg, #EDE7DD 0%, #B7A686 50%, #8D7052 100%);
-      background-blend-mode: overlay;
+      background: url("/images/common/img-lifting-bg-mob.jpg") no-repeat 0 / cover;
+      // background: url(/images/icons/icon-bg-pattern.png) repeat 4rem 0, linear-gradient(180deg, #EDE7DD 0%, #B7A686 50%, #8D7052 100%);
+      // background-blend-mode: overlay;
       .img-box {
+        font-size: 2rem;
+        gap: 0.9rem;
+        img {
+          width: 3.1rem;
+        }
         &:nth-child(1) {
-          @include pos($type: absolute, $top: 21%, $left: 14%);
+          @include pos($type: absolute, $top: 23%, $left: 17%);
           clip-path: inset(0 0 0 100%);
-          width: 10.1rem;
         }
         &:nth-child(2) {
-          @include pos($type: absolute, $top: 16%, $right: 62%);
-          clip-path: inset(0 100% 0 0);
-          width: 8.7rem;
+          @include pos($type: absolute, $top: 12%, $right: 62%);
+          clip-path: inset(0 0 0 100%);
         }
         &:nth-child(3) {
-          @include pos($type: absolute, $top: 22%, $right: 61.4%);
-          clip-path: inset(0 100% 0 0);
-          width: 8.4rem;
+          @include pos($type: absolute, $top: 18%, $right: 61.4%);
+          clip-path: inset(0 0 0 100%);
         }
         &:nth-child(4) {
-          @include pos($type: absolute, $top: 27.8%, $right: 64.5%);
-          clip-path: inset(0 100% 0 0);
-          width: 9.3rem;
+          @include pos($type: absolute, $top: 24%, $right: 64%);
+          clip-path: inset(0 0 0 100%);
         }
       }
     }

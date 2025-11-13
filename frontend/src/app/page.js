@@ -3,11 +3,11 @@ import { useEffect, useState, useRef } from 'react';
 import Header from '../components/header/Header';
 import Footer from '../components/footer/Footer';
 import HomePage from './[lng]/(main)/home/page';
+import IntroSec from './[lng]/(main)/home/sections/introSec/IntroSec';
 
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false); // header에서 overflow 여부 넘겨받기
-  const [isDevice, setDevice] = useState(null);
-  const [isHeaderActive, setIsHeaderActive] = useState(true);
+  const [isScroll, setisScroll] = useState(true);
   const once = useRef(false);
   const lastScroll = useRef(0);
 
@@ -56,13 +56,13 @@ export default function Home() {
       const currentScroll = Math.max(window.scrollY, 0);
 
       if (currentScroll > lastScroll.current) {
-        setIsHeaderActive(false);
+        setisScroll(false);
       } else if (currentScroll < lastScroll.current) {
-        setIsHeaderActive(true);
+        setisScroll(true);
       }
 
       if(currentScroll === 0) {
-        setIsHeaderActive(true);
+        setisScroll(true);
       }
 
       lastScroll.current = currentScroll;
@@ -74,9 +74,10 @@ export default function Home() {
 
   return (
     <>
-      <Header isOpen={isOpen} setIsOpen={setIsOpen} isHeaderActive={isHeaderActive} />
+      {/* <IntroSec /> */}
+      <Header isOpen={isOpen} setIsOpen={setIsOpen} isScroll={isScroll} />
       <HomePage />
-      <Footer />
+      <Footer isScroll={isScroll} />
     </>
   );
 }

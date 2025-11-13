@@ -8,7 +8,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Link from 'next/link';
 
-export default function Header({ isOpen, setIsOpen, isHeaderActive }) {
+export default function Header({ isOpen, setIsOpen, isScroll }) {
   const [hoverIndex, setHoverIndex] = useState(null);
   const [isDown, setIsDown] = useState(null);
   const [isLenisPrevent, setIsLenisPrevent] = useState(false);
@@ -110,7 +110,7 @@ export default function Header({ isOpen, setIsOpen, isHeaderActive }) {
   ];
 
   return (
-    <header onMouseLeave={mouseLeave} className={`${isOpen ? 'active' : ''} ${isHeaderActive === false && isOpen !== true ? "scroll-down" : ""}`}>
+    <header onMouseLeave={mouseLeave} className={`${isOpen ? 'active' : ''} ${isScroll === false && isOpen !== true ? "scroll-down" : ""}`}>
       {isDevice === "tablet" || isDevice === "mobile" ? (
       // tablet or mobile
         <div className="header-mob">
@@ -212,7 +212,7 @@ export default function Header({ isOpen, setIsOpen, isHeaderActive }) {
             ))}
           </ul>
 
-          <div className={`sub-menu ${hoverIndex !== null && isHeaderActive === true ? 'active' : ''}`}>
+          <div className={`sub-menu ${hoverIndex !== null && isScroll === true ? 'active' : ''}`}>
             {subMenus.map((menuWrap, i) => (
               <div className={`sub-menu-list ${hoverIndex === i ? 'active' : ''}`} key={i}>
                 {menuWrap.map((list, i) => (

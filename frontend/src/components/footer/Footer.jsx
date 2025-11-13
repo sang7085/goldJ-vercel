@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useDevice } from '@/provider/lenisProvider';
 
 
-export default function Footer({ isOpen, setIsOpen }) {
+export default function Footer({ isOpen, setIsOpen, isScroll }) {
   const [isClose, setIsClose] = useState(false);
   const isDevice = useDevice();
 
@@ -71,7 +71,7 @@ export default function Footer({ isOpen, setIsOpen }) {
       </footer>
       {isDevice && (isDevice === "tablet" || isDevice === "mobile") ? (
         <>
-          <div className="footer-fixed-menu">
+          <div className={`footer-fixed-menu ${isScroll ? "scroll-down" : ""}`}>
             <div className="inp-con">
               <div className="inp-wrap name">
                 <label htmlFor="name"></label>

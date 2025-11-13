@@ -1,4 +1,4 @@
-import HeroSection from './sections/hero/Hero';
+import HeroSection from './sections/heroSec/HeroSec';
 import SketchVideoSection from './sections/sketch-video/SketchVideo';
 import LiftingFillerSec from "./sections/liftingFillerSec/LiftingFillerSec"
 import HandsSec from './sections/handsSec/HandsSec';

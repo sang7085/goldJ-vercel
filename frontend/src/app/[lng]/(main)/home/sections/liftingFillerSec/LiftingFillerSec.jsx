@@ -54,16 +54,19 @@ const fillerData = [
     img: '/images/common/img-filler-01.png',
     imgOn: '/images/common/img-filler-01-on.png',
     mobImg: '/images/common/img-filler-01-mob.png',
+    mobTxt: <>터치업 <br /> 키스</>,
   },
   {
     img: '/images/common/img-filler-02.png',
     imgOn: '/images/common/img-filler-02-on.png',
     mobImg: '/images/common/img-filler-02-mob.png',
+    mobTxt: <>브라이트 <br /> 아이즈</>,
   },
   {
     img: '/images/common/img-filler-03.png',
     imgOn: '/images/common/img-filler-03-on.png',
     mobImg: '/images/common/img-filler-03-mob.png',
+    mobTxt: <>커스텀 <br /> 이마필러</>,
   },
 ];
 
@@ -100,8 +103,8 @@ export default function LiftingFillerSec() {
   const circlePathRef = useRef();
   const camRef = useRef();
   const isDevice = useDevice();
-  const camPosition = isDevice === 'pc' ? [2.5, 1.8, 50] : [0, 0, 50];
-  const camZoom = isDevice === 'pc' ? [170] : [90];
+  const camPosition = isDevice === 'pc' ? [2, 1.8, 50] : [0, 0, 50];
+  const camZoom = isDevice === 'pc' ? [200] : [90];
 
   const hideTxtRef1 = useRef();
   const hideTxtRef2 = useRef();
@@ -171,7 +174,7 @@ export default function LiftingFillerSec() {
         trigger: liftingRef.current,
         start: "top top",
         end: "bottom bottom",
-        // markers: true,
+        markers: true,
         onEnterBack() {
           gsap.to(liftingInfo.current, {
             opacity: 1,
@@ -246,7 +249,7 @@ export default function LiftingFillerSec() {
 
   useEffect(() => {
     gsap.to([hideTxtRef2.current, hideTxtRef3.current, hideTxtRef4.current], {
-      clipPath: "inset(0 0% 0 0)",
+      clipPath: "inset(0 0 0 0%)",
       scrollTrigger: {
         trigger: fillerRef.current,
         start: "top top",
@@ -262,7 +265,7 @@ export default function LiftingFillerSec() {
         <div className="mob-bg"></div>
         <div className="canvas-wrap" ref={canvasRef}>
           <Canvas
-            frameloop="demand"
+            frameloop="always"
             style={{
               width: '100%',
               height: '100%',
@@ -283,26 +286,34 @@ export default function LiftingFillerSec() {
               far={50}
               rotation={[0, 0, 0]}
             />
-            <ambientLight intensity={0.4} />
+            {/* <ambientLight intensity={0.4} />
             <directionalLight color="#ffffff" intensity={0.8} position={[2, 2, 5]} />
             <directionalLight color="#ffffff" intensity={0.4} position={[-2, 1, 3]} />
-            <pointLight color="#ffffff" intensity={0.3} position={[0, 2, -2]} />
+            <pointLight color="#ffffff" intensity={0.3} position={[0, 2, -2]} /> */}
             <Suspense fallback={null}>
               <Model actionRef={actionRef} />
             </Suspense>
           </Canvas>
           <div className="img-wrap">
             <div className="img-box" ref={hideTxtRef1}>
-              <img src="/images/common/img-txt-01.svg" alt="" />
+              <p className="txt">Full-face</p>
+              <img className="only-pc" src="/images/common/img-txt-arrow.svg" alt="" />
+              <img className="only-mob" src="/images/common/img-txt-arrow-mob.svg" alt="" />
             </div>
             <div className="img-box" ref={hideTxtRef2}>
-              <img src="/images/common/img-txt-02.svg" alt="" />
+              <p className="txt">Custom Filler</p>
+              <img className="only-pc" src="/images/common/img-txt-arrow-white.svg" alt="" />
+              <img className="only-mob" src="/images/common/img-txt-arrow-mob.svg" alt="" />
             </div>
             <div className="img-box" ref={hideTxtRef3}>
-              <img src="/images/common/img-txt-03.svg" alt="" />
+              <p className="txt">Bright Eyes</p>
+              <img className="only-pc" src="/images/common/img-txt-arrow-white.svg" alt="" />
+              <img className="only-mob" src="/images/common/img-txt-arrow-mob.svg" alt="" />
             </div>
             <div className="img-box" ref={hideTxtRef4}>
-              <img src="/images/common/img-txt-04.svg" alt="" />
+              <p className="txt">Touch-up Kiss</p>
+              <img className="only-pc" src="/images/common/img-txt-arrow-white.svg" alt="" />
+              <img className="only-mob" src="/images/common/img-txt-arrow-mob.svg" alt="" />
             </div>
           </div>
         </div>
@@ -367,6 +378,7 @@ export default function LiftingFillerSec() {
                       ) : (
                         <div className="mob-item">
                           <img className="mob-img" src={item.mobImg} />
+                          <p className="mob-txt">{item.mobTxt}</p>
                         </div>
                       )}
                     </Link>
