@@ -1,7 +1,7 @@
 @use "./base/reset" as *;
 @use "../components/header/header" as *;
 @use "../components/footer/footer" as *;
-// @use "../app/[lng]/\(main\)/home/sections/introSec/introSec" as *;
+@use "../app/[lng]/\(main\)/home/sections/introSec/introSec" as *;
 @use "../app/[lng]/\(main\)/home/sections/heroSec/heroSec" as *;
 @use "../app/[lng]/\(main\)/home/sections/sketch-video/sketchVideoSec" as *;
 @use "../app/[lng]/\(main\)/home/sections/liftingFillerSec/liftingFillerSec" as *;
