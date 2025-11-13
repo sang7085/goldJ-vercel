@@ -174,7 +174,7 @@ export default function LiftingFillerSec() {
         trigger: liftingRef.current,
         start: "top top",
         end: "bottom bottom",
-        markers: true,
+        // markers: true,
         onEnterBack() {
           gsap.to(liftingInfo.current, {
             opacity: 1,

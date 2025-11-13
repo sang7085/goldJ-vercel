@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
 import { useLenis, useDevice } from '@/provider/lenisProvider';
@@ -8,7 +8,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Link from 'next/link';
 
-export default function Header({ isOpen, setIsOpen, isScroll }) {
+export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
   const [hoverIndex, setHoverIndex] = useState(null);
   const [isDown, setIsDown] = useState(null);
   const [isLenisPrevent, setIsLenisPrevent] = useState(false);

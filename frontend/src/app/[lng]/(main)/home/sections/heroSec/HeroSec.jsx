@@ -5,44 +5,111 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
 import { useDevice } from '@/provider/lenisProvider';
 
-export default function HeroSection() {
+export default function HeroSection({ isIntro }) {
+  const introImgRef01 = useRef();
+  const introImgRef02 = useRef();
+  const introImgRef03 = useRef();
+
+  const opacityRef01 = useRef();
+  const opacityRef02 = useRef();
+  const opacityRef03 = useRef();
+  const opacityRef04 = useRef();
+  const opacityRef05 = useRef();
+
+  const sketchRef01 = useRef();
+  const sketchRef02 = useRef();
+  const sketchRef03 = useRef();
+
+  useEffect(() => {
+    if(!isIntro) {
+      const tl = gsap.timeline();
+      tl.to(introImgRef01.current, {
+        bottom: "10.1rem",
+        left: "-2rem",
+        duration: 1.2,
+      })
+      .to(introImgRef02.current, {
+        top: "5.6rem",
+        left: "7rem",
+        scale: 1,
+        rotate: 0,
+        duration: 1.2,
+      }, "<")
+      .to(introImgRef03.current, {
+        bottom: "3.3rem",
+        right: "4.1rem",
+        scale: 1,
+        duration: 1.2,
+      }, "<")
+      .to(opacityRef03.current, {
+        opacity: 1,
+        y: 0,
+      }, "-=.2")
+      .to(opacityRef04.current, {
+        opacity: 1,
+        y: 0,
+      }, "-=.2")
+      .to(opacityRef05.current, {
+        opacity: 1,
+        right: 0,
+      }, "-=.2")
+      .to(opacityRef02.current, {
+        opacity: 1,
+        y: 0,
+      }, "-=.2")
+      .to(sketchRef01.current, {
+        opacity: 1,
+        right: "6.3rem",
+      }, "-=.2")
+      .to(sketchRef02.current, {
+        opacity: 1,
+        left: "28.5rem",
+      }, "-=.3")
+      .to(sketchRef03.current, {
+        opacity: 1,
+        right: "38.8rem",
+      }, "-=.3")
+    }
+  }, [isIntro])
+
+
   return (
     <section className="hero-sec">
       <div className="img-box">
-        <div className="hero-item">
+        <div className="hero-item" ref={introImgRef01}>
           <img src="/images/common/img-intro-01.png" alt="" />
         </div>
-        <div className="hero-item">
+        <div className="hero-item" ref={introImgRef02}>
           <img src="/images/common/img-intro-02.png" alt="" />
         </div>
-        <div className="hero-item">
+        <div className="hero-item" ref={opacityRef04}>
           <img src="/images/common/img-intro-03.png" alt="" />
         </div>
-        <div className="hero-item">
+        <div className="hero-item" ref={introImgRef03}>
           <img src="/images/common/img-intro-04.png" alt="" />
         </div>
-        <div className="hero-item">
+        <div className="hero-item" ref={opacityRef05}>
           <img src="/images/common/img-intro-05.png" alt="" />
         </div>
-        <div className="hero-item">
+        <div className="hero-item" ref={opacityRef03}>
           <img src="/images/common/img-intro-main.png" alt="" />
         </div>
       </div>
-      <div className="img-box">
-        <div className="hero-sketch">
+      <div className="img-box sketch">
+        <div className="hero-sketch" ref={sketchRef01}>
           <p className="txt">Timeless Beauty</p>
           {/* <img src="/images/common/img-intro-sketch01.svg" alt="" /> */}
         </div>
-        <div className="hero-sketch">
+        <div className="hero-sketch" ref={sketchRef02}>
           <p className="txt">Touch-up Kiss</p>
           {/* <img src="/images/common/img-intro-sketch03.svg" alt="" /> */}
         </div>
-        <div className="hero-sketch">
+        <div className="hero-sketch" ref={sketchRef03}>
           <p className="txt">Bright Eyes</p>
           {/* <img src="/images/common/img-intro-sketch04.svg" alt="" /> */}
         </div>
       </div>
-      <div className="info-wrap">
+      <div className="info-wrap" ref={opacityRef02}>
         <div className="sketch-txt">
           <p className="sub-tit">Timeless Beauty, Crafted by Experts </p>
           {/* <img src="/images/common/img-intro-sketch02.svg" alt="" /> */}

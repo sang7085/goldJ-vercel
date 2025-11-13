@@ -1,18 +1,30 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
 import { useDevice } from '@/provider/lenisProvider';
 
 
-export default function Footer({ isOpen, setIsOpen, isScroll }) {
+export default function Footer({ isIntro, isOpen, setIsOpen, isScroll }) {
   const [isClose, setIsClose] = useState(false);
   const isDevice = useDevice();
+  const quickCardRef = useRef();
 
   const toggleClose = () => {
     isClose ? setIsClose(false) : setIsClose(true);
   };
+
+  useEffect(() => {
+    if(!isIntro) {
+      gsap.to(quickCardRef.current, {
+        opacity: 1,
+        delay: 3.5,
+      })
+    }
+  }, [isIntro]);
 
   return (
     <>
@@ -136,7 +148,7 @@ export default function Footer({ isOpen, setIsOpen, isScroll }) {
               </li>
             </ul>
           </div>
-          <div className={`quick-card ${isClose ? 'close' : ''}`}>
+          <div className={`quick-card ${isClose ? 'close' : ''}`} ref={quickCardRef}>
             <button className="close-card" onClick={toggleClose}>
               <img src="/images/icons/icon-close.svg" alt="" />
             </button>

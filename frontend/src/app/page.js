@@ -10,6 +10,7 @@ export default function Home() {
   const [isScroll, setisScroll] = useState(true);
   const once = useRef(false);
   const lastScroll = useRef(0);
+  const [isIntro, setIsIntro] = useState(true);
 
   // header 메뉴 overflow
   useEffect(() => {
@@ -74,10 +75,10 @@ export default function Home() {
 
   return (
     <>
-      {/* <IntroSec /> */}
-      <Header isOpen={isOpen} setIsOpen={setIsOpen} isScroll={isScroll} />
-      <HomePage />
-      <Footer isScroll={isScroll} />
+      <IntroSec setIsIntro={setIsIntro} />
+      <Header isIntro={isIntro} isOpen={isOpen} setIsOpen={setIsOpen} isScroll={isScroll} />
+      <HomePage isIntro={isIntro} />
+      <Footer isIntro={isIntro} isScroll={isScroll} />
     </>
   );
 }
