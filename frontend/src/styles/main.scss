@@ -1,14 +1,14 @@
-@use "./base/reset" as *;
-@use "../components/header/header" as *;
-@use "../components/footer/footer" as *;
-@use "../app/[lng]/\(main\)/home/sections/introSec/introSec" as *;
-@use "../app/[lng]/\(main\)/home/sections/heroSec/heroSec" as *;
-@use "../app/[lng]/\(main\)/home/sections/sketch-video/sketchVideoSec" as *;
-@use "../app/[lng]/\(main\)/home/sections/liftingFillerSec/liftingFillerSec" as *;
-@use "../app/[lng]/\(main\)/home/sections/handsSec/handsSec" as *;
-@use "../app/[lng]/\(main\)/home/sections/doctorsTeam/doctorsTeam" as *;
-@use "../app/[lng]/\(main\)/home/sections/promotionSec/promotionSec" as *;
-@use "../app/[lng]/\(main\)/home/sections/clinicMap/clinicMap" as *;
-@use "../app/[lng]/\(main\)/home/sections/beforeAfterSec/beforeAfterSec" as *;
+@use "./base/reset.scss" as *;
+@use "../components/header/header.scss" as *;
+@use "../components/footer/footer.scss" as *;
+@use "../app/[lng]/\(main\)/home/sections/introSec/introSec.scss" as *;
+@use "../app/[lng]/\(main\)/home/sections/heroSec/heroSec.scss" as *;
+@use "../app/[lng]/\(main\)/home/sections/sketch-video/sketchVideoSec.scss" as *;
+@use "../app/[lng]/\(main\)/home/sections/liftingFillerSec/liftingFillerSec.scss" as *;
+@use "../app/[lng]/\(main\)/home/sections/handsSec/handsSec.scss" as *;
+@use "../app/[lng]/\(main\)/home/sections/doctorsTeam/doctorsTeam.scss" as *;
+@use "../app/[lng]/\(main\)/home/sections/promotionSec/promotionSec.scss" as *;
+@use "../app/[lng]/\(main\)/home/sections/clinicMap/clinicMap.scss" as *;
+@use "../app/[lng]/\(main\)/home/sections/beforeAfterSec/beforeAfterSec.scss" as *;
 
 
