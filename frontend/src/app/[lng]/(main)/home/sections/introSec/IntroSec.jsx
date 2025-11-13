@@ -30,7 +30,7 @@ export default function IntroSec({ setIsIntro }) {
   return (
     <div className="intro-sec" ref={scaleRef}>
       <div className="mask-wrap">
-        <img src="/images/common/img-intro-frame2.png" alt="" />
+        {/* <img src="/images/common/img-intro-frame2.png" alt="" /> */}
       </div>
       <div className="tit-wrap">
         <div className="tit" ref={pathRef1}>“ The Art of Aesthetic Precision ”</div>

@@ -180,6 +180,8 @@ header {
 
   .hamberger-menu {
     @include pos($type: absolute, $top: 0.6rem, $right: 1.6rem);
+    width: 4rem;
+    height: 4rem;
   }
 
   .slide-menu {

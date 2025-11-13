@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
 import { useDevice } from '@/provider/lenisProvider';
 
-export default function HeroSection({ isIntro }) {
+export default function HeroSection({ isIntro, isDevice }) {
   const introImgRef01 = useRef();
   const introImgRef02 = useRef();
   const introImgRef03 = useRef();
@@ -25,7 +25,7 @@ export default function HeroSection({ isIntro }) {
       const tl = gsap.timeline();
       tl.to(introImgRef01.current, {
         bottom: "10.1rem",
-        left: "-2rem",
+        left: isDevice === "pc" ? "-2rem" : "-3.5rem",
         duration: 1.2,
       })
       .to(introImgRef02.current, {
@@ -34,12 +34,14 @@ export default function HeroSection({ isIntro }) {
         scale: 1,
         rotate: 0,
         duration: 1.2,
+        opacity: isDevice === "pc" ? 1 : 0,
       }, "<")
       .to(introImgRef03.current, {
         bottom: "3.3rem",
         right: "4.1rem",
         scale: 1,
         duration: 1.2,
+        opacity: isDevice === "pc" ? 1 : 0,
       }, "<")
       .to(opacityRef03.current, {
         opacity: 1,

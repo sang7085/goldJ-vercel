@@ -22,11 +22,19 @@ a {
   }
 }
 
+// html {
+//   font-size: 0.052vw;
+// }
+
+// body {
+//   font-size: 16rem;
+// }
+
 body, html {
-  // font-size: clamp(10px, 0.52vw, 16px);
   font-family: var(--font-pretendard);
   font-weight: 400;
   font-size: 0.52vw;
+  // font-size: clamp(10px, 0.52vw, 16px);
   background: $color-gj-white;
   overscroll-behavior: contain;
   // line-height: 150%;
