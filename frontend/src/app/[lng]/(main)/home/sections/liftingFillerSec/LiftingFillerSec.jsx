@@ -143,7 +143,7 @@ export default function LiftingFillerSec() {
         action.time = action.getClip().duration;
         action.timeScale = -2;
         action.play();
-        const camTargetX = isDevice === 'pc' ? 2.5 : 0;
+        const camTargetX = isDevice === 'pc' ? 2 : 0;
 
         gsap.to(camera.position, {
           x: camTargetX,
