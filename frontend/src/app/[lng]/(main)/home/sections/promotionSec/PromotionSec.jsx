@@ -177,6 +177,9 @@ export default function HandsSec({ }) {
               // swiper.update();
               // swiper.loopDestroy();
               // swiper.loopCreate();
+              swiper.pagination.init();
+              swiper.pagination.render();
+              swiper.pagination.update();
               swiper.slideToLoop(1, 0);
             }}
             modules={[Navigation, Autoplay, Pagination]}
@@ -186,6 +189,11 @@ export default function HandsSec({ }) {
             loop={isDevice === 'mobile'}
             allowTouchMove={isDevice === 'mobile'}
             pagination={isDevice === 'mobile' ? {clickable: true, el: ".custom-pagination"} : false}
+            // pagination={{clickable: true, el: ".custom-pagination"}}
+            // autoplay={{
+            //   delay: 3000,
+            //   disableOnInteraction: false,
+            // }}
           >
             {listData
               .map((list, i) => {
@@ -203,8 +211,8 @@ export default function HandsSec({ }) {
                   </SwiperSlide>
                 );
               })}
-          </Swiper>
           <div className="custom-pagination"></div>
+          </Swiper>
         </div>
         <div className="promo-txt" ref={promoTxt}>
           <img src="/images/common/img-promo-section-tit.svg" alt="" />

@@ -70,7 +70,6 @@
       height: auto;
 
       a {
-        box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.20);
         width: 100%;
         &:hover {
           img {
@@ -193,9 +192,6 @@
         @include pos($type: unset);
         width: calc(100% - 9rem);
 
-        a {
-          box-shadow: 0 3px 14px 0 rgba(0, 0, 0, 0.20);
-        }
         .hover-info {
           @include pos($type: unset);
           margin-top: 1.6rem;
@@ -224,6 +220,7 @@
         background: $color-gray-200;
 
         .swiper-pagination-bullet {
+          margin: 0;
           width: calc(100% / 3);
           height: 0.3rem;
           opacity: 1;

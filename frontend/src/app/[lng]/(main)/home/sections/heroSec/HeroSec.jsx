@@ -26,7 +26,7 @@ export default function HeroSection({ isIntro }) {
     if(!isIntro) {
       const tl = gsap.timeline();
       tl.to(introImgRef01.current, {
-        bottom: "10.1rem",
+        bottom: "13.1rem",
         left: isDevice === "pc" ? "-2rem" : "-3.5rem",
         duration: 1.2,
       })
@@ -57,7 +57,7 @@ export default function HeroSection({ isIntro }) {
         opacity: 1,
         right: 0,
         rotate: 0,
-      }, "-=.2")
+      }, "-=.2") 
       .to(opacityRef02.current, {
         opacity: 1,
         y: 0,
@@ -100,7 +100,12 @@ export default function HeroSection({ isIntro }) {
           <img src="/images/common/img-intro-05.png" alt="" />
         </div>
         <div className="hero-item" ref={opacityRef03}>
-          <img src="/images/common/img-intro-main.png" alt="" />
+          {
+            isDevice === "pc" ?
+            <img src="/images/common/img-intro-main.png" alt="" />
+            :
+            <img src="/images/common/img-intro-main-mob.png" alt="" />
+          }
         </div>
       </div>
       <div className="img-box sketch">

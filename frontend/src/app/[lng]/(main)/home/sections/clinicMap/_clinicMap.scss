@@ -293,7 +293,7 @@
   .clinic-sec {
     .clinic-view-con {
       .view-tabs {
-        @include pos($bottom: 11.7rem, $top: unset, $left: 2rem);
+        @include pos($bottom: 2rem, $top: unset, $left: 2rem);
         width: calc(100% - 4rem);
         height: auto;
         background: rgba(248, 248, 248, 0.7);
