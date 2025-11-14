@@ -277,7 +277,7 @@
       }
       &:nth-child(6) {
         @include pos($type: absolute, $bottom: 0, $left: 50%, $transX: -50%);
-        width: 26rem;
+        width: 30rem;
       }
     }
     
