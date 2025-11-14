@@ -162,96 +162,96 @@ export default function LiftingFillerSec() {
 
 
   // tablet mobile info opacity 컨트롤
-  useEffect(() => {
-    if (isDevice === 'pc' || !liftingRef.current) return;
-      ScrollTrigger.create ({
-        trigger: liftingRef.current,
-        start: "top top",
-        end: "bottom bottom",
-        // markers: true,
-        onEnterBack() {
-          gsap.to(liftingInfo.current, {
-            opacity: 1,
-          })
-        },
-        onLeave() { 
-          gsap.to(liftingInfo.current, {
-            opacity: 0,
-          })
-        }
-      })
-  }, [isDevice])
+  // useEffect(() => {
+  //   if (isDevice === 'pc' || !liftingRef.current) return;
+  //     ScrollTrigger.create ({
+  //       trigger: liftingRef.current,
+  //       start: "top top",
+  //       end: "bottom bottom",
+  //       // markers: true,
+  //       onEnterBack() {
+  //         gsap.to(liftingInfo.current, {
+  //           opacity: 1,
+  //         })
+  //       },
+  //       onLeave() { 
+  //         gsap.to(liftingInfo.current, {
+  //           opacity: 0,
+  //         })
+  //       }
+  //     })
+  // }, [isDevice])
 
-  useEffect(() => {
-    gsap.to(hideTxtRef1.current, {
-      clipPath: "inset(0 0 0 0%)",
-      scrollTrigger: {
-        trigger: liftingRef.current,
-        start: "top top",
-        end: "bottom bottom-=10%",
-        toggleActions: "play reverse play reverse", 
-      },
-    });
-  }, []);
+  // useEffect(() => {
+  //   gsap.to(hideTxtRef1.current, {
+  //     clipPath: "inset(0 0 0 0%)",
+  //     scrollTrigger: {
+  //       trigger: liftingRef.current,
+  //       start: "top top",
+  //       end: "bottom bottom-=10%",
+  //       toggleActions: "play reverse play reverse", 
+  //     },
+  //   });
+  // }, []);
 
   // filler 진입 시
-  useEffect(() => {
-    if (!isDevice) return;
-    console.log(isDevice)
-    gsap.set(circlePathRef.current, {
-      xPercent: -50,
-    });
+  // useEffect(() => {
+  //   if (!isDevice) return;
+  //   console.log(isDevice)
+  //   gsap.set(circlePathRef.current, {
+  //     xPercent: -50,
+  //   });
 
-    if (isDevice === 'pc') {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: fillerRef.current,
-          start: 'bottom-=10% bottom',
-          end: '+=200%',
-          scrub: 1,
-        },
-      });
-      tl.to(circlePathRef.current, {
-        scale: 3,
-        bottom: '-70%',
-        duration: 1,
-      }).to(canvasRef.current, {
-          opacity: 0,
-          duration: 0.5,
-        },'<'
-      );
-    } else {
-      const tl2 = gsap.timeline({
-        scrollTrigger: {
-          trigger: fillerRef.current,
-          start: 'bottom-=10% bottom',
-          end: '+=100%',
-          // markers: true,
-          scrub: 1,
-        },
-      });
-      tl2.set(canvasRef.current, {
-        opacity: 1,
-      });
-      tl2.to(circlePathRef.current, {
-        scale: 3,
-        bottom: '-30%',
-        duration: 1,
-      })
-    }
-  }, [isDevice]);
+  //   if (isDevice === 'pc') {
+  //     const tl = gsap.timeline({
+  //       scrollTrigger: {
+  //         trigger: fillerRef.current,
+  //         start: 'bottom-=10% bottom',
+  //         end: '+=200%',
+  //         scrub: 1,
+  //       },
+  //     });
+  //     tl.to(circlePathRef.current, {
+  //       scale: 3,
+  //       bottom: '-70%',
+  //       duration: 1,
+  //     }).to(canvasRef.current, {
+  //         opacity: 0,
+  //         duration: 0.5,
+  //       },'<'
+  //     );
+  //   } else {
+  //     const tl2 = gsap.timeline({
+  //       scrollTrigger: {
+  //         trigger: fillerRef.current,
+  //         start: 'bottom-=10% bottom',
+  //         end: '+=100%',
+  //         // markers: true,
+  //         scrub: 1,
+  //       },
+  //     });
+  //     tl2.set(canvasRef.current, {
+  //       opacity: 1,
+  //     });
+  //     tl2.to(circlePathRef.current, {
+  //       scale: 3,
+  //       bottom: '-30%',
+  //       duration: 1,
+  //     })
+  //   }
+  // }, [isDevice]);
 
-  useEffect(() => {
-    gsap.to([hideTxtRef2.current, hideTxtRef3.current, hideTxtRef4.current], {
-      clipPath: "inset(0 0 0 0%)",
-      scrollTrigger: {
-        trigger: fillerRef.current,
-        start: "top top",
-        end: "bottom bottom-=10%",
-        toggleActions: "play reverse play reverse", 
-      },
-    });
-  }, []);
+  // useEffect(() => {
+  //   gsap.to([hideTxtRef2.current, hideTxtRef3.current, hideTxtRef4.current], {
+  //     clipPath: "inset(0 0 0 0%)",
+  //     scrollTrigger: {
+  //       trigger: fillerRef.current,
+  //       start: "top top",
+  //       end: "bottom bottom-=10%",
+  //       toggleActions: "play reverse play reverse", 
+  //     },
+  //   });
+  // }, []);
 
   return (
     <section className="lifting-filler-sec">
