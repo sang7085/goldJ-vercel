@@ -26,6 +26,7 @@ export default function IntroSec({ setIsIntro }) {
       }
     })
   }, []);
+  
 
   return (
     <div className="intro-sec" ref={scaleRef}>

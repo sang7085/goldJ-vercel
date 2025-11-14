@@ -73,9 +73,24 @@ export default function Home() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // // 인트로 캐시 남아있을 경우 실행 x
+  // useEffect(() => {
+  //   const seen = sessionStorage.getItem('introSeen');
+
+  //   if (seen) {
+  //     setIsIntro(false);
+  //   }
+  // }, []);
+
+  // useEffect(() => {
+  //   if (isIntro === false) {
+  //     sessionStorage.setItem('introSeen', 'true');
+  //   }
+  // }, [isIntro]);
+
   return (
     <>
-      <IntroSec setIsIntro={setIsIntro} />
+      {isIntro && <IntroSec setIsIntro={setIsIntro} />}
       <Header isIntro={isIntro} isOpen={isOpen} setIsOpen={setIsOpen} isScroll={isScroll} />
       <HomePage isIntro={isIntro} />
       <Footer isIntro={isIntro} isScroll={isScroll} />

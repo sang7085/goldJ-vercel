@@ -152,6 +152,7 @@
     &:nth-child(5) {
       @include pos($type: absolute, $top: 14.4rem, $right: -10rem);
       width: 29.6rem;
+      transform: rotate(15deg);
       opacity: 0;
     }
     &:nth-child(6) {
@@ -168,19 +169,22 @@
     line-height: 160%;
     color: $color-pencil;
     &:nth-child(1) {
-      @include pos($type: absolute, $top: 14.3rem, $right: 0);
+      @include pos($type: absolute, $top: 14.3rem, $right: 6.3rem);
       transform: rotate(5deg);
-      opacity: 0;
+      // opacity: 0;
+      clip-path: inset(0 100% 0 0);
     }
     &:nth-child(2) {
-      @include pos($type: absolute, $bottom: 30.1rem, $left: 14rem);
+      @include pos($type: absolute, $bottom: 30.1rem, $left: 28.5rem);
       transform: rotate(6deg);
-      opacity: 0;
+      // opacity: 0;
+      clip-path: inset(0 100% 0 0);
     }
     &:nth-child(3) {
-      @include pos($type: absolute, $bottom: 11.1rem, $right: 19.8rem);
+      @include pos($type: absolute, $bottom: 11.1rem, $right: 38.8rem);
       transform: rotate(-10deg);
-      opacity: 0;
+      // opacity: 0;
+      clip-path: inset(0 100% 0 0);
     }
   }
 }
