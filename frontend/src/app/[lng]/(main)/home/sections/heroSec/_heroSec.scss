@@ -18,6 +18,28 @@
     height: 47.3rem;
   }
 
+  .light {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 1400px;
+    height: 1400px;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.55) 25%, 
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0) 75% 
+  );
+    filter: blur(80px);
+    mix-blend-mode: screen;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+    z-index: 9999;
+  }
+
   .tit-wrap {
     @include pos($type: absolute, $bottom: 7.3rem, $left: 50%, $transX: -50%);
     text-align: center;
