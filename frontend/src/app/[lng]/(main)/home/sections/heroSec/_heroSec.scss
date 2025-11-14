@@ -7,7 +7,7 @@
   @include pos($type: fixed, $top: 0, $left: 0);
   width: 100%;
   height: 100vh;
-  height: 100svh;
+  height: 100dvh;
   background: url("/images/common/img-intro-bg.png")no-repeat center / cover;
   pointer-events: none;
   will-change: transform;
