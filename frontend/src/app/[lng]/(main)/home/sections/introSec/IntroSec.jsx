@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-
+  
 export default function IntroSec({ setIsIntro }) {
   const scaleRef = useRef();
   const pathRef1 = useRef();

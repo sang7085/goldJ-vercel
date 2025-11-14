@@ -13,7 +13,7 @@ export default function Home() {
   const [isIntro, setIsIntro] = useState(true);
 
   // header 메뉴 overflow
-  useEffect(() => {
+useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
     } else {

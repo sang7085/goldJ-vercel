@@ -104,14 +104,14 @@ export default function ClinicMap({ }) {
       tabTit: "Lobby",
       items: [
         {
-          img: "/images/common/img-clinic-map1-01.jpg"
+          img: "/videos/sketch-video.jpg"
         },
         {
-          img: "/images/common/img-clinic-map1-01.jpg",
+          img: "/videos/sketch-video.jpg",
           mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
-          img: "/images/common/img-clinic-map1-01.jpg",
+          img: "/videos/sketch-video.jpg",
           mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
@@ -129,7 +129,7 @@ export default function ClinicMap({ }) {
       tabTit: "Lobby",
       items: [
         {
-          img: "/images/common/img-clinic-map1-01.jpg",
+          img: "/videos/sketch-video.jpg",
           mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
@@ -141,7 +141,7 @@ export default function ClinicMap({ }) {
           mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
-          img: "/images/common/img-clinic-map1-01.jpg",
+          img: "/videos/sketch-video.jpg",
           mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
@@ -159,7 +159,7 @@ export default function ClinicMap({ }) {
           mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
-          img: "/images/common/img-clinic-map1-01.jpg",
+          img: "/videos/sketch-video.jpg",
           mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
@@ -181,7 +181,7 @@ export default function ClinicMap({ }) {
       tabTit: "Lobby",
       items: [
         {
-          img: "/images/common/img-clinic-map1-01.jpg",
+          img: "/videos/sketch-video.jpg",
           mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
@@ -189,11 +189,11 @@ export default function ClinicMap({ }) {
           mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
-          img: "/images/common/img-clinic-map1-01.jpg",
+          img: "/videos/sketch-video.jpg",
           mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
-          img: "/images/common/img-clinic-map1-01.jpg",
+          img: "/videos/sketch-video.jpg",
           mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
@@ -207,7 +207,7 @@ export default function ClinicMap({ }) {
       tabTit: "Lobby",
       items: [
         {
-          img: "/images/common/img-clinic-map1-01.jpg",
+          img: "/videos/sketch-video.jpg",
           mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
@@ -219,7 +219,7 @@ export default function ClinicMap({ }) {
           mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
-          img: "/images/common/img-clinic-map1-01.jpg",
+          img: "/videos/sketch-video.jpg",
           mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
