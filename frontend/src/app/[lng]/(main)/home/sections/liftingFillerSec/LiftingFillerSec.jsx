@@ -112,54 +112,54 @@ export default function LiftingFillerSec() {
   const hideTxtRef3 = useRef();
   const hideTxtRef4 = useRef();
 
-  useEffect(() => {
-    const action = actionRef.current;
-    const camera = camRef.current;
-    if (!action) return;
+  // useEffect(() => {
+  //   const action = actionRef.current;
+  //   const camera = camRef.current;
+  //   if (!action) return;
 
-    action.setLoop(THREE.LoopOnce, 1);
-    action.clampWhenFinished = true;
+  //   action.setLoop(THREE.LoopOnce, 1);
+  //   action.clampWhenFinished = true;
 
-    ScrollTrigger.create({
-      trigger: liftingRef.current,
-      start: 'bottom center',
-      onEnter: () => {
-        action.reset();
-        action.timeScale = 2;
-        action.play();
-        const camTargetX = isDevice === 'pc' ? -3 : 0;
-        gsap.to(camera.position, {
-          x: camTargetX,
-          duration: 1,
-          onUpdate: () => camera.updateProjectionMatrix(),
-        });
-        if (isDevice === 'pc') {
-          gsap.to(liftingInfo.current, { opacity: 0, duration: 1 });
-          gsap.to(fillerInfo.current, { opacity: 1, duration: 1 });
-        } 
-        console.log('▶️ 정방향 재생');
-      },
-      onLeaveBack: () => {
-        action.reset();
-        action.time = action.getClip().duration;
-        action.timeScale = -2;
-        action.play();
-        const camTargetX = isDevice === 'pc' ? 2 : 0;
+  //   ScrollTrigger.create({
+  //     trigger: liftingRef.current,
+  //     start: 'bottom center',
+  //     onEnter: () => {
+  //       action.reset();
+  //       action.timeScale = 2;
+  //       action.play();
+  //       const camTargetX = isDevice === 'pc' ? -3 : 0;
+  //       gsap.to(camera.position, {
+  //         x: camTargetX,
+  //         duration: 1,
+  //         onUpdate: () => camera.updateProjectionMatrix(),
+  //       });
+  //       if (isDevice === 'pc') {
+  //         gsap.to(liftingInfo.current, { opacity: 0, duration: 1 });
+  //         gsap.to(fillerInfo.current, { opacity: 1, duration: 1 });
+  //       } 
+  //       console.log('▶️ 정방향 재생');
+  //     },
+  //     onLeaveBack: () => {
+  //       action.reset();
+  //       action.time = action.getClip().duration;
+  //       action.timeScale = -2;
+  //       action.play();
+  //       const camTargetX = isDevice === 'pc' ? 2 : 0;
 
-        gsap.to(camera.position, {
-          x: camTargetX,
-          duration: 1,
-          onUpdate: () => camera.updateProjectionMatrix(),
-        });
-        if (isDevice === 'pc') {
-          gsap.to(liftingInfo.current, { opacity: 1, duration: 1 });
-          gsap.to(fillerInfo.current, { opacity: 0, duration: 1 });
-        } 
-        console.log('⏪ 되감기');
-      },
-    });
-    return () => trigger.kill();
-  }, [actionRef.current]);
+  //       gsap.to(camera.position, {
+  //         x: camTargetX,
+  //         duration: 1,
+  //         onUpdate: () => camera.updateProjectionMatrix(),
+  //       });
+  //       if (isDevice === 'pc') {
+  //         gsap.to(liftingInfo.current, { opacity: 1, duration: 1 });
+  //         gsap.to(fillerInfo.current, { opacity: 0, duration: 1 });
+  //       } 
+  //       console.log('⏪ 되감기');
+  //     },
+  //   });
+  //   return () => trigger.kill();
+  // }, [actionRef.current]);
 
 
   // tablet mobile info opacity 컨트롤
