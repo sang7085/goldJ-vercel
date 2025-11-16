@@ -19,25 +19,11 @@
   }
 
   .light {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    width: 1400px;
-    height: 1400px;
+    position: absolute;
+    inset: 0;
     pointer-events: none;
-    border-radius: 50%;
-    background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(255, 255, 255, 0.55) 25%, 
-    rgba(255, 255, 255, 0.25) 50%,
-    rgba(255, 255, 255, 0) 75% 
-  );
-    filter: blur(80px);
+    z-index: 1;
     mix-blend-mode: screen;
-    transform: translate(-50%, -50%);
-    transition: transform 0.1s ease;
-    z-index: 9999;
   }
 
   .tit-wrap {

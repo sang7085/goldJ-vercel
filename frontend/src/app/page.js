@@ -12,6 +12,10 @@ export default function Home() {
   const lastScroll = useRef(0);
   const [isIntro, setIsIntro] = useState(true);
 
+  const cursorRef = useRef(null);
+  const pos = useRef({ x: 0, y: 0 });
+  const target = useRef({ x: 0, y: 0 });
+
   // header 메뉴 overflow
 useEffect(() => {
     if (isOpen) {
@@ -53,6 +57,35 @@ useEffect(() => {
   // }, []);
 
   useEffect(() => {
+    const cursor = cursorRef.current;
+    if (!cursor) return;
+
+    const handleMove = (e) => {
+      target.current.x = e.clientX;
+      target.current.y = e.clientY;
+    };
+
+    window.addEventListener("mousemove", handleMove);
+
+    let raf;
+    const follow = () => {
+      pos.current.x += (target.current.x - pos.current.x) * 0.15;
+      pos.current.y += (target.current.y - pos.current.y) * 0.15;
+    
+      cursor.style.left = pos.current.x + "px";
+      cursor.style.top = pos.current.y + "px";
+    
+      raf = requestAnimationFrame(follow);
+    };
+    follow();
+
+    return () => {
+      window.removeEventListener("mousemove", handleMove);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  useEffect(() => {
     const handleScroll = () => {
       const currentScroll = Math.max(window.scrollY, 0);
 
@@ -73,8 +106,36 @@ useEffect(() => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // cursor hover
+  useEffect(() => {
+    const cursor = document.querySelector(".cursor");
+    if (!cursor) return;
+  
+    const hoverTargets = document.querySelectorAll(
+      'a, button, [data-cursor="hover"], .swiper-pagination-bullet, .hover-info'
+    );
+  
+    const add = () => cursor.classList.add("active");
+    const remove = () => cursor.classList.remove("active");
+  
+    hoverTargets.forEach((el) => {
+      el.addEventListener("mouseenter", add);
+      el.addEventListener("mouseleave", remove);
+    });
+  
+    return () => {
+      hoverTargets.forEach((el) => {
+        el.removeEventListener("mouseenter", add);
+        el.removeEventListener("mouseleave", remove);
+      });
+    };
+  }, []);
+
   return (
     <>
+      <div className="cursor" ref={cursorRef}>
+        <div className="cursor-dot"></div>
+      </div>
       <IntroSec setIsIntro={setIsIntro} />
       <Header isIntro={isIntro} isOpen={isOpen} setIsOpen={setIsOpen} isScroll={isScroll} />
       <HomePage isIntro={isIntro} />
