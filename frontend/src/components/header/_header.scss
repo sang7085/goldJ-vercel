@@ -30,6 +30,7 @@ header {
   .logo {
     @include pos($type: absolute, $top: 50%, $left: 6.4rem, $transY: -50%);
     width: 15.6rem;
+    height: 4rem
   }
 
   .gnb {
@@ -71,9 +72,9 @@ header {
     width: 100%;
     max-height: 0;
     height: 0;
-    background: $color-white;
+    background: $color-gj-white;
     border-bottom: 1px solid $border-gray-200;
-    transition: all 0.3s ease;
+    transition: height 0.3s ease, max-height 0.3s ease;
     overflow: hidden;
 
     &.active {
@@ -81,6 +82,7 @@ header {
       max-height: 100rem;
       height: 30rem;
       padding: 2rem 11rem 4rem 0;
+      border-top: 1px solid $border-gray-200;
     }
 
     .sub-menu-list {
@@ -114,6 +116,12 @@ header {
       width: 40rem;
       .promo-wrap {
         @include pos($type: relative);
+        .swiper-slide {
+          a {
+            width: 40rem;
+            height: 24rem;
+          }
+        }
       }
 
       .swiper-prev {
@@ -302,6 +310,11 @@ header {
 
       a {
         @include flex($direction: column, $align: center);
+        .img-box {
+          @include pos($type: relative);
+          width: 4.8rem;
+          height: 4.8rem;
+        }
       }
       
       li {
@@ -337,6 +350,7 @@ header {
     .logo {
       left: 1.6rem;
       width: 10.1rem;
+      height: 2.6rem;
     }
     .gnb {
       gap: 2.4rem;

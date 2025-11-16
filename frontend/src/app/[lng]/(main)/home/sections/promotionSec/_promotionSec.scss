@@ -10,7 +10,7 @@
   background: $color-gj-white;
 
   .promo-tit-wrap {
-    @include pos($type: absolute, $top: 13rem, $left: 50%, $transX: -50%);
+    @include pos($type: absolute, $top: 8rem, $left: 50%, $transX: -50%);
     text-align: center;
     opacity: 0;
     .promo-tit {
@@ -51,10 +51,18 @@
       height: 100%;
     }
 
+
     .swiper-slide {
       position: absolute;
       top: 50%;
       left: 50%;
+      width: 46rem;
+      height: 60rem;
+
+      .img-box {
+        width: 100%;
+        height: 100%;
+      }
 
       &:nth-child(1) {
         z-index: 3;
@@ -66,11 +74,9 @@
         z-index: 1;
       }
 
-      width: 38.3rem;
-      height: auto;
-
       a {
         width: 100%;
+        height: 100%;
         &:hover {
           img {
             transform: scale(1.05);
@@ -79,6 +85,7 @@
       }
 
       .img-box {
+        @include pos($type: relative);
         overflow: hidden;
         box-shadow: 0 0.4rem 2rem 0 rgba(0, 0, 0, 0.2);
         border: 6px solid $color-white;
@@ -144,8 +151,9 @@
         margin-top: 3rem;
       }
       .swiper-slide {
-        width: clamp(14rem, 20vw, 20rem);
-        // max-height: 26.1rem;
+        width: 23rem;
+        height: 36rem;
+
         .hover-info {
           .tit {
             font-size: 1.6rem;
@@ -191,7 +199,12 @@
       .swiper-slide {
         @include pos($type: unset);
         width: calc(100% - 9rem);
+        height: 37.3rem;
 
+        .img-box {
+          height: 100%;
+        }
+        
         .hover-info {
           @include pos($type: unset);
           margin-top: 1.6rem;

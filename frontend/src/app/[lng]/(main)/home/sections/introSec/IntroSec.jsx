@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-  
+
 export default function IntroSec({ setIsIntro }) {
   const scaleRef = useRef();
   const pathRef1 = useRef();
@@ -31,57 +31,57 @@ export default function IntroSec({ setIsIntro }) {
     })
   }, []);
   
-  useEffect(() => {
-    const light = lightRef.current;
-    if (!light) return;
+  // useEffect(() => {
+  //   const light = lightRef.current;
+  //   if (!light) return;
 
-    const centerX = window.innerWidth / 2;
-    const centerY = window.innerHeight / 2;
+  //   const centerX = window.innerWidth / 2;
+  //   const centerY = window.innerHeight / 2;
 
-    // 최대 이동 반경 (조명의 움직임 제한)
-    const maxMove = Math.min(window.innerWidth, window.innerHeight) * 0.08;
+  //   // 최대 이동 반경 (조명의 움직임 제한)
+  //   const maxMove = Math.min(window.innerWidth, window.innerHeight) * 0.08;
 
-    const handleMove = (e) => {
-      const dx = e.clientX - centerX;
-      const dy = e.clientY - centerY;
+  //   const handleMove = (e) => {
+  //     const dx = e.clientX - centerX;
+  //     const dy = e.clientY - centerY;
 
-      // 중심에서 마우스까지의 벡터 길이
-      const distance = Math.sqrt(dx * dx + dy * dy);
+  //     // 중심에서 마우스까지의 벡터 길이
+  //     const distance = Math.sqrt(dx * dx + dy * dy);
 
-      // maxMove 안에서만 움직이게 비율 조정
-      let ratio = Math.min(distance, maxMove) / (distance || 1);
-      if (distance > 0) {
-        ratio = Math.min(distance, maxMove) / distance;
-      }
+  //     // maxMove 안에서만 움직이게 비율 조정
+  //     let ratio = Math.min(distance, maxMove) / (distance || 1);
+  //     if (distance > 0) {
+  //       ratio = Math.min(distance, maxMove) / distance;
+  //     }
 
-      target.current.x = centerX + dx * ratio;
-      target.current.y = centerY + dy * ratio;
-    };
+  //     target.current.x = centerX + dx * ratio;
+  //     target.current.y = centerY + dy * ratio;
+  //   };
 
-    window.addEventListener("mousemove", handleMove);
+  //   window.addEventListener("mousemove", handleMove);
 
-    let rafId;
-    const follow = () => {
-      pos.current.x += (target.current.x - pos.current.x) * 0.12;
-      pos.current.y += (target.current.y - pos.current.y) * 0.12;
+  //   let rafId;
+  //   const follow = () => {
+  //     pos.current.x += (target.current.x - pos.current.x) * 0.12;
+  //     pos.current.y += (target.current.y - pos.current.y) * 0.12;
 
-      light.style.transform = `
-        translate(
-          calc(-50% + ${pos.current.x}px),
-          calc(-50% + ${pos.current.y}px)
-        )
-      `;
+  //     light.style.transform = `
+  //       translate(
+  //         calc(-50% + ${pos.current.x}px),
+  //         calc(-50% + ${pos.current.y}px)
+  //       )
+  //     `;
 
-      rafId = requestAnimationFrame(follow);
-    };
+  //     rafId = requestAnimationFrame(follow);
+  //   };
 
-    follow();
+  //   follow();
 
-    return () => {
-      window.removeEventListener("mousemove", handleMove);
-      cancelAnimationFrame(rafId);
-    };
-  }, []);
+  //   return () => {
+  //     window.removeEventListener("mousemove", handleMove);
+  //     cancelAnimationFrame(rafId);
+  //   };
+  // }, []);
 
 
   return (

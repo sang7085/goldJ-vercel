@@ -1,10 +1,13 @@
+"use client";
+import Image from "next/image";
+
 export default function SketchVideoSection() {
   return (
     <section className="sketch-video-sec">
       <div className="sticky-wrap">
         <div className="video-wrap">
-          <img className="pc-on" src="/videos/sketch-video.jpg" alt="" />
-          <img className="mob-on" src="/videos/sketch-video-mob.jpg" alt="" />
+          <Image className="pc-on" src="/videos/sketch-video.jpg" alt="" fill />
+          <Image className="mob-on" src="/videos/sketch-video-mob.jpg" alt="" fill />
         </div>
         <div className="slogan">
           <div className="tit">Gold & Primium</div>

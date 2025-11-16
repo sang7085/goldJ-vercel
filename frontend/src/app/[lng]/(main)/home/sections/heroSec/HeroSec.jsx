@@ -4,6 +4,7 @@ import { useDevice } from '@/provider/lenisProvider';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
+import Image from "next/image";
 
 export default function HeroSection({ isIntro }) {
   const isDevice = useDevice();
@@ -85,47 +86,47 @@ export default function HeroSection({ isIntro }) {
     <section className="hero-sec">
       <div className="img-box">
         <div className="hero-item" ref={introImgRef01}>
-          <img src="/images/common/img-intro-01.png" alt="" />
+          <Image src="/images/common/img-intro-01.png" alt="" fill />
         </div>
         <div className="hero-item" ref={introImgRef02}>
-          <img src="/images/common/img-intro-02.png" alt="" />
+          <Image src="/images/common/img-intro-02.png" alt="" fill />
         </div>
         <div className="hero-item" ref={opacityRef04}>
-          <img src="/images/common/img-intro-03.png" alt="" />
+          <Image src="/images/common/img-intro-03.png" alt="" fill />
         </div>
         <div className="hero-item" ref={introImgRef03}>
-          <img src="/images/common/img-intro-04.png" alt="" />
+          <Image src="/images/common/img-intro-04.png" alt="" fill />
         </div>
         <div className="hero-item" ref={opacityRef05}>
-          <img src="/images/common/img-intro-05.png" alt="" />
+          <Image src="/images/common/img-intro-05.png" alt="" fill />
         </div>
         <div className="hero-item" ref={opacityRef03}>
           {
             isDevice === "pc" ?
-            <img src="/images/common/img-intro-main.png" alt="" />
+            <Image src="/images/common/img-intro-main.png" alt="" fill />
             :
-            <img src="/images/common/img-intro-main-mob.png" alt="" />
+            <Image src="/images/common/img-intro-main-mob.png" alt="" fill />
           }
         </div>
       </div>
       <div className="img-box sketch">
         <div className="hero-sketch" ref={sketchRef01}>
           <p className="txt">Timeless Beauty</p>
-          {/* <img src="/images/common/img-intro-sketch01.svg" alt="" /> */}
+          {/* <Image src="/images/common/img-intro-sketch01.svg" alt="" fill /> */}
         </div>
         <div className="hero-sketch" ref={sketchRef02}>
           <p className="txt">Touch-up Kiss</p>
-          {/* <img src="/images/common/img-intro-sketch03.svg" alt="" /> */}
+          {/* <Image src="/images/common/img-intro-sketch03.svg" alt="" fill /> */}
         </div>
         <div className="hero-sketch" ref={sketchRef03}>
           <p className="txt">Bright Eyes</p>
-          {/* <img src="/images/common/img-intro-sketch04.svg" alt="" /> */}
+          {/* <Image src="/images/common/img-intro-sketch04.svg" alt="" fill /> */}
         </div>
       </div>
       <div className="info-wrap" ref={opacityRef02}>
         <div className="sketch-txt">
           <p className="sub-tit">Timeless Beauty, Crafted by Experts </p>
-          {/* <img src="/images/common/img-intro-sketch02.svg" alt="" /> */}
+          {/* <Image src="/images/common/img-intro-sketch02.svg" alt="" fill /> */}
         </div>
         <div className="tit">
           가장 섬세한 두 부위, <br />

@@ -10,7 +10,8 @@ footer {
 
   .milestone {
     @include pos($type: absolute, $bottom: 0, $left: 50%, $transX: -50%);
-    max-width: 40rem;
+    width: 40rem;
+    height: 51rem;
   }
 
   .footer-info {
@@ -55,6 +56,13 @@ footer {
     .copy-sns {
       @include flex();
       gap: 2rem;
+      li {
+        a {
+          @include pos($type: relative);
+          width: 2.2rem;
+          height: 2.2rem;
+        }
+      }
     }
     .members {
       @include flex();
@@ -93,15 +101,17 @@ footer {
 
   .quick-list {
     @include pos($type: relative);
-
+    flex: 1 1 25%;
+    
     a {
       @include flex($direction: column, $align: center);
-      gap: 0.2rem;
+      gap: 0.5rem;
       font-size: 1.4rem;
       font-weight: 500;
       color: $color-shadow;
-
-      img {
+      
+      .img-box {
+        @include pos($type: relative);
         width: 2.4rem;
         height: 2.4rem;
       }
@@ -131,6 +141,8 @@ footer {
   .close-card {
     @include pos($type: absolute, $top: 4rem, $right: 2rem);
     z-index: 9999;
+    width: 2.8rem;
+    height: 2.8rem;
   }
 
   .card {
@@ -242,6 +254,10 @@ footer {
 
   .folded {
     @include pos($type: relative);
+    .img-box {
+      width: 14rem;
+      height: 8.6rem;
+    }
   }
 
   span {
@@ -328,6 +344,8 @@ footer {
       @include pos($type: unset);
       margin: 0 auto;
       max-width: 24rem;
+      width: 24rem;
+      height: 30rem
     }
   }
 

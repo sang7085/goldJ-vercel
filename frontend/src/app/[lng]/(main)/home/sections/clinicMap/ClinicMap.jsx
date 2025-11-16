@@ -8,6 +8,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useDevice } from '@/provider/lenisProvider';
 
 export default function ClinicMap({ }) {
@@ -104,7 +105,8 @@ export default function ClinicMap({ }) {
       tabTit: "Lobby",
       items: [
         {
-          img: "/videos/sketch-video.jpg"
+          img: "/videos/sketch-video.jpg",
+          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
         {
           img: "/videos/sketch-video.jpg",
@@ -267,7 +269,7 @@ export default function ClinicMap({ }) {
                 }}
               >
                 <div className="img-box">
-                  <img src={item.img} alt="" />
+                  <Image src={item.img} alt="" fill />
                 </div>
                 <div className="tit">{item.tit}</div>
                 <p className="txt">{item.txt}</p>
@@ -318,7 +320,7 @@ export default function ClinicMap({ }) {
                           {maps.items.map((items, i) => (
                             <SwiperSlide key={i}>
                               {/* {items.mobImg} */}
-                              <img src={isDevice === "mobile" ? items.mobImg : items.img} alt="" />
+                              <Image src={isDevice === "mobile" ? items.mobImg : items.img} alt="" fill />
                             </SwiperSlide>
                           ))}
                         </Swiper>

@@ -9,6 +9,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function HandsSec({ }) {
   const swiperRef = useRef(null);
@@ -63,7 +64,7 @@ export default function HandsSec({ }) {
         gsap.set(slides[2], { rotate: 10 });
         tl.to(slides[0], {
           rotate: 0,
-          left: '32.5rem',
+          left: '23rem',
           top: '60%',
           xPercent: 0,
           ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
@@ -83,7 +84,7 @@ export default function HandsSec({ }) {
             rotate: 0,
             left: 'unset',
             top: '60%',
-            right: '32.5rem',
+            right: '23rem',
             xPercent: 0,
             ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
           },
@@ -112,7 +113,7 @@ export default function HandsSec({ }) {
 
         tl.to(slides[0], {
           rotate: 0,
-          left: '17%',
+          left: '13%',
           top: '50%',
           xPercent: 0,
           ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
@@ -132,7 +133,7 @@ export default function HandsSec({ }) {
             rotate: 0,
             left: 'unset',
             top: '50%',
-            right: '17%',
+            right: '13%',
             xPercent: 0,
             ease: 'cubic-bezier(0.25, 1.5, 0.5, 1)',
           },
@@ -201,7 +202,7 @@ export default function HandsSec({ }) {
                   <SwiperSlide className="promo-list" key={i}>
                     <Link href="#">
                       <div className="img-box vertical">
-                        <img src={list.img} alt="" />
+                        <Image src={list.img} alt="" fill />
                       </div>
                       <div className="hover-info">
                         <div className="tit">{list.tit}</div>
@@ -215,7 +216,7 @@ export default function HandsSec({ }) {
           </Swiper>
         </div>
         <div className="promo-txt" ref={promoTxt}>
-          <img src="/images/common/img-promo-section-tit.svg" alt="" />
+          <Image src="/images/common/img-promo-section-tit.svg" alt="" fill />
         </div>
       </div>
     </section>

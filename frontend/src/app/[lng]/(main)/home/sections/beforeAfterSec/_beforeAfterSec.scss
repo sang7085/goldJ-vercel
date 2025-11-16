@@ -26,6 +26,7 @@
 				.before-wrap {
 					@include pos($type: relative);
 					width: 50%;
+					height: 100%;
 					overflow: hidden;
 					border-right: 1px solid $color-white;
 					.filter-txt {
@@ -51,7 +52,10 @@
 				}
 
 				.after-wrap {
+					@include pos($type: relative);
+
 					width: 50%;
+					height: 100%;
 				}
 				
 				img {

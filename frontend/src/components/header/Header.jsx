@@ -6,6 +6,7 @@ import { useLenis, useDevice } from '@/provider/lenisProvider';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+import Image from "next/image";
 import Link from 'next/link';
 
 export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
@@ -117,11 +118,11 @@ export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
           <div className="header-wrap">
             <h1 className="logo">
               <Link href="/">
-                <img src="/images/common/logo.svg" alt="골드제이 로고" />
+                <Image src="/images/common/logo.svg" alt="골드제이 로고" fill />
               </Link>
             </h1>
             <button role="button" className="hamberger-menu" onClick={toggleMenu}>
-              <img src="/images/icons/icon-hamberger.svg" alt="햄버거 메뉴" />
+              <Image src="/images/icons/icon-hamberger.svg" alt="햄버거 메뉴" fill />
             </button>
           </div>
           <div className="dimd" onClick={toggleMenu}></div>
@@ -164,7 +165,7 @@ export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
               <li>
                 <Link href="#">
                   <div className="img-box">
-                    <img src="/images/icons/icon-sns01-mo.svg" alt="" />
+                    <Image src="/images/icons/icon-sns01-mo.svg" alt="" fill />
                   </div>
                   <span>프로모션</span>
                 </Link>
@@ -172,7 +173,7 @@ export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
               <li>
                 <Link href="#">
                   <div className="img-box">
-                    <img src="/images/icons/icon-sns02-mo.svg" alt="" />
+                    <Image src="/images/icons/icon-sns02-mo.svg" alt="" fill />
                   </div>
                   <span>카톡상담</span>
                 </Link>
@@ -180,7 +181,7 @@ export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
               <li>
                 <Link href="#">
                   <div className="img-box">
-                    <img src="/images/icons/icon-sns03-mo.svg" alt="" />
+                    <Image src="/images/icons/icon-sns03-mo.svg" alt="" fill />
                   </div>
                   <span>시술예약</span>
                 </Link>
@@ -188,7 +189,7 @@ export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
               <li>
                 <Link href="#">
                   <div className="img-box">
-                    <img src="/images/icons/icon-sns04-mo.svg" alt="" />
+                    <Image src="/images/icons/icon-sns04-mo.svg" alt="" fill />
                   </div>
                   <span>전후사진</span>
                 </Link>
@@ -200,7 +201,7 @@ export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
         <div className={`header-pc`}>
           <h1 className="logo">
             <Link href="/">
-              <img src="/images/common/logo.svg" alt="골드제이 로고" />
+              <Image src="/images/common/logo.svg" alt="골드제이 로고" fill />
             </Link>
           </h1>
 
@@ -243,22 +244,22 @@ export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
                 >
                   <SwiperSlide>
                     <Link href="#">
-                      <img src="/images/common/img-head-promo01.png" alt="배너1" />
+                      <Image src="/images/common/img-head-promo01.png" alt="배너1" fill />
                     </Link>
                   </SwiperSlide>
                   <SwiperSlide>
                     <Link href="#">
-                      <img src="/images/common/img-head-promo01.png" alt="배너2" />
+                      <Image src="/images/common/img-head-promo01.png" alt="배너2" fill />
                     </Link>
                   </SwiperSlide>
                   <SwiperSlide>
                     <Link href="#">
-                      <img src="/images/common/img-head-promo01.png" alt="배너3" />
+                      <Image src="/images/common/img-head-promo01.png" alt="배너3" fill />
                     </Link>
                   </SwiperSlide>
                   <SwiperSlide>
                     <Link href="#">
-                      <img src="/images/common/img-head-promo01.png" alt="배너4" />
+                      <Image src="/images/common/img-head-promo01.png" alt="배너4" fill />
                     </Link>
                   </SwiperSlide>
                 </Swiper>

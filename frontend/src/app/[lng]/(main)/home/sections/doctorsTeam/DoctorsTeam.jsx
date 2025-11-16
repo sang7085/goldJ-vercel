@@ -7,6 +7,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Link from 'next/link';
+import Image from "next/image";
 
 export default function DoctorsTeam({ }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -87,11 +88,11 @@ export default function DoctorsTeam({ }) {
             <div key={i} className={`doctor-list ${activeIndex === i ? 'active' : ''}`}>
               <div className="doctor-wrap">
                 <div className="img-box" onClick={() => setActiveIndex(i)}>
-                  <img src={isDevice !== "pc" ? doctor.imgTablet : doctor.img} alt="" />
+                  <Image src={isDevice !== "pc" ? doctor.imgTablet : doctor.img} alt="" fill />
                 </div>
                 <div className="doctor-info">
                   <div className="logo-box">
-                    <img src="/images/common/img-logo-none-text.svg" alt="" />
+                    <Image src="/images/common/img-logo-none-text.svg" alt="" fill />
                     <div className="hover-dimd"></div>
                   </div>
                   <h2 className="tit">

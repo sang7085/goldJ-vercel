@@ -8,6 +8,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useDevice } from '@/provider/lenisProvider';
 
 const galleryData = [
@@ -131,10 +132,10 @@ export default function BeforeAfterSec() {
                   <div className="before-wrap">
                     <div className="filter-txt">골드제이의원은 의료법을 준수합니다. <br />
                     로그인 후 확인할 수 있습니다.</div>
-                    <img src={item.before} alt="" />
+                    <Image src={item.before} alt="" fill />
                   </div>
                   <div className="after-wrap">
-                    <img src={item.after} alt="" />
+                    <Image src={item.after} alt="" fill />
                   </div>
                 </div>
                 <div className="tit">{item.tit}</div>

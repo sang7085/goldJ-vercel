@@ -13,6 +13,7 @@ import { useControls } from 'leva';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
+import Image from "next/image";
 import { useDevice } from '@/provider/lenisProvider';
 
 import * as THREE from 'three';
@@ -259,7 +260,7 @@ export default function LiftingFillerSec() {
         <div className="mob-bg"></div>
         <div className="canvas-wrap" ref={canvasRef}>
           <Canvas
-            frameloop="always"
+            frameloop="demand"
             style={{
               width: '100%',
               height: '100%',
@@ -289,25 +290,33 @@ export default function LiftingFillerSec() {
             </Suspense>
           </Canvas>
           <div className="img-wrap">
-            <div className="img-box" ref={hideTxtRef1}>
+            <div className="sketch-box" ref={hideTxtRef1}>
               <p className="txt">Full-face</p>
-              <img className="only-pc" src="/images/common/img-txt-arrow.svg" alt="" />
-              <img className="only-mob" src="/images/common/img-txt-arrow-mob.svg" alt="" />
+              <div className="img-box">
+                <Image className="only-pc" src="/images/common/img-txt-arrow.svg" alt="" fill />
+                <Image className="only-mob" src="/images/common/img-txt-arrow-mob.svg" alt="" fill />
+              </div>
             </div>
-            <div className="img-box" ref={hideTxtRef2}>
+            <div className="sketch-box" ref={hideTxtRef2}>
               <p className="txt">Custom Filler</p>
-              <img className="only-pc" src="/images/common/img-txt-arrow-white.svg" alt="" />
-              <img className="only-mob" src="/images/common/img-txt-arrow-mob.svg" alt="" />
+              <div className="img-box">
+                <Image className="only-pc" src="/images/common/img-txt-arrow-white.svg" alt="" fill />
+                <Image className="only-mob" src="/images/common/img-txt-arrow-mob.svg" alt="" fill />
+              </div>
             </div>
-            <div className="img-box" ref={hideTxtRef3}>
+            <div className="sketch-box" ref={hideTxtRef3}>
               <p className="txt">Bright Eyes</p>
-              <img className="only-pc" src="/images/common/img-txt-arrow-white.svg" alt="" />
-              <img className="only-mob" src="/images/common/img-txt-arrow-mob.svg" alt="" />
+              <div className="img-box">
+                <Image className="only-pc" src="/images/common/img-txt-arrow-white.svg" alt="" fill />
+                <Image className="only-mob" src="/images/common/img-txt-arrow-mob.svg" alt="" fill />
+              </div>
             </div>
-            <div className="img-box" ref={hideTxtRef4}>
+            <div className="sketch-box" ref={hideTxtRef4}>
               <p className="txt">Touch-up Kiss</p>
-              <img className="only-pc" src="/images/common/img-txt-arrow-white.svg" alt="" />
-              <img className="only-mob" src="/images/common/img-txt-arrow-mob.svg" alt="" />
+              <div className="img-box">
+                <Image className="only-pc" src="/images/common/img-txt-arrow-white.svg" alt="" fill />
+                <Image className="only-mob" src="/images/common/img-txt-arrow-mob.svg" alt="" fill />
+              </div>
             </div>
           </div>
         </div>
@@ -331,14 +340,16 @@ export default function LiftingFillerSec() {
                     <Link href="#" className="item" key={i}>
                       {isDevice === 'pc' ? (
                         <>
-                          <img src={item.img} alt="" />
-                          <img className="on" src={item.imgOn} alt="" />
+                          <Image src={item.img} alt="" fill />
+                          <Image className="on" src={item.imgOn} alt="" fill />
                         </>
                       ) : (
-                        <div className="mob-item">
-                          <img className="mob-img" src={item.mobImg} />
+                        <>
+                          <div className="mob-item">
+                            <Image className="mob-img" src={item.mobImg} alt="" fill />
+                          </div>
                           <p className="mob-txt">{item.mobTxt}</p>
-                        </div>
+                        </>
                       )}
                     </Link>
                   ))}
@@ -366,14 +377,16 @@ export default function LiftingFillerSec() {
                     <Link href="#" className="item" key={i}>
                       {isDevice === 'pc' ? (
                         <>
-                          <img src={item.img} alt="" />
-                          <img className="on" src={item.imgOn} alt="" />
+                          <Image src={item.img} alt="" fill />
+                          <Image className="on" src={item.imgOn} alt="" fill />
                         </>
                       ) : (
-                        <div className="mob-item">
-                          <img className="mob-img" src={item.mobImg} />
+                        <>
+                          <div className="mob-item">
+                            <Image className="mob-img" src={item.mobImg} alt="" fill />
+                          </div>
                           <p className="mob-txt">{item.mobTxt}</p>
-                        </div>
+                        </>
                       )}
                     </Link>
                   ))}
@@ -401,16 +414,16 @@ export default function LiftingFillerSec() {
         </div>
         <div className="float-img-wrap">
           <div className="float-img">
-            <img src="/images/common/img-floating01.png" alt="" />
+            <Image src="/images/common/img-floating01.png" alt="" fill />
           </div>
           <div className="float-img">
-            <img src="/images/common/img-floating02.png" alt="" />
+            <Image src="/images/common/img-floating02.png" alt="" fill />
           </div>
           <div className="float-img">
-            <img src="/images/common/img-floating03.png" alt="" />
+            <Image src="/images/common/img-floating03.png" alt="" fill />
           </div>
           <div className="float-img">
-            <img src="/images/common/img-floating04.png" alt="" />
+            <Image src="/images/common/img-floating04.png" alt="" fill />
           </div>
         </div>
       </div>

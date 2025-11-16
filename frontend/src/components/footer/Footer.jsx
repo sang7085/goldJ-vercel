@@ -5,6 +5,7 @@ import { Navigation, Autoplay } from 'swiper/modules';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
+import Image from "next/image";
 import { useDevice } from '@/provider/lenisProvider';
 
 
@@ -54,16 +55,16 @@ export default function Footer({ isIntro, isOpen, setIsOpen, isScroll }) {
             <div className="footer-copy">
               <ul className="copy-sns">
                 <li>
-                  <Link href="#"><img src="/images/icons/icon-copy-sns01.svg" alt="" /></Link>
+                  <Link href="#"><Image src="/images/icons/icon-copy-sns01.svg" alt="" fill /></Link>
                 </li>
                 <li>
-                  <Link href="#"><img src="/images/icons/icon-copy-sns02.svg" alt="" /></Link>
+                  <Link href="#"><Image src="/images/icons/icon-copy-sns02.svg" alt="" fill /></Link>
                 </li>
                 <li>
-                  <Link href="#"><img src="/images/icons/icon-copy-sns03.svg" alt="" /></Link>
+                  <Link href="#"><Image src="/images/icons/icon-copy-sns03.svg" alt="" fill /></Link>
                 </li>
                 <li>
-                  <Link href="#"><img src="/images/icons/icon-copy-sns04.svg" alt="" /></Link>
+                  <Link href="#"><Image src="/images/icons/icon-copy-sns04.svg" alt="" fill /></Link>
                 </li>
               </ul>
               <ul className="members">
@@ -78,7 +79,7 @@ export default function Footer({ isIntro, isOpen, setIsOpen, isScroll }) {
             </div>
         </div>
         <div className="milestone">
-          <img src="/images/common/img-footer-demo.png" alt="" />
+          <Image src="/images/common/img-footer-demo.png" alt="" fill />
         </div>
       </footer>
       {isDevice && (isDevice === "tablet" || isDevice === "mobile") ? (
@@ -114,7 +115,7 @@ export default function Footer({ isIntro, isOpen, setIsOpen, isScroll }) {
               <li className="quick-list">
                 <Link href="#">
                   <div className="img-box">
-                    <img src="/images/icons/icon-sns01-quick.svg" alt="" />
+                    <Image src="/images/icons/icon-sns01-quick.svg" alt="" fill />
                   </div>
                   <span>프로모션</span>
                 </Link>
@@ -123,7 +124,7 @@ export default function Footer({ isIntro, isOpen, setIsOpen, isScroll }) {
               <li className="quick-list">
                 <Link href="#">
                   <div className="img-box">
-                    <img src="/images/icons/icon-sns02-quick.svg" alt="" />
+                    <Image src="/images/icons/icon-sns02-quick.svg" alt="" fill />
                   </div>
                   <span>카톡상담</span>
                 </Link>
@@ -132,7 +133,7 @@ export default function Footer({ isIntro, isOpen, setIsOpen, isScroll }) {
               <li className="quick-list">
                 <Link href="#">
                   <div className="img-box">
-                    <img src="/images/icons/icon-sns03-quick.svg" alt="" />
+                    <Image src="/images/icons/icon-sns03-quick.svg" alt="" fill />
                   </div>
                   <span>시술 예약</span>
                 </Link>
@@ -141,7 +142,7 @@ export default function Footer({ isIntro, isOpen, setIsOpen, isScroll }) {
               <li className="quick-list">
                 <Link href="#">
                   <div className="img-box">
-                    <img src="/images/icons/icon-sns04-quick.svg" alt="" />
+                    <Image src="/images/icons/icon-sns04-quick.svg" alt="" fill />
                   </div>
                   <span>전후 사진</span>
                 </Link>
@@ -150,7 +151,7 @@ export default function Footer({ isIntro, isOpen, setIsOpen, isScroll }) {
           </div>
           <div className={`quick-card ${isClose ? 'close' : ''}`} ref={quickCardRef}>
             <button className="close-card" onClick={toggleClose}>
-              <img src="/images/icons/icon-close.svg" alt="" />
+              <Image src="/images/icons/icon-close.svg" alt="" fill />
             </button>
             <div className="card back"></div>
             <div className="card inner">
@@ -180,7 +181,7 @@ export default function Footer({ isIntro, isOpen, setIsOpen, isScroll }) {
           <div className={`card-folded ${isClose ? 'active' : ''}`} onClick={toggleClose}>
             <button className="folded">
               <div className="img-box">
-                <img src="/images/common/img-folded.png" alt="" />
+                <Image src="/images/common/img-folded.png" alt="" fill />
               </div>
               <span>빠른 상담</span>
             </button>
