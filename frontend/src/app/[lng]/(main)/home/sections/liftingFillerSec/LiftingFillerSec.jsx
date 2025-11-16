@@ -256,54 +256,54 @@ export default function LiftingFillerSec() {
   //   }
   // }, [isDevice]);
 
-  useEffect(() => {
-    // transform 초기 설정
-    gsap.set(circlePathRef.current, { xPercent: -50 });
+  // useEffect(() => {
+  //   // transform 초기 설정
+  //   gsap.set(circlePathRef.current, { xPercent: -50 });
   
-    const createTimeline = () => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: fillerRef.current,
-          start: "bottom-=10% bottom",
-          end: isDevice === "pc" ? "+=200%" : "+=100%",
-          scrub: 1,
-        },
-      });
+  //   const createTimeline = () => {
+  //     const tl = gsap.timeline({
+  //       scrollTrigger: {
+  //         trigger: fillerRef.current,
+  //         start: "bottom-=10% bottom",
+  //         end: isDevice === "pc" ? "+=200%" : "+=100%",
+  //         scrub: 1,
+  //       },
+  //     });
   
-      if (isDevice === "pc") {
-        tl.to(circlePathRef.current, {
-          scale: 3,
-          yPercent: 70, // bottom 제거 → transform 기반, 성능 UP
-          duration: 1,
-        }).to(
-          canvasRef.current,
-          {
-            opacity: 0,
-            duration: 0.5,
-          },
-          "<"
-        );
-      } else {
-        // 모바일 초기값은 timeline 바깥에서 1회만 set
-        gsap.set(canvasRef.current, { opacity: 1 });
+  //     if (isDevice === "pc") {
+  //       tl.to(circlePathRef.current, {
+  //         scale: 3,
+  //         yPercent: 70, // bottom 제거 → transform 기반, 성능 UP
+  //         duration: 1,
+  //       }).to(
+  //         canvasRef.current,
+  //         {
+  //           opacity: 0,
+  //           duration: 0.5,
+  //         },
+  //         "<"
+  //       );
+  //     } else {
+  //       // 모바일 초기값은 timeline 바깥에서 1회만 set
+  //       gsap.set(canvasRef.current, { opacity: 1 });
   
-        tl.to(circlePathRef.current, {
-          scale: 3,
-          yPercent: 30, // bottom → transform
-          duration: 1,
-        });
-      }
+  //       tl.to(circlePathRef.current, {
+  //         scale: 3,
+  //         yPercent: 30, // bottom → transform
+  //         duration: 1,
+  //       });
+  //     }
   
-      return tl;
-    };
+  //     return tl;
+  //   };
   
-    // 최초 생성
-    let animation = createTimeline();
+  //   // 최초 생성
+  //   let animation = createTimeline();
   
-    return () => {
-      animation.kill();
-    };
-  }, [isDevice]);
+  //   return () => {
+  //     animation.kill();
+  //   };
+  // }, [isDevice]);
 
   useEffect(() => {
     gsap.to([hideTxtRef2.current, hideTxtRef3.current, hideTxtRef4.current], {
