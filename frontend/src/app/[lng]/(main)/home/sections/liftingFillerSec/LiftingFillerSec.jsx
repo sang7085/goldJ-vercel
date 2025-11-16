@@ -94,20 +94,6 @@ function Model({ actionRef }) {
   return <primitive object={scene} />;
 }
 
-const initScrollTrigger = () => {
-  return ScrollTrigger.create({
-    trigger: liftingRef.current,
-    start: "top top",
-    end: "bottom bottom",
-    onEnterBack() {
-      if (isDevice !== 'pc') gsap.to(liftingInfo.current, { opacity: 1 });
-    },
-    onLeave() {
-      if (isDevice !== 'pc') gsap.to(liftingInfo.current, { opacity: 0 });
-    }
-  });
-};
-
 export default function LiftingFillerSec() {
   const actionRef = useRef();
   const liftingRef = useRef();
@@ -177,14 +163,53 @@ export default function LiftingFillerSec() {
 
 
   // tablet mobile info opacity 컨트롤
+  // useEffect(() => {
+  //   if (isDevice === 'pc' || !liftingRef.current) return;
+  //     ScrollTrigger.create ({
+  //       trigger: liftingRef.current,
+  //       start: "top top",
+  //       end: "bottom bottom",
+  //       // markers: true,
+  //       onEnterBack() {
+  //         gsap.to(liftingInfo.current, {
+  //           opacity: 1,
+  //         })
+  //       },
+  //       onLeave() { 
+  //         gsap.to(liftingInfo.current, {
+  //           opacity: 0,
+  //         })
+  //       }
+  //     })
+  // }, [isDevice]);
+
   useEffect(() => {
-    if (!liftingRef.current) return;
-  
-    ScrollTrigger.getAll().forEach(s => s.kill());
-  
-    const st = initScrollTrigger();
-  
-    return () => st.kill();
+    if (isDevice === 'pc' || !liftingRef.current) return;
+    
+    const trigger = ScrollTrigger.create({
+      trigger: liftingRef.current,
+      start: "top top",
+      end: "bottom bottom",
+      onEnterBack() {
+        gsap.to(liftingInfo.current, {
+          opacity: 1,
+          duration: 0.3, // duration 추가
+          overwrite: 'auto' // 중복 애니메이션 방지
+        })
+      },
+      onLeave() { 
+        gsap.to(liftingInfo.current, {
+          opacity: 0,
+          duration: 0.3,
+          overwrite: 'auto'
+        })
+      }
+    })
+    
+    // cleanup: ScrollTrigger 제거
+    return () => {
+      trigger.kill();
+    }
   }, [isDevice]);
 
   useEffect(() => {
