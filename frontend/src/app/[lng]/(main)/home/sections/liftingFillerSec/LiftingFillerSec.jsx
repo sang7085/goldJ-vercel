@@ -183,17 +183,17 @@ export default function LiftingFillerSec() {
   //     })
   // }, [isDevice]);
 
-  useEffect(() => {
-    gsap.to(hideTxtRef1.current, {
-      clipPath: "inset(0 0 0 0%)",
-      scrollTrigger: {
-        trigger: liftingRef.current,
-        start: "top top",
-        end: "bottom bottom-=10%",
-        toggleActions: "play reverse play reverse", 
-      },
-    });
-  }, []);
+  // useEffect(() => {
+  //   gsap.to(hideTxtRef1.current, {
+  //     clipPath: "inset(0 0 0 0%)",
+  //     scrollTrigger: {
+  //       trigger: liftingRef.current,
+  //       start: "top top",
+  //       end: "bottom bottom-=10%",
+  //       toggleActions: "play reverse play reverse", 
+  //     },
+  //   });
+  // }, []);
 
   // filler 진입 시
   // useEffect(() => {
@@ -242,17 +242,17 @@ export default function LiftingFillerSec() {
   //   }
   // }, [isDevice]);
 
-  useEffect(() => {
-    gsap.to([hideTxtRef2.current, hideTxtRef3.current, hideTxtRef4.current], {
-      clipPath: "inset(0 0 0 0%)",
-      scrollTrigger: {
-        trigger: fillerRef.current,
-        start: "top top",
-        end: "bottom bottom-=10%",
-        toggleActions: "play reverse play reverse", 
-      },
-    });
-  }, []);
+  // useEffect(() => {
+  //   gsap.to([hideTxtRef2.current, hideTxtRef3.current, hideTxtRef4.current], {
+  //     clipPath: "inset(0 0 0 0%)",
+  //     scrollTrigger: {
+  //       trigger: fillerRef.current,
+  //       start: "top top",
+  //       end: "bottom bottom-=10%",
+  //       toggleActions: "play reverse play reverse", 
+  //     },
+  //   });
+  // }, []);
 
   return (
     <section className="lifting-filler-sec">
