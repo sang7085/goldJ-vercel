@@ -163,25 +163,25 @@ export default function LiftingFillerSec() {
 
 
   // tablet mobile info opacity 컨트롤
-  // useEffect(() => {
-  //   if (isDevice === 'pc' || !liftingRef.current) return;
-  //     ScrollTrigger.create ({
-  //       trigger: liftingRef.current,
-  //       start: "top top",
-  //       end: "bottom bottom",
-  //       // markers: true,
-  //       onEnterBack() {
-  //         gsap.to(liftingInfo.current, {
-  //           opacity: 1,
-  //         })
-  //       },
-  //       onLeave() { 
-  //         gsap.to(liftingInfo.current, {
-  //           opacity: 0,
-  //         })
-  //       }
-  //     })
-  // }, [isDevice]);
+  useEffect(() => {
+    if (isDevice === 'pc' || !liftingRef.current) return;
+      ScrollTrigger.create ({
+        trigger: liftingRef.current,
+        start: "top top",
+        end: "bottom bottom",
+        // markers: true,
+        onEnterBack() {
+          gsap.to(liftingInfo.current, {
+            opacity: 1,
+          })
+        },
+        onLeave() { 
+          gsap.to(liftingInfo.current, {
+            opacity: 0,
+          })
+        }
+      })
+  }, [isDevice]);
 
   useEffect(() => {
     gsap.to(hideTxtRef1.current, {
@@ -195,19 +195,19 @@ export default function LiftingFillerSec() {
     });
   }, []);
 
-  useEffect(() => {
-    if(isDevice === "pc") {
-      alert("PC")
-    } 
+  // useEffect(() => {
+  //   if(isDevice === "pc") {
+  //     alert("PC")
+  //   } 
 
-    if(isDevice === "mobile") {
-      alert("mobile")
-    } 
+  //   if(isDevice === "mobile") {
+  //     alert("mobile")
+  //   } 
 
-    if(isDevice === "Tablet") {
-      alert("Tablet")
-    } 
-  }, [isDevice])
+  //   if(isDevice === "Tablet") {
+  //     alert("Tablet")
+  //   } 
+  // }, [isDevice])
 
   // filler 진입 시
   // useEffect(() => {
