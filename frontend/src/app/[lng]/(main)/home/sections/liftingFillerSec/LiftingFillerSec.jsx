@@ -163,24 +163,44 @@ export default function LiftingFillerSec() {
 
 
   // tablet mobile info opacity 컨트롤
+  // useEffect(() => {
+  //   if (isDevice === 'pc' || !liftingRef.current) return;
+  //     ScrollTrigger.create ({
+  //       trigger: liftingRef.current,
+  //       start: "top top",
+  //       end: "bottom bottom",
+  //       // markers: true,
+  //       onEnterBack() {
+  //         gsap.to(liftingInfo.current, {
+  //           opacity: 1,
+  //         })
+  //       },
+  //       onLeave() { 
+  //         gsap.to(liftingInfo.current, {
+  //           opacity: 0,
+  //         })
+  //       }
+  //     })
+  // }, [isDevice]);
+
   useEffect(() => {
-    if (isDevice === 'pc' || !liftingRef.current) return;
-      ScrollTrigger.create ({
-        trigger: liftingRef.current,
-        start: "top top",
-        end: "bottom bottom",
-        // markers: true,
-        onEnterBack() {
-          gsap.to(liftingInfo.current, {
-            opacity: 1,
-          })
-        },
-        onLeave() { 
-          gsap.to(liftingInfo.current, {
-            opacity: 0,
-          })
-        }
-      })
+    if (isDevice === "pc" || !liftingRef.current) return;
+  
+    const st = ScrollTrigger.create({
+      trigger: liftingRef.current,
+      start: "top top",
+      end: "bottom bottom",
+      onEnterBack() {
+        gsap.to(liftingInfo.current, { opacity: 1 });
+      },
+      onLeave() {
+        gsap.to(liftingInfo.current, { opacity: 0 });
+      }
+    });
+  
+    return () => {
+      st.kill();
+    };
   }, [isDevice]);
 
   useEffect(() => {
