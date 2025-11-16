@@ -112,54 +112,54 @@ export default function LiftingFillerSec() {
   const hideTxtRef3 = useRef();
   const hideTxtRef4 = useRef();
 
-  // useEffect(() => {
-  //   const action = actionRef.current;
-  //   const camera = camRef.current;
-  //   if (!action) return;
+  useEffect(() => {
+    const action = actionRef.current;
+    const camera = camRef.current;
+    if (!action) return;
 
-  //   action.setLoop(THREE.LoopOnce, 1);
-  //   action.clampWhenFinished = true;
+    action.setLoop(THREE.LoopOnce, 1);
+    action.clampWhenFinished = true;
 
-  //   ScrollTrigger.create({
-  //     trigger: liftingRef.current,
-  //     start: 'bottom center',
-  //     onEnter: () => {
-  //       action.reset();
-  //       action.timeScale = 2;
-  //       action.play();
-  //       const camTargetX = isDevice === 'pc' ? -3 : 0;
-  //       gsap.to(camera.position, {
-  //         x: camTargetX,
-  //         duration: 1,
-  //         onUpdate: () => camera.updateProjectionMatrix(),
-  //       });
-  //       if (isDevice === 'pc') {
-  //         gsap.to(liftingInfo.current, { opacity: 0, duration: 1 });
-  //         gsap.to(fillerInfo.current, { opacity: 1, duration: 1 });
-  //       } 
-  //       console.log('▶️ 정방향 재생');
-  //     },
-  //     onLeaveBack: () => {
-  //       action.reset();
-  //       action.time = action.getClip().duration;
-  //       action.timeScale = -2;
-  //       action.play();
-  //       const camTargetX = isDevice === 'pc' ? 2 : 0;
+    ScrollTrigger.create({
+      trigger: liftingRef.current,
+      start: 'bottom center',
+      onEnter: () => {
+        action.reset();
+        action.timeScale = 2;
+        action.play();
+        const camTargetX = isDevice === 'pc' ? -3 : 0;
+        gsap.to(camera.position, {
+          x: camTargetX,
+          duration: 1,
+          onUpdate: () => camera.updateProjectionMatrix(),
+        });
+        if (isDevice === 'pc') {
+          gsap.to(liftingInfo.current, { opacity: 0, duration: 1 });
+          gsap.to(fillerInfo.current, { opacity: 1, duration: 1 });
+        } 
+        console.log('▶️ 정방향 재생');
+      },
+      onLeaveBack: () => {
+        action.reset();
+        action.time = action.getClip().duration;
+        action.timeScale = -2;
+        action.play();
+        const camTargetX = isDevice === 'pc' ? 2 : 0;
 
-  //       gsap.to(camera.position, {
-  //         x: camTargetX,
-  //         duration: 1,
-  //         onUpdate: () => camera.updateProjectionMatrix(),
-  //       });
-  //       if (isDevice === 'pc') {
-  //         gsap.to(liftingInfo.current, { opacity: 1, duration: 1 });
-  //         gsap.to(fillerInfo.current, { opacity: 0, duration: 1 });
-  //       } 
-  //       console.log('⏪ 되감기');
-  //     },
-  //   });
-  //   return () => trigger.kill();
-  // }, [actionRef.current]);
+        gsap.to(camera.position, {
+          x: camTargetX,
+          duration: 1,
+          onUpdate: () => camera.updateProjectionMatrix(),
+        });
+        if (isDevice === 'pc') {
+          gsap.to(liftingInfo.current, { opacity: 1, duration: 1 });
+          gsap.to(fillerInfo.current, { opacity: 0, duration: 1 });
+        } 
+        console.log('⏪ 되감기');
+      },
+    });
+    return () => trigger.kill();
+  }, [actionRef.current]);
 
 
   // tablet mobile info opacity 컨트롤
@@ -183,35 +183,6 @@ export default function LiftingFillerSec() {
       })
   }, [isDevice]);
 
-  // useEffect(() => {
-  //   if (isDevice === 'pc' || !liftingRef.current) return;
-    
-  //   const trigger = ScrollTrigger.create({
-  //     trigger: liftingRef.current,
-  //     start: "top top",
-  //     end: "bottom bottom",
-  //     onEnterBack() {
-  //       gsap.to(liftingInfo.current, {
-  //         opacity: 1,
-  //         duration: 0.3, // duration 추가
-  //         overwrite: 'auto' // 중복 애니메이션 방지
-  //       })
-  //     },
-  //     onLeave() { 
-  //       gsap.to(liftingInfo.current, {
-  //         opacity: 0,
-  //         duration: 0.3,
-  //         overwrite: 'auto'
-  //       })
-  //     }
-  //   })
-    
-  //   // cleanup: ScrollTrigger 제거
-  //   return () => {
-  //     trigger.kill();
-  //   }
-  // }, [isDevice]);
-
   useEffect(() => {
     gsap.to(hideTxtRef1.current, {
       clipPath: "inset(0 0 0 0%)",
@@ -223,20 +194,6 @@ export default function LiftingFillerSec() {
       },
     });
   }, []);
-
-  // useEffect(() => {
-  //   if(isDevice === "pc") {
-  //     alert("PC")
-  //   } 
-
-  //   if(isDevice === "mobile") {
-  //     alert("mobile")
-  //   } 
-
-  //   if(isDevice === "Tablet") {
-  //     alert("Tablet")
-  //   } 
-  // }, [isDevice])
 
   // filler 진입 시
   useEffect(() => {
@@ -284,55 +241,6 @@ export default function LiftingFillerSec() {
       })
     }
   }, [isDevice]);
-
-  // useEffect(() => {
-  //   // transform 초기 설정
-  //   gsap.set(circlePathRef.current, { xPercent: -50 });
-  
-  //   const createTimeline = () => {
-  //     const tl = gsap.timeline({
-  //       scrollTrigger: {
-  //         trigger: fillerRef.current,
-  //         start: "bottom-=10% bottom",
-  //         end: isDevice === "pc" ? "+=200%" : "+=100%",
-  //         scrub: 1,
-  //       },
-  //     });
-  
-  //     if (isDevice === "pc") {
-  //       tl.to(circlePathRef.current, {
-  //         scale: 3,
-  //         yPercent: 70, // bottom 제거 → transform 기반, 성능 UP
-  //         duration: 1,
-  //       }).to(
-  //         canvasRef.current,
-  //         {
-  //           opacity: 0,
-  //           duration: 0.5,
-  //         },
-  //         "<"
-  //       );
-  //     } else {
-  //       // 모바일 초기값은 timeline 바깥에서 1회만 set
-  //       gsap.set(canvasRef.current, { opacity: 1 });
-  
-  //       tl.to(circlePathRef.current, {
-  //         scale: 3,
-  //         yPercent: 30, // bottom → transform
-  //         duration: 1,
-  //       });
-  //     }
-  
-  //     return tl;
-  //   };
-  
-  //   // 최초 생성
-  //   let animation = createTimeline();
-  
-  //   return () => {
-  //     animation.kill();
-  //   };
-  // }, [isDevice]);
 
   useEffect(() => {
     gsap.to([hideTxtRef2.current, hideTxtRef3.current, hideTxtRef4.current], {
