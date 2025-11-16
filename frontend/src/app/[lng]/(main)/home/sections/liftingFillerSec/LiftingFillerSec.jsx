@@ -184,12 +184,19 @@ export default function LiftingFillerSec() {
   // }, [isDevice]);
 
   useEffect(() => {
-    if (isDevice === "pc" || !liftingRef.current) return;
+    if (!liftingRef.current) return;
   
+    if (isDevice === 'pc') {
+      ScrollTrigger.getAll().forEach(st => st.kill());
+      return;
+    }
+  
+    // 모바일용 트리거 생성
     const st = ScrollTrigger.create({
       trigger: liftingRef.current,
       start: "top top",
       end: "bottom bottom",
+      scrub: false,
       onEnterBack() {
         gsap.to(liftingInfo.current, { opacity: 1 });
       },
@@ -198,9 +205,7 @@ export default function LiftingFillerSec() {
       }
     });
   
-    return () => {
-      st.kill();
-    };
+    return () => st.kill();
   }, [isDevice]);
 
   useEffect(() => {
