@@ -163,50 +163,27 @@ export default function LiftingFillerSec() {
 
 
   // tablet mobile info opacity 컨트롤
-  // useEffect(() => {
-  //   if (isDevice === 'pc' || !liftingRef.current) return;
-  //     ScrollTrigger.create ({
-  //       trigger: liftingRef.current,
-  //       start: "top top",
-  //       end: "bottom bottom",
-  //       // markers: true,
-  //       onEnterBack() {
-  //         gsap.to(liftingInfo.current, {
-  //           opacity: 1,
-  //         })
-  //       },
-  //       onLeave() { 
-  //         gsap.to(liftingInfo.current, {
-  //           opacity: 0,
-  //         })
-  //       }
-  //     })
-  // }, [isDevice]);
-
-  // useEffect(() => {
-  //   if (!liftingRef.current) return;
-  
-  //   if (isDevice === 'pc') {
-  //     ScrollTrigger.getAll().forEach(st => st.kill());
-  //     return;
-  //   }
-  
-  //   // 모바일용 트리거 생성
-  //   const st = ScrollTrigger.create({
-  //     trigger: liftingRef.current,
-  //     start: "top top",
-  //     end: "bottom bottom",
-  //     scrub: false,
-  //     onEnterBack() {
-  //       gsap.to(liftingInfo.current, { opacity: 1 });
-  //     },
-  //     onLeave() {
-  //       gsap.to(liftingInfo.current, { opacity: 0 });
-  //     }
-  //   });
-  
-  //   return () => st.kill();
-  // }, [isDevice]);
+  useEffect(() => {
+    ScrollTrigger.getAll().forEach(s => s.kill());
+    initScrollTrigger();
+    if (isDevice === 'pc' || !liftingRef.current) return;
+      ScrollTrigger.create ({
+        trigger: liftingRef.current,
+        start: "top top",
+        end: "bottom bottom",
+        // markers: true,
+        onEnterBack() {
+          gsap.to(liftingInfo.current, {
+            opacity: 1,
+          })
+        },
+        onLeave() { 
+          gsap.to(liftingInfo.current, {
+            opacity: 0,
+          })
+        }
+      })
+  }, [isDevice]);
 
   useEffect(() => {
     gsap.to(hideTxtRef1.current, {
