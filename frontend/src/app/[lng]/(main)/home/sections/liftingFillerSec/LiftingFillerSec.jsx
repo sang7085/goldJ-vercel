@@ -94,6 +94,20 @@ function Model({ actionRef }) {
   return <primitive object={scene} />;
 }
 
+const initScrollTrigger = () => {
+  return ScrollTrigger.create({
+    trigger: liftingRef.current,
+    start: "top top",
+    end: "bottom bottom",
+    onEnterBack() {
+      if (isDevice !== 'pc') gsap.to(liftingInfo.current, { opacity: 1 });
+    },
+    onLeave() {
+      if (isDevice !== 'pc') gsap.to(liftingInfo.current, { opacity: 0 });
+    }
+  });
+};
+
 export default function LiftingFillerSec() {
   const actionRef = useRef();
   const liftingRef = useRef();
@@ -163,20 +177,6 @@ export default function LiftingFillerSec() {
 
 
   // tablet mobile info opacity 컨트롤
-  const initScrollTrigger = () => {
-    return ScrollTrigger.create({
-      trigger: liftingRef.current,
-      start: "top top",
-      end: "bottom bottom",
-      onEnterBack() {
-        if (isDevice !== 'pc') gsap.to(liftingInfo.current, { opacity: 1 });
-      },
-      onLeave() {
-        if (isDevice !== 'pc') gsap.to(liftingInfo.current, { opacity: 0 });
-      }
-    });
-  };
-  
   useEffect(() => {
     if (!liftingRef.current) return;
   
