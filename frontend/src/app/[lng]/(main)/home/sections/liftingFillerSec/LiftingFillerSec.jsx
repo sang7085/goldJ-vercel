@@ -195,6 +195,20 @@ export default function LiftingFillerSec() {
     });
   }, []);
 
+  useEffect(() => {
+    if(isDevice === "pc") {
+      alert("PC")
+    } 
+
+    if(isDevice === "mobile") {
+      alert("mobile")
+    } 
+
+    if(isDevice === "Tablet") {
+      alert("Tablet")
+    } 
+  }, [isDevice])
+
   // filler 진입 시
   // useEffect(() => {
   //   if (!isDevice) return;
