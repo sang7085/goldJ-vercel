@@ -1,4 +1,40 @@
-// 💡 디바이스 체크
+'use client';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import Lenis from 'lenis';
+import { usePathname } from 'next/navigation';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+}
+
+export const LenisContext = createContext({
+  lenis: null,
+  smoothScrollTo: () => {},
+  isDevice: 'pc',
+});
+
+export function useLenis() {
+  return useContext(LenisContext).lenis;
+}
+
+export function useSmoothScrollTo() {
+  return useContext(LenisContext).smoothScrollTo;
+}
+
+export function useDevice() {
+  return useContext(LenisContext).isDevice;
+}
+
+export default function LenisProvider({ children, options }) {
+  const [lenis, setLenis] = useState(null);
+  const [isDevice, setIsDevice] = useState(null);
+  const rafCallbackRef = useRef(null);
+  const pathname = usePathname();
+
+  // 💡 디바이스 체크
 useEffect(() => {
   if (typeof window === 'undefined') return;
 
@@ -86,3 +122,29 @@ useEffect(() => {
     rafCallbackRef.current = null;
   };
 }, [options]);
+
+  // 라우트 변경 시 초기화
+  useEffect(() => {
+    if (!lenis) return;
+    if (ScrollTrigger.clearScrollMemory) ScrollTrigger.clearScrollMemory();
+    // lenis.scrollTo(0, { immediate: true });
+    lenis.resize();
+    ScrollTrigger.refresh();
+    // const timeoutId = setTimeout(() => {
+    // }, 100);
+    // return () => clearTimeout(timeoutId);
+  }, [pathname, lenis]);
+
+  const smoothScrollTo = (target, opts) => {
+    if (!lenis) return;
+    lenis.scrollTo(target, { duration: 1.2, offset: 0, immediate: false, ...opts });
+  };
+
+  const contextValue = {
+    lenis,
+    smoothScrollTo,
+    isDevice,
+  };
+
+  return <LenisContext.Provider value={contextValue}>{children}</LenisContext.Provider>;
+}
