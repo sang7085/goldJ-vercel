@@ -246,10 +246,15 @@ footer {
 .card-folded {
   @include pos($type: fixed, $right: 3rem, $bottom: 1rem);
   z-index: 99;
+  transition: transform 0.2s ease-out;
   display: none;
 
   &.active {
     display: block;
+  }
+
+  &:hover {
+    animation: bounce 0.45s cubic-bezier(.25,1.5,.5,1);
   }
 
   .folded {
@@ -267,6 +272,16 @@ footer {
     font-weight: 500;
     color: $color-white;
   }
+}
+
+@keyframes bounce {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+  15%  { transform: translate(-6px, -2px) rotate(-3deg) scale(1.03); }
+  30%  { transform: translate(6px, 1px) rotate(3deg) scale(1.05); }
+  45%  { transform: translate(-5px, -1px) rotate(-2deg) scale(1.04); }
+  60%  { transform: translate(5px, 1px) rotate(2deg) scale(1.02); }
+  75%  { transform: translate(-2px, 0px) rotate(-1deg) scale(1.01); }
+  100% { transform: translate(0,0) rotate(0deg) scale(1); }
 }
 
 .footer-fixed-menu {

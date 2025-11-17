@@ -4,20 +4,22 @@ import Header from '../components/header/Header';
 import Footer from '../components/footer/Footer';
 import HomePage from './[lng]/(main)/home/page';
 import IntroSec from './[lng]/(main)/home/sections/introSec/IntroSec';
+import { useDevice } from '@/provider/lenisProvider';
 
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false); // header에서 overflow 여부 넘겨받기
   const [isScroll, setisScroll] = useState(true);
+  const [isIntro, setIsIntro] = useState(true);
   const once = useRef(false);
   const lastScroll = useRef(0);
-  const [isIntro, setIsIntro] = useState(true);
+  const isDevice = useDevice();
 
   const cursorRef = useRef(null);
   const pos = useRef({ x: 0, y: 0 });
   const target = useRef({ x: 0, y: 0 });
 
   // header 메뉴 overflow
-useEffect(() => {
+  useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
     } else {
@@ -65,22 +67,22 @@ useEffect(() => {
       target.current.y = e.clientY;
     };
 
-    window.addEventListener("mousemove", handleMove);
+    window.addEventListener('mousemove', handleMove);
 
     let raf;
     const follow = () => {
       pos.current.x += (target.current.x - pos.current.x) * 0.15;
       pos.current.y += (target.current.y - pos.current.y) * 0.15;
-    
-      cursor.style.left = pos.current.x + "px";
-      cursor.style.top = pos.current.y + "px";
-    
+
+      cursor.style.left = pos.current.x + 'px';
+      cursor.style.top = pos.current.y + 'px';
+
       raf = requestAnimationFrame(follow);
     };
     follow();
 
     return () => {
-      window.removeEventListener("mousemove", handleMove);
+      window.removeEventListener('mousemove', handleMove);
       cancelAnimationFrame(raf);
     };
   }, []);
@@ -95,38 +97,38 @@ useEffect(() => {
         setisScroll(true);
       }
 
-      if(currentScroll === 0) {
+      if (currentScroll === 0) {
         setisScroll(true);
       }
 
       lastScroll.current = currentScroll;
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   // cursor hover
   useEffect(() => {
-    const cursor = document.querySelector(".cursor");
+    const cursor = document.querySelector('.cursor');
     if (!cursor) return;
-  
+
     const hoverTargets = document.querySelectorAll(
       'a, button, [data-cursor="hover"], .swiper-pagination-bullet, .hover-info'
     );
-  
-    const add = () => cursor.classList.add("active");
-    const remove = () => cursor.classList.remove("active");
-  
+
+    const add = () => cursor.classList.add('active');
+    const remove = () => cursor.classList.remove('active');
+
     hoverTargets.forEach((el) => {
-      el.addEventListener("mouseenter", add);
-      el.addEventListener("mouseleave", remove);
+      el.addEventListener('mouseenter', add);
+      el.addEventListener('mouseleave', remove);
     });
-  
+
     return () => {
       hoverTargets.forEach((el) => {
-        el.removeEventListener("mouseenter", add);
-        el.removeEventListener("mouseleave", remove);
+        el.removeEventListener('mouseenter', add);
+        el.removeEventListener('mouseleave', remove);
       });
     };
   }, []);

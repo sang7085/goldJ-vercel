@@ -89,6 +89,9 @@ input {
 
 // 2. 태블릿
 @media (max-width: 1023px) {
+  .cursor {
+    display: none;
+  }
   .primary-btn {
     font-size: 1.2rem;
     font-weight: 500;

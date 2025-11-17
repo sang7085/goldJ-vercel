@@ -16,6 +16,7 @@ import Link from 'next/link';
 import Image from "next/image";
 import { useDevice } from '@/provider/lenisProvider';
 
+import Spline from "@splinetool/react-spline";
 import * as THREE from 'three';
 import { RectAreaLightHelper } from 'three/examples/jsm/helpers/RectAreaLightHelper.js';
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
@@ -71,117 +72,60 @@ const fillerData = [
   },
 ];
 
-function Model({ actionRef }) {
-  const { scene, animations } = useGLTF('/models/camera_animation_new2.glb');
-  const { actions } = useAnimations(animations, scene);
-
-  useEffect(() => {
-    console.log('📦 GLB 전체 구조:', scene);
-    console.log('🔹 Children:', scene.children);
-    scene.traverse(o => {
-      if (o.isLight && o.name === 'key') {
-        const toDeg = THREE.MathUtils.radToDeg;
-        console.log({
-          x: toDeg(o.rotation.x).toFixed(2),
-          y: toDeg(o.rotation.y).toFixed(2),
-          z: toDeg(o.rotation.z).toFixed(2),
-        });
-      }
-    });
-    actionRef.current = Object.values(actions)[0];
-  }, [actions]);
-
-  return <primitive object={scene} />;
-}
-
 export default function LiftingFillerSec() {
   const actionRef = useRef();
   const liftingRef = useRef();
+  const splineRef = useRef();
   const fillerRef = useRef();
   const canvasRef = useRef();
   const fillerInfo = useRef();
   const liftingInfo = useRef();
   const circlePathRef = useRef();
+  const splineWrapRef = useRef();
   const camRef = useRef();
   const isDevice = useDevice();
-  const camPosition = isDevice === 'pc' ? [2, 1.8, 50] : [0, 0, 50];
-  const camZoom = isDevice === 'pc' ? [200] : [90];
 
   const hideTxtRef1 = useRef();
   const hideTxtRef2 = useRef();
   const hideTxtRef3 = useRef();
   const hideTxtRef4 = useRef();
 
-  useEffect(() => {
-    const action = actionRef.current;
-    const camera = camRef.current;
-    if (!action) return;
+  const headRef = useRef(null);
+  const [splineReady, setSplineReady] = useState(false);
 
-    action.setLoop(THREE.LoopOnce, 1);
-    action.clampWhenFinished = true;
+  function splineLoad(app) {
+    splineRef.current = app;
+    headRef.current = app.findObjectByName('Head');
+    setSplineReady(true); 
+  }
+
+  // scrub
+  useEffect(() => {
+    if (!liftingRef.current || !headRef.current) return;
+    const setLeft = gsap.quickSetter(splineWrapRef.current, "left", "%");
+    const setOpacity = gsap.quickSetter(fillerInfo.current, "opacity");
 
     ScrollTrigger.create({
       trigger: liftingRef.current,
       start: 'bottom center',
-      onEnter: () => {
-        action.reset();
-        action.timeScale = 2;
-        action.play();
-        const camTargetX = isDevice === 'pc' ? -3 : 0;
-        gsap.to(camera.position, {
-          x: camTargetX,
-          duration: 1,
-          onUpdate: () => camera.updateProjectionMatrix(),
-        });
-        if (isDevice === 'pc') {
-          gsap.to(liftingInfo.current, { opacity: 0, duration: 1 });
-          gsap.to(fillerInfo.current, { opacity: 1, duration: 1 });
-        } 
-        console.log('▶️ 정방향 재생');
-      },
-      onLeaveBack: () => {
-        action.reset();
-        action.time = action.getClip().duration;
-        action.timeScale = -2;
-        action.play();
-        const camTargetX = isDevice === 'pc' ? 2 : 0;
-
-        gsap.to(camera.position, {
-          x: camTargetX,
-          duration: 1,
-          onUpdate: () => camera.updateProjectionMatrix(),
-        });
-        if (isDevice === 'pc') {
-          gsap.to(liftingInfo.current, { opacity: 1, duration: 1 });
-          gsap.to(fillerInfo.current, { opacity: 0, duration: 1 });
-        } 
-        console.log('⏪ 되감기');
+      end: 'bottom+=20% center',
+      // markers: true,
+      scrub: 1,
+      onUpdate(self) {
+        const p = self.progress;
+  
+        // 회전
+        headRef.current.rotation.y = THREE.MathUtils.lerp(0, -1.5, p);
+        // 위치
+        headRef.current.position.x = THREE.MathUtils.lerp(0, 0, p);
+        // scale
+        
+        const leftPercent = THREE.MathUtils.lerp(7, 49, p);
+        setLeft(leftPercent);
+        setOpacity(p);
       },
     });
-    return () => trigger.kill();
-  }, [actionRef.current]);
-
-
-  // tablet mobile info opacity 컨트롤
-  useEffect(() => {
-    if (isDevice === 'pc' || !liftingRef.current) return;
-      ScrollTrigger.create ({
-        trigger: liftingRef.current,
-        start: "top top",
-        end: "bottom bottom",
-        // markers: true,
-        onEnterBack() {
-          gsap.to(liftingInfo.current, {
-            opacity: 1,
-          })
-        },
-        onLeave() { 
-          gsap.to(liftingInfo.current, {
-            opacity: 0,
-          })
-        }
-      })
-  }, [isDevice]);
+  }, [splineReady, headRef.current, isDevice]);
 
   useEffect(() => {
     gsap.to(hideTxtRef1.current, {
@@ -190,15 +134,15 @@ export default function LiftingFillerSec() {
         trigger: liftingRef.current,
         start: "top top",
         end: "bottom bottom-=10%",
-        toggleActions: "play reverse play reverse", 
+        toggleActions: "play reverse play reverse",
       },
     });
   }, []);
 
-  // filler 진입 시
+  // filler 진입 애니메이션
   useEffect(() => {
     if (!isDevice) return;
-    console.log(isDevice)
+
     gsap.set(circlePathRef.current, {
       xPercent: -50,
     });
@@ -217,10 +161,9 @@ export default function LiftingFillerSec() {
         bottom: '-70%',
         duration: 1,
       }).to(canvasRef.current, {
-          opacity: 0,
-          duration: 0.5,
-        },'<'
-      );
+        opacity: 0,
+        duration: 0.5,
+      }, '<');
     } else {
       gsap.set(canvasRef.current, {
         opacity: 1,
@@ -230,7 +173,6 @@ export default function LiftingFillerSec() {
           trigger: fillerRef.current,
           start: 'bottom-=10% bottom',
           end: '+=100%',
-          // markers: true,
           scrub: 1,
         },
       });
@@ -238,7 +180,7 @@ export default function LiftingFillerSec() {
         scale: 3,
         bottom: '-30%',
         duration: 1,
-      })
+      });
     }
   }, [isDevice]);
 
@@ -249,7 +191,7 @@ export default function LiftingFillerSec() {
         trigger: fillerRef.current,
         start: "top top",
         end: "bottom bottom-=10%",
-        toggleActions: "play reverse play reverse", 
+        toggleActions: "play reverse play reverse",
       },
     });
   }, []);
@@ -258,37 +200,15 @@ export default function LiftingFillerSec() {
     <section className="lifting-filler-sec">
       <div className="signature-wrap">
         <div className="mob-bg"></div>
+
         <div className="canvas-wrap" ref={canvasRef}>
-          <Canvas
-            frameloop="demand"
-            style={{
-              width: '100%',
-              height: '100%',
-              background: 'transparent',
-              pointerEvents: 'none',
-            }}
-            gl={{ alpha: true }}
-            onCreated={({ gl }) => {
-              gl.setClearColor(0x000000, 0);
-            }}
-          >
-            <OrthographicCamera
-              ref={camRef}
-              makeDefault
-              position={camPosition}
-              zoom={camZoom}
-              near={0}
-              far={50}
-              rotation={[0, 0, 0]}
+          <div className="spline-wrap" ref={splineWrapRef}>
+            <Spline
+              scene="https://prod.spline.design/roMlDcrFTjtHGf47/scene.splinecode"
+              onLoad={splineLoad}
             />
-            {/* <ambientLight intensity={0.4} />
-            <directionalLight color="#ffffff" intensity={0.8} position={[2, 2, 5]} />
-            <directionalLight color="#ffffff" intensity={0.4} position={[-2, 1, 3]} />
-            <pointLight color="#ffffff" intensity={0.3} position={[0, 2, -2]} /> */}
-            <Suspense fallback={null}>
-              <Model actionRef={actionRef} />
-            </Suspense>
-          </Canvas>
+          </div>
+
           <div className="img-wrap">
             <div className="sketch-box" ref={hideTxtRef1}>
               <p className="txt">Full-face</p>
@@ -320,10 +240,13 @@ export default function LiftingFillerSec() {
             </div>
           </div>
         </div>
+
+        {/* Lifting Section */}
         <div className="signature-lifting" ref={liftingRef}>
           <div className="lifting-wrap">
             <div className="sticky-wrap">
               <div className="bg"></div>
+
               <div className="info-wrap" ref={liftingInfo}>
                 <div className="tit-wrap">
                   <div className="tit">Signature Lifting</div>
@@ -335,6 +258,7 @@ export default function LiftingFillerSec() {
                     극대화 하였습니다.
                   </p>
                 </div>
+
                 <div className="item-wrap">
                   {liftingData.map((item, i) => (
                     <Link href="#" className="item" key={i}>
@@ -358,10 +282,13 @@ export default function LiftingFillerSec() {
             </div>
           </div>
         </div>
+
+        {/* Filler Section */}
         <div className="signature-filler" ref={fillerRef}>
           <div className="filler-wrap">
             <div className="sticky-wrap">
               <div className="bg"></div>
+
               <div className="info-wrap" ref={fillerInfo}>
                 <div className="tit-wrap">
                   <div className="tit">Signature Filler</div>
@@ -372,6 +299,7 @@ export default function LiftingFillerSec() {
                     설계하여 자연스러운 아름다움을 지향합니다.
                   </p>
                 </div>
+
                 <div className="item-wrap">
                   {fillerData.map((item, i) => (
                     <Link href="#" className="item" key={i}>
@@ -392,11 +320,13 @@ export default function LiftingFillerSec() {
                   ))}
                 </div>
               </div>
+
               <div className="circle-path" ref={circlePathRef}></div>
             </div>
           </div>
         </div>
       </div>
+
       <div className="premium-wrap">
         <div className="premium-info">
           <div className="info-wrap">
@@ -412,6 +342,7 @@ export default function LiftingFillerSec() {
             </div>
           </div>
         </div>
+
         <div className="float-img-wrap">
           <div className="float-img">
             <Image src="/images/common/img-floating01.png" alt="" fill />

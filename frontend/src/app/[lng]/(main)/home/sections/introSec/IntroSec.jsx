@@ -27,6 +27,7 @@ export default function IntroSec({ setIsIntro }) {
     .to(scaleRef.current, {
       scale: 8,
       duration: 1.2,
+      opacity: 0,
       onStart: () => {
         setShowLight(false);
         setIsIntro(false);
