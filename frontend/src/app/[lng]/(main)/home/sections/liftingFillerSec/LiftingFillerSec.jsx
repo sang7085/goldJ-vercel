@@ -97,15 +97,16 @@ export default function LiftingFillerSec() {
     const camera = app._camera;
     splineRef.current = app;
     headRef.current = app.findObjectByName('Head');
-    if (camera && isDevice !== "tablet") {
-      camera.zoom = 0.5;
-      camera.updateProjectionMatrix();
-    }
+    // if (camera && isDevice !== "tablet") {
+    //   camera.zoom = 0.5;
+    //   camera.updateProjectionMatrix();
+    // }
 
-    if (camera && isDevice !== "mobile") {
-      camera.zoom = 0.3;
-      camera.updateProjectionMatrix();
-    }
+    // if (camera && isDevice !== "mobile") {
+    //   camera.zoom = 0.25;
+    //   camera.updateProjectionMatrix();
+    // }
+
     setSplineReady(true); 
   }
 
