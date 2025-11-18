@@ -2,7 +2,6 @@
 import { use, useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/provider/lenisProvider';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
 import Image from "next/image";
 
@@ -13,7 +12,6 @@ export default function HeroSection({ isIntro }) {
   const introImgRef02 = useRef();
   const introImgRef03 = useRef();
 
-  const opacityRef01 = useRef();
   const opacityRef02 = useRef();
   const opacityRef03 = useRef();
   const opacityRef04 = useRef();
@@ -64,18 +62,12 @@ export default function HeroSection({ isIntro }) {
         y: 0,
       }, "-=.2")
       .to(sketchRef01.current, {
-        // opacity: 1,
-        // right: "6.3rem",
         clipPath: "inset(0 0% 0 0)",
       }, "-=.2")
       .to(sketchRef02.current, {
-        // opacity: 1,
-        // left: "28.5rem",
         clipPath: "inset(0 0% 0 0)",
       }, "-=.3")
       .to(sketchRef03.current, {
-        // opacity: 1,
-        // right: "38.8rem",
         clipPath: "inset(0 0% 0 0)",
       }, "-=.3")
     }

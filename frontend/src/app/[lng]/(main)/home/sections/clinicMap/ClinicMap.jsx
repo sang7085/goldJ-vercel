@@ -30,8 +30,8 @@ export default function ClinicMap({ }) {
       tit: 'Gold Hyun Joo',
       txt: (
         <>
-          골드제이는 반짝이고 광채가 나는 피부를 위해 <br className="pc-only" /> 금손 닥터 이현주 원장님이 직접
-          진단하고 <br className="pc-only"/> 원장님의 노하우로 최적의 피부 솔루션을 제공합니다.
+          골드제이는 빛나는 피부를 위해 이현주 원장님이 <br className="pc-only"/>
+          직접 진단하고 노하우 기반의 맞춤 솔루션을 제공합니다.
         </>
       ),
     },
@@ -41,8 +41,8 @@ export default function ClinicMap({ }) {
       tit: 'Give Joy',
       txt: (
         <>
-          골드제이는 고객의 피부관리를 통해 <br className="pc-only"/>
-          사회적으로 성공적인 삶을 <br className="pc-only"/>살 수 있도록 도움을 드리고자 합니다.
+          골드제이는 피부 변화를 통해 고객이 스스로를 사랑하고, <br className="pc-only"/>
+          행복한 삶을 누릴 수 있도록 돕습니다.
         </>
       ),
     },
@@ -53,9 +53,8 @@ export default function ClinicMap({ }) {
       tit: 'Gift Justly',
       txt: (
         <>
-          골드제이는 피부 뿐만이 아닌
-          <br className="pc-only"/>
-          마음도 삶도 예뻐지는 가치를 제공합니다.
+          당신의 피부와 삶이 함께 빛나도록, <br className="pc-only"/>
+          골드제이는 아름다움의 진심을 선물합니다.
         </>
       ),
     },
