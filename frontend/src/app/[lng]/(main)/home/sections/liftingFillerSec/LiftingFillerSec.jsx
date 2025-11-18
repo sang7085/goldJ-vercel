@@ -94,8 +94,18 @@ export default function LiftingFillerSec() {
   const [splineReady, setSplineReady] = useState(false);
 
   function splineLoad(app) {
+    const camera = app._camera;
     splineRef.current = app;
     headRef.current = app.findObjectByName('Head');
+    if (camera && isDevice !== "tablet") {
+      camera.zoom = 0.5;
+      camera.updateProjectionMatrix();
+    }
+
+    if (camera && isDevice !== "mobile") {
+      camera.zoom = 0.3;
+      camera.updateProjectionMatrix();
+    }
     setSplineReady(true); 
   }
 
@@ -113,15 +123,15 @@ export default function LiftingFillerSec() {
       scrub: 1,
       onUpdate(self) {
         const p = self.progress;
-  
         // 회전
         headRef.current.rotation.y = THREE.MathUtils.lerp(0, -1.5, p);
-        // 위치
-        headRef.current.position.x = THREE.MathUtils.lerp(0, 0, p);
-        // scale
-        
-        const leftPercent = THREE.MathUtils.lerp(7, 49, p);
-        setLeft(leftPercent);
+        if(isDevice === "pc") {
+          // 위치
+          headRef.current.position.x = THREE.MathUtils.lerp(0, 0, p);
+          // scale
+          const leftPercent = THREE.MathUtils.lerp(7, 49, p);
+          setLeft(leftPercent);
+        }
         setOpacity(p);
       },
     });
