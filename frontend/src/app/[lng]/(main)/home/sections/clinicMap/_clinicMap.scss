@@ -330,23 +330,22 @@
     }
     .bg-wrap {
       .bg-list {
-        height: 30rem;
-        justify-content: flex-start;
-        padding: 7.2rem 1.5rem 0;
+        height: calc(50% - 10rem);
+        padding: 0 1.5rem 0;
         &:nth-child(1) {
-          @include pos($type: absolute, $top: calc(6rem - 1px), $left: -1px);
+          @include pos($type: absolute, $top: calc(10rem - 1px), $left: -1px);
           clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
         }
         &:nth-child(2) {
-          @include pos($type: absolute, $top: calc(6rem - 1px), $right: -1px);
+          @include pos($type: absolute, $top: calc(10rem - 1px), $right: -1px);
           clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
         }
         &:nth-child(3) {
-          @include pos($type: absolute, $left: -1px, $bottom: calc(6rem - 1px));
+          @include pos($type: absolute, $left: -1px, $bottom: calc(10rem - 1px));
           clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
         }
         &:nth-child(4) {
-          @include pos($type: absolute, $right: -1px, $bottom: calc(6rem - 1px));
+          @include pos($type: absolute, $right: -1px, $bottom: calc(10rem - 1px));
           clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
         }
         .txt {
