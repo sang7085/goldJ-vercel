@@ -65,17 +65,17 @@
         clip-path: inset(0 0 0 100%);
       }
       &:nth-child(2) {
-        @include pos($type: absolute, $top: 26%, $right: 35%);
+        @include pos($type: absolute, $top: 27%, $right: 34%);
         color: $color-white;
         clip-path: inset(0 0 0 100%);
       }
       &:nth-child(3) {
-        @include pos($type: absolute, $top: 38%, $right: 34%);
+        @include pos($type: absolute, $top: 41%, $right: 33%);
         color: $color-white;
         clip-path: inset(0 0 0 100%);
       }
       &:nth-child(4) {
-        @include pos($type: absolute, $top: 53%, $right: 36%);
+        @include pos($type: absolute, $top: 55%, $right: 35%);
         color: $color-white;
         clip-path: inset(0 0 0 100%);
       }
