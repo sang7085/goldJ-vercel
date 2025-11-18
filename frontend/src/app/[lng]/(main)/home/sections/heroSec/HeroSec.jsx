@@ -33,7 +33,6 @@ export default function HeroSection({ isIntro }) {
         top: "5.6rem",
         left: "7rem",
         scale: 1,
-        rotate: 0,
         duration: 1.2,
         opacity: isDevice === "pc" ? 1 : 0,
       }, "<")
@@ -61,6 +60,10 @@ export default function HeroSection({ isIntro }) {
         opacity: 1,
         y: 0,
       }, "-=.2")
+      .to(introImgRef02.current, {
+        rotate: 0,
+        duration: 1.2,
+      }, "<")
       .to(sketchRef01.current, {
         clipPath: "inset(0 0% 0 0)",
       }, "-=.2")

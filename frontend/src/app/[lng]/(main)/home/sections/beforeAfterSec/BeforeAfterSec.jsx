@@ -9,82 +9,83 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useDevice } from '@/provider/lenisProvider';
+import { useDevice, useSmoothScrollTo } from '@/provider/lenisProvider';
 
 const galleryData = [
   {
-    class: "gallery-solution",
+    class: 'gallery-solution',
     after: '/images/common/img-after1-01.jpg',
     before: '/images/common/img-before1-01.jpg',
-    tit: "시그니처 필러 (터치업키스)1",
+    tit: '시그니처 필러 (터치업키스)1',
   },
   {
-    class: "gallery-solution",
+    class: 'gallery-solution',
     after: '/images/common/img-after1-02.jpg',
     before: '/images/common/img-before1-02.jpg',
-    tit: "시그니처 필러 (브라이트아이즈)",
+    tit: '시그니처 필러 (브라이트아이즈)',
   },
   {
-    class: "gallery-solution",
+    class: 'gallery-solution',
     after: '/images/common/img-after1-03.jpg',
     before: '/images/common/img-before1-03.jpg',
-    tit: "시그니처 필러 (터치업키스)",
+    tit: '시그니처 필러 (터치업키스)',
   },
   {
-    class: "gallery-solution",
+    class: 'gallery-solution',
     after: '/images/common/img-after1-03.jpg',
     before: '/images/common/img-before1-03.jpg',
-    tit: "시그니처 필러 (터치업키스)",
+    tit: '시그니처 필러 (터치업키스)',
   },
   {
-    class: "gallery-filler",
+    class: 'gallery-filler',
     after: '/images/common/img-after1-01.jpg',
     before: '/images/common/img-before1-01.jpg',
-    tit: "시그니처 필러 (터치업키스)2",
+    tit: '시그니처 필러 (터치업키스)2',
   },
   {
-    class: "gallery-filler",
+    class: 'gallery-filler',
     after: '/images/common/img-after1-03.jpg',
     before: '/images/common/img-before1-03.jpg',
-    tit: "시그니처 필러 (브라이트아이즈)",
+    tit: '시그니처 필러 (브라이트아이즈)',
   },
   {
-    class: "gallery-filler",
+    class: 'gallery-filler',
     after: '/images/common/img-after1-02.jpg',
     before: '/images/common/img-before1-02.jpg',
-    tit: "시그니처 필러 (터치업키스)",
+    tit: '시그니처 필러 (터치업키스)',
   },
   {
-    class: "gallery-filler",
+    class: 'gallery-filler',
     after: '/images/common/img-after1-02.jpg',
     before: '/images/common/img-before1-02.jpg',
-    tit: "시그니처 필러 (터치업키스)",
+    tit: '시그니처 필러 (터치업키스)',
   },
   {
-    class: "gallery-lifting",
+    class: 'gallery-lifting',
     after: '/images/common/img-after1-02.jpg',
     before: '/images/common/img-before1-02.jpg',
-    tit: "시그니처 필러 (터치업키스)3",
+    tit: '시그니처 필러 (터치업키스)3',
   },
   {
-    class: "gallery-lifting",
+    class: 'gallery-lifting',
     after: '/images/common/img-after1-01.jpg',
     before: '/images/common/img-before1-01.jpg',
-    tit: "시그니처 필러 (브라이트아이즈)",
+    tit: '시그니처 필러 (브라이트아이즈)',
   },
   {
-    class: "gallery-lifting",
+    class: 'gallery-lifting',
     after: '/images/common/img-after1-03.jpg',
     before: '/images/common/img-before1-03.jpg',
-    tit: "시그니처 필러 (터치업키스)",
+    tit: '시그니처 필러 (터치업키스)',
   },
   {
-    class: "gallery-lifting",
+    class: 'gallery-lifting',
     after: '/images/common/img-after1-03.jpg',
     before: '/images/common/img-before1-03.jpg',
-    tit: "시그니처 필러 (터치업키스)",
+    tit: '시그니처 필러 (터치업키스)',
   },
 ];
+
 
 const tabData = [
   { tabTit: '모든 시술', filter: 'all' },
@@ -97,10 +98,10 @@ export default function BeforeAfterSec() {
   const swiperRef = useRef(null);
   const [activeTab, setActiveTab] = useState('all');
   const isDevice = useDevice();
+  const smoothScrollTo = useSmoothScrollTo();
 
-  const filteredGallery = activeTab === 'all'
-    ? galleryData
-    : galleryData.filter(item => item.class === activeTab);
+  const filteredGallery =
+    activeTab === 'all' ? galleryData : galleryData.filter((item) => item.class === activeTab);
 
   useEffect(() => {
     swiperRef.current.swiper.slideTo(0, 0);
@@ -130,8 +131,10 @@ export default function BeforeAfterSec() {
               <SwiperSlide key={i}>
                 <div className="img-box">
                   <div className="before-wrap">
-                    <div className="filter-txt">골드제이의원은 의료법을 준수합니다. <br />
-                    로그인 후 확인할 수 있습니다.</div>
+                    <div className="filter-txt">
+                      골드제이의원은 의료법을 준수합니다. <br />
+                      로그인 후 확인할 수 있습니다.
+                    </div>
                     <Image src={item.before} alt="" fill />
                   </div>
                   <div className="after-wrap">
@@ -149,7 +152,18 @@ export default function BeforeAfterSec() {
           <button
             key={i}
             className={`tab-list ${activeTab === tab.filter ? 'active' : ''}`}
-            onClick={() => setActiveTab(tab.filter)}
+            onClick={() => {
+              setActiveTab(tab.filter);
+              // 버튼 클릭시 scrollTo
+              const target = document.querySelector('.before-after-sec');
+              if (target && isDevice === "pc") {
+                const top = target.getBoundingClientRect().top + window.pageYOffset;
+                smoothScrollTo(top, {
+                  duration: 1.2,
+                  easing: 'easeOutQuad',
+                });
+              }
+            }}
           >
             {tab.tabTit}
           </button>

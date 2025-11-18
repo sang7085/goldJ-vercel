@@ -8,36 +8,56 @@
   display: none;
 }
 
-.cursor {
-  @include pos($type: fixed, $top: 0, $left: 0, $transX: -50%, $transY: -50%);
-  width: 9rem;
-  height: 9rem;
-  border: 1px solid $color-shadow;
-  background: transparent;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99999999999;
-  transition: width .3s ease, height .3s ease, opacity .3s ease;
-
-  
+.cursor-wrap {
   &.active {
-    width: 4.5rem;
-    height: 4.5rem;
-    opacity: .6;
-
-    .cursor-dot {
+    .cursor {
       width: 4.5rem;
       height: 4.5rem;
-    }  
+      opacity: .6;
+  
+      &:nth-child(2) {
+        opacity: 0;
+      }
+      &:nth-child(3) {
+        opacity: 0;
+      }
+  
+      .cursor-dot {
+        width: 4.5rem;
+        height: 4.5rem;
+      }  
+    }
   }
 
-  .cursor-dot {
-    @include pos($type: fixed, $top: 50%, $left: 50%, $transX: -50%, $transY: -50%);
-    width: 0.8rem;
-    height: 0.8rem;
+  .cursor {
+    @include pos($type: fixed, $top: 0, $left: 0, $transX: -50%, $transY: -50%);
+    width: 9rem;
+    height: 9rem;
+    border: 1px solid $color-shadow;
+    background: transparent;
     border-radius: 50%;
-    background: $color-shadow;
-    transition: width .3s ease, height .3s ease;
+    pointer-events: none;
+    z-index: 99999999999;
+    transition: width .3s ease, height .3s ease, opacity .3s ease;
+  
+    &:nth-child(1) {
+      opacity: 1;
+    }
+    &:nth-child(2) {
+      opacity: .5;
+    }
+    &:nth-child(3) {
+      opacity: .2;
+    }
+  
+    .cursor-dot {
+      @include pos($type: fixed, $top: 50%, $left: 50%, $transX: -50%, $transY: -50%);
+      width: 0.8rem;
+      height: 0.8rem;
+      border-radius: 50%;
+      background: $color-shadow;
+      transition: width .3s ease, height .3s ease;
+    }
   }
 }
 

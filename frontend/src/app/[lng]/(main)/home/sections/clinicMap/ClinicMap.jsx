@@ -101,7 +101,7 @@ export default function ClinicMap({ }) {
     },
     {
       id : "2",
-      tabTit: "Lobby",
+      tabTit: "Lobby2",
       items: [
         {
           img: "/videos/sketch-video.jpg",
@@ -127,7 +127,7 @@ export default function ClinicMap({ }) {
     },
     {
       id : "3",
-      tabTit: "Lobby",
+      tabTit: "Lobby3",
       items: [
         {
           img: "/videos/sketch-video.jpg",
@@ -153,7 +153,7 @@ export default function ClinicMap({ }) {
     },
     {
       id : "4",
-      tabTit: "Lobby",
+      tabTit: "Lobby4",
       items: [
         {
           img: "/images/common/img-clinic-map1-01.jpg",
@@ -179,7 +179,7 @@ export default function ClinicMap({ }) {
     },
     {
       id : "5",
-      tabTit: "Lobby",
+      tabTit: "Lobby5",
       items: [
         {
           img: "/videos/sketch-video.jpg",
@@ -197,15 +197,11 @@ export default function ClinicMap({ }) {
           img: "/videos/sketch-video.jpg",
           mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
         },
-        {
-          img: "/images/common/img-clinic-map1-01.jpg",
-          mobImg: "/images/common/img-clinic-map-mob1-01.jpg"
-        },
       ],
     },
     {
       id : "6",
-      tabTit: "Lobby",
+      tabTit: "Lobby6",
       items: [
         {
           img: "/videos/sketch-video.jpg",
@@ -284,6 +280,17 @@ export default function ClinicMap({ }) {
                   ))}
                 </div>
               </ul>
+              <div className={`view-tit`}>
+                {
+                isDevice === "pc"
+                ?
+                mapData.map((tits, i) => (
+                  <div className={`tit only-pc ${isActive === i ? "active" : ""}`} key={i}>{tits.tabTit}</div>
+                ))
+                :
+                null
+                }
+              </div>
               <div className="view-con">
                   {mapData.map((maps, i) => (
                     <div className={`view-list ${isActive === i ? "active" : ""}`} key={i}>
