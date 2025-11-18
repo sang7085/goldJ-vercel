@@ -61,21 +61,21 @@
         object-fit: contain;
       }
       &:nth-child(1) {
-        @include pos($type: absolute, $top: 53%, $left: 13.5%);
+        @include pos($type: absolute, $top: 26%, $left: 33%);
         clip-path: inset(0 0 0 100%);
       }
       &:nth-child(2) {
-        @include pos($type: absolute, $top: 27%, $right: 34%);
+        @include pos($type: absolute, $top: 10%, $right: 57%);
         color: $color-white;
         clip-path: inset(0 0 0 100%);
       }
       &:nth-child(3) {
-        @include pos($type: absolute, $top: 41%, $right: 33%);
+        @include pos($type: absolute, $top: 18.5%, $right: 56%);
         color: $color-white;
         clip-path: inset(0 0 0 100%);
       }
       &:nth-child(4) {
-        @include pos($type: absolute, $top: 55%, $right: 35%);
+        @include pos($type: absolute, $top: 28%, $right: 57.5%);
         color: $color-white;
         clip-path: inset(0 0 0 100%);
       }
@@ -361,7 +361,7 @@
         }
 
         &:nth-child(1) {
-          @include pos($type: absolute, $top: 26%, $left: 34%);
+          @include pos($type: absolute, $top: 26%, $left: 33%);
           clip-path: inset(0 0 0 100%);
         }
         &:nth-child(2) {
@@ -568,15 +568,15 @@
         width: 100%;
         height: 100%;
         canvas {
-          transform: scale(1) translateY(-21%);
+          transform: scale(1) translateY(-23%);
         }
       }
 
       .sketch-box {
-        font-size: 2rem;
+        font-size: 2.4rem;
         gap: 0.9rem;
         .img-box {
-          width: 3.4rem;
+          width: 2.6rem;
           height: 0.6rem;
         }
         img {
@@ -587,16 +587,19 @@
           clip-path: inset(0 0 0 100%);
         }
         &:nth-child(2) {
-          @include pos($type: absolute, $top: 16%, $right: 63%);
+          @include pos($type: absolute, $top: 14%, $right: 63%);
           clip-path: inset(0 0 0 100%);
+          color: $color-pencil;
         }
         &:nth-child(3) {
-          @include pos($type: absolute, $top: 22%, $right: 61.4%);
+          @include pos($type: absolute, $top: 19%, $right: 62.4%);
           clip-path: inset(0 0 0 100%);
+          color: $color-pencil;
         }
         &:nth-child(4) {
-          @include pos($type: absolute, $top: 29%, $right: 66%);
+          @include pos($type: absolute, $top: 26.5%, $right: 66%);
           clip-path: inset(0 0 0 100%);
+          color: $color-pencil;
         }
       }
     }

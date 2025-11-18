@@ -94,21 +94,34 @@ export default function LiftingFillerSec() {
   const [splineReady, setSplineReady] = useState(false);
 
   function splineLoad(app) {
-    const camera = app._camera;
     splineRef.current = app;
     headRef.current = app.findObjectByName('Head');
-    // if (camera && isDevice !== "tablet") {
-    //   camera.zoom = 0.5;
-    //   camera.updateProjectionMatrix();
-    // }
-
-    // if (camera && isDevice !== "mobile") {
-    //   camera.zoom = 0.25;
-    //   camera.updateProjectionMatrix();
-    // }
-
     setSplineReady(true); 
   }
+
+  useEffect(() => {
+    if (!splineRef.current) return;
+    const camera = splineRef.current._camera;
+
+    if(camera && isDevice === "pc") {
+      camera.zoom = 1;
+      camera.updateProjectionMatrix();
+      // console.log("1")
+    }
+
+    if(camera && isDevice === "tablet") {
+      camera.zoom = 0.4;
+      camera.updateProjectionMatrix();
+      // console.log("2")
+    }
+
+    if(camera && isDevice === "mobile") {
+      camera.zoom = 0.3;
+      camera.updateProjectionMatrix();
+      // console.log("3")
+    }
+
+  }, [isDevice, splineReady])
 
   // scrub
   useEffect(() => {
