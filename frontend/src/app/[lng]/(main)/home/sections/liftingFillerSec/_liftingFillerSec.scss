@@ -61,21 +61,21 @@
         object-fit: contain;
       }
       &:nth-child(1) {
-        @include pos($type: absolute, $top: 26%, $left: 33%);
+        @include pos($type: absolute, $top: 53%, $left: 13.5%);
         clip-path: inset(0 0 0 100%);
       }
       &:nth-child(2) {
-        @include pos($type: absolute, $top: 10%, $right: 57%);
+        @include pos($type: absolute, $top: 27%, $right: 33%);
         color: $color-white;
         clip-path: inset(0 0 0 100%);
       }
       &:nth-child(3) {
-        @include pos($type: absolute, $top: 18.5%, $right: 56%);
+        @include pos($type: absolute, $top: 41%, $right: 33%);
         color: $color-white;
         clip-path: inset(0 0 0 100%);
       }
       &:nth-child(4) {
-        @include pos($type: absolute, $top: 28%, $right: 57.5%);
+        @include pos($type: absolute, $top: 54%, $right: 34.5%);
         color: $color-white;
         clip-path: inset(0 0 0 100%);
       }
@@ -361,19 +361,19 @@
         }
 
         &:nth-child(1) {
-          @include pos($type: absolute, $top: 26%, $left: 33%);
+          @include pos($type: absolute, $top: 26%, $left: 32%);
           clip-path: inset(0 0 0 100%);
         }
         &:nth-child(2) {
-          @include pos($type: absolute, $top: 15%, $right: 55%);
+          @include pos($type: absolute, $top: 11%, $right: 57%);
           clip-path: inset(0 0 0 100%);
         }
         &:nth-child(3) {
-          @include pos($type: absolute, $top: 20.5%, $right: 54%);
+          @include pos($type: absolute, $top: 18.5%, $right: 56%);
           clip-path: inset(0 0 0 100%);
         }
         &:nth-child(4) {
-          @include pos($type: absolute, $top: 27.5%, $right: 55.5%);
+          @include pos($type: absolute, $top: 28%, $right: 57.5%);
           clip-path: inset(0 0 0 100%);
         }
       }
@@ -583,7 +583,7 @@
           width: 3.1rem;
         }
         &:nth-child(1) {
-          @include pos($type: absolute, $top: 27%, $left: 15%);
+          @include pos($type: absolute, $top: 26%, $left: 15%);
           clip-path: inset(0 0 0 100%);
         }
         &:nth-child(2) {

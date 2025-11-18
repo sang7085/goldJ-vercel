@@ -104,21 +104,21 @@ export default function LiftingFillerSec() {
     const camera = splineRef.current._camera;
 
     if(camera && isDevice === "pc") {
-      camera.zoom = 1;
+      camera.zoom = 0.7;
       camera.updateProjectionMatrix();
-      // console.log("1")
+      console.log("1")
     }
 
     if(camera && isDevice === "tablet") {
       camera.zoom = 0.4;
       camera.updateProjectionMatrix();
-      // console.log("2")
+      console.log("2")
     }
 
     if(camera && isDevice === "mobile") {
       camera.zoom = 0.3;
       camera.updateProjectionMatrix();
-      // console.log("3")
+      console.log("3")
     }
 
   }, [isDevice, splineReady])
