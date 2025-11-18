@@ -106,6 +106,9 @@ input {
 
 // 3. 모바일용
 @media (max-width: 767px) {
+  .cursor {
+    display: none;
+  }
   .only-pc {
     display: none;
   }

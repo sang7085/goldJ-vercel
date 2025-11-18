@@ -61,7 +61,7 @@
         object-fit: contain;
       }
       &:nth-child(1) {
-        @include pos($type: absolute, $top: 44%, $left: 13%);
+        @include pos($type: absolute, $top: 53%, $left: 13.5%);
         clip-path: inset(0 0 0 100%);
       }
       &:nth-child(2) {
