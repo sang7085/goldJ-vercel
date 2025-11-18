@@ -510,10 +510,11 @@
     }
 
     .premium-wrap {
+      height: 350vh;
       .premium-info {
         &::after {
           height: 100%;
-          background: linear-gradient(0deg, rgba(253, 252, 249, 0.00) 15.99%, #FDFCF9 53.34%);
+          background: linear-gradient(0deg, rgba(253, 252, 249, 0.00) 15.99%, #FDFCF9 70%);
         }
       }
       .slogan {
@@ -540,17 +541,17 @@
           height: 15.6rem;
         }
         &:nth-child(2) {
-          @include pos($type: absolute, $top: 50rem, $left: 2.1rem);
+          @include pos($type: absolute, $top: 25rem, $left: 2.1rem);
           width: 16rem;
           height: 20.8rem;
         }
         &:nth-child(3) {
-          @include pos($type: absolute, $top: 100rem, $right: 2.1rem);
+          @include pos($type: absolute, $top: 60rem, $right: 2.1rem);
           width: 16rem; 
           height: 20.8rem;
         }
         &:nth-child(4) {
-          @include pos($type: absolute, $top: 150rem, $left: 2.1rem);
+          @include pos($type: absolute, $top: 90rem, $left: 2.1rem);
           width: 12rem; 
           height: 15.6rem;
         }
@@ -592,7 +593,7 @@
           color: $color-pencil;
         }
         &:nth-child(3) {
-          @include pos($type: absolute, $top: 19%, $right: 62.4%);
+          @include pos($type: absolute, $top: 19.5%, $right: 62.4%);
           clip-path: inset(0 0 0 100%);
           color: $color-pencil;
         }

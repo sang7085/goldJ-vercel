@@ -331,23 +331,21 @@
     .bg-wrap {
       .bg-list {
         height: calc(50% - 10rem);
+        justify-content: flex-start;
+        padding: 1rem 1.5rem 0;
         &:nth-child(1) {
           @include pos($type: absolute, $top: calc(10rem - 1px), $left: -1px);
-          padding: 1.5rem;
           clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
         }
         &:nth-child(2) {
           @include pos($type: absolute, $top: calc(10rem - 1px), $right: -1px);
-          padding: 3rem;
           clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
         }
         &:nth-child(3) {
           @include pos($type: absolute, $left: -1px, $bottom: calc(10rem - 1px));
-          padding: 4rem;
           clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
         }
         &:nth-child(4) {
-          padding: 2rem;
           @include pos($type: absolute, $right: -1px, $bottom: calc(10rem - 1px));
           clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
         }
