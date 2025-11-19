@@ -1,4 +1,5 @@
 import LenisProvider from '@/provider/lenisProvider';
+import ViewportHeightUpdater from '@/provider/viewportHeightUpdater';
 import { fahkwang, nanumMyeongjo, pretendard, yleeMHIM } from './fonts';
 import '../styles/main.scss';
 
@@ -16,6 +17,7 @@ export default function RootLayout({ children }) {
       >
         {/* {children} */}
         <LenisProvider>{children}</LenisProvider>
+        <ViewportHeightUpdater />
       </body>
     </html>
   );
