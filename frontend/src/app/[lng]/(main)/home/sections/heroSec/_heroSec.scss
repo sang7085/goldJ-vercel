@@ -4,6 +4,9 @@
 
 body {
   &.kakao-webview {
+    .intro-sec {
+      height: calc(var(--vh) * 100);
+    }
     @media (max-width: 1023px) {
       .intro-sec {
         height: calc(var(--vh) * 100);
