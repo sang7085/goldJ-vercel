@@ -13,6 +13,7 @@
     .cursor {
       width: 2rem;
       height: 2rem;
+      border: 1px solid transparent;
       opacity: .6;
   
       &:nth-child(2) {
@@ -39,7 +40,7 @@
     border-radius: 50%;
     pointer-events: none;
     z-index: 99999999999;
-    transition: width .3s ease, height .3s ease, opacity .3s ease;
+    transition: width .3s ease, height .3s ease, opacity .3s ease, border .3s ease;
   
     &:nth-child(1) {
       opacity: 1;

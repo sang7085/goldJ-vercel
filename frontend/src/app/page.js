@@ -9,6 +9,7 @@ import { useDevice } from '@/provider/lenisProvider';
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false); // header에서 overflow 여부 넘겨받기
   const [isScroll, setisScroll] = useState(true);
+  const [islang, SetIslang] = useState(false);
   const [isIntro, setIsIntro] = useState(true);
   const once = useRef(false);
   const lastScroll = useRef(0);
@@ -118,6 +119,7 @@ export default function Home() {
         setisScroll(true);
       }
 
+      SetIslang(false);
       lastScroll.current = currentScroll;
     };
 
@@ -163,7 +165,7 @@ export default function Home() {
         </div>
       </div>
       <IntroSec setIsIntro={setIsIntro} />
-      <Header isIntro={isIntro} isOpen={isOpen} setIsOpen={setIsOpen} isScroll={isScroll} />
+      <Header isIntro={isIntro} isOpen={isOpen} setIsOpen={setIsOpen} islang={islang} SetIslang={SetIslang} isScroll={isScroll} />
       <HomePage isIntro={isIntro} />
       <Footer isIntro={isIntro} isScroll={isScroll} />
     </>

@@ -9,10 +9,9 @@ import 'swiper/css/pagination';
 import Image from 'next/image';
 import Link from 'next/link';
 
-export default function Header({ isIntro, isOpen, setIsOpen, isScroll }) {
+export default function Header({ isIntro, isOpen, setIsOpen, isScroll, islang, SetIslang }) {
   const [hoverIndex, setHoverIndex] = useState(null);
   const [isDown, setIsDown] = useState(null);
-  const [islang, SetIslang] = useState(false);
   const [isLenisPrevent, setIsLenisPrevent] = useState(false);
   const lenis = useLenis();
   const isDevice = useDevice();
@@ -141,7 +140,7 @@ export default function Header({ isIntro, isOpen, setIsOpen, isScroll }) {
               </Link>
             </h1>
             <div className="utils">
-              <div className={`lang-btn-wrap ${islang && !isScroll ? "active" : ""}`} onClick={langBtn}>
+              <div className={`lang-btn-wrap ${islang ? 'active' : ''}`} onClick={langBtn}>
                 <button className="lang-box">
                   <div className="img-box">
                     <Image src="/images/icons/icon-lang-kr.svg" alt="" fill></Image>
@@ -268,7 +267,7 @@ export default function Header({ isIntro, isOpen, setIsOpen, isScroll }) {
           </ul>
 
           <div className="utils">
-            <div className={`lang-btn-wrap ${islang && !isScroll ? "active" : ""}`} onClick={langBtn}>
+            <div className={`lang-btn-wrap ${islang ? 'active' : ''}`} onClick={langBtn}>
               <button className="lang-box">
                 <div className="img-box">
                   <Image src="/images/icons/icon-lang-kr.svg" alt="" fill></Image>
