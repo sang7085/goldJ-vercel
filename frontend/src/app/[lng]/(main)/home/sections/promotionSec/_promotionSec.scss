@@ -6,6 +6,7 @@ body {
   &.kakao-webview {
     .promotion-sec {
       height: calc(var(--vh) * 500) !important;
+      border: 1px solid red;
     }
     .promo-info {
       height: calc(var(--vh) * 100) !important;
