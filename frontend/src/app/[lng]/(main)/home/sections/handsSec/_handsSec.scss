@@ -2,16 +2,16 @@
 @use '../../../../../../styles/abstracts/variables' as *;
 @use '../../../../../../styles/base/common' as *;
 
-body {
-  &.kakao-webview {
-    .hands-sec {
-      height: calc(var(--vh) * 300);
-    }
-    .hands-info {
-      height: calc(var(--vh) * 100);
-    }
-  }
-}
+// body {
+//   &.kakao-webview {
+//     .hands-sec {
+//       height: calc(var(--vh) * 300);
+//     }
+//     .hands-info {
+//       height: calc(var(--vh) * 100);
+//     }
+//   }
+// }
 
 .hands-sec {
   position: relative;

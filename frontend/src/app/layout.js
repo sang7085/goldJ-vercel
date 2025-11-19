@@ -18,7 +18,7 @@ export default function RootLayout({ children }) {
       >
         {/* {children} */}
         <LenisProvider>{children}</LenisProvider>
-        <ViewportHeightUpdater />/
+        <ViewportHeightUpdater />
         {/* <FixedVhSetter /> */}
       </body>
     </html>

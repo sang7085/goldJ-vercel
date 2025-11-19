@@ -3,29 +3,30 @@
 @use '../../../../../../styles/base/common' as *;
 
 body {
-  &.kakao-webview {
-    .signature-wrap {
-      height: calc(var(--vh) * 600);
-    }
-    .canvas-wrap {
-      height: calc(var(--vh) * 100);
-    }
-    .spline-wrap {
-      height: calc(var(--vh) * 100);
-    }
-    .signature-lifting {
-      height: calc(var(--vh) * 300);
-    }
-    .bg {
-      height: calc(var(--vh) * 100);
-    }
-    .signature-filler {
-      height: calc(var(--vh) * 300);
-    }
-    .sticky-wrap {
-      height: calc(var(--vh) * 100);
-    }
-  }
+  // &.kakao-webview {
+  //   .signature-wrap {
+  //     height: calc(var(--vh) * 600);
+  //   }
+  //   .canvas-wrap {
+  //     height: calc(var(--vh) * 100);
+  //   }
+  //   .spline-wrap {
+  //     height: calc(var(--vh) * 100);
+  //   }
+  //   .signature-lifting {
+  //     height: calc(var(--vh) * 300);
+  //   }
+  //   .bg {
+  //     height: calc(var(--vh) * 100);
+  //   }
+  //   .signature-filler {
+  //     @include pos($type: absolute, $top: 300vh);
+  //     height: calc(var(--vh) * 300);
+  //   }
+  //   .sticky-wrap {
+  //     height: calc(var(--vh) * 100);
+  //   }
+  // }
 
   @media (max-width: 1023px) {
     &.kakao-webview {
@@ -36,6 +37,7 @@ body {
         height: calc(var(--vh) * 250);
       }
       .signature-filler {
+        top: 250vh;
         height: calc(var(--vh) * 250);
       }
     }

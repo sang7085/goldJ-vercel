@@ -3,14 +3,14 @@
 @use '../../../../../../styles/base/common' as *;
 
 body {
-  &.kakao-webview {
-    .promotion-sec {
-      height: calc(var(--vh) * 500);
-    }
-    .promo-info {
-      height: calc(var(--vh) * 100);
-    }
-  }
+  // &.kakao-webview {
+  //   .promotion-sec {
+  //     height: calc(var(--vh) * 500);
+  //   }
+  //   .promo-info {
+  //     height: calc(var(--vh) * 100);
+  //   }
+  // }
 
   @media (max-width: 1023px) {
 
