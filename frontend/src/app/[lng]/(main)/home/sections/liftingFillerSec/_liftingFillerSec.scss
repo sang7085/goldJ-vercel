@@ -13,7 +13,7 @@
   .signature-wrap {
     position: relative;
     width: 100%;
-    height: 600vh;
+    height: calc(var(--vh, 1vh) * 600);
 
     .info-wrap {
       max-width: 66rem;
@@ -25,7 +25,7 @@
     @include pos($type: sticky, $top: 0, $left: 0);
     z-index: 3;
     width: 100%;
-    height: 100vh;
+    height: calc(var(--vh, 1vh) * 100);
     // width: 53rem;
     // height: 80rem;
     pointer-events: none;
@@ -35,7 +35,7 @@
       @include pos($type: absolute, $top: 4%, $left: 7%, $transY: 0);
       // right: 8%;
       width: 90rem;
-      height: 100vh;
+      height: calc(var(--vh, 1vh) * 100);
     }
 
     .img-wrap {
@@ -86,7 +86,7 @@
     @include pos($type: absolute, $top: 0);
     z-index: 1;
     width: 100%;
-    height: 300vh;
+    height: calc(var(--vh, 1vh) * 300);
     
     .lifting-wrap {
       @include pos($type: relative, $top: 0, $left: 0);
@@ -101,7 +101,7 @@
     .bg {
       @include pos($type: absolute, $top: 0, $left: 0);
       width: 100%;
-      height: 100vh;
+      height: calc(var(--vh, 1vh) * 100);
       background: url("/images/common/img-lifting-bg.jpg") no-repeat 0 / cover;
       // background: url("/images/icons/icon-bg-pattern.png") repeat 4rem 0, linear-gradient(180deg, #EDE7DD 10.54%, #B7A686 100%);
       // background-blend-mode: overlay;
@@ -110,10 +110,10 @@
   }
   
   .signature-filler {
-    @include pos($type: absolute, $top: 300vh);
+    @include pos($type: absolute, $top: calc(var(--vh, 1vh) * 300));
     z-index: 1;
     width: 100%;
-    height: 300vh;
+    height: calc(var(--vh, 1vh) * 300);
     
     .info-wrap {
       @include pos($type: absolute, $top: 16.5rem, $left: 17.6rem);
@@ -229,20 +229,20 @@
   .sticky-wrap {
     @include pos($type: sticky, $top: 0, $left: 0);
     width: 100%;
-    height: 100vh;
+    height: calc(var(--vh, 1vh) * 100);
   }
   
   .premium-wrap {
     @include pos($type: relative, $top: 0, $left: 0);
     width: 100%;
-    height: 400vh;
+    height: calc(var(--vh, 1vh) * 400);
     background: $color-gj-white;
 
     .premium-info {
       @include pos($type: sticky, $top: 0, $left: 0);
       z-index: 5;
       width: 100%;
-      height: 100vh;
+      height: calc(var(--vh, 1vh) * 100);
       &::after {
         @include pos($type: absolute, $bottom: 0, $left: 0);
         content: "";
@@ -278,7 +278,7 @@
 
     .float-img-wrap {
       @include pos($type: relative, $top: 0, $left: 0);
-      height: calc(100% - 100vh);
+      height: calc(100% - calc(var(--vh, 1vh) * 100));
     }
     .float-img {
       &:nth-child(1) {
@@ -382,11 +382,11 @@
     .signature-wrap {
       position: relative;
       width: 100%;
-      height: 500vh;
+      height: calc(var(--vh, 1vh) * 500);
     }
     .signature-lifting {
       z-index: 4;
-      height: 250vh;
+      height: calc(var(--vh, 1vh) * 250);
       .tit-wrap {
         .tit {
           font-size: 2.8rem;
@@ -428,8 +428,8 @@
 
     .signature-filler {
       z-index: 4;
-      top: 250vh;
-      height: 250vh;
+      top: calc(var(--vh, 1vh) * 250);
+      height: calc(var(--vh, 1vh) * 250);
       // border: 1px solid blue;
 
       .tit-wrap {
@@ -510,7 +510,7 @@
     }
 
     .premium-wrap {
-      height: 350vh;
+      height: calc(var(--vh, 1vh) * 350);
       .premium-info {
         &::after {
           height: 100%;

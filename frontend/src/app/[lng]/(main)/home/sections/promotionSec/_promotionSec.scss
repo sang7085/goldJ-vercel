@@ -6,7 +6,7 @@
   @include pos($type: relative);
   // padding: 0 32.5rem;
   width: 100%;
-  height: 500vh;
+  height: calc(var(--vh, 1vh) * 500);
   background: $color-gj-white;
 
   .promo-tit-wrap {
@@ -29,7 +29,7 @@
 
   .promo-info {
     @include pos($type: sticky, $top: 0);
-    height: 100vh;
+    height: calc(var(--vh, 1vh) * 100);
 
     .promo-list-wrap {
       width: 100%;
