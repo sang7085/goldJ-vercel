@@ -25,7 +25,7 @@
     @include pos($type: sticky, $top: 0, $left: 0);
     z-index: 3;
     width: 100%;
-    height: 100vh;
+    height: calc(var(--vh, 1vh) * 100);
     // width: 53rem;
     // height: 80rem;
     pointer-events: none;
@@ -35,7 +35,7 @@
       @include pos($type: absolute, $top: 4%, $left: 7%, $transY: 0);
       // right: 8%;
       width: 90rem;
-      height: 100vh;
+      height: calc(var(--vh, 1vh) * 100);
     }
 
     .img-wrap {
@@ -101,7 +101,7 @@
     .bg {
       @include pos($type: absolute, $top: 0, $left: 0);
       width: 100%;
-      height: 100vh;
+      height: calc(var(--vh, 1vh) * 100);
       background: url("/images/common/img-lifting-bg.jpg") no-repeat 0 / cover;
       // background: url("/images/icons/icon-bg-pattern.png") repeat 4rem 0, linear-gradient(180deg, #EDE7DD 10.54%, #B7A686 100%);
       // background-blend-mode: overlay;
@@ -229,7 +229,7 @@
   .sticky-wrap {
     @include pos($type: sticky, $top: 0, $left: 0);
     width: 100%;
-    height: 100vh;
+    height: calc(var(--vh, 1vh) * 100);
   }
   
   .premium-wrap {
@@ -242,7 +242,7 @@
       @include pos($type: sticky, $top: 0, $left: 0);
       z-index: 5;
       width: 100%;
-      height: 100vh;
+      height: calc(var(--vh, 1vh) * 100);
       &::after {
         @include pos($type: absolute, $bottom: 0, $left: 0);
         content: "";
