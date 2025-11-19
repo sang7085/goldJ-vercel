@@ -63,6 +63,17 @@ export default function Home() {
   //   return () => window.removeEventListener('resize', handleResize);
   // }, []);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const ua = navigator.userAgent.toLowerCase();
+    const isKakao = ua.includes('kakaotalk');
+
+    if (isKakao) {
+      alert('카카오 인앱브라우저에서 접속하셨습니다.');
+    }
+  }, []);
+
   // 커서
   useEffect(() => {
     const cursor1 = cursorRef.current;
