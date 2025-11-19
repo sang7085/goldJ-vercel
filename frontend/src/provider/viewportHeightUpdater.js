@@ -22,7 +22,7 @@ export default function ViewportHeightUpdater({ varName = '--vh' }) {
 
       // 카카오 인앱브라우저면 추가 보정
       if (isKakao()) {
-        vh = (height + 105) * 0.01;
+        vh = (height + 125) * 0.01;
         alert('카카오 인앱브라우저에서 접속하셨습니다.');
       }
 
