@@ -15,7 +15,7 @@ export default function ViewportHeightUpdater({ varName = '--vh' }) {
     const updateVh = () => {
       // iOS Safari 대응: visualViewport가 있으면 그 높이를 우선 사용
       const vv = window.visualViewport;
-      const height = vv?.height || window.innerHeight;
+      const height = window.innerHeight;
       const vh = height * 0.01;
       document.documentElement.style.setProperty(varName, `${vh}px`);
     };
