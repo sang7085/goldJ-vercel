@@ -69,9 +69,6 @@ useEffect(() => {
   window.addEventListener('resize', handleResize);
   return () => {
     clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 300);
     window.removeEventListener('resize', handleResize);
   };
 }, []);
