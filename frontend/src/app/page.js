@@ -62,6 +62,7 @@ export default function Home() {
   //   return () => window.removeEventListener('resize', handleResize);
   // }, []);
 
+  // 커서
   useEffect(() => {
     const cursor1 = cursorRef.current;
     const cursor2 = cursor2Ref.current;
@@ -102,6 +103,7 @@ export default function Home() {
     };
   }, []);
 
+  // 헤더 스크롤 업다운
   useEffect(() => {
     const handleScroll = () => {
       const currentScroll = Math.max(window.scrollY, 0);
@@ -123,7 +125,7 @@ export default function Home() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // cursor hover
+  // 커서 호버시
   useEffect(() => {
     const cursor = document.querySelector('.cursor');
     const cursorWrap = document.querySelector('.cursor-wrap');

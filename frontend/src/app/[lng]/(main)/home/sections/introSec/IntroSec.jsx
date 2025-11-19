@@ -9,7 +9,7 @@ export default function IntroSec({ setIsIntro }) {
   const [showLight, setShowLight] = useState(true);
 
   const lightRef = useRef(null);
-  const pos = useRef({ x: 50, y: 50 }); // 중앙 시작 (%)
+  const pos = useRef({ x: 50, y: 50 });
   const target = useRef({ x: 50, y: 50 });
 
   // 기존 GSAP 애니메이션

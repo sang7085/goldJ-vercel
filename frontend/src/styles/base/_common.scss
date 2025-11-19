@@ -11,8 +11,8 @@
 .cursor-wrap {
   &.active {
     .cursor {
-      width: 4.5rem;
-      height: 4.5rem;
+      width: 2rem;
+      height: 2rem;
       opacity: .6;
   
       &:nth-child(2) {
@@ -23,8 +23,8 @@
       }
   
       .cursor-dot {
-        width: 4.5rem;
-        height: 4.5rem;
+        width: 2rem;
+        height: 2rem;
       }  
     }
   }
