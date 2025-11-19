@@ -313,10 +313,9 @@
         height: 16rem;
       }
       &:nth-child(6) {
-        @include pos($type: absolute, $top: 19rem, $right: 7%);
+        @include pos($type: absolute, $top: 14.4rem, $right: 0);
         width: 16.1rem;
         height: 23rem;
-        opacity: 1;
       }
       &:nth-child(7) {
         @include pos($type: absolute, $bottom: 0, $left: 50%, $transX: -50%);

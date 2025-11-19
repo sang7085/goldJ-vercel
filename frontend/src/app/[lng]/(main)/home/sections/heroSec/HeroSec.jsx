@@ -62,7 +62,7 @@ export default function HeroSection({ isIntro }) {
       .to(opacityRef04.current, {
         opacity: .8,
         y: 0,
-      }, "-=.2")
+      }, `${isDevice === "pc" ? "-=.2" : "<"}`)
       .to(opacityRef05.current, {
         opacity: 1,
         right: 0,
