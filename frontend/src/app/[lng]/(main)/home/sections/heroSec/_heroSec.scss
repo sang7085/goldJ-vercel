@@ -2,6 +2,17 @@
 @use "../../../../../../styles/abstracts/variables" as *;
 @use "../../../../../../styles/base/common" as *;
 
+body {
+  &.kakao-webview {
+    .intro-sec {
+      height: calc(var(--vh) * 100);
+    }
+    .hero-sec {
+      height: calc(var(--vh) * 100);
+    }    
+  }
+}
+
 .intro-sec {
   z-index: 9999999999999;
   @include pos($type: fixed, $top: 0, $left: 0);
