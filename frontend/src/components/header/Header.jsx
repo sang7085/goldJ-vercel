@@ -6,16 +6,16 @@ import { useLenis, useDevice } from '@/provider/lenisProvider';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import Image from "next/image";
+import Image from 'next/image';
 import Link from 'next/link';
 
-export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
+export default function Header({ isIntro, isOpen, setIsOpen, isScroll }) {
   const [hoverIndex, setHoverIndex] = useState(null);
   const [isDown, setIsDown] = useState(null);
+  const [islang, SetIslang] = useState(false);
   const [isLenisPrevent, setIsLenisPrevent] = useState(false);
   const lenis = useLenis();
   const isDevice = useDevice();
-
 
   const mouseEnter = (index) => {
     if (subMenus[index]) {
@@ -30,7 +30,7 @@ export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
   };
 
   const toggleMenu = () => {
-    if(!isOpen) {
+    if (!isOpen) {
       lenis?.stop();
       setIsLenisPrevent(true);
       setIsOpen(true);
@@ -44,6 +44,10 @@ export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
 
   const downMenu = (index) => {
     setIsDown(isDown === index ? null : index);
+  };
+
+  const langBtn = () => {
+    SetIslang(islang ? false : true);
   };
 
   const menus = [
@@ -71,7 +75,13 @@ export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
       },
       {
         title: '( STANDARD )',
-        items: ['티탸늄리프팅', '튠페이스 리프팅', '올리지오 리프팅', '레비나스', '인모드', '리니어지',
+        items: [
+          '티탸늄리프팅',
+          '튠페이스 리프팅',
+          '올리지오 리프팅',
+          '레비나스',
+          '인모드',
+          '리니어지',
         ],
       },
     ],
@@ -92,7 +102,13 @@ export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
       },
       {
         title: '( STANDARD )',
-        items: ['GJ 콜라겐센터', '스컬트라', '레디어스', '쥬베룩', '엘라비에 리투오', '셀안티에이징',
+        items: [
+          'GJ 콜라겐센터',
+          '스컬트라',
+          '레디어스',
+          '쥬베룩',
+          '엘라비에 리투오',
+          '셀안티에이징',
         ],
       },
     ],
@@ -111,9 +127,12 @@ export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
   ];
 
   return (
-    <header onMouseLeave={mouseLeave} className={`${isOpen ? 'active' : ''} ${isScroll === false && isOpen !== true ? "scroll-down" : ""}`}>
-      {isDevice === "tablet" || isDevice === "mobile" ? (
-      // tablet or mobile
+    <header
+      onMouseLeave={mouseLeave}
+      className={`${isOpen ? 'active' : ''} ${isScroll === false && isOpen !== true ? 'scroll-down' : ''}`}
+    >
+      {isDevice === 'tablet' || isDevice === 'mobile' ? (
+        // tablet or mobile
         <div className="header-mob">
           <div className="header-wrap">
             <h1 className="logo">
@@ -121,6 +140,41 @@ export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
                 <Image src="/images/common/logo.svg" alt="골드제이 로고" fill />
               </Link>
             </h1>
+            <div className="utils">
+              <div className={`lang-btn-wrap ${islang ? 'active' : ''}`} onClick={langBtn}>
+                <button className="lang-box">
+                  <div className="img-box">
+                    <Image src="/images/icons/icon-lang-kr.svg" alt="" fill></Image>
+                  </div>
+                  <div className="lang-btn">KR</div>
+                </button>
+                <ul className="lang-list-wrap">
+                  <Link className="lang-list" href="#">
+                    <div className="img-box">
+                      <Image src="/images/icons/icon-lang-kr.svg" alt="" fill></Image>
+                    </div>
+                    <div className="lang-btn">EN</div>
+                  </Link>
+                  <Link className="lang-list" href="#">
+                    <div className="img-box">
+                      <Image src="/images/icons/icon-lang-kr.svg" alt="" fill></Image>
+                    </div>
+                    <div className="lang-btn">JP</div>
+                  </Link>
+                  <Link className="lang-list" href="#">
+                    <div className="img-box">
+                      <Image src="/images/icons/icon-lang-kr.svg" alt="" fill></Image>
+                    </div>
+                    <div className="lang-btn">CH</div>
+                  </Link>
+                </ul>
+              </div>
+              <Link className="my-page" href="#">
+                <div className="img-box">
+                  <Image src="/images/icons/icon-mypage.svg" alt="" fill></Image>
+                </div>
+              </Link>
+            </div>
             <button role="button" className="hamberger-menu" onClick={toggleMenu}>
               <Image src="/images/icons/icon-hamberger.svg" alt="햄버거 메뉴" fill />
             </button>
@@ -212,6 +266,42 @@ export default function Header({isIntro, isOpen, setIsOpen, isScroll }) {
               </li>
             ))}
           </ul>
+
+          <div className="utils">
+            <div className={`lang-btn-wrap ${islang ? 'active' : ''}`} onClick={langBtn}>
+              <button className="lang-box">
+                <div className="img-box">
+                  <Image src="/images/icons/icon-lang-kr.svg" alt="" fill></Image>
+                </div>
+                <div className="lang-btn">KR</div>
+              </button>
+              <ul className="lang-list-wrap">
+                <Link className="lang-list" href="#">
+                  <div className="img-box">
+                    <Image src="/images/icons/icon-lang-kr.svg" alt="" fill></Image>
+                  </div>
+                  <div className="lang-btn">EN</div>
+                </Link>
+                <Link className="lang-list" href="#">
+                  <div className="img-box">
+                    <Image src="/images/icons/icon-lang-kr.svg" alt="" fill></Image>
+                  </div>
+                  <div className="lang-btn">JP</div>
+                </Link>
+                <Link className="lang-list" href="#">
+                  <div className="img-box">
+                    <Image src="/images/icons/icon-lang-kr.svg" alt="" fill></Image>
+                  </div>
+                  <div className="lang-btn">CH</div>
+                </Link>
+              </ul>
+            </div>
+            <Link className="my-page" href="#">
+              <div className="img-box">
+                <Image src="/images/icons/icon-mypage.svg" alt="" fill></Image>
+              </div>
+            </Link>
+          </div>
 
           <div className={`sub-menu ${hoverIndex !== null && isScroll === true ? 'active' : ''}`}>
             {subMenus.map((menuWrap, i) => (

@@ -138,7 +138,7 @@
       @include pos($type: absolute, $bottom: 29%, $left: 38%);
       transform: scale(0.8);
       z-index: 5;
-      width: 34.2rem;
+      width: 35rem;
       height: 42rem;
     }
     &:nth-child(2) {
@@ -168,6 +168,7 @@
       z-index: 6;
       width: 31.4rem;
       height: 42rem;
+      filter:drop-shadow(0 3px 6px rgba(0, 0, 0, 0.20));
     }
     &:nth-child(6) {
       @include pos($type: absolute, $top: 14.4rem, $right: -10rem);
@@ -313,7 +314,7 @@
         height: 16rem;
       }
       &:nth-child(6) {
-        @include pos($type: absolute, $top: 14.4rem, $right: 0);
+        @include pos($type: absolute, $top: 22.4rem, $right: 0);
         width: 16.1rem;
         height: 23rem;
       }

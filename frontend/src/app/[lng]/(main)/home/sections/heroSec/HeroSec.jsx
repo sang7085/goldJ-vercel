@@ -27,13 +27,13 @@ export default function HeroSection({ isIntro }) {
       const tl = gsap.timeline();
       tl.to(introImgRef01.current, {
         bottom: "13.1rem",
-        left: isDevice === "pc" ? "-2rem" : "-3.5rem",
+        left: isDevice === "pc" ? "-6rem" : "-3.5rem",
         duration: 1.2,
       })
       .to(introImgRef02.current, {
         top: "5.6rem",
         left: "7rem",
-        // scale: 1,
+        scale: 1,
         duration: 1.2,
         opacity: isDevice === "pc" ? 1 : 0,
       }, "<")
