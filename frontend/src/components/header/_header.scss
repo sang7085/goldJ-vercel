@@ -120,6 +120,7 @@ header {
           
           .lang-btn {
             padding: 0;
+            color: $color-gray-700;
             
             &::after {
               display: none;
@@ -134,6 +135,7 @@ header {
         font-weight: 400;
         line-height: 160%;
         padding-right: 2.1rem;
+        color: $color-gray-700;
         
         &::after {
           @include pos($type: absolute, $top: 50%, $transY: -50%);
@@ -456,7 +458,7 @@ header {
     .my-page {
       display: none;
     }
-    
+
     .sub-menu {
       .sub-menu-list {
         left: 25rem;
