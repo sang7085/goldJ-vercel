@@ -1,6 +1,6 @@
 import LenisProvider from '@/provider/lenisProvider';
 import ViewportHeightUpdater from '@/provider/viewportHeightUpdater';
-import FixedVhSetter from '@/provider/testComp';
+import FixedVhSetter from '@/provider/fixedVhSetter';
 import { fahkwang, nanumMyeongjo, pretendard, yleeMHIM } from './fonts';
 import '../styles/main.scss';
 
