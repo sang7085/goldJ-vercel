@@ -5,11 +5,11 @@
 body {
   &.kakao-webview {
     .intro-sec {
-      height: calc(var(--vh) * 100);
+      height: calc(var(--vh) * 100) !important;
     }
     @media (max-width: 1023px) {
       .intro-sec {
-        height: calc(var(--vh) * 100);
+        height: calc(var(--vh) * 100) !important;
       }
     }
     @media (max-width: 767px) {
