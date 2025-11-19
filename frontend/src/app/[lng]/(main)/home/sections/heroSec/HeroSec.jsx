@@ -10,7 +10,8 @@ export default function HeroSection({ isIntro }) {
   
   const introImgRef01 = useRef();
   const introImgRef02 = useRef();
-  const introImgRef03 = useRef();
+  const introImgRef0301 = useRef();
+  const introImgRef0302 = useRef();
 
   const opacityRef02 = useRef();
   const opacityRef03 = useRef();
@@ -32,11 +33,18 @@ export default function HeroSection({ isIntro }) {
       .to(introImgRef02.current, {
         top: "5.6rem",
         left: "7rem",
+        // scale: 1,
+        duration: 1.2,
+        opacity: isDevice === "pc" ? 1 : 0,
+      }, "<")
+      .to(introImgRef0301.current, {
+        bottom: "9.3rem",
+        right: "20.1rem",
         scale: 1,
         duration: 1.2,
         opacity: isDevice === "pc" ? 1 : 0,
       }, "<")
-      .to(introImgRef03.current, {
+      .to(introImgRef0302.current, {
         bottom: "3.3rem",
         right: "4.1rem",
         scale: 1,
@@ -89,8 +97,11 @@ export default function HeroSection({ isIntro }) {
         <div className="hero-item" ref={opacityRef04}>
           <Image src="/images/common/img-intro-03.png" alt="" fill />
         </div>
-        <div className="hero-item" ref={introImgRef03}>
-          <Image src="/images/common/img-intro-04.png" alt="" fill />
+        <div className="hero-item" ref={introImgRef0301}>
+          <Image src="/images/common/img-intro-04-01.png" alt="" fill />
+        </div>
+        <div className="hero-item" ref={introImgRef0302}>
+          <Image src="/images/common/img-intro-04-02.png" alt="" fill />
         </div>
         <div className="hero-item" ref={opacityRef05}>
           <Image src="/images/common/img-intro-05.png" alt="" fill />

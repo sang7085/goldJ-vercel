@@ -135,9 +135,10 @@
   }
   .hero-item {
     &:nth-child(1) {
-      @include pos($type: absolute, $bottom: 29%, $left: 39%);
+      @include pos($type: absolute, $bottom: 29%, $left: 38%);
+      transform: scale(0.8);
       z-index: 5;
-      width: 31.2rem;
+      width: 34.2rem;
       height: 42rem;
     }
     &:nth-child(2) {
@@ -155,20 +156,27 @@
       height: 53.2rem;
     }
     &:nth-child(4) {
-      @include pos($type: absolute, $bottom: 23%, $right: 34%);
+      @include pos($type: absolute, $bottom: 36%, $right: 43%);
+      transform: scale(0.7);
+      z-index: 7;
+      width: 14.8rem;
+      height: 19rem;
+    }
+    &:nth-child(5) {
+      @include pos($type: absolute, $bottom: 25%, $right: 35%);
       transform: scale(0.7);
       z-index: 6;
       width: 31.4rem;
       height: 42rem;
     }
-    &:nth-child(5) {
+    &:nth-child(6) {
       @include pos($type: absolute, $top: 14.4rem, $right: -10rem);
       width: 29.6rem;
       height: 42rem;
       transform: rotate(15deg);
       opacity: 0;
     }
-    &:nth-child(6) {
+    &:nth-child(7) {
       @include pos($type: absolute, $bottom: 0, $left: 19.5rem);
       width: 64.8rem;
       height: 80rem;
@@ -227,11 +235,11 @@
     .hero-item {
       &:nth-child(1) {
         @include pos($type: absolute, $bottom: 33%, $left: 36%);
-        width: 17.5rem;
-        height: 27rem;
+        width: 19rem;
+        height: 23rem;
       }
       &:nth-child(2) {
-        @include pos($type: absolute, $top: 27%, $left: 44%);
+        @include pos($type: absolute, $top: 22%, $left: 45%);
         width: 11rem;
         height: 15.8rem;
         // display: none;
@@ -240,16 +248,21 @@
         display: none;
       }
       &:nth-child(4) {
-        @include pos($type: absolute, $bottom: 33%, $right: 34%);
-        width: 14.8rem;
-        height: 19rem;
+        @include pos($type: absolute, $bottom: 39%, $right: 41%);
+        width: 7.5rem;
+        height: 9.5rem;
       }
       &:nth-child(5) {
+        @include pos($type: absolute, $bottom: 33%, $right: 34%);
+        width: 16rem;
+        height: 21rem;
+      }
+      &:nth-child(6) {
         @include pos($type: absolute, $top: 23rem, $right: 0);
         width: 16.1rem;
         height: 32rem;
       }
-      &:nth-child(6) {
+      &:nth-child(7) {
         @include pos($type: absolute, $bottom: 0, $left: 50%, $transX: -50%);
         width: 33rem;
         height: 42rem;
@@ -284,21 +297,28 @@
         transform: rotate(26deg);
         width: 11rem;
         height: 16.4rem;
+        display: none;
       }
       &:nth-child(3) {
         display: none;
       }
       &:nth-child(4) {
-        @include pos($type: absolute, $bottom: 37%, $right: 3%);
-        width: 14.8rem;
-        height: 15.7rem;
+        @include pos($type: absolute, $bottom: 45%, $right: 31%);
+        width: 5.8rem;
+        height: 6.7rem;
       }
       &:nth-child(5) {
-        @include pos($type: absolute, $top: 24rem, $right: -1.3rem);
-        width: 16.1rem;
-        height: 23rem;
+        @include pos($type: absolute, $bottom: 41%, $right: 13%);
+        width: 12rem;
+        height: 16rem;
       }
       &:nth-child(6) {
+        @include pos($type: absolute, $top: 19rem, $right: 7%);
+        width: 16.1rem;
+        height: 23rem;
+        opacity: 1;
+      }
+      &:nth-child(7) {
         @include pos($type: absolute, $bottom: 0, $left: 50%, $transX: -50%);
         width: 30rem;
         height: 38.2rem;
