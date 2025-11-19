@@ -13,7 +13,9 @@ body {
   }
 
   @media (max-width: 1023px) {
-
+    .promotion-sec {
+      height: auto !important;
+    }
   }
 
   @media (max-width: 767px) {
