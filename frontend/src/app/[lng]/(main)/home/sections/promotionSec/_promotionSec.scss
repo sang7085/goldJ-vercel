@@ -4,26 +4,26 @@
 
 body {
   &.kakao-webview {
-    .promotion-sec {
-      height: calc(var(--vh) * 500) !important;
-      border: 1px solid red;
+    // .promotion-sec {
+    //   height: calc(var(--vh) * 500) !important;
+    //   border: 1px solid red;
+    // }
+    // .promo-info {
+    //   height: calc(var(--vh) * 100) !important;
+    // }
+    @media (max-width: 1023px) {
+      .promotion-sec {
+        height: auto !important;
+      }
     }
-    .promo-info {
-      height: calc(var(--vh) * 100) !important;
+  
+    @media (max-width: 767px) {
+      .promotion-sec {
+        height: auto !important;
+      }
     }
   }
 
-  @media (max-width: 1023px) {
-    .promotion-sec {
-      height: initial !important;
-    }
-  }
-
-  @media (max-width: 767px) {
-    .promotion-sec {
-      height: initial !important;
-    }
-  }
 }
 
 .promotion-sec {
