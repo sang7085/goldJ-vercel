@@ -11,10 +11,6 @@
   pointer-events: none;
   will-change: transform;
   
-  &.kakao-webview {
-    height: calc(var(--vh) * 100);
-  }
-
   .mask-wrap {
     @include posAbsolCenter();
     filter: drop-shadow(0 11px 4px rgba(0, 0, 0, 0.25));
@@ -91,10 +87,6 @@
   height: 100vh;
   background: url("/images/common/img-main-bg.jpg") no-repeat 0 / cover;
   overflow: hidden;
-
-  &.kakao-webview {
-    height: calc(var(--vh) * 100);
-  }
 
   .info-wrap {
     @include pos($type: absolute, $bottom: 27.3rem, $right: 35rem);
