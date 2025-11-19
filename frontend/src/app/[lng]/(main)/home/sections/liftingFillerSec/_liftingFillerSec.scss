@@ -20,11 +20,20 @@ body {
       height: calc(var(--vh) * 100);
     }
     .signature-filler {
-      @include pos($type: absolute, $top: 300vh);
+      @include pos($type: absolute, $top: calc(var(--vh) * 300));
       height: calc(var(--vh) * 300);
     }
     .sticky-wrap {
       height: calc(var(--vh) * 100);
+    }
+    .premium-wrap {
+      height: calc(var(--vh) * 400);
+    }
+    .premium-info {
+      height: calc(var(--vh) * 100);
+    }
+    .float-img-wrap {
+      height: calc(100% - (var(--vh) * 100));
     }
   }
 
@@ -37,7 +46,7 @@ body {
         height: calc(var(--vh) * 250);
       }
       .signature-filler {
-        top: 250vh;
+        top: calc(var(--vh) * 250);
         height: calc(var(--vh) * 250);
       }
     }
