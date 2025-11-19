@@ -2,6 +2,25 @@
 @use '../../../../../../styles/abstracts/variables' as *;
 @use '../../../../../../styles/base/common' as *;
 
+body {
+  &.kakao-webview {
+    .promotion-sec {
+      height: calc(var(--vh) * 500);
+    }
+    .promo-info {
+      height: calc(var(--vh) * 100);
+    }
+  }
+
+  @media (max-width: 1023px) {
+
+  }
+
+  @media (max-width: 767px) {
+    
+  }
+}
+
 .promotion-sec {
   @include pos($type: relative);
   // padding: 0 32.5rem;
