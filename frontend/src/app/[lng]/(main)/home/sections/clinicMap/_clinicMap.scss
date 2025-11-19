@@ -2,6 +2,28 @@
 @use '../../../../../../styles/abstracts/variables' as *;
 @use '../../../../../../styles/base/common' as *;
 
+body {
+  &.kakao-webview {
+    .clinic-sec {
+      height: calc(var(--vh) * 300) !important;
+    }
+    .clinic-wrap {
+      height: calc(var(--vh) * 100) !important;
+    }
+    .clinic-view-con {
+      height: calc(var(--vh) * 100) !important;
+    }
+  }
+
+  @media (max-width: 1023px) {
+
+  }
+
+  @media (max-width: 767px) {
+    
+  }
+}
+
 .clinic-sec {
   @include pos($type: relative);
   position: relative;
