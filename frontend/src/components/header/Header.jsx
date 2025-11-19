@@ -141,7 +141,7 @@ export default function Header({ isIntro, isOpen, setIsOpen, isScroll }) {
               </Link>
             </h1>
             <div className="utils">
-              <div className={`lang-btn-wrap ${islang ? 'active' : ''}`} onClick={langBtn}>
+              <div className={`lang-btn-wrap ${islang && !isScroll ? "active" : ""}`} onClick={langBtn}>
                 <button className="lang-box">
                   <div className="img-box">
                     <Image src="/images/icons/icon-lang-kr.svg" alt="" fill></Image>
@@ -268,7 +268,7 @@ export default function Header({ isIntro, isOpen, setIsOpen, isScroll }) {
           </ul>
 
           <div className="utils">
-            <div className={`lang-btn-wrap ${islang ? 'active' : ''}`} onClick={langBtn}>
+            <div className={`lang-btn-wrap ${islang && !isScroll ? "active" : ""}`} onClick={langBtn}>
               <button className="lang-box">
                 <div className="img-box">
                   <Image src="/images/icons/icon-lang-kr.svg" alt="" fill></Image>
