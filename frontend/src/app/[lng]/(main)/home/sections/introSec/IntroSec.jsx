@@ -33,7 +33,7 @@ export default function IntroSec({ setIsIntro }) {
         setIsIntro(false);
       }
     })
-  }, [setIsIntro]);
+  }, []);
 
   // 스포트라이트 효과
   useEffect(() => {
