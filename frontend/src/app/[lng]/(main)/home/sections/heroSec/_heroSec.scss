@@ -156,7 +156,7 @@ body {
   }
   .hero-item {
     &:nth-child(1) {
-      @include pos($type: absolute, $bottom: 29%, $left: 38%);
+      @include pos($type: absolute, $bottom: 28%, $left: 38%);
       transform: scale(0.8);
       z-index: 5;
       width: 35rem;

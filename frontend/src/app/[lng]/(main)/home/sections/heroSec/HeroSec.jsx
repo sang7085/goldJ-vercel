@@ -26,8 +26,9 @@ export default function HeroSection({ isIntro }) {
     if(!isIntro) {
       const tl = gsap.timeline();
       tl.to(introImgRef01.current, {
-        bottom: "13.1rem",
-        left: isDevice === "pc" ? "-6rem" : "-3.5rem",
+        bottom: "12.1rem",
+        left: isDevice === "pc" ? "-3.5rem" : "-3.5rem",
+        scale: 1,
         duration: 1.2,
       })
       .to(introImgRef02.current, {
