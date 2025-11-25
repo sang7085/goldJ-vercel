@@ -1,0 +1,47 @@
+{
+  "compilerOptions": {
+    /* ECMAScript & 모듈 */
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+
+    /* JSX / Emit */
+    "jsx": "preserve",
+    "noEmit": true,
+
+    /* 타입 체킹 & 안정성 */
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+
+    /* JS/TS 혼용 시 */
+    "allowJs": true,
+    "checkJs": false,
+
+    /* 증분/성능 */
+    "skipLibCheck": true,
+    "incremental": true,
+
+    /* 경로 별칭(선택) — src 구조일 때 유용 */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@/mocks/*": ["./mocks/*"]
+    },
+
+    /* 플러그인 */
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
+  },
+  "include": ["next-env.d.ts", ".next/types/**/*.ts", "**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,88 @@
+@use "../../../../../../styles/abstracts/mixins" as *;
+@use "../../../../../../styles/abstracts/variables" as *;
+@use "../../../../../../styles/base/common" as *;
+
+body {
+  &.kakao-webview {
+    .sketch-video-sec {
+      height: calc(var(--vh) * 200) !important;
+    }
+    .sticky-wrap {
+      height: calc(var(--vh) * 100) !important;
+    }
+  }
+}
+
+
+.sketch-video-sec {
+  .pc-on {
+    display: block;
+  }
+  .mob-on {
+    display: none;
+  }
+
+  @include pos($type: relative);
+  height: 200vh;
+  background: $color-black;
+  
+  .sticky-wrap {
+    @include pos($type: sticky, $top: 0, $left: 0);
+    width: 100%;
+    height: 100vh;
+  }
+
+  .video-wrap {
+    width: 100%;
+    height: 100%;
+    img {
+      height: 100%;
+    }
+  }
+
+  .slogan {
+    @include pos($type: absolute, $left: 50%, $bottom: 6rem, $transX: -50%);
+    text-align: center;
+    .tit {
+      font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+      font-size: 4.8rem;
+      font-weight: 400;
+      color: $color-white;
+      line-height: 140%;
+    }
+    .txt {
+      font-size: 1.8rem;
+      color: $color-white;
+      line-height: 150%;
+    }
+  }
+}
+
+
+// 2.태블릿용
+@media (max-width: 1023px) {
+  .sketch-video-sec {
+    .slogan {
+      width: 100%;
+      .tit {
+        font-size: 2.8rem;
+        font-weight: 300;
+      }
+      .txt {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
+  
+// 3. 모바일용
+@media (max-width: 767px){
+	.sketch-video-sec {
+    .pc-on {
+      display: none;
+    }
+    .mob-on {
+      display: block;
+    }
+  }
+}
