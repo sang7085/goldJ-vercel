@@ -175,7 +175,7 @@ export default function Home() {
         <div className="cursor" ref={cursor3Ref}>
         </div>
       </div>
-      <IntroSec setIsIntro={setIsIntro} />
+      <IntroSec isIntro={isIntro} setIsIntro={setIsIntro} />
       <Header isIntro={isIntro} isOpen={isOpen} setIsOpen={setIsOpen} islang={islang} SetIslang={SetIslang} isScroll={isScroll} />
       <HomePage isIntro={isIntro} />
       <Footer isIntro={isIntro} isScroll={isScroll} />

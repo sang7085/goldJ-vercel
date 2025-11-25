@@ -1,8 +1,10 @@
 'use client';
+import "./introSec.scss"
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import { useLenis } from "@/provider/lenisProvider";
 
-export default function IntroSec({ setIsIntro }) {
+export default function IntroSec({ setIsIntro, isIntro }) {
   const scaleRef = useRef();
   const pathRef1 = useRef();
   const pathRef2 = useRef();
@@ -11,11 +13,21 @@ export default function IntroSec({ setIsIntro }) {
   const lightRef = useRef(null);
   const pos = useRef({ x: 50, y: 50 });
   const target = useRef({ x: 50, y: 50 });
+  const lenis = useLenis();
+
+  useEffect(() => {
+    if (!lenis) return;
+
+    if (isIntro) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [isIntro, lenis]);
 
   // 기존 GSAP 애니메이션
   useEffect(() => {
     const tl = gsap.timeline();
-
     tl.to(pathRef1.current, {
       clipPath: "inset(0 0% 0 0)",
       duration: 2,
