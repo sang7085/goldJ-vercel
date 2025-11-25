@@ -1,0 +1,100 @@
+{
+  "Header": {
+    "menu": {
+      "about": {
+        "title": "Gold J Clinic",
+        "clinic": "골드제이의원",
+        "doctors": "의료진소개",
+        "interior": "골드제이 둘러보기",
+        "equipment": "보유장비",
+        "location": "진료안내&오시는길"
+      },
+      "lifting": {
+        "title": "리프팅",
+        "signature": {
+          "title": "( SIGNATURE )",
+          "scanUlthera": "스캔울쎄라",
+          "thermageFLX": "웜업써마지 FLX",
+          "tiverook": "티베룩",
+          "tuneverook": "튠베룩"
+        },
+        "standard": {
+          "title": "( STANDARD )",
+          "titanium": "티타늄 리프팅",
+          "tuneface": "튠페이스 리프팅",
+          "inmode": "인모드",
+          "linearz": "리니어지",
+          "oligio": "올리지오 리프팅",
+          "revinas": "레비나스"
+        }
+      },
+      "filler": {
+        "title": "필러",
+        "signature": {
+          "title": "( SIGNATURE )",
+          "touchupKiss": "터치업키스",
+          "brightEyes": "브라이트아이즈",
+          "customForehead": "커스텀 이마필러"
+        },
+        "standard": {
+          "title": "( STANDARD )",
+          "lip": "가로확장 입술필러",
+          "eye": "커스텀 눈밑필러",
+          "ear": "엘프귀필러",
+          "neck": "목주름 지우개"
+        }
+      },
+      "ageReset": {
+        "title": "에이지 리셋 솔루션",
+        "signature": {
+          "title": "( SIGNATURE )",
+          "balanceLifting": "밸런스 리프팅",
+          "glowFitEyes": "글로우핏 아이즈",
+          "balancedSmile": "밸런스드 스마일"
+        },
+        "standard": {
+          "title": "( STANDARD )",
+          "gjCollagenCenter": "GJ 콜라겐 센터",
+          "radiesse": "레디어스",
+          "sculptra": "스컬트라",
+          "juvelook": "쥬베룩",
+          "cellAntiAging": "셀 안티에이징",
+          "elravieRe2o": "엘라비에 리투오"
+        }
+      },
+      "skin": {
+        "title": "피부교정",
+        "signature": {
+          "title": "( SIGNATURE )",
+          "tripleGlow": "트리플 글로우",
+          "hydraFacial": "하이드라 페이셜",
+          "geneoX": "제네오 엑스",
+          "omnivore": "옴니보어 프로그램"
+        },
+        "standard": {
+          "title": "( STANDARD )",
+          "customSkinClinic": "커스텀 색소",
+          "acneScars": "여드름/흉터",
+          "customSkinbooster": "커스텀 스킨부스터"
+        }
+      },
+      "goldCut": {
+        "title": "골드컷",
+        "premium": "프리미엄 지방분해 솔루션"
+      },
+      "mens": {
+        "title": "맨즈",
+        "filler": "필러",
+        "lifting": "리프팅"
+      },
+      "column": {
+        "title": "칼럼"
+      },
+      "promotion": {
+        "title": "프로모션"
+      }
+    },
+    "login": "로그인 | 회원가입",
+    "logout": "로그아웃"
+  }
+}

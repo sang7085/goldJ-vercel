@@ -1,0 +1,39 @@
+import { AppProviders } from '@/app/providers';
+import IntlErrorHandlingProvider from '@/provider/intlErrorHandlingProvider';
+import { getMessages, getTimeZone } from 'next-intl/server';
+import Header from '@/components/header/Header';
+import Footer from '@/components/footer/Footer';
+import CustomMousePointer from '@/components/cursor/CustomMousePointer';
+
+export const metadata = {
+  title: '골드제이의원',
+  description: '골드제이의원입니다.',
+};
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  // 서버 컴포넌트에서 messages 가져오기
+  const messages = await getMessages();
+  const timeZone = await getTimeZone();
+
+  return (
+    <>
+      <IntlErrorHandlingProvider locale={locale} messages={messages} timeZone={timeZone}>
+        <AppProviders>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </AppProviders>
+      </IntlErrorHandlingProvider>
+
+      <CustomMousePointer />
+    </>
+  );
+}
