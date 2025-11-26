@@ -117,7 +117,7 @@ export default function Header() {
   });
 
   const mouseEnter = (index: any) => {
-    if (subMenus[index]) {
+    if (subMenus[index]?.length) {
       setHoverIndex(index);
     } else {
       setHoverIndex(null);
@@ -325,20 +325,22 @@ export default function Header() {
           </div>
 
           <div className={`sub-menu ${hoverIndex !== null && isScroll === true ? 'active' : ''}`}>
-            {subMenus.map((menuWrap: any, i: number) => (
-              <div className={`sub-menu-list ${hoverIndex === i ? 'active' : ''}`} key={i}>
-                {menuWrap.map((list: any, idx: number) => (
-                  <ul key={idx}>
-                    {list.title && <li className="title">{list.title}</li>}
-                    {list.items.map((item: any, itemIdx: number) => (
-                      <li key={itemIdx}>
-                        <Link href={item.path}>{item.name}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                ))}
-              </div>
-            ))}
+            {subMenus.map((menuWrap: any, i: number) =>
+              menuWrap.length ? (
+                <div className={`sub-menu-list ${hoverIndex === i ? 'active' : ''}`} key={i}>
+                  {menuWrap.map((list: any, idx: number) => (
+                    <ul key={idx}>
+                      {list.title && <li className="title">{list.title}</li>}
+                      {list.items.map((item: any, itemIdx: number) => (
+                        <li key={itemIdx}>
+                          <Link href={item.path}>{item.name}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ))}
+                </div>
+              ) : null
+            )}
             <div className="head-promo">
               <div className="promo-wrap">
                 <Swiper
