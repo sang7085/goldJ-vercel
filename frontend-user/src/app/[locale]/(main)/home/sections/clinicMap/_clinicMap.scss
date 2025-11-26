@@ -1,0 +1,409 @@
+@use '../../../../../../styles/abstracts/mixins' as *;
+@use '../../../../../../styles/abstracts/variables' as *;
+@use '../../../../../../styles/base/common' as *;
+
+body {
+  &.kakao-webview {
+    .clinic-sec {
+      height: calc(var(--vh) * 300) !important;
+    }
+    .clinic-wrap {
+      height: calc(var(--vh) * 100) !important;
+    }
+    .clinic-view-con {
+      height: calc(var(--vh) * 100) !important;
+    }
+  }
+
+  @media (max-width: 1023px) {
+
+  }
+
+  @media (max-width: 767px) {
+    
+  }
+}
+
+.clinic-sec {
+  @include pos($type: relative);
+  position: relative;
+  width: 100%;
+  height: 300vh;
+  .clinic-wrap {
+    @include pos($type: sticky, $top: 0, $left: 0);
+    width: 100%;
+    height: 100vh;
+  }
+  .bg-wrap {
+    @include pos($type: absolute, $top: 0, $left: 0);
+    @include flex();
+    overflow: hidden;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+
+    .bg-list {
+      @include flex($direction: column, $align: center, $justify: center);
+      width: 50%;
+      height: 50%;
+      background: #fdfcf9;
+      transition: all .6s ease;
+
+      &:nth-child(1) {
+        @include pos($type: absolute, $top: -1px, $left: -1px);
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10rem), calc(100% - 10rem) 100%, 10rem 100%, 0 calc(100% - 10rem));
+      }
+      &:nth-child(2) {
+        @include pos($type: absolute, $top: -1px, $right: -1px);
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10rem), calc(100% - 10rem) 100%, 10rem 100%, 0 calc(100% - 10rem));
+      }
+      &:nth-child(3) {
+        @include pos($type: absolute, $left: -1px, $bottom: -1px);
+        clip-path: polygon(10rem 0, calc(100% - 10rem) 0, 100% 10rem, 100% 100%, 0 100%, 0 10rem);
+      }
+      &:nth-child(4) {
+        @include pos($type: absolute, $right: -1px, $bottom: -1px);
+        clip-path: polygon(10rem 0, calc(100% - 10rem) 0, 100% 10rem, 100% 100%, 0 100%, 0 10rem);
+      }
+
+      &.active {
+        transition: all .6s ease;
+        &:nth-child(1) {
+          top: -50%;
+          left: -50%;
+        }
+        &:nth-child(2) {
+          top: -50%;
+          right: -50%;
+        }
+        &:nth-child(3) {
+          bottom: -50%;
+          left: -50%;
+        }
+        &:nth-child(4) {
+          bottom: -50%;
+          right: -50%;
+        }
+      }
+
+      .img-box {
+        @include pos($type: relative);
+        width: 7rem;
+        height: 7rem;
+      }
+
+      .tit {
+        margin: 2rem;
+        font-size: 4.8rem;
+        font-weight: 300;
+        font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+        color: $color-gray-900;
+      }
+      .txt {
+        margin-top: 1.6rem;
+        text-align: center;
+        font-size: 1.8rem;
+        line-height: 160%;
+        color: $color-gray-700;
+        .pc-only {
+          display: block;
+        }
+        .mobile-only {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .clinic-view-con {
+    @include pos($type: relative);
+    overflow: hidden;
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    width: 100%;
+    height: 100vh;
+
+    &.active {
+      .clinic-view-wrap {
+        filter: blur(0);
+        transform: scale(1);
+        transition: all .6s ease;
+      }
+    }
+    .clinic-view-wrap {
+      position: relative;
+      will-change: transform, filter;
+      transform: scale(1.05);
+      filter: blur(10px);
+      width: 100%;
+      height: 100%;
+      transition: all .6s ease;
+    }
+    .view-tabs {
+      @include posAbsolCenter();
+      width: 41.1rem;
+      height: 21.6rem;
+      background: url('/images/common/img-clinic-pagenation.png') no-repeat 0 / cover;
+      z-index: 10;
+    }
+
+    .view-tit {
+      @include pos($type: absolute, $bottom: 7rem, $left: 50%, $transX: -50%);
+      z-index: 1;
+      min-width: 8.9rem;
+      height: 3.6rem;
+      .tit {
+        @include pos($type: absolute, $bottom: 0, $left: 0);
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+        font-size: 2.8rem;
+        font-weight: 400;
+        color: $color-white;
+        transition: opacity .6s ease;
+        &.active {
+          opacity: 1;
+        }
+      }
+    }
+
+    .tab-wrap {
+      @include pos($type: relative);
+      width: 100%;
+      height: 100%;
+
+      .tab-list {
+        &.active {
+          button {
+            color: $color-white;
+            background: $color-shadow;
+          }
+        }
+        button {
+          @include flex-center();
+          width: 4rem;
+          height: 4rem;
+          font-size: 1.6rem;
+          font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+          font-weight: 500;
+          color: $color-shadow;
+          transition: color 0.6s ease;
+        }
+
+        &:nth-child(1) {
+          @include pos($type: absolute, $top: 12.6rem, $left: 12rem);
+        }
+        &:nth-child(2) {
+          @include pos($type: absolute, $top: 12.6rem, $right: 15.7rem);
+        }
+        &:nth-child(3) {
+          @include pos($type: absolute, $bottom: 8.9rem, $right: 6.6rem);
+        }
+        &:nth-child(4) {
+          @include pos($type: absolute, $top: 2.9rem, $right: 6.6rem);
+        }
+        &:nth-child(5) {
+          @include pos($type: absolute, $top: 2.9rem, $left: 12rem);
+        }
+        &:nth-child(6) {
+          @include pos($type: absolute, $top: 4.9rem, $left: 5rem);
+        }
+      }
+    }
+
+    .view-con {
+      width: 100%;
+      height: 100%;
+      .view-list {
+        @include pos($type: absolute, $top: 0, $left: 0);
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.6s ease,
+          visibility 0.6s ease;
+
+        &.active {
+          opacity: 1;
+          visibility: visible;
+        }
+      }
+
+      .swiper {
+        width: 100%;
+        height: 100%;
+      }
+      .swiper-slide {
+        width: 100%;
+        height: 100%;
+        img {
+          height: 100%;
+        }
+      }
+
+      .custom-pagination {
+        @include pos($type: absolute, $bottom: 4.5rem, $left: 0);
+        @include flex($justify: center);
+        z-index: 11;
+        gap: 0.8rem;
+
+        .swiper-pagination-bullet {
+          width: 0.5rem;
+          height: 0.5rem;
+          border-radius: 9999;
+          background: $color-white;
+          opacity: 0.6;
+          transition: all 0.6s ease;
+
+          &-active {
+            opacity: 1;
+          }
+        }
+      }
+
+      .clinic-prev {
+        @include pos($top: 50%, $left: 8rem);
+        z-index: 11;
+        transform: translateY(-50%) rotate(180deg);
+        width: 4.8rem;
+        height: 4.8rem;
+        background: url('/images/icons/icon-clinic-map-arrow.svg') no-repeat 0 / 4.8rem 4.8rem;
+      }
+
+      .clinic-next {
+        @include pos($top: 50%, $right: 8rem);
+        transform: translateY(-50%);
+        z-index: 11;
+        width: 4.8rem;
+        height: 4.8rem;
+        background: url('/images/icons/icon-clinic-map-arrow.svg') no-repeat 0 / 4.8rem 4.8rem;
+      }
+    }
+  }
+}
+
+// 2.태블릿용
+@media (max-width: 1023px) {
+  .clinic-sec {
+    .clinic-view-con {
+      .view-con {
+        .swiper-slide {
+        }
+        .custom-pagination {
+          bottom: 12rem;
+        }
+      }
+    }
+    .bg-wrap {
+      .bg-list {
+
+        &:nth-child(1) {
+          @include pos($type: absolute, $top: -1px, $left: -1px);
+          clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6rem), calc(100% - 6rem) 100%, 6rem 100%, 0 calc(100% - 6rem));
+        }
+        &:nth-child(2) {
+          @include pos($type: absolute, $top: -1px, $right: -1px);
+          clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6rem), calc(100% - 6rem) 100%, 6rem 100%, 0 calc(100% - 6rem));
+        }
+        &:nth-child(3) {
+          @include pos($type: absolute, $left: -1px, $bottom: -1px);
+          clip-path: polygon(6rem 0, calc(100% - 6rem) 0, 100% 6rem, 100% 100%, 0 100%, 0 6rem);
+        }
+        &:nth-child(4) {
+          @include pos($type: absolute, $right: -1px, $bottom: -1px);
+          clip-path: polygon(6rem 0, calc(100% - 6rem) 0, 100% 6rem, 100% 100%, 0 100%, 0 6rem);
+        }
+
+        .img-box {
+          width: 3.2rem;
+          height: 3.2rem;
+        }
+        .tit {
+          margin: 0.6rem 0 0.4rem;
+          font-size: 2rem;
+          font-weight: 300;
+        }
+        .txt {
+          font-size: 1.3rem;
+        }
+      }
+    }
+  }
+}
+
+// 3. 모바일용
+@media (max-width: 767px) {
+  .clinic-sec {
+    .clinic-view-con {
+      .view-tabs {
+        @include pos($bottom: 2rem, $top: unset, $left: 2rem);
+        width: calc(100% - 4rem);
+        height: auto;
+        background: rgba(248, 248, 248, 0.7);
+      }
+      .tab-wrap {
+        @include flex();
+        gap: 2rem;
+        padding: 1.5rem;
+        overflow-x: scroll;
+        scrollbar-width: none;
+        .tab-list {
+          @include pos($type: unset !important);
+          &.active {
+            button {
+              background: none;
+              color: $color-white;
+            }
+          }
+          button {
+            padding: 0;
+            width: auto;
+            height: auto;
+            font-size: 1.5rem;
+            color: $color-white;
+          }
+        }
+      }
+      .view-con {
+        .custom-pagination {
+          display: none;
+        }
+      }
+    }
+    .bg-wrap {
+      .bg-list {
+        height: calc(50% - 10rem);
+        padding: 0 1.5rem 0;
+        &:nth-child(1) {
+          @include pos($type: absolute, $top: calc(10rem - 1px), $left: -1px);
+          clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
+        }
+        &:nth-child(2) {
+          @include pos($type: absolute, $top: calc(10rem - 1px), $right: -1px);
+          clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
+        }
+        &:nth-child(3) {
+          @include pos($type: absolute, $left: -1px, $bottom: calc(10rem - 1px));
+          clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
+        }
+        &:nth-child(4) {
+          @include pos($type: absolute, $right: -1px, $bottom: calc(10rem - 1px));
+          clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 3rem 100%, 0 calc(100% - 3rem), 0 3rem);
+        }
+        .txt {
+          .pc-only {
+            display: none;
+          }
+          .mobile-only {
+            display: block;
+          }
+        }
+      }
+    }
+  }
+}
