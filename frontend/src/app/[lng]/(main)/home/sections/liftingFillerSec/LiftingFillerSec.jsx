@@ -21,8 +21,8 @@ import * as THREE from 'three';
 import { RectAreaLightHelper } from 'three/examples/jsm/helpers/RectAreaLightHelper.js';
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
 
-useGLTF.preload('/models/camera_animation_new light.glb');
-RectAreaLightUniformsLib.init();
+// useGLTF.preload('/models/camera_animation_new light.glb');
+// RectAreaLightUniformsLib.init();
 
 const liftingData = [
   {
