@@ -10,7 +10,7 @@
         "location": "진료안내&오시는길"
       },
       "lifting": {
-        "title": "리프팅",
+        "title": "시그니처 리프팅",
         "signature": {
           "title": "( SIGNATURE )",
           "scanUlthera": "스캔울쎄라",
@@ -29,7 +29,7 @@
         }
       },
       "filler": {
-        "title": "필러",
+        "title": "시그니처 필러",
         "signature": {
           "title": "( SIGNATURE )",
           "touchupKiss": "터치업키스",

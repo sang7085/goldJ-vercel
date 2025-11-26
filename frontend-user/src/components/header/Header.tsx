@@ -99,10 +99,13 @@ export default function Header() {
     // depth2가 depth3를 가지고 있는 경우 (lifting, filler 등)
     return menu.depth2.map((category: any) => {
       const categoryKey = category.id;
-      const categoryTitle = t(`Header.menu.${menu.id}.${categoryKey}.title`);
+      const categoryTitle =
+        categoryKey && t(`Header.menu.${menu.id}.${categoryKey}.title`);
       const items =
         category.depth3?.map((item: any) => ({
-          name: t(`Header.menu.${menu.id}.${categoryKey}.${item.id}`),
+          name: categoryKey
+            ? t(`Header.menu.${menu.id}.${categoryKey}.${item.id}`)
+            : t(`Header.menu.${menu.id}.${item.id}`),
           path: item.url,
         })) || [];
 

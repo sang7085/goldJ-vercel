@@ -42,7 +42,7 @@ header {
   .logo {
     @include pos($type: absolute, $top: 50%, $left: 6.4rem, $transY: -50%);
     width: 15.6rem;
-    height: 4rem
+    height: 4rem;
   }
 
   .gnb {

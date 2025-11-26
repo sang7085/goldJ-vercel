@@ -8,6 +8,8 @@ import PromotionSec from './(main)/home/sections/promotionSec/PromotionSec';
 import ClinicMap from './(main)/home/sections/clinicMap/ClinicMap';
 import BeforeAfterSec from './(main)/home/sections/beforeAfterSec/BeforeAfterSec';
 
+import '@/styles/main.scss';
+
 export default function HomePage() {
   return (
     <>

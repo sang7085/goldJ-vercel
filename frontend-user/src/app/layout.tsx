@@ -3,7 +3,6 @@ import { headers } from 'next/headers';
 import { defaultLocale } from '@/lib/i18n/settings';
 
 import '@/styles/globals.css';
-import '@/styles/main.scss';
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const headersList = await headers();

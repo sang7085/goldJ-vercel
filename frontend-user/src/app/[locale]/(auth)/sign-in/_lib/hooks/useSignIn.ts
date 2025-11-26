@@ -1,5 +1,4 @@
 import { useMutation } from '@tanstack/react-query';
-import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { signIn as nextAuthSignIn } from 'next-auth/react'; 
 import { SignInFormType } from '@/schemas/auth.schemas';
@@ -30,10 +29,10 @@ export function useSignIn(
   const mutation = useMutation({
     mutationFn: async (data: SignInFormType) => {
       const result = await nextAuthSignIn('credentials', {
-          id: data.id, 
-          password: data.pwd,
-          autoLogin: String(autoLoginChecked), // NextAuth는 boolean을 직접 지원하지 않으므로 string으로 전달
-          redirect: false 
+        id: data.id,
+        password: data.pwd,
+        autoLogin: String(autoLoginChecked), // NextAuth는 boolean을 직접 지원하지 않으므로 string으로 전달
+        redirect: false,
       });
 
       if (!result || !result.ok || result.error) {

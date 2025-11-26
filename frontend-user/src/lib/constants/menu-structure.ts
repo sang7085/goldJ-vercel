@@ -1,14 +1,21 @@
+import { url } from "inspector";
+
 // 메뉴 구조 (ID와 URL만 관리, 텍스트는 로케일에서)
 export const menuStructure = [
   {
     id: 'about',
     url: '/about/clinic',
     depth2: [
-      { id: 'clinic', url: '/about/clinic' },
-      { id: 'doctors', url: '/about/doctors' },
-      { id: 'interior', url: '/about/interior' },
-      { id: 'equipment', url: '/about/equipment' },
-      { id: 'location', url: '/about/location' },
+      {
+        url: "/about/clinic",
+        depth3: [
+          { id: 'clinic', url: '/about/clinic' },
+          { id: 'doctors', url: '/about/doctors' },
+          { id: 'interior', url: '/about/interior' },
+          { id: 'equipment', url: '/about/equipment' },
+          { id: 'location', url: '/about/location' },
+        ]
+      }
     ],
   },
   {

@@ -49,7 +49,7 @@ export default function Footer() {
         delay: 3.5,
       });
     }
-  }, []);
+  }, [isIntroFinished]); // 마운트시점엔 true여서 배열에 finished 된걸 알려줘야됌
 
   return (
     <>
