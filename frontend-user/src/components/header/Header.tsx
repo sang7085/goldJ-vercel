@@ -169,7 +169,8 @@ export default function Header() {
               >
                 <button className="lang-box">
                   <div className="img-box">
-                    <Image src="/images/icons/icon-lang-kr.svg" alt="" fill></Image>
+                    <Image src={`/images/icons/icon-lang-${currentLocale}.svg`} alt="" fill></Image>
+                    {/* <Image src="/images/icons/icon-lang-kr.svg" alt="" fill></Image> */}
                   </div>
                   <div className="lang-btn">{localeTextMatcher(currentLocale)}</div>
                 </button>

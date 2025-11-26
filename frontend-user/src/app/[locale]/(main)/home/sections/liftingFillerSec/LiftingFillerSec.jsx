@@ -103,60 +103,81 @@ export default function LiftingFillerSec() {
 
   const headRef = useRef(null);
   const [splineReady, setSplineReady] = useState(false);
+  const [headReady, setHeadReady] = useState(false);
 
   function splineLoad(app) {
     splineRef.current = app;
-    headRef.current = app.findObjectByName('Head');
+    // headRef.current = app.findObjectByName('Head');
     setSplineReady(true);
   }
 
   useEffect(() => {
+    if (!splineReady) return;
     if (!splineRef.current) return;
-    const camera = splineRef.current._camera;
-
-    if (camera && isDevice === 'pc') {
-      camera.zoom = 0.7;
-      camera.updateProjectionMatrix();
-    }
-
-    if (camera && isDevice === 'tablet') {
-      camera.zoom = 0.4;
-      camera.updateProjectionMatrix();
-    }
-
-    if (camera && isDevice === 'mobile') {
-      camera.zoom = 0.3;
-      camera.updateProjectionMatrix();
-    }
+  
+    let check = setInterval(() => {
+      const cam = splineRef.current?._camera;
+  
+      if (cam) {
+        console.log("🎉 Camera Ready!");
+        clearInterval(check);
+  
+        if (isDevice === "pc") cam.zoom = 0.7;
+        if (isDevice === "tablet") cam.zoom = 0.4;
+        if (isDevice === "mobile") cam.zoom = 0.3;
+  
+        cam.updateProjectionMatrix();
+      }
+    }, 50);
+  
+    return () => clearInterval(check);
   }, [isDevice, splineReady]);
+
+  useEffect(() => {
+    if (!splineReady) return;
+  
+    const timer = setInterval(() => {
+      if (!splineRef.current) return;
+  
+      const head = splineRef.current.findObjectByName("Head");
+  
+      if (head) {
+        console.log("🎉 Head Ready!", head);
+        headRef.current = head;
+        setHeadReady(true);
+        clearInterval(timer);
+      }
+    }, 50);
+  
+    return () => clearInterval(timer);
+  }, [splineReady]);
 
   // scrub
   useEffect(() => {
-    if (!liftingRef.current || !headRef.current) return;
+    if (!headReady) return; // head 준비될 때까지 절대 실행 안됨
     const setLeft = gsap.quickSetter(splineWrapRef.current, 'left', '%');
     const setOpacity = gsap.quickSetter(fillerInfo.current, 'opacity');
-
+  
     ScrollTrigger.create({
       trigger: liftingRef.current,
       start: 'bottom center',
       end: 'bottom+=20% center',
-      // markers: true,
       scrub: 1,
       onUpdate(self) {
         const p = self.progress;
-        // 회전
+  
+        // 🔥 rotation — 모바일/PC 모두 적용됨
         headRef.current.rotation.y = THREE.MathUtils.lerp(0, -1.5, p);
-        if (isDevice === 'pc') {
-          // 위치
+  
+        // 💻 PC 전용 position 이동
+        if (isDevice === "pc") {
           headRef.current.position.x = THREE.MathUtils.lerp(0, 0, p);
-          // scale
-          const leftPercent = THREE.MathUtils.lerp(7, 49, p);
-          setLeft(leftPercent);
+          setLeft(THREE.MathUtils.lerp(7, 49, p));
         }
         setOpacity(p);
       },
     });
-  }, [splineReady, headRef.current, isDevice]);
+  }, [headReady, isDevice]);
 
   useEffect(() => {
     gsap.to(hideTxtRef1.current, {

@@ -297,7 +297,7 @@ export default function ClinicMap({}) {
                 {mapData.map((maps, i) => (
                   <div className={`view-list ${isActive === i ? 'active' : ''}`} key={i}>
                     <Swiper
-                      ref={swiperRef.current}
+                      // ref={swiperRef.current}
                       key={i}
                       modules={[Navigation, Autoplay, Pagination]}
                       slidesPerView="auto"
@@ -310,14 +310,18 @@ export default function ClinicMap({}) {
                       loop={true}
                       onSwiper={(swiper) => {
                         swiperRef.current[i] = swiper;
+                      
                         requestAnimationFrame(() => {
-                          if (paginationRef.current[i]) {
-                            swiper.params.pagination.el = paginationRef.current[i];
-                            swiper.pagination.destroy();
-                            swiper.pagination.init();
-                            swiper.pagination.render();
-                            swiper.pagination.update();
-                          }
+                          if (isDevice !== 'pc') return;
+                          if (!swiper) return;
+                          if (!swiper.params) return;
+                          if (!swiper.params.pagination) return;
+                      
+                          swiper.params.pagination.el = pag;
+                          swiper.pagination.destroy();
+                          swiper.pagination.init();
+                          swiper.pagination.render();
+                          swiper.pagination.update();
                         });
                       }}
                       // navigation={{
