@@ -1,4 +1,5 @@
 'use client';
+import "./clinicMap.scss"
 import { use, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -317,6 +318,8 @@ export default function ClinicMap({}) {
                           if (!swiper.params) return;
                           if (!swiper.params.pagination) return;
                       
+                          const pag = paginationRef.current[i];
+                          if (!pag) return;
                           swiper.params.pagination.el = pag;
                           swiper.pagination.destroy();
                           swiper.pagination.init();

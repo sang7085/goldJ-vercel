@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { isIntroFinishedAtom } from '@/stores/uiAtoms';
 import { useAtomValue } from 'jotai';
 import { useDevice } from '@/hooks/useDevice';
+import "./heroSec.scss"
 
 export default function HeroSection() {
   const isIntroFinished = useAtomValue(isIntroFinishedAtom);

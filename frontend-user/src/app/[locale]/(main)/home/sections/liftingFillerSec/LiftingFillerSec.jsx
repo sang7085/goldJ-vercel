@@ -1,4 +1,5 @@
 'use client';
+import "./liftingFillerSec.scss"
 import { Canvas, useThree, useFrame } from '@react-three/fiber';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import {

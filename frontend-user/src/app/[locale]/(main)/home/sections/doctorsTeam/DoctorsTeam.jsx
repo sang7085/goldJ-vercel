@@ -1,4 +1,5 @@
 'use client';
+import "./doctorsTeam.scss"
 import { use, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
