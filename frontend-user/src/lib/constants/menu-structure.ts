@@ -128,8 +128,13 @@ export const menuStructure = [
     url: '/gold-cut',
     depth2: [
       {
-        id: 'premium',
         url: '/gold-cut/premium',
+        depth3: [
+          {
+            id: 'premium',
+            url: '/gold-cut/premium',
+          }
+        ]
       },
     ],
   },
@@ -138,13 +143,18 @@ export const menuStructure = [
     url: '/mens',
     depth2: [
       {
-        id: 'filler',
-        url: '/mens/filler',
-      },
-      {
-        id: 'lifting',
-        url: '/mens/lifting',
-      },
+        url: "/mens/filler",
+        depth3: [
+          {
+            id: 'filler',
+            url: '/mens/filler',
+          },
+          {
+            id: 'lifting',
+            url: '/mens/lifting',
+          },
+        ]
+      }
     ],
   },
   {
