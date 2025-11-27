@@ -44,7 +44,7 @@ body {
     @include pos($type: absolute, $left: 50%, $bottom: 6rem, $transX: -50%);
     text-align: center;
     .tit {
-      font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+      font-family: $fahkwang;
       font-size: 4.8rem;
       font-weight: 400;
       color: $color-white;

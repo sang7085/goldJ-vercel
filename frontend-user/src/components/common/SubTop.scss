@@ -1,0 +1,179 @@
+@use '../../styles/abstracts/mixins' as *;
+@use '../../styles/abstracts/variables' as *;
+
+.sub-top {
+  @include pos($type: relative);
+  width: 100%;
+  height: 82rem;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  
+  .content {
+    @include flex($direction: column, $justify: center, $align: center);
+    height: 100%;
+  }
+
+  .tit-wrap {
+    @include flex($direction: column, $justify: center);
+    text-align: center;
+
+    &.white {
+      .tit {
+        color: $color-white;
+      }
+      .sub-tit {
+        color: $color-white;
+      }
+      .txt {
+        color: $color-white;
+      }
+    }
+
+    .tit {
+      font-family: $fahkwang;
+      font-size: 5.8rem;
+      font-weight: 300;
+      line-height: 140%;
+      color: $color-gray-900;
+    }
+    .sub-tit {
+      margin-top: 0.4rem;
+      font-family: $NanumMyeongjo;
+      font-size: 3.8rem;
+      font-weight: 400;
+      line-height: 150%;
+    }
+    .txt {
+      margin-top: 2.8rem;
+      font-size: 2rem;
+      font-weight: 500;
+      line-height: 150%;
+      color: $color-gray-800;
+    }
+  }
+  .btn-wrap {
+    @include pos($type: relative);
+    margin-top: 2.8rem;
+    display: block;
+    width: 19.6rem;
+
+    .active-list {
+      @include pos($type: relative);
+      padding: 1.4rem 1rem 1.4rem 0;
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 500;
+      line-height: 160%;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid $color-white;
+
+      &.active {
+        &::after {
+          transform: translateY(-50%) rotate(180deg);
+        }
+      }
+
+      &::after {
+        content: "";
+        @include pos($type: absolute, $top: 50%, $right: 2rem, $transY: -50%);
+        width: 2.4rem;
+        height: 2.4rem;
+        background: url("/images/icons/icon-drop-btn-arrow.svg") no-repeat 0;
+        transition: transform .3s ease;
+      }
+    }
+
+    .list-wrap {
+      @include pos($type: absolute, $top: 5.5rem);
+      padding: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      width: 100%;
+      background: $color-white;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s ease, visibility .3s ease;
+      
+      &.active {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+
+    .btn-item {
+      display: block;
+      width: 100%;
+      font-size: 1.6rem;
+      font-weight: 500;
+      line-height: 160%;
+      text-align: center;
+      background: $color-white;
+    }
+  }
+}
+
+// 2. 태블릿
+@media (max-width: 1023px) {
+  .sub-top {
+    height: 41rem;
+  }
+
+  .tit-wrap {
+    @include flex($direction: column, $justify: flex-start);
+    padding: 0;
+
+    .tit {
+      font-size: 2.8rem;
+    }
+    .sub-tit {
+      margin-top: 0.2rem;
+      font-size: 2rem;
+    }
+    .txt {
+      margin-top: 1.5rem;
+      font-size: 1.5rem;
+    }
+  }
+
+}
+
+// 3. 모바일용
+@media (max-width: 767px) {
+  .sub-top {
+    height: 56rem;
+
+    .content {
+      justify-content: flex-start;
+    }
+
+    .btn-wrap {
+      .active-list {
+        padding: 1rem 1rem 1rem 0;
+      }
+      .list-wrap {
+        @include pos($type: absolute, $top: 4.7rem);
+      }
+    }
+    
+    .tit-wrap {
+      @include flex($direction: column, $justify: flex-start);
+      padding: 9.8rem 2.2rem 0;
+  
+      .tit {
+        font-size: 2.8rem;
+      }
+      .sub-tit {
+        margin-top: 0.2rem;
+        font-size: 2rem;
+      }
+      .txt {
+        margin-top: 1.5rem;
+        font-size: 1.5rem;
+      }
+    }
+  }
+}

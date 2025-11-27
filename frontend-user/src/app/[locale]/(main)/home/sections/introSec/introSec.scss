@@ -49,7 +49,7 @@ body {
       @include pos($type: absolute, $bottom: 7.3rem, $left: 50%, $transX: -50%);
       text-align: center;
       .tit {
-        font-family: var(--font-yleeMHIM), system-ui, arial, sans-serif;
+        font-family: $yleeMHIM;
         font-size: 4.8rem;
         font-weight: 400;
         line-height: 130%;

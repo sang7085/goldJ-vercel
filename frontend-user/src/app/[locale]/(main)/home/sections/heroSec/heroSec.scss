@@ -24,7 +24,7 @@ body {
     z-index: 4;
     
     .sketch-txt {
-      font-family: var(--font-yleeMHIM), system-ui, arial, sans-serif;
+      font-family: $yleeMHIM;
       font-size: 3.6rem;
       font-weight: 400;
       line-height: 160%;
@@ -33,7 +33,7 @@ body {
 
     .tit {
       margin-top: 1rem;
-      font-family: var(--font-nanumMyeongjo), system-ui, arial, sans-serif;
+      font-family: $NanumMyeongjo;
       font-size: 3.8rem;
       font-weight: 400;
       line-height: 130%;
@@ -115,7 +115,7 @@ body {
     }
   }
   .hero-sketch {
-    font-family: var(--font-yleeMHIM), system-ui, arial, sans-serif;
+    font-family: $yleeMHIM;
     font-size: 3rem;
     font-weight: 400;
     line-height: 160%;

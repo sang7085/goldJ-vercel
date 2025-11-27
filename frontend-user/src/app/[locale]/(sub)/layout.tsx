@@ -1,11 +1,10 @@
-// sub 공통 css파일 여기에 임포트
+import SubTop from "@/components/common/SubTop";
 
-export default function LocaleSubLayout({ children }: { children: React.ReactNode }) {
+export default function SubLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {/* 서브탑 컴포넌트나 서브페이지 공통 레이아웃 여기 */}
-      {/* <SubTop /> */}
-      <div>서브페이지에서 공통으로 나오는 레이아웃입니다~~</div>
+      {/* SubTop을 항상 렌더링하지만 데이터는 내부에서 결정 */}
+      <SubTop />
       {children}
     </>
   );

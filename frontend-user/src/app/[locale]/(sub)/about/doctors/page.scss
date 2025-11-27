@@ -1,0 +1,16 @@
+@use "@/styles/abstracts/variables" as *;
+@use "@/styles/abstracts/mixins" as *;
+
+.sub-top {
+  background-image: url("/images/sub/subTop/sub-top02.webp");
+}
+
+@media (max-width: 1023px) {
+
+}
+
+@media (max-width: 767px) {
+  .sub-top {
+    background-image: url("/images/sub/subTop/sub-top02-test.jpg");
+  }
+}

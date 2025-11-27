@@ -1,0 +1,30 @@
+@use "@/styles/abstracts/variables" as *;
+@use "@/styles/abstracts/mixins" as *;
+
+.sub-top {
+  background-image: url("/images/sub/subTop/sub-top01.webp");
+}
+
+@media (max-width: 1023px) {
+
+}
+
+@media (max-width: 767px) {
+  .sub-top {
+    background-image: url("/images/sub/subTop/sub-top01-mob.jpg");
+  }
+  // .sub-top {
+  //   background-image: none;
+  //   .bg-box {
+  //     background: linear-gradient(180deg, rgba(235, 184, 65, 0.00) 0%, #EBB841 100%);
+  //   }
+  //   .img-box {
+  //     left: 50%;
+  //     transform: translateX(-50%);
+  //     width: 26rem;
+  //     height: 24rem;
+  //     background-image: url("/images/sub/subTop/sub-top01-mob.webp");
+  //     background-size: cover;
+  //   }
+  // }
+}

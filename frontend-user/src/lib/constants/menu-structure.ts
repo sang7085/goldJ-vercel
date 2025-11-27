@@ -1,7 +1,7 @@
 import { url } from "inspector";
 
 // 메뉴 구조 (ID와 URL만 관리, 텍스트는 로케일에서)
-export const menuStructure = [
+export const menuStructure: any[] = [
   {
     id: 'about',
     url: '/about/clinic',
@@ -27,7 +27,7 @@ export const menuStructure = [
         url: '/lifting/signature/scan-ulthera',
         depth3: [
           { id: 'scanUlthera', url: '/lifting/signature/scan-ulthera' },
-          { id: 'thermageFLX', url: '/lifting/signature/thermage-flx' },
+          { id: 'thermageFlx', url: '/lifting/signature/thermage-flx' },
           { id: 'tiverook', url: '/lifting/signature/tiverook' },
           { id: 'tuneverook', url: '/lifting/signature/tuneverook' },
         ],

@@ -104,7 +104,7 @@ body {
     .sketch-box {
       @include flex-center();
       gap: 2rem;
-      font-family: var(--font-yleeMHIM), system-ui, arial, sans-serif;
+      font-family: $yleeMHIM;
       font-size: 3.7rem;
       font-weight: 400;
       line-height: 160%;
@@ -225,13 +225,13 @@ body {
 
   .tit-wrap {
     .tit {
-      font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+      font-family: $fahkwang;
       font-size: 5.8rem;
       font-weight: 300;
       color: $color-gray-800;
     }
     .sub-tit {
-      font-family: var(--font-nanumMyeongjo), system-ui, arial, sans-serif;
+      font-family: $NanumMyeongjo;
       font-size: 3.8rem;
       font-weight: 400;
       line-height: 150%;
@@ -319,7 +319,7 @@ body {
       width: 50rem;
       text-align: center;
       .tit {
-        font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+        font-family: $fahkwang;
         font-size: 6.8rem;
         font-weight: 300;
         color: $color-gray-800;

@@ -38,7 +38,7 @@ body {
     text-align: center;
     opacity: 0;
     .promo-tit {
-      font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+      font-family: $fahkwang;
       font-size: 6.8rem;
       font-weight: 300;
       color: $color-gray-800;
@@ -137,7 +137,7 @@ body {
           color: $color-white;
         }
         .date {
-          font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+          font-family: $fahkwang;
           font-size: 1.6rem;
           font-weight: 500;
           line-height: 150%;

@@ -1066,7 +1066,7 @@ footer .info-wrap {
   text-align: center;
 }
 .sketch-video-sec .slogan .tit {
-  font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+  font-family: $fahkwang;
   font-size: 4.8rem;
   font-weight: 400;
   color: #ffffff;
@@ -1246,13 +1246,13 @@ footer .info-wrap {
   transform: translateY(10rem);
 }
 .lifting-filler-sec .tit-wrap .tit {
-  font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+  font-family: $fahkwang;
   font-size: 5.8rem;
   font-weight: 300;
   color: #262626;
 }
 .lifting-filler-sec .tit-wrap .sub-tit {
-  font-family: var(--font-nanumMyeongjo), system-ui, arial, sans-serif;
+  font-family: $NanumMyeongjo
   font-size: 3.8rem;
   font-weight: 400;
   line-height: 150%;
@@ -1349,7 +1349,7 @@ footer .info-wrap {
   text-align: center;
 }
 .lifting-filler-sec .premium-wrap .slogan .tit {
-  font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+  font-family: $fahkwang;
   font-size: 6.8rem;
   font-weight: 300;
   color: #262626;
@@ -1678,7 +1678,7 @@ footer .info-wrap {
   height: calc(var(--vh, 1vh) * 100);
 }
 .hands-sec .hands-wrap .tit {
-  font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+  font-family: $fahkwang;
   font-size: 5.8rem;
   font-weight: 300;
   color: #262626;
@@ -1686,7 +1686,7 @@ footer .info-wrap {
 .hands-sec .hands-wrap .sub-tit {
   margin-top: 1rem;
   font-size: 3.8rem;
-  font-family: var(--font-nanumMyeongjo), system-ui, arial, sans-serif;
+  font-family: $NanumMyeongjo
   font-weight: 400;
   line-height: 150%;
   color: #171717;
@@ -1849,7 +1849,7 @@ footer .info-wrap {
 }
 .doctors-sec .doctor-wrap .doctor-info .tit span {
   display: inline-block;
-  font-family: var(--font-nanumMyeongjo), system-ui, arial, sans-serif;
+  font-family: $NanumMyeongjo
   font-size: 3.8rem;
   font-weight: 400;
   line-height: 130%;
@@ -2004,7 +2004,7 @@ footer .info-wrap {
   opacity: 0;
 }
 .promotion-sec .promo-tit-wrap .promo-tit {
-  font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+  font-family: $fahkwang;
   font-size: 6.8rem;
   font-weight: 300;
   color: #262626;
@@ -2085,7 +2085,7 @@ footer .info-wrap {
   color: #ffffff;
 }
 .promotion-sec .promo-info .swiper-slide .hover-info .date {
-  font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+  font-family: $fahkwang;
   font-size: 1.6rem;
   font-weight: 500;
   line-height: 150%;
@@ -2297,7 +2297,7 @@ footer .info-wrap {
   margin: 2rem;
   font-size: 4.8rem;
   font-weight: 300;
-  font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+  font-family: $fahkwang;
   color: #171717;
 }
 .clinic-sec .bg-wrap .bg-list .txt {
@@ -2359,7 +2359,7 @@ footer .info-wrap {
 .clinic-sec .clinic-view-con .tab-wrap .tab-list button {
   padding: 0 0.3rem;
   font-size: 1.6rem;
-  font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+  font-family: $fahkwang;
   font-weight: 500;
   color: #8D7052;
   transition: color 0.6s ease;
@@ -2607,7 +2607,7 @@ footer .info-wrap {
 }
 .before-after-sec .section-tit {
   margin: 0 0 4.2rem 11rem;
-  font-family: var(--font-fahkwang), system-ui, arial, sans-serif;
+  font-family: $fahkwang;
   font-size: 6.8rem;
   font-weight: 300;
   color: #262626;
