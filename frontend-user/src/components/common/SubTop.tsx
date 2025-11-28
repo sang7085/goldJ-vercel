@@ -8,6 +8,7 @@ import { useDevice } from '@/hooks/useDevice';
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { set } from "zod";
 
 export default function SubTop() {
@@ -44,9 +45,13 @@ export default function SubTop() {
   }
 
   return (
-    <div className="sub-top" style={{ backgroundImage: `url(${bgImage})` }}>
+    // <div className="sub-top">
+    <div className={`sub-top ${data?.size}`} style={{ backgroundImage: `url(${bgImage})` }}>
+      {/* <div className="img-box">
+        <Image className="img-pc" src={`${bgImage}`} alt="" width={1920} height={1080} sizes="100vw" />
+        <Image className="img-mob" src={`${bgImage}`} alt="" width={767} height={56} sizes="100vw" />
+      </div> */}
       <div className="content">
-
         {/* title */}
         <div className={`tit-wrap ${data?.white ? "white" : ""}`}>
           <div className="tit">{data?.title}</div>

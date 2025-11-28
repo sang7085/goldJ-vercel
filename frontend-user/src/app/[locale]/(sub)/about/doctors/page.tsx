@@ -1,6 +1,10 @@
 'use client';
-import "./page.scss"
+import "./page.module.scss"
 
 export default function DoctorsPage() {
-  return <div>DoctorsPage</div>;
+  return (
+    <>
+      
+    </>
+  );
 }

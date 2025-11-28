@@ -107,6 +107,52 @@ input {
     background: url("/images/icons/icon-circle-arrow.svg") no-repeat center right / 1.5rem 1.5rem;
   }
 }
+
+// ------------------- sub -------------------
+// ------------------- sub-hero -------------------
+
+.tit-sec {
+  @include flex($direction: column, $justify: center, $align: center);
+  margin: 0 auto;
+  padding: 14rem 0;
+  max-width: 144rem;
+  width: 100%;
+  background: $color-gj-white;
+  .tit-wrap {
+    max-width: 108rem;
+    .sub-tit {
+      text-align: center;
+      font-family: $fahkwang;
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 130%;
+      color: $color-shadow;
+    }
+    .tit {
+      margin-top: 0.8rem;
+      text-align: center;
+      font-family: $NanumMyeongjo;
+      font-size: 3.8rem;
+      font-weight: 400;
+      line-height: 150%;
+      color: $color-gray-900;
+    }
+    .txt {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 400;
+      line-height: 160%;
+      color: $color-gray-700;
+    }
+  }
+
+  .img-box {
+    margin-top: 8rem;
+  }
+}
+
+
 // 2. 태블릿
 @media (max-width: 1023px) {
   .cursor {
@@ -121,10 +167,6 @@ input {
       height: 4.8rem;
       font-size: 1.2rem;
     }
-  }
-
-  .sub-top {
-    height: 41rem;
   }
 }
 
@@ -143,19 +185,25 @@ input {
     display: block;
   }
 
-  .sub-top {
-    height: 56rem;
-    background-image: none;
-    background-color: $color-gj-white;
-  
-    .bg-box {
-      @include pos($type: relative, $top: 20rem);
-      height: 36rem;
+  // ------------------- sub -------------------
+// ------------------- sub-hero -------------------
+
+.tit-sec {
+  padding: 6rem 0;
+  .tit-wrap {
+    .sub-tit {
+      font-size: 1.4rem;
     }
-    .img-box {
-      @include pos($type: absolute, $bottom: 0, $left: 50%, $transX: -50%);
-      width: 26rem;
-      height: 24rem;
+    .tit {
+      margin-top: 0.8rem;
+      font-size: 2rem;
+    }
+    .txt {
+      font-size: 1.5rem;
     }
   }
+  .img-box {
+    margin-top: 4rem;
+  }
+}
 }

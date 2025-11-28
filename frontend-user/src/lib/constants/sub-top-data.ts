@@ -6,6 +6,7 @@ export type SubTopData = {
   img?: string;
   imgMob?: string;
   white?: boolean;
+  size?: string;
 };
   
   export const subTopDataMap: Record<string, SubTopData> = {
@@ -16,6 +17,7 @@ export type SubTopData = {
       img: "/images/sub/subTop/sub-top01.webp",
       imgMob: "/images/sub/subTop/sub-top01-mob.webp",
       white: false,
+      size: "large",
     },
     
     "lifting/signature/thermage-flx": {
@@ -25,6 +27,7 @@ export type SubTopData = {
       img: "/images/sub/subTop/sub-top02.webp",
       imgMob: "/images/sub/subTop/sub-top02-mob.webp",
       white: false,
+      size: "large",
     },
 
     "filler/signature/touchup-kiss": {
@@ -34,6 +37,7 @@ export type SubTopData = {
       img: "/images/sub/subTop/sub-top-touchup-kiss.jpg",
       imgMob: "/images/sub/subTop/sub-top-touchup-kiss.jpg",
       white: true,
+      size: "small",
     },
   };
   

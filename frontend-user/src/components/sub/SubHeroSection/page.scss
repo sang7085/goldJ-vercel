@@ -1,0 +1,76 @@
+@use '@/styles/abstracts/variables' as *;
+@use '@/styles/abstracts/mixins' as *;
+
+.sub-hero-section {
+  @include flex($direction: column, $justify: center, $align: center);
+  margin: 0 auto;
+  padding: 14rem 0;
+  max-width: 144rem;
+  width: 100%;
+  background: $color-gj-white;
+
+  .tit-wrap {
+    max-width: 108rem;
+    .sub-tit {
+      text-align: center;
+      font-family: $fahkwang;
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 130%;
+      color: $color-shadow;
+    }
+    .tit {
+      margin-top: 0.8rem;
+      text-align: center;
+      font-family: $NanumMyeongjo;
+      font-size: 3.8rem;
+      font-weight: 400;
+      line-height: 150%;
+      color: $color-gray-900;
+    }
+    .txt {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 400;
+      line-height: 160%;
+      color: $color-gray-700;
+    }
+  }
+  .info-wrap {
+    @include flex($justify: center);
+    margin-top: 3rem;
+    width: 100%;
+    .img-box {
+      @include pos($type: relative);
+      height: var(--img-height);
+      width: var(--img-width);
+    }
+  }
+}
+
+// 2.태블릿용
+@media (max-width: 1023px) {
+  .sub-hero-section {
+    padding: 6rem 2.2rem;
+  }
+}
+
+// 3. 모바일용
+@media (max-width: 767px) {
+  .sub-hero-section {
+    .tit-wrap {
+      max-width: unset;
+      .sub-tit {
+        font-size: 1.4rem;
+      }
+      .tit {
+        font-size: 2rem;
+      }
+      .txt {
+        margin-top: 3rem;
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
