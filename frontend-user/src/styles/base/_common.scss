@@ -114,8 +114,42 @@ input {
   }
 }
 
+// 2. 태블릿
+@media (max-width: 1023px) {
+  .cursor {
+    display: none;
+  }
+  .primary-btn {
+    font-size: 1.2rem;
+    font-weight: 500;
+
+    &.big {
+      width: 18.3rem;
+      height: 4.8rem;
+      font-size: 1.2rem;
+    }
+  }
+}
+
+// 3. 모바일용
+@media (max-width: 767px) {
+  .cursor {
+    display: none;
+  }
+  .only-pc {
+    display: none;
+  }
+  .only-mob {
+    display: block;
+  }
+  .only-tab {
+    display: block;
+  }
+}
+
+
 // ------------------- sub -------------------
-// ------------------- sub-hero -------------------
+
 .tit-sec {
   @include flex($direction: column, $justify: center, $align: center);
   margin: 0 auto;
@@ -152,6 +186,29 @@ input {
     }
   }
 }
+@media (max-width: 1023px) {
+  .tit-sec {
+    padding: 10rem 0;
+    width: calc(100% - 4rem);
+  }
+}
+@media (max-width: 767px) {
+  .tit-sec {
+    padding: 6rem 0;
+    .tit-wrap {
+      .sub-tit {
+        font-size: 1.4rem;
+      }
+      .tit {
+        margin-top: 0.8rem;
+        font-size: 2rem;
+      }
+      .txt {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
 
 .sub-hero-section {
   .img-box {
@@ -164,7 +221,15 @@ input {
   }
 }
 
-// ------------------- sub-card-section -------------------
+@media (max-width: 767px) {
+  .sub-hero-section {
+    width: calc(100% - 4rem);
+    .img-box {
+      margin-top: 4rem;
+    }
+  }
+}
+
 .sub-card-section {
   .card-wrap {
     display: grid;
@@ -187,27 +252,7 @@ input {
   }
 }
 
-// 2. 태블릿
 @media (max-width: 1023px) {
-  .cursor {
-    display: none;
-  }
-  .primary-btn {
-    font-size: 1.2rem;
-    font-weight: 500;
-
-    &.big {
-      width: 18.3rem;
-      height: 4.8rem;
-      font-size: 1.2rem;
-    }
-  }
-
-  .tit-sec {
-    padding: 10rem 0;
-    width: calc(100% - 4rem);
-  }
-
   .sub-card-section {
     .card-wrap {
       gap: 3rem;
@@ -229,48 +274,7 @@ input {
   }
 }
 
-// 3. 모바일용
 @media (max-width: 767px) {
-  .cursor {
-    display: none;
-  }
-  .only-pc {
-    display: none;
-  }
-  .only-mob {
-    display: block;
-  }
-  .only-tab {
-    display: block;
-  }
-
-  // ------------------- sub -------------------
-  // ------------------- sub-hero -------------------
-
-  .tit-sec {
-    padding: 6rem 0;
-
-    .tit-wrap {
-      .sub-tit {
-        font-size: 1.4rem;
-      }
-      .tit {
-        margin-top: 0.8rem;
-        font-size: 2rem;
-      }
-      .txt {
-        font-size: 1.5rem;
-      }
-    }
-  }
-
-  .sub-hero-section {
-    width: calc(100% - 4rem);
-    .img-box {
-      margin-top: 4rem;
-    }
-  }
-
   .sub-card-section {
     .card-wrap {
       gap: 4rem;
@@ -287,6 +291,74 @@ input {
       }
       &.col-4 {
         grid-template-columns: 1fr;
+      }
+    }
+  }
+}
+
+.video-visual-section {
+  max-width: 100%;
+  padding: 12rem 0 0;
+  .video-wrap {
+    width: 100%;
+    opacity: 0;
+    .wall-wrap {
+      @include pos($type:relative);
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+    }
+    .wall {
+      @include pos($type:absolute);
+      width: 50%;
+      height: 100%;
+      background: $color-gj-white;
+      &.left-wall{
+        left: -40%;
+      }
+      &.right-wall {
+        right: -40%;
+      }
+    }
+    .video-box {
+      @include pos($type:relative);
+      overflow: hidden;
+      margin-top: 6rem;
+      width: 100%;
+      height: 72rem;
+      video {
+        @include posAbsolCenter();
+        max-width: 100%;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .video-visual-section {
+    width: 100%;
+    .tit-wrap {
+      width: calc(100% - 4rem);
+    }
+    .video-wrap {
+      .video-box {
+        margin-top: 4rem;
+        height: 56rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .video-visual-section {
+    width: 100%;
+    .video-wrap {
+      .video-box {
+        margin-top: 4rem;
+        height: 38rem;
       }
     }
   }
