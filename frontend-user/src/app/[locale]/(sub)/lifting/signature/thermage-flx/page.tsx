@@ -2,8 +2,28 @@
 
 import styles from './page.module.scss';
 import { useDevice } from '@/hooks/useDevice';
-import SubHeroSection from '@/components/sub/SubHeroSection/page';
+import SubCardSection from '@/components/sub/SubCardSection/page';
 import Image from 'next/image';
+
+const cards = [
+  {
+    title: "진피층 깊은 곳까지 자극하는 고주파 리프팅",
+    txt: <>고주파 에너지가 피부 속 진피층을 직접 가열하여 콜라겐을 수축시키고, 새로운 콜라겐 생성을 촉진합니다.
+시간이 지날수록 피부가 점점 탄탄하고 매끄럽게 변합니다.</>,
+    img: "/images/sub/img-thermage-card01.jpg",
+  },
+  {
+    title: "균일한 열 전달로 자극 최소화",
+    txt: <>정교한 팁 구조와 쿨링 시스템으로 피부 표면은 보호하고, 필요한 부위에만 에너지를 균일하게 전달합니다.
+불필요한 자극 없이 편안하고 안정적인 시술이 가능합니다.</>,
+    img: "/images/sub/img-thermage-card02.jpg",
+  },
+  {
+    title: "모공축소와 피부결 개선 ",
+    txt: <>리프팅 효과뿐 아니라 모공 축소와 피부 결 개선 효과도 있어 전반적인 피부 톤과 질감 개선에 도움을 줍니다.</>,
+    img: "/images/sub/img-thermage-card03.jpg",
+  },
+]
 
 export default function ThermageFlxPage() {
   const isDevice = useDevice();
@@ -20,6 +40,17 @@ export default function ThermageFlxPage() {
         <div className="img-box">
           <Image className="only-pc" src={'/images/sub/img-thermage-flx01.png'} alt="" width={1440} height={600} />
           <Image className="only-mob" src={'/images/sub/img-thermage-flx01-mob.png'} alt="" width={332} height={138} />
+        </div>
+      </div>
+      <div className="tit-sec sub-card-section">
+        <div className="tit-wrap">
+          <div className="sub-tit">Advantages of Thermage FLX</div>
+          <div className="tit">웜업 써마지 FLX의 장점</div>
+        </div>
+        <div className={`card-wrap col-${cards.length}`}>
+          {cards.map((item, i) => (
+            <SubCardSection key={i} {...item} />
+          ))}
         </div>
       </div>
     </>

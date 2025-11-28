@@ -1,11 +1,6 @@
 @use '@/styles/abstracts/variables' as *;
 @use '@/styles/abstracts/mixins' as *;
 
-.customImgSec {
-  :global(.img-box) {
-    @include pos($type: relative);
-  }
-}
 
 @media (max-width: 1023px) {
 }

@@ -2,8 +2,31 @@
 
 import styles from './page.module.scss';
 import { useDevice } from '@/hooks/useDevice';
-import SubHeroSection from '@/components/sub/SubHeroSection/page';
+import SubCardSection from '@/components/sub/SubCardSection/page';
 import Image from 'next/image';
+
+const cards = [
+  {
+    title: "입체감 + 윤곽선의 완벽한 조화",
+    txt: <>입술 중앙의 볼륨은 자연스럽게 살리고,
+테두리 라인은 또렷하게 정돈하여 볼륨과 윤곽의 밸런스를 동시에 잡아 생기 있는 인상을 만들어줍니다.</>,
+    img: "/images/sub/img-touchupkiss-card01.jpg",
+  },
+  {
+    title: "부위별 맞춤 필러 사용으로 정밀한 결과",
+    txt: <>입술의 두께, 길이, 모양, 피부 톤 등을 고려해 정교하게 
+    시술합니다.
+    입술 중심부에는 탄성을 윤곽 라인에는 리프팅 효과를 주어 입술 전체의 입체감과 촉감을 섬세하게 조정합니다.</>,
+    img: "/images/sub/img-touchupkiss-card02.jpg",
+  },
+  {
+    title: "한층 더 세련된 입술 디자인 ",
+    txt: <>얼굴형과 이목구비 비율에 맞춰
+    입술 폭과 곡선 비율을 
+    미세 조정함으로써, “디자인이 있는 입술”로 완성되는 것이 가장 큰 차별점입니다.</>,
+    img: "/images/sub/img-touchupkiss-card03.jpg",
+  },
+]
 
 export default function TouchUpKissPage() {
   const isDevice = useDevice();
@@ -26,6 +49,17 @@ export default function TouchUpKissPage() {
         <div className="img-box">
           <Image className="only-pc" src={'/images/sub/img-touchup-kiss01.png'} alt="" width={1440} height={500} />
           <Image className="only-mob" src={'/images/sub/img-touchup-kiss01-mob.png'} alt="" width={332} height={133} />
+        </div>
+      </div>
+      <div className="tit-sec sub-card-section">
+        <div className="tit-wrap">
+          <div className="sub-tit">Advantages of Touchup Kiss</div>
+          <div className="tit">터치업 키스의 장점</div>
+        </div>
+        <div className={`card-wrap col-${cards.length}`}>
+          {cards.map((item, i) => (
+            <SubCardSection key={i} {...item} />
+          ))}
         </div>
       </div>
     </>
