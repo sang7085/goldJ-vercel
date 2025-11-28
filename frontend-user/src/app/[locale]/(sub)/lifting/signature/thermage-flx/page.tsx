@@ -29,7 +29,7 @@ export default function ThermageFlxPage() {
   const isDevice = useDevice();
   return (
     <>
-      <div className={`tit-sec sub-hero-section ${styles.customImgSec}`}>
+      <div className={`tit-sec sub-hero-section`}>
         <div className="tit-wrap">
           <div className="sub-tit">About warm-up Thermage FLX</div>
           <div className="tit">웜엄 써마지 FLX란?</div>

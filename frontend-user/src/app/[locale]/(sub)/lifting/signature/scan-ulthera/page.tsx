@@ -45,7 +45,7 @@ export default function ScanUltheraPage() {
   const isDevice = useDevice();
   return (
     <>
-      <div className={`tit-sec sub-hero-section ${styles.customImgSec}`}>
+      <div className={`tit-sec sub-hero-section`}>
         <div className="tit-wrap">
           <div className="sub-tit">About Ulthera</div>
           <div className="tit">울쎄라 리프팅이란?</div>

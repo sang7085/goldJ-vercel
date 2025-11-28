@@ -69,7 +69,7 @@ export default function TouchUpKissPage() {
   // video motion end
   return (
     <>
-      <div className={`tit-sec sub-hero-section ${styles.customImgSec}`}>
+      <div className={`tit-sec sub-hero-section`}>
         <div className="tit-wrap">
           <div className="sub-tit">About Touchup Kiss</div>
           <div className="tit">터치업 키스란?</div>
