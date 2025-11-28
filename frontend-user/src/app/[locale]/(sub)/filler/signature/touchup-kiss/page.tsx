@@ -4,6 +4,8 @@ import styles from './page.module.scss';
 import { useDevice } from '@/hooks/useDevice';
 import SubCardSection from '@/components/sub/SubCardSection/page';
 import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
+import { gsap } from 'gsap';
 
 const cards = [
   {
@@ -30,6 +32,41 @@ const cards = [
 
 export default function TouchUpKissPage() {
   const isDevice = useDevice();
+
+  // video motion start
+  const videoSecRef = useRef<HTMLDivElement | null>(null);
+  const videoRef = useRef<HTMLDivElement | null>(null);
+  const wallLeftRef = useRef<HTMLDivElement | null>(null);
+  const wallRightRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!videoSecRef.current || !wallLeftRef.current || !wallRightRef.current) return;
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: videoSecRef.current,
+        start: "top top",
+        onEnter: () => {
+          gsap.to(videoRef.current, {
+            opacity: 1,
+            duration: 1,
+          })
+          gsap.to(wallLeftRef.current, {
+            left: "-50%",
+            duration: 2,
+          });
+          gsap.to(wallRightRef.current, {
+            right: "-50%",
+            duration: 2,
+          });
+        },
+      },
+    });
+
+    return () => {
+      tl.kill();
+    };
+  }, []);
+
+  // video motion end
   return (
     <>
       <div className={`tit-sec sub-hero-section ${styles.customImgSec}`}>
@@ -60,6 +97,30 @@ export default function TouchUpKissPage() {
           {cards.map((item, i) => (
             <SubCardSection key={i} {...item} />
           ))}
+        </div>
+      </div>
+      <div className="tit-sec video-visual-section" ref={videoSecRef}>
+        <div className="tit-wrap">
+          <div className="sub-tit">The Authority in Lip Filler</div>
+          <div className="tit">입술 디자인의 기준을 만듭니다.</div>
+          <div className="txt">
+            입술 시술은 단순한 볼륨 주입이 아니라, 움직임 · 탄성 · 윤곽을 모두 고려한 정교한 디자인
+            시술입니다.
+            <br className="only-pc"/>
+            골드제이는 갈더마(Galderma) 레스틸렌 공식 LMT(Local Mentor Trainer)로 활동 중인 전문의가
+            직접 프로토콜을 연구 · 개발하며,
+            <br className="only-pc"/>
+            안전하고 자연스러운 입체 입술 디자인을 구현하는 ‘터치업키스 프로그램’을 운영합니다.
+          </div>
+        </div>
+        <div className="video-wrap" ref={videoRef}>
+          <div className="video-box">
+            <div className="wall-wrap">
+              <div className="wall left-wall" ref={wallLeftRef}></div>
+              <div className="wall right-wall" ref={wallRightRef}></div>
+            </div>
+            <video src="/videos/sub-video-section01.mp4" autoPlay playsInline muted loop></video>
+          </div>
         </div>
       </div>
     </>
