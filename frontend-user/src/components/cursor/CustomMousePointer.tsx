@@ -60,7 +60,7 @@ export default function CustomMousePointer() {
     if (!cursor) return;
 
     const hoverTargets = document.querySelectorAll(
-      'a, button, [data-cursor="hover"], .swiper-pagination-bullet, .hover-info, .doctor-list'
+      'a, button, [data-cursor="hover"], .swiper-pagination-bullet, .hover-info, .doctor-list, .tab-btn'
     );
 
     if (!cursorWrap) return;
