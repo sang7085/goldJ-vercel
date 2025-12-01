@@ -620,3 +620,109 @@ input {
     }
   }
 }
+
+.tab-process-section {
+  .tab-con {
+    margin-top: 5rem;
+    width: 100%;
+    .tab-btn-wrap {
+      @include flex();
+      width: 100%;
+    }
+    .btn-list {
+      @include flex($direction: column);
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0 0 2rem;
+      width: calc(100% / 3);
+      text-align: center;
+      border-bottom: 1px solid $color-gray-300;
+      font-size: 2rem;
+      font-weight: 500;
+      line-height: 150%;
+      color: $color-gray-800;
+      transition: color .6s ease, border-color .6s ease;
+
+      &.active {
+        color: $color-shadow;
+        border-bottom: 2px solid $color-shadow;
+        .num {
+          background: $color-shadow;
+        }
+      }
+      .num {
+        width: 3rem;
+        height: 3rem;
+        background: $color-gray-800;
+        border-radius: 9999px;
+        color: $color-white;
+      }
+    }
+    .tab-content {
+      @include pos($type: relative);
+      margin-top: 4rem;
+      .txt {
+        display: none;
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: 400;
+        line-height: 160%;
+        color: $color-gray-700;
+        &.active {
+          display: block;
+        }
+      }
+    }
+  }
+  .img-box {
+    margin-top: 5rem;
+    width: 100%;
+    height: 52rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .tab-process-section {
+    .content {
+      margin-top: 3rem;
+      width: 100%;
+      .txt-box {
+        @include flex($direction: column, $align: center);
+        gap: 2rem;
+        .txt-list {
+          @include flex($direction: column, $align: center);
+          text-align: center
+        }
+        .num {
+          @include flex-center();
+          width: 2.4rem;
+          height: 2.4rem;
+          font-family: $fahkwang;
+          font-size: 1.2rem;
+          font-weight: 400;
+          background: $color-shadow;
+          color: $color-white;
+          border-radius: 9999px;
+        }
+        .tit {
+          margin-top: 0.8rem;
+          font-size: 1.6rem;
+          font-weight: 500;
+          line-height: 150%;
+          color: $color-shadow;
+        }
+        .txt {
+          margin-top: 1.5rem;
+          font-size: 1.5rem;
+          font-weight: 400;
+          line-height: 160%;
+          color: $color-gray-700;
+        }
+      }
+      .img-box {
+        margin-top: 2rem;
+        height: auto;
+      }
+    }
+  }
+}

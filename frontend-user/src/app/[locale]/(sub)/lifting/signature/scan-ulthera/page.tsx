@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination, Navigation ,EffectFade } from 'swiper/modules';
+import { Pagination, Navigation, EffectFade } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
@@ -48,91 +48,111 @@ const cards = [
 
 const maskData = [
   {
-    id: "1",
-    tit: "이마",
-    subTit: "Forehead",
+    id: '1',
+    tit: '이마',
+    subTit: 'Forehead',
     txt: <>이마 주름과 탄력 저하를 개선하여 매끈하고 밝은 인상을 만들어줍니다.</>,
-    img: "/images/sub/img-mask-forehead.png",
+    img: '/images/sub/img-mask-forehead.png',
     pos: {
-      pc: { top: "11.8rem", left: "50%", transform: "translateX(-50%)" },
-      tablet: { top: "4.8rem", left: "50%", transform: "translateX(-50%)" },
+      pc: { top: '11.8rem', left: '50%', transform: 'translateX(-50%)' },
+      tablet: { top: '4.8rem', left: '50%', transform: 'translateX(-50%)' },
     },
   },
   {
-    id: "2",
-    tit: "얼굴",
-    subTit: "FACE",
+    id: '2',
+    tit: '얼굴',
+    subTit: 'FACE',
     txt: <>전체적인 탄력 저하와 처짐을 개선하여 더욱 균형 잡힌 입체감을 완성합니다.</>,
-    img: "/images/sub/img-mask-face.png",
+    img: '/images/sub/img-mask-face.png',
     pos: {
-      pc: { top: "31.5rem", left: "6.4rem" },
-      tablet: { top: "15.8rem", left: "3.2rem" },
+      pc: { top: '31.5rem', left: '6.4rem' },
+      tablet: { top: '15.8rem', left: '3.2rem' },
     },
   },
   {
-    id: "3",
-    tit: "턱선",
-    subTit: "Jawline",
+    id: '3',
+    tit: '턱선',
+    subTit: 'Jawline',
     txt: <>늘어진 턱선과 이중턱을 강력하게 정리해 또렷하고 날렵한 V라인을 만들어줍니다.</>,
-    img: "/images/sub/img-mask-jawline.png",
+    img: '/images/sub/img-mask-jawline.png',
     pos: {
-      pc: { bottom: "22.3rem", left: "50%", transform: "translateX(-50%)" },
-      tablet: { bottom: "11.1rem", left: "50%", transform: "translateX(-50%)" },
+      pc: { bottom: '22.3rem', left: '50%', transform: 'translateX(-50%)' },
+      tablet: { bottom: '11.1rem', left: '50%', transform: 'translateX(-50%)' },
     },
   },
   {
-    id: "4",
-    tit: "볼",
-    subTit: "Cheek",
+    id: '4',
+    tit: '볼',
+    subTit: 'Cheek',
     txt: <>깊게 처진 볼을 탄탄하게 당겨 볼륨과 생기를 회복시켜줍니다.</>,
-    img: "/images/sub/img-mask-cheek.png",
+    img: '/images/sub/img-mask-cheek.png',
     pos: {
-      pc: { top: "26.6rem", right: "13.1rem" },
-      tablet: { top: "13.6rem", right: "6.1rem" },
+      pc: { top: '26.6rem', right: '13.1rem' },
+      tablet: { top: '13.6rem', right: '6.1rem' },
     },
   },
   {
-    id: "5",
-    tit: "눈가",
-    subTit: "Eye area",
+    id: '5',
+    tit: '눈가',
+    subTit: 'Eye area',
     txt: <>눈가의 처짐과 잔주름을 완화하여 또렷하고 생기 넘치는 눈매를 되찾아줍니다.</>,
-    img: "/images/sub/img-mask-eyearea.png",
+    img: '/images/sub/img-mask-eyearea.png',
     pos: {
-      pc: { top: "20.7rem", right: "11.3rem"},
-      tablet: { top: "10.8rem", right: "5.7rem" },
+      pc: { top: '20.7rem', right: '11.3rem' },
+      tablet: { top: '10.8rem', right: '5.7rem' },
     },
   },
   {
-    id: "6",
-    tit: "입가",
-    subTit: "Mouth area",
+    id: '6',
+    tit: '입가',
+    subTit: 'Mouth area',
     txt: <>팔자주름과 입가 처짐을 개선하여 밝고 젊은 인상을 되찾아줍니다.</>,
-    img: "/images/sub/img-mask-moutharea.png",
+    img: '/images/sub/img-mask-moutharea.png',
     pos: {
-      pc: { top: "32.1rem", left: "14rem"},
-      tablet: { top: "16rem", left: "7rem" },
+      pc: { top: '32.1rem', left: '14rem' },
+      tablet: { top: '16rem', left: '7rem' },
     },
   },
   {
-    id: "7",
-    tit: "목",
-    subTit: "Neck",
+    id: '7',
+    tit: '목',
+    subTit: 'Neck',
     txt: <>세로 주름과 탄력 저하를 개선하여 매끈하고 정돈된 목선을 완성합니다.</>,
-    img: "/images/sub/img-mask-neck.png",
+    img: '/images/sub/img-mask-neck.png',
     pos: {
-      pc: { bottom: "16.8rem", left: "50%", transform: "translateX(-50%)" },
-      tablet: { bottom: "8.4rem", left: "50%", transform: "translateX(-50%)" },
+      pc: { bottom: '16.8rem', left: '50%', transform: 'translateX(-50%)' },
+      tablet: { bottom: '8.4rem', left: '50%', transform: 'translateX(-50%)' },
     },
   },
-]
+];
+
+const tabProcessData = [
+  {
+    num: '1',
+    txt: <>진단용 초음파를 통해 피부층의 두께와 탄력 저하 부위를 확인합니다.<br /> 이 과정을 통해 개인별 피부 구조를 정밀하게 파악하여 시술 깊이와 범위를 설계합니다.</>,
+    tab: '피부 상태 진단',
+  },
+  {
+    num: '2',
+    txt: <>설계된 디자인에 따라 1.5mm~4.5mm 깊이의 피부층, 특히 SMAS(근막)층까지 고강도 집속 초음파를 정확히 조사합니다. <br /> 이때 표피 손상 없이 필요한 부위에만 에너지가 집중됩니다.</>,
+    tab: '초음파 에너지 전달',
+  },
+  {
+    num: '3',
+    txt: <>시술 직후부터 당김이 느껴지고, 이후 수주에 걸쳐 콜라겐 재생이 촉진됩니다. <br /> 점차적으로 피부가 탄탄해지며 개선 효과는 수개월 이상 유지됩니다.</>,
+    tab: '콜라겐 재생 및 탄력 개선',
+  },
+];
 
 export default function ScanUltheraPage() {
   const isDevice = useDevice();
   const swiperRef = useRef<any>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [tabActiveIndex, setTabActiveIndex] = useState(1);
 
   return (
     <>
+      {/* sub hero section start */}
       <div className={`tit-sec sub-hero-section`}>
         <div className="tit-wrap">
           <div className="sub-tit">About Ulthera</div>
@@ -161,6 +181,8 @@ export default function ScanUltheraPage() {
           />
         </div>
       </div>
+      {/* tab text section end */}
+      {/* card section start */}
       <div className="tit-sec sub-card-section">
         <div className="tit-wrap">
           <div className="sub-tit">Advantages of Ulthera</div>
@@ -172,6 +194,8 @@ export default function ScanUltheraPage() {
           ))}
         </div>
       </div>
+      {/* card section end */}
+      {/* mask section start */}
       <div className="tit-sec sub-mask-section">
         <div className="tit-wrap">
           <div className="sub-tit">Ulthera Treatment</div>
@@ -188,8 +212,8 @@ export default function ScanUltheraPage() {
             effect="fade"
             fadeEffect={{ crossFade: true }}
             navigation={{
-              nextEl: ".btn-next",
-              prevEl: ".btn-prev",
+              nextEl: '.btn-next',
+              prevEl: '.btn-prev',
             }}
           >
             {maskData.map((item) => (
@@ -210,23 +234,19 @@ export default function ScanUltheraPage() {
           <div className="tab-menu">
             {maskData.map((item, i) => {
               const pos =
-                isDevice === "pc"
-                  ? item.pos.pc
-                  : isDevice === "tablet"
-                  ? item.pos.tablet
-                  : {};
+                isDevice === 'pc' ? item.pos.pc : isDevice === 'tablet' ? item.pos.tablet : {};
 
               return (
                 <button
                   key={item.id}
-                  className={`tab-btn ${activeIndex === i ? "active" : ""}`}
+                  className={`tab-btn ${activeIndex === i ? 'active' : ''}`}
                   onClick={() => {
                     swiperRef.current?.slideTo(i);
                     setActiveIndex(i);
                   }}
                   style={pos}
                 >
-                  <span></span>  
+                  <span></span>
                 </button>
               );
             })}
@@ -238,6 +258,61 @@ export default function ScanUltheraPage() {
             <div className="item">Gold J Scan Ulthera Gold J Scan Ulthera</div>
           </div>
         </div>
+      </div>
+      {/* mask section end */}
+      {/* tab text section start */}
+      <div className="tit-sec tab-process-section">
+        <div className="tit-wrap">
+          <div className="sub-tit">Ulthera Treatment Process</div>
+          <div className="tit">울쎄라 시술 과정</div>
+        </div>
+        {isDevice === 'pc' || isDevice === 'tablet' ? (
+          <>
+            {/* pc, tablet */}
+            <div className="tab-con">
+              <div className="tab-btn-wrap">
+                {tabProcessData.map((item, i) => (
+                  <div
+                    className={`btn-list ${tabActiveIndex === i ? 'active' : ''}`}
+                    key={i}
+                    onClick={() => setTabActiveIndex(i)}
+                  >
+                    <div className="num">
+                      <span>{item.num}</span>
+                    </div>
+                    <button className="tab-btn">{item.tab}</button>
+                  </div>
+                ))}
+              </div>
+              <div className="tab-content">
+                {tabProcessData.map((item, i) => (
+                  <p className={`txt ${tabActiveIndex === i ? 'active' : ''}`}>{item.txt}</p>
+                ))}
+              </div>
+              <div className="img-box">
+                <Image src={"/images/sub/img-tab-demo-bg.jpg"} alt="" width={1440} height={520} />
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            {/* mobile */}
+            <div className="content">
+              <div className="txt-box">
+                {tabProcessData.map((item, i) => (
+                <div className="txt-list" key={i}>
+                  <div className="num">{item.num}</div>
+                  <div className="tit">{item.tab}</div>
+                  <div className="txt">{item.txt}</div>
+                </div>
+                ))}
+              </div>
+              <div className="img-box">
+                <Image src={"/images/sub/img-tab-demo-mob-bg.jpg"} alt="" width={333} height={220} />
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </>
   );

@@ -88,9 +88,8 @@
 
     .list-wrap {
       @include pos($type: absolute, $top: 5.5rem);
+      @include flex($direction: column);
       padding: 1rem 0;
-      display: flex;
-      flex-direction: column;
       gap: 0.8rem;
       width: 100%;
       background: $color-white;
