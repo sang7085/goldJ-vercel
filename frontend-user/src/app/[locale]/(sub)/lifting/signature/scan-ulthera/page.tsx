@@ -238,6 +238,29 @@ const recommendData = [
   },
 ];
 
+const synergyData = [
+  {
+    img: "/images/sub/img-synergy-ulthera01.jpg",
+    tit: "디자인 인모드",
+    txt: <>불필요한 지방을 제거하고 콜라겐을 리모델링하여 동안 피부를 만들어주는 고주파 시술</>
+  },
+  {
+    img: "/images/sub/img-synergy-ulthera02.jpg",
+    tit: "커스텀 스킨 부스터",
+    txt: <>개인별 피부 고민을 맞춰 디테일하고 안전하게 피부 볼륨을 만들어주는 시술</>
+  },
+  {
+    img: "/images/sub/img-synergy-ulthera03.jpg",
+    tit: "밸런스 리프팅",
+    txt: <>개인의 노화 진행 단계와 얼굴 구조에 따른 고민을 복합적으로 개선하는 시술</>
+  },
+  {
+    img: "/images/sub/img-synergy-ulthera04.jpg",
+    tit: "골드컷 지방분해솔루션",
+    txt: <>NO 스테로이드, NO PCC로 우수한 안정성을 갖춘 반영구적인 지방세포 파괴효과 시술</>
+  },
+]
+
 export default function ScanUltheraPage() {
   const isDevice = useDevice();
   const swiperRef = useRef<any>(null);
@@ -624,6 +647,30 @@ export default function ScanUltheraPage() {
             </SwiperSlide>
           </Swiper>
           <button className="primary-btn big center"><span>비포 & 애프터 전체보기</span></button>
+        </div>
+      </div>
+      <div className="tit-sec synergy-section">
+        <div className="tit-wrap">
+          <div className="sub-tit">Gold J Signature Synergy</div>
+          <div className="tit">골드제이 스캔 울쎄라와 <br /> 함께하면 좋은 시술</div>
+        </div>
+        <div className="content">
+          <Swiper
+            className="synergy-swiper"
+            slidesPerView={"auto"}
+          >
+            {synergyData.map((item, i) => (
+              <SwiperSlide className="synergy-list">
+                <div className="img-box">
+                  <Image src={item.img} alt="" width={320} height={532}></Image>
+                </div>
+                <div className="info-box">
+                  <div className="tit">{item.tit}</div>
+                  <p className="txt">{item.txt}</p>
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
       </div>
     </>
