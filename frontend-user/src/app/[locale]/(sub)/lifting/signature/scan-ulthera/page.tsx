@@ -570,6 +570,7 @@ export default function ScanUltheraPage() {
                       alt=""
                       width={233}
                       height={233}
+                      priority
                     />
                   </div>
                   <div className="after">
@@ -581,6 +582,7 @@ export default function ScanUltheraPage() {
                       alt=""
                       width={233}
                       height={233}
+                      priority
                     />
                   </div>
                 </div>
@@ -598,6 +600,7 @@ export default function ScanUltheraPage() {
                       alt=""
                       width={233}
                       height={233}
+                      priority
                     />
                   </div>
                   <div className="after">
@@ -609,6 +612,7 @@ export default function ScanUltheraPage() {
                       alt=""
                       width={233}
                       height={233}
+                      priority
                     />
                   </div>
                 </div>
@@ -626,6 +630,7 @@ export default function ScanUltheraPage() {
                       alt=""
                       width={233}
                       height={233}
+                      priority
                     />
                   </div>
                   <div className="after">
@@ -637,6 +642,7 @@ export default function ScanUltheraPage() {
                       alt=""
                       width={233}
                       height={233}
+                      priority
                     />
                   </div>
                 </div>
@@ -660,9 +666,9 @@ export default function ScanUltheraPage() {
             slidesPerView={"auto"}
           >
             {synergyData.map((item, i) => (
-              <SwiperSlide className="synergy-list">
+              <SwiperSlide className="synergy-list" key={i}>
                 <div className="img-box">
-                  <Image src={item.img} alt="" width={320} height={532}></Image>
+                  <Image src={item.img} alt="" width={320} height={532} priority/>
                 </div>
                 <div className="info-box">
                   <div className="tit">{item.tit}</div>
