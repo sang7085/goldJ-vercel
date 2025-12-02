@@ -217,26 +217,26 @@ const handsData = [
 
 const recommendData = [
   {
-    num: "1",
-    tit: "30~50대, 탄력 저하로 얼굴선이 흐려져 고민인 분",
-    txt: <>점점 처지는 피부 때문에 동안 인상을 되찾고 싶은 분들에게 적합합니다.</>
+    num: '1',
+    tit: '30~50대, 탄력 저하로 얼굴선이 흐려져 고민인 분',
+    txt: <>점점 처지는 피부 때문에 동안 인상을 되찾고 싶은 분들에게 적합합니다.</>,
   },
   {
-    num: "2",
-    tit: "피부에 무언가 주입하는 시술이 부담스러운 분",
-    txt: <>자연스러운 방식으로 탄력을 회복하고 싶으신 분께 권장됩니다.</>
+    num: '2',
+    tit: '피부에 무언가 주입하는 시술이 부담스러운 분',
+    txt: <>자연스러운 방식으로 탄력을 회복하고 싶으신 분께 권장됩니다.</>,
   },
   {
-    num: "3",
-    tit: "짧은 시술 시간에 오래가는 리프팅 효과를 원하시는 분",
-    txt: <>바쁜 일상 속에서도 빠르게 받고, 꾸준히 효과를 유지하고 싶은 분께 알맞습니다.</>
+    num: '3',
+    tit: '짧은 시술 시간에 오래가는 리프팅 효과를 원하시는 분',
+    txt: <>바쁜 일상 속에서도 빠르게 받고, 꾸준히 효과를 유지하고 싶은 분께 알맞습니다.</>,
   },
   {
-    num: "4",
-    tit: "부작용 걱정 없이 안전한 리프팅을 찾는 분",
-    txt: <>절개나 큰 부담 없이 안심할 수 있는 시술을 원하는 분께 추천됩니다.</>
+    num: '4',
+    tit: '부작용 걱정 없이 안전한 리프팅을 찾는 분',
+    txt: <>절개나 큰 부담 없이 안심할 수 있는 시술을 원하는 분께 추천됩니다.</>,
   },
-]
+];
 
 export default function ScanUltheraPage() {
   const isDevice = useDevice();
@@ -245,6 +245,15 @@ export default function ScanUltheraPage() {
   const handsSec = useRef<any>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [tabActiveIndex, setTabActiveIndex] = useState(1);
+  // const [activeLogin, setActiveLogin] = useState(false);
+
+  // const toggleLogin = () => {
+  //   if(!activeLogin) {
+  //     setActiveLogin(true);
+  //   } else {
+  //     setActiveLogin(false);
+  //   }
+  // }
 
   // hands section
   useEffect(() => {
@@ -505,8 +514,10 @@ export default function ScanUltheraPage() {
           </div>
           <div className="info-wrap">
             {recommendData.map((item, i) => (
-              <div className="info-list">
-                <div className="num"><span>{item.num}</span></div>
+              <div className="info-list" key={i}>
+                <div className="num">
+                  <span>{item.num}</span>
+                </div>
                 <div className="txt-wrap">
                   <div className="tit">{item.tit}</div>
                   <p className="txt">{item.txt}</p>
@@ -516,10 +527,105 @@ export default function ScanUltheraPage() {
           </div>
         </div>
         <div className="img-box">
-            <Image src={"/images/sub/img-sub-recommend.jpg"} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}
+      {/* review section start */}
+      <div className="tit-sec review-section">
+        <div className="tit-wrap">
+          <div className="sub-tit">Before & After</div>
+        </div>
+        <div className="content">
+          <Swiper className="review-swiper" slidesPerView={'auto'}>
+            <SwiperSlide className="review-list login">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법를 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법를 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법를 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+          </Swiper>
+          <button className="primary-btn big"><span>비포 & 애프터 전체보기</span></button>
+        </div>
+      </div>
     </>
   );
 }

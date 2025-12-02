@@ -954,7 +954,135 @@ input {
         }
       }
     }
-    .img-box {
+  }
+}
+
+.review-section {
+  .tit-wrap {
+    .sub-tit {
+      font-size: 4.2rem;
+      font-weight: 300;
+      line-height: 130%;
+      color: $color-gray-900;
+    }
+  }
+  .content {
+    margin-top: 6rem;
+    width: 100%;
+    .review-swiper {
+      width: 100%;
+    }
+    .review-list {      
+      width: calc((100% - 4rem) / 3);
+
+      & + .review-list {
+        margin-left: 2rem;
+      }
+
+      &.login {
+        .img-box {
+          .after {
+            background: transparent;
+            .filter-txt {
+              display: none;
+            }
+            img {
+              filter: blur(0);
+            }
+          }
+        }
+      }
+
+      .img-box {
+        @include flex();
+        .after {
+          @include pos($type: relative);
+          overflow: hidden;
+          background: rgba(0, 0, 0, 0.20);
+          border-left: 1px solid $color-white;
+
+          .filter-txt {
+            @include posAbsolCenter();
+            z-index: 1;
+            width: 100%;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 500;
+            line-height: 150%;
+            color: var(--Gray-00, #FFF);
+          }
+          img {
+            filter: blur(13px);
+          }
+        }
+      }
+      .info-box {
+        margin-top: 0.8rem;
+        .tit {
+          text-align: center;
+          font-size: 1.8rem;
+          font-weight: 400;
+          line-height: 160%;
+          color: $color-gray-800;
+        }
+      }
+    }
+    .primary-btn {
+      margin: 5rem auto 0;
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .review-section {
+    .content {
+      .review-list {      
+        .img-box {
+          .after {
+            .filter-txt {
+              font-size: 1.2rem;
+            }
+          }
+        }
+        .info-box {
+          .tit {
+            font-size: 1.5rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .review-section {
+    .tit-wrap {
+      .sub-tit {
+        font-size: 2.2rem;
+      }
+    }
+    .content {
+      margin-top: 3rem;
+      .review-list {      
+        width: 100%;
+  
+        & + .review-list {
+          margin-left: 0;
+        }
+        .img-box {
+          .after {
+            .filter-txt {
+              font-size: 1.2rem;
+            }
+          }
+        }
+        .info-box {
+          margin-top: 0.8rem;
+        }
+      }
+      .primary-btn {
+        margin: 3rem auto 0;
+      }
     }
   }
 }
