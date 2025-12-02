@@ -31,8 +31,13 @@
           @include pos($type: relative);
           width: 50%;
           height: 100%;
-          overflow: hidden;
           border-right: 1px solid $color-white;
+        }
+        .after-wrap {
+          @include pos($type: relative);
+          width: 50%;
+          height: 100%;
+          overflow: hidden;
           .filter-txt {
             @include posAbsolCenter();
             @include flex-center();
@@ -53,12 +58,6 @@
           br {
             display: none;
           }
-        }
-
-        .after-wrap {
-          @include pos($type: relative);
-          width: 50%;
-          height: 100%;
         }
 
         img {
@@ -97,8 +96,9 @@
       }
     }
   }
+
   .primary-btn {
-    margin-top: 4rem;
+    margin-top: 4rem !important;
   }
 }
 
@@ -107,11 +107,7 @@
   .before-after-sec {
     .be-af-con {
       .swiper-slide {
-        // max-width: 30rem;
-        // width: 100%;
-        .img-box {
-          // height: 19.8rem;
-        }
+        .img-box {}
       }
     }
   }
@@ -141,6 +137,9 @@
           height: 15rem;
           .before-wrap {
             width: 15rem;
+          }
+          .after-wrap {
+            width: 15rem;
             .filter-txt {
               padding: 2.5rem 2rem;
               font-size: 1.2rem;
@@ -149,9 +148,6 @@
             br {
               display: block;
             }
-          }
-          .after-wrap {
-            width: 15rem;
           }
         }
       }
