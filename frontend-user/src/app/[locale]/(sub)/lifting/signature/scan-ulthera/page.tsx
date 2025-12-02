@@ -623,7 +623,7 @@ export default function ScanUltheraPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big"><span>비포 & 애프터 전체보기</span></button>
+          <button className="primary-btn big center"><span>비포 & 애프터 전체보기</span></button>
         </div>
       </div>
     </>
