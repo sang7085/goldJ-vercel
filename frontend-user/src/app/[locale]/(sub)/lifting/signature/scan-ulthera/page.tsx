@@ -13,6 +13,13 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from '@/components/ui/accordion';
+
 const cards = [
   {
     title: '절개없는 비수술적 리프팅',
@@ -129,17 +136,32 @@ const maskData = [
 const tabProcessData = [
   {
     num: '1',
-    txt: <>진단용 초음파를 통해 피부층의 두께와 탄력 저하 부위를 확인합니다.<br /> 이 과정을 통해 개인별 피부 구조를 정밀하게 파악하여 시술 깊이와 범위를 설계합니다.</>,
+    txt: (
+      <>
+        진단용 초음파를 통해 피부층의 두께와 탄력 저하 부위를 확인합니다.
+        <br /> 이 과정을 통해 개인별 피부 구조를 정밀하게 파악하여 시술 깊이와 범위를 설계합니다.
+      </>
+    ),
     tab: '피부 상태 진단',
   },
   {
     num: '2',
-    txt: <>설계된 디자인에 따라 1.5mm~4.5mm 깊이의 피부층, 특히 SMAS(근막)층까지 고강도 집속 초음파를 정확히 조사합니다. <br /> 이때 표피 손상 없이 필요한 부위에만 에너지가 집중됩니다.</>,
+    txt: (
+      <>
+        설계된 디자인에 따라 1.5mm~4.5mm 깊이의 피부층, 특히 SMAS(근막)층까지 고강도 집속 초음파를
+        정확히 조사합니다. <br /> 이때 표피 손상 없이 필요한 부위에만 에너지가 집중됩니다.
+      </>
+    ),
     tab: '초음파 에너지 전달',
   },
   {
     num: '3',
-    txt: <>시술 직후부터 당김이 느껴지고, 이후 수주에 걸쳐 콜라겐 재생이 촉진됩니다. <br /> 점차적으로 피부가 탄탄해지며 개선 효과는 수개월 이상 유지됩니다.</>,
+    txt: (
+      <>
+        시술 직후부터 당김이 느껴지고, 이후 수주에 걸쳐 콜라겐 재생이 촉진됩니다. <br /> 점차적으로
+        피부가 탄탄해지며 개선 효과는 수개월 이상 유지됩니다.
+      </>
+    ),
     tab: '콜라겐 재생 및 탄력 개선',
   },
 ];
@@ -290,7 +312,7 @@ export default function ScanUltheraPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={"/images/sub/img-tab-demo-bg.jpg"} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-tab-demo-bg.jpg'} alt="" width={1440} height={520} />
               </div>
             </div>
           </>
@@ -300,19 +322,60 @@ export default function ScanUltheraPage() {
             <div className="content">
               <div className="txt-box">
                 {tabProcessData.map((item, i) => (
-                <div className="txt-list" key={i}>
-                  <div className="num">{item.num}</div>
-                  <div className="tit">{item.tab}</div>
-                  <div className="txt">{item.txt}</div>
-                </div>
+                  <div className="txt-list" key={i}>
+                    <div className="num">{item.num}</div>
+                    <div className="tit">{item.tab}</div>
+                    <div className="txt">{item.txt}</div>
+                  </div>
                 ))}
               </div>
               <div className="img-box">
-                <Image src={"/images/sub/img-tab-demo-mob-bg.jpg"} alt="" width={333} height={220} />
+                <Image
+                  src={'/images/sub/img-tab-demo-mob-bg.jpg'}
+                  alt=""
+                  width={333}
+                  height={220}
+                />
               </div>
             </div>
           </>
         )}
+      </div>
+      <div className="tit-sec accordion-section">
+        <div className="content">
+          <div className="left-box box-area">
+            <div className="tit">VSCAN & Ulthera SCAN</div>
+            <Accordion
+              type="single"
+              collapsible
+              defaultValue="item-1"
+              className="accordion-wrap"
+            >
+              <AccordionItem value="item-1" className="acco-list">
+                <AccordionTrigger className="acco-tit"><span className="num">1.</span>피부층을 직접 확인하는 정밀 진단</AccordionTrigger>
+                <AccordionContent className="acco-info">일반 울쎄라와 다르게 VSCAN과 울쎄라 SCAN은 ‘진단용 초음파를 활용’하여 피부의 두께, 지방층, 근육층까지 직접 확인할 수 있습니다. 단순히 감각에 의존하지 않고, 실제 영상을 통해 상태를 진단하기 때문에 더욱 정밀한 리프팅 계획이 가능합니다.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-2" className="acco-list">
+                <AccordionTrigger className="acco-tit"><span className="num">2.</span>맞춤 설계가 가능한 커스텀 리프팅</AccordionTrigger>
+                <AccordionContent className="acco-info">피부 상태를 스캔한 결과를 토대로 환자 개개인의 탄력 저하 부위와 두께에 맞춘 시술 설계가 이루어집니다. 이를 통해 불필요한 조사 없이 필요한 부분에만 정확히 에너지를 전달하여 안전하면서도 효과적인 결과를 기대할 수 있습니다.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-3" className="acco-list">
+                <AccordionTrigger className="acco-tit"><span className="num">3.</span>안전성과 신뢰성 강화</AccordionTrigger>
+                <AccordionContent className="acco-info">실시간 초음파 영상을 보며 시술하기 때문에 피부 속 어느 층에 에너지가 도달하는지 확인할 수 있습니다. 이는 불필요한 손상을 줄이고, 부작용 가능성을 낮추어 환자가 안심하고 시술을 받을 수 있는 환경을 제공합니다.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
+          <div className="right-box box-area">
+            <div className="img-box">
+              <Image src={"/images/sub/img-acco-ulthera01.png"} alt="" width={710} height={675} />
+            </div>
+          </div>
+        </div>
       </div>
     </>
   );
