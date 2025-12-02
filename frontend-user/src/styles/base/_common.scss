@@ -147,7 +147,6 @@ input {
   }
 }
 
-
 // ------------------- sub -------------------
 
 .tit-sec {
@@ -257,7 +256,7 @@ input {
     .card-wrap {
       gap: 3rem;
       margin-top: 3rem;
-  
+
       &.col-1 {
         grid-template-columns: 1fr;
       }
@@ -279,7 +278,7 @@ input {
     .card-wrap {
       gap: 4rem;
       margin-top: 4rem;
-  
+
       &.col-1 {
         grid-template-columns: 1fr;
       }
@@ -303,17 +302,17 @@ input {
     width: 100%;
     opacity: 0;
     .wall-wrap {
-      @include pos($type:relative);
+      @include pos($type: relative);
       z-index: 1;
       width: 100%;
       height: 100%;
     }
     .wall {
-      @include pos($type:absolute);
+      @include pos($type: absolute);
       width: 50%;
       height: 100%;
       background: $color-gj-white;
-      &.left-wall{
+      &.left-wall {
         left: -40%;
       }
       &.right-wall {
@@ -321,7 +320,7 @@ input {
       }
     }
     .video-box {
-      @include pos($type:relative);
+      @include pos($type: relative);
       overflow: hidden;
       margin-top: 6rem;
       width: 100%;
@@ -368,7 +367,7 @@ input {
   @include pos($type: relative);
   padding-bottom: 0;
   max-width: 100%;
-  background-image: linear-gradient(180deg, var(--Brand-GJ-White, #FDFCF9) 24.65%, #E9DCC0 100%);
+  background-image: linear-gradient(180deg, var(--Brand-GJ-White, #fdfcf9) 24.65%, #e9dcc0 100%);
 
   .content {
     @include pos($type: relative);
@@ -380,9 +379,9 @@ input {
       @include pos($type: absolute, $top: 50%, $right: 34.3rem, $left: unset, $transY: -50%);
       width: 38.5rem;
       height: 22rem;
-      filter: drop-shadow(0 4px 30px rgba(152, 118, 84, 0.20));
+      filter: drop-shadow(0 4px 30px rgba(152, 118, 84, 0.2));
     }
-    
+
     .swiper-slide {
       @include flex($direction: column, $justify: center, $align: center);
       text-align: center;
@@ -397,20 +396,20 @@ input {
         padding: 0 3rem;
         width: 100%;
         height: 100%;
-        background: url("/images/sub/img-sub-mask-bg.png") no-repeat 0 / cover;
+        background: url('/images/sub/img-sub-mask-bg.png') no-repeat 0 / cover;
 
         .btn-prev {
           @include pos($type: absolute, $top: 50%, $left: 1rem, $transY: -50%);
           width: 2rem;
           height: 2rem;
-          background: url("/images/sub/icon-sub-prev.svg") no-repeat 0 / cover;
+          background: url('/images/sub/icon-sub-prev.svg') no-repeat 0 / cover;
         }
         .btn-next {
           @include pos($type: absolute, $top: 50%, $right: 1rem);
           transform: translateY(-50%) rotate(180deg);
           width: 2rem;
           height: 2rem;
-          background: url("/images/sub/icon-sub-prev.svg") no-repeat 0 / cover;
+          background: url('/images/sub/icon-sub-prev.svg') no-repeat 0 / cover;
         }
       }
 
@@ -442,37 +441,37 @@ input {
       display: block;
       width: 42.7rem;
       height: 64rem;
-      background: url("/images/sub/img-mask-front.png")no-repeat 0 / cover;
+      background: url('/images/sub/img-mask-front.png') no-repeat 0 / cover;
       .tab-btn {
         @include pos($type: absolute);
         width: 2.2rem;
         height: 2.2rem;
-        
+
         span {
           @include posAbsolCenter();
           z-index: 1;
           display: inline-block;
           width: 100%;
           height: 100%;
-          background: url("/images/sub/icon-sub-mask-btn-off.svg") no-repeat 0 / cover;
+          background: url('/images/sub/icon-sub-mask-btn-off.svg') no-repeat 0 / cover;
           cursor: pointer;
         }
 
         &::after {
           @include posAbsolCenter();
           z-index: 0;
-          content: "";
+          content: '';
           width: 3.4rem;
           height: 3.4rem;
           border-radius: 9999px;
-          background: rgba(152, 118, 84, 0.20);
+          background: rgba(152, 118, 84, 0.2);
           opacity: 0;
-          transition: opacity .6s ease;
+          transition: opacity 0.6s ease;
         }
-        
+
         &.active {
           span {
-            background: url("/images/sub/icon-sub-mask-btn-on.svg") no-repeat 0 / cover;
+            background: url('/images/sub/icon-sub-mask-btn-on.svg') no-repeat 0 / cover;
           }
           &::after {
             opacity: 1;
@@ -487,17 +486,17 @@ input {
     width: 100%;
     overflow: hidden;
     opacity: 0.3;
-  
+
     .track {
       display: inline-flex;
       white-space: nowrap;
       will-change: transform;
       animation: scroll-text 20s linear infinite;
     }
-  
+
     .item {
       display: inline-block;
-      font-family: $fahkwang; 
+      font-family: $fahkwang;
       font-size: 11rem;
       font-weight: 300;
       color: $color-white;
@@ -505,7 +504,6 @@ input {
     }
   }
 }
-  
 
 @keyframes scroll-text {
   0% {
@@ -547,32 +545,32 @@ input {
           @include pos($type: absolute);
           width: 1.6rem;
           height: 1.6rem;
-          
+
           span {
             @include posAbsolCenter();
             z-index: 1;
             display: inline-block;
             width: 100%;
             height: 100%;
-            background: url("/images/sub/icon-sub-mask-btn-off.svg") no-repeat 0 / cover;
+            background: url('/images/sub/icon-sub-mask-btn-off.svg') no-repeat 0 / cover;
             cursor: pointer;
           }
-  
+
           &::after {
             @include posAbsolCenter();
             z-index: 0;
-            content: "";
+            content: '';
             width: 2.6rem;
             height: 2.6rem;
             border-radius: 9999px;
-            background: rgba(152, 118, 84, 0.20);
+            background: rgba(152, 118, 84, 0.2);
             opacity: 0;
-            transition: opacity .6s ease;
+            transition: opacity 0.6s ease;
           }
-          
+
           &.active {
             span {
-              background: url("/images/sub/icon-sub-mask-btn-on.svg") no-repeat 0 / cover;
+              background: url('/images/sub/icon-sub-mask-btn-on.svg') no-repeat 0 / cover;
             }
             &::after {
               opacity: 1;
@@ -641,7 +639,9 @@ input {
       font-weight: 500;
       line-height: 150%;
       color: $color-gray-800;
-      transition: color .6s ease, border-color .6s ease;
+      transition:
+        color 0.6s ease,
+        border-color 0.6s ease;
 
       &.active {
         color: $color-shadow;
@@ -700,7 +700,7 @@ input {
         gap: 2rem;
         .txt-list {
           @include flex($direction: column, $align: center);
-          text-align: center
+          text-align: center;
         }
         .num {
           @include flex-center();
@@ -735,7 +735,7 @@ input {
 .accordion-section {
   padding: 14rem 0 0;
   max-width: 100%;
-  background: linear-gradient(180deg, var(--Brand-GJ-White, #FDFCF9) 24.65%, #E9DCC0 100%);
+  background: linear-gradient(180deg, var(--Brand-GJ-White, #fdfcf9) 24.65%, #e9dcc0 100%);
   .content {
     @include flex();
     gap: 2rem;
@@ -761,7 +761,7 @@ input {
         overflow: hidden;
         border-radius: 1.2rem;
         border: 1px solid $color-shadow;
-        &[data-state="open"] {
+        &[data-state='open'] {
           border: 2px solid $color-shadow;
           &::after {
             transform: rotate(180deg);
@@ -772,11 +772,11 @@ input {
         }
         &::after {
           @include pos($type: absolute, $top: 2.7rem, $right: 4rem);
-          content: "";
+          content: '';
           width: 2.8rem;
           height: 2.8rem;
-          background: url("/images/sub/icon-acco-arrow.svg") no-repeat 0 / cover;
-          transition: transform .3s ease;
+          background: url('/images/sub/icon-acco-arrow.svg') no-repeat 0 / cover;
+          transition: transform 0.3s ease;
         }
       }
       .acco-tit {
@@ -798,7 +798,7 @@ input {
         font-weight: 400;
         line-height: 160%;
         color: $color-gray-700;
-        background: #EEE5D2;
+        background: #eee5d2;
       }
     }
   }
@@ -818,7 +818,7 @@ input {
 }
 @media (max-width: 767px) {
   .accordion-section {
-    background: linear-gradient(180deg, var(--Brand-GJ-White, #FDFCF9) 54.16%, #F2E8D2 100%);
+    background: linear-gradient(180deg, var(--Brand-GJ-White, #fdfcf9) 54.16%, #f2e8d2 100%);
     .content {
       .box-area {
         .tit {
@@ -844,7 +844,117 @@ input {
           padding: 2rem;
           font-size: 1.5rem;
         }
-      } 
+      }
+    }
+  }
+}
+
+.recommend-section {
+  @include flex($align: center);
+  gap: 24.2rem;
+  .content {
+    width: 71rem;
+    .tit-wrap {
+      .sub-tit {
+        font-size: 2rem;
+        text-align: left;
+      }
+      .tit {
+        text-align: left;
+        font-size: 3.8rem;
+      }
+    }
+    .info-wrap {
+      @include flex($direction: column);
+      gap: 1.6rem;
+      margin-top: 4rem;
+      .info-list {
+        @include flex($align: center);
+        gap: 2rem;
+      }
+      .num {
+        @include pos($type: relative);
+        @include flex-center();
+        width: 4.8rem;
+        height: 4.8rem;
+        font-family: $fahkwang;
+        font-size: 1.6rem;
+        font-weight: 400;
+        color: $color-white;
+        background: url('/images/sub/icon-info-symbol.svg') no-repeat 0 / cover;
+      }
+      .txt-wrap {
+        .tit {
+          font-size: 2rem;
+          font-weight: 400;
+          line-height: 150%;
+          color: $color-gray-800;
+        }
+        .txt {
+          margin-top: 0.4rem;
+          font-size: 1.8rem;
+          font-weight: 400;
+          line-height: 160%;
+          color: $color-gray-700;
+        }
+      }
+    }
+  }
+  .img-box {
+    width: 48.8rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .recommend-section {
+    @include flex($direction: column);
+    gap: 3rem;
+    .content {
+      width: 100%;
+    }
+    .img-box {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .recommend-section {
+    gap: 3rem;
+    .content {
+      .tit-wrap {
+        .sub-tit {
+          font-size: 1.4rem;
+          text-align: center;
+        }
+        .tit {
+          font-size: 2rem;
+          text-align: center;
+        }
+      }
+      .info-wrap {
+        .info-list {
+          @include flex($direction: column, $align: center);
+          text-align: center;
+          gap: 0.8rem;
+        }
+        .num {
+          width: 3.6rem;
+          height: 3.6rem;
+          font-size: 1.2rem;
+        }
+        .txt-wrap {
+          .tit {
+            font-size: 1.6rem;
+            font-weight: 500;
+          }
+          .txt {
+            font-size: 1.5rem;
+          }
+        }
+      }
+    }
+    .img-box {
     }
   }
 }

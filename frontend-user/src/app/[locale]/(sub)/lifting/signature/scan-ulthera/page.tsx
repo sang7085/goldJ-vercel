@@ -173,42 +173,70 @@ const tabProcessData = [
 // hands section data
 const handsData = [
   {
-    img: "/images/sub/img-hand-ulthera01.jpg",
-    tit: "당겨주는 리프팅",
+    img: '/images/sub/img-hand-ulthera01.jpg',
+    tit: '당겨주는 리프팅',
     txt: (
       <>
-        노화로 인해 처진 얼굴의 SMAS(근막)층을 3단계로 나누어 리프팅함으로써 피부 속 깊은 곳까지 탄력을 되살려줍니다. 단순한 겉 피부 개선이 아닌 근본적인 리프팅 효과를 기대할 수 있습니다.
+        노화로 인해 처진 얼굴의 SMAS(근막)층을 3단계로 나누어 리프팅함으로써 피부 속 깊은 곳까지
+        탄력을 되살려줍니다. 단순한 겉 피부 개선이 아닌 근본적인 리프팅 효과를 기대할 수 있습니다.
       </>
     ),
   },
   {
-    img: "/images/sub/img-hand-ulthera02.jpg",
-    tit: "불필요한 자극 없는 정밀 시술",
+    img: '/images/sub/img-hand-ulthera02.jpg',
+    tit: '불필요한 자극 없는 정밀 시술',
     txt: (
       <>
-        초음파 스캔으로 피부 두께와 상태를 정확히 확인한 뒤, 꼭 필요한 부위에만 에너지를 조사합니다. 1.5mm~4.5mm 깊이의 피부층을 정밀하게 타깃팅하기 때문에 불필요한 자극을 줄이고 효과는 극대화할 수 있습니다.
+        초음파 스캔으로 피부 두께와 상태를 정확히 확인한 뒤, 꼭 필요한 부위에만 에너지를 조사합니다.
+        1.5mm~4.5mm 깊이의 피부층을 정밀하게 타깃팅하기 때문에 불필요한 자극을 줄이고 효과는
+        극대화할 수 있습니다.
       </>
     ),
   },
   {
-    img: "/images/sub/img-hand-ulthera03.jpg",
-    tit: "빠르고 간편한 시술",
+    img: '/images/sub/img-hand-ulthera03.jpg',
+    tit: '빠르고 간편한 시술',
     txt: (
       <>
-        강력한 초음파 에너지를 활용해 짧은 시간 안에 시술이 가능하며, 통증과 불편감이 적습니다. 시술 직후에도 일상생활이 가능할 정도로 회복이 빠른 것이 큰 장점입니다.
+        강력한 초음파 에너지를 활용해 짧은 시간 안에 시술이 가능하며, 통증과 불편감이 적습니다. 시술
+        직후에도 일상생활이 가능할 정도로 회복이 빠른 것이 큰 장점입니다.
       </>
     ),
   },
   {
-    img: "/images/sub/img-hand-ulthera04.jpg",
-    tit: "다양한 카트리지 적용",
+    img: '/images/sub/img-hand-ulthera04.jpg',
+    tit: '다양한 카트리지 적용',
     txt: (
       <>
-        피부 두께, 피부 타입, 노화 정도에 따라 맞춤 선택이 가능한 다양한 카트리지를 보유하고 있습니다. 개인별 특성을 고려한 세밀한 설계로 보다 안전하고 효과적인 시술이 가능합니다.
+        피부 두께, 피부 타입, 노화 정도에 따라 맞춤 선택이 가능한 다양한 카트리지를 보유하고
+        있습니다. 개인별 특성을 고려한 세밀한 설계로 보다 안전하고 효과적인 시술이 가능합니다.
       </>
     ),
   },
 ];
+
+const recommendData = [
+  {
+    num: "1",
+    tit: "30~50대, 탄력 저하로 얼굴선이 흐려져 고민인 분",
+    txt: <>점점 처지는 피부 때문에 동안 인상을 되찾고 싶은 분들에게 적합합니다.</>
+  },
+  {
+    num: "2",
+    tit: "피부에 무언가 주입하는 시술이 부담스러운 분",
+    txt: <>자연스러운 방식으로 탄력을 회복하고 싶으신 분께 권장됩니다.</>
+  },
+  {
+    num: "3",
+    tit: "짧은 시술 시간에 오래가는 리프팅 효과를 원하시는 분",
+    txt: <>바쁜 일상 속에서도 빠르게 받고, 꾸준히 효과를 유지하고 싶은 분께 알맞습니다.</>
+  },
+  {
+    num: "4",
+    tit: "부작용 걱정 없이 안전한 리프팅을 찾는 분",
+    txt: <>절개나 큰 부담 없이 안심할 수 있는 시술을 원하는 분께 추천됩니다.</>
+  },
+]
 
 export default function ScanUltheraPage() {
   const isDevice = useDevice();
@@ -224,10 +252,7 @@ export default function ScanUltheraPage() {
       maskPosition: 0,
       scrollTrigger: {
         trigger: handsSec.current,
-        start: "top center",
-        // end: "bottom top",
-        // scrub: 1,
-        markers: true,
+        start: 'top center',
       },
     });
   }, []);
@@ -368,7 +393,9 @@ export default function ScanUltheraPage() {
               </div>
               <div className="tab-content">
                 {tabProcessData.map((item, i) => (
-                  <p className={`txt ${tabActiveIndex === i ? 'active' : ''}`} key={i}>{item.txt}</p>
+                  <p className={`txt ${tabActiveIndex === i ? 'active' : ''}`} key={i}>
+                    {item.txt}
+                  </p>
                 ))}
               </div>
               <div className="img-box">
@@ -401,6 +428,8 @@ export default function ScanUltheraPage() {
           </>
         )}
       </div>
+      {/* tab text section end */}
+      {/* accordion section start */}
       <div className="tit-sec accordion-section">
         <div className="content">
           <div className="left-box box-area">
@@ -447,6 +476,8 @@ export default function ScanUltheraPage() {
           </div>
         </div>
       </div>
+      {/* accordion section end */}
+      {/* hands section start */}
       <div className="tit-sec hands-section" ref={handsSec}>
         <div className="tit-wrap">
           <div className="sub-tit">Gold J Scan Ulthera Speciality</div>
@@ -464,6 +495,31 @@ export default function ScanUltheraPage() {
           <HandsSwiper data={handsData} />
         </div>
       </div>
+      {/* hands section start */}
+      {/* recommend section start */}
+      <div className="tit-sec recommend-section">
+        <div className="content">
+          <div className="tit-wrap">
+            <div className="sub-tit">Gold J Scan Ulthera</div>
+            <div className="tit">스캔울쎄라 이런 분들께 권장합니다.</div>
+          </div>
+          <div className="info-wrap">
+            {recommendData.map((item, i) => (
+              <div className="info-list">
+                <div className="num"><span>{item.num}</span></div>
+                <div className="txt-wrap">
+                  <div className="tit">{item.tit}</div>
+                  <p className="txt">{item.txt}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="img-box">
+            <Image src={"/images/sub/img-sub-recommend.jpg"} alt="" width={488} height={620} />
+        </div>
+      </div>
+      {/* recommend section end */}
     </>
   );
 }
