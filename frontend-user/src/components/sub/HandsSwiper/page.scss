@@ -1,0 +1,122 @@
+@use '@/styles/abstracts/variables' as *;
+@use '@/styles/abstracts/mixins' as *;
+
+.hands-section {
+  @include flex();
+  overflow: hidden;
+  gap: 12.7rem;
+  max-width: 100%;
+  padding: 14rem 0 14rem 24rem;
+  .tit-wrap {
+    flex-shrink: 0;
+    width: 36rem;
+    .sub-tit {
+      text-align: left;
+    }
+    .tit {
+      text-align: left;
+    }
+    .img-box {
+      @include pos($type: relative);
+      margin-top: 3rem;
+      width: 23.2rem;
+      height: 17.5rem;
+
+      .path-out {
+        @include pos($type: absolute, $top: 0);
+        mask-image: url('/images/common/img-test3.png');
+        -webkit-mask-image: url('/images/common/img-test3.png');
+        mask-size: 200% 100%;
+        -webkit-mask-size: 200% 100%;
+        mask-repeat: no-repeat;
+        mask-position: 100% 0;
+        -webkit-mask-position: 100% 0;
+      }
+    }
+  }
+  .content {
+    .hands-swiper {
+      width: 119.3rem;
+    }
+    .hands-list {
+      flex-shrink: 0;
+      width: 46.6rem;
+      &:last-child {
+        margin-right: 0;
+      }
+    }
+    .imb-box {
+      @include pos($type: relative);
+    }
+    .info-box {
+      margin-top: 2.8rem;
+      width: calc(100% - 6.6rem);
+      .tit {
+        font-size: 2rem;
+        font-weight: 500;
+        line-height: 150%;
+        color: $color-gray-800;
+      }
+      .txt {
+        margin-top: 0.8rem;
+        font-size: 1.8rem;
+        font-weight: 400;
+        line-height: 160%;
+        color: $color-gray-700;
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .hands-section {
+    @include flex($direction: column);
+    gap: 2rem;
+    padding: 6rem 0;
+    .tit-wrap {
+      width: 100%;
+      .sub-tit {
+        text-align: center;
+      }
+      .tit {
+        text-align: center;
+      }
+      .img-box {
+        @include pos($type: relative);
+        margin: 2rem auto 0;
+      }
+    }
+    .content {
+      width: 100%;
+      .hands-list-wrap {
+        @include flex($direction: column);
+        gap: 4rem;
+        width: 100%;
+      }
+      .hands-list {
+        width: 100%;
+        .info-box {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+@media (max-width: 767px) {
+  .hands-section {
+    .content {
+      .hands-list {
+        .info-box {
+          margin-top: 2rem;
+          width: 100%;
+          .tit {
+            font-size: 1.6rem;
+          }
+          .txt {
+            font-size: 1.5rem;
+          }
+        }
+      }
+    }
+  }
+}

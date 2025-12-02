@@ -681,6 +681,15 @@ input {
   }
 }
 
+@media (max-width: 1023px) {
+  .tab-process-section {
+    .img-box {
+      margin-top: 2rem;
+      height: auto;
+    }
+  }
+}
+
 @media (max-width: 767px) {
   .tab-process-section {
     .content {
@@ -718,10 +727,6 @@ input {
           line-height: 160%;
           color: $color-gray-700;
         }
-      }
-      .img-box {
-        margin-top: 2rem;
-        height: auto;
       }
     }
   }
@@ -837,7 +842,7 @@ input {
         }
         .acco-info {
           padding: 2rem;
-          font-size: 1.5rem;;
+          font-size: 1.5rem;
         }
       } 
     }

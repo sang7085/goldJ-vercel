@@ -3,12 +3,13 @@
 import styles from './page.module.scss';
 import { useDevice } from '@/hooks/useDevice';
 import SubCardSection from '@/components/sub/SubCardSection/page';
+import HandsSwiper from '@/components/sub/HandsSwiper/page';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination, Navigation, EffectFade } from 'swiper/modules';
+import { Pagination, Navigation, EffectFade, FreeMode } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
@@ -20,6 +21,7 @@ import {
   AccordionContent,
 } from '@/components/ui/accordion';
 
+// card section data
 const cards = [
   {
     title: '절개없는 비수술적 리프팅',
@@ -53,6 +55,7 @@ const cards = [
   },
 ];
 
+// mask section data
 const maskData = [
   {
     id: '1',
@@ -133,6 +136,7 @@ const maskData = [
   },
 ];
 
+// tab section data
 const tabProcessData = [
   {
     num: '1',
@@ -166,11 +170,67 @@ const tabProcessData = [
   },
 ];
 
+// hands section data
+const handsData = [
+  {
+    img: "/images/sub/img-hand-ulthera01.jpg",
+    tit: "당겨주는 리프팅",
+    txt: (
+      <>
+        노화로 인해 처진 얼굴의 SMAS(근막)층을 3단계로 나누어 리프팅함으로써 피부 속 깊은 곳까지 탄력을 되살려줍니다. 단순한 겉 피부 개선이 아닌 근본적인 리프팅 효과를 기대할 수 있습니다.
+      </>
+    ),
+  },
+  {
+    img: "/images/sub/img-hand-ulthera02.jpg",
+    tit: "불필요한 자극 없는 정밀 시술",
+    txt: (
+      <>
+        초음파 스캔으로 피부 두께와 상태를 정확히 확인한 뒤, 꼭 필요한 부위에만 에너지를 조사합니다. 1.5mm~4.5mm 깊이의 피부층을 정밀하게 타깃팅하기 때문에 불필요한 자극을 줄이고 효과는 극대화할 수 있습니다.
+      </>
+    ),
+  },
+  {
+    img: "/images/sub/img-hand-ulthera03.jpg",
+    tit: "빠르고 간편한 시술",
+    txt: (
+      <>
+        강력한 초음파 에너지를 활용해 짧은 시간 안에 시술이 가능하며, 통증과 불편감이 적습니다. 시술 직후에도 일상생활이 가능할 정도로 회복이 빠른 것이 큰 장점입니다.
+      </>
+    ),
+  },
+  {
+    img: "/images/sub/img-hand-ulthera04.jpg",
+    tit: "다양한 카트리지 적용",
+    txt: (
+      <>
+        피부 두께, 피부 타입, 노화 정도에 따라 맞춤 선택이 가능한 다양한 카트리지를 보유하고 있습니다. 개인별 특성을 고려한 세밀한 설계로 보다 안전하고 효과적인 시술이 가능합니다.
+      </>
+    ),
+  },
+];
+
 export default function ScanUltheraPage() {
   const isDevice = useDevice();
   const swiperRef = useRef<any>(null);
+  const hands = useRef<any>(null);
+  const handsSec = useRef<any>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [tabActiveIndex, setTabActiveIndex] = useState(1);
+
+  // hands section
+  useEffect(() => {
+    gsap.to(hands.current, {
+      maskPosition: 0,
+      scrollTrigger: {
+        trigger: handsSec.current,
+        start: "top center",
+        // end: "bottom top",
+        // scrub: 1,
+        markers: true,
+      },
+    });
+  }, []);
 
   return (
     <>
@@ -308,7 +368,7 @@ export default function ScanUltheraPage() {
               </div>
               <div className="tab-content">
                 {tabProcessData.map((item, i) => (
-                  <p className={`txt ${tabActiveIndex === i ? 'active' : ''}`}>{item.txt}</p>
+                  <p className={`txt ${tabActiveIndex === i ? 'active' : ''}`} key={i}>{item.txt}</p>
                 ))}
               </div>
               <div className="img-box">
@@ -345,36 +405,63 @@ export default function ScanUltheraPage() {
         <div className="content">
           <div className="left-box box-area">
             <div className="tit">VSCAN & Ulthera SCAN</div>
-            <Accordion
-              type="single"
-              collapsible
-              defaultValue="item-1"
-              className="accordion-wrap"
-            >
+            <Accordion type="single" collapsible defaultValue="item-1" className="accordion-wrap">
               <AccordionItem value="item-1" className="acco-list">
-                <AccordionTrigger className="acco-tit"><span className="num">1.</span>피부층을 직접 확인하는 정밀 진단</AccordionTrigger>
-                <AccordionContent className="acco-info">일반 울쎄라와 다르게 VSCAN과 울쎄라 SCAN은 ‘진단용 초음파를 활용’하여 피부의 두께, 지방층, 근육층까지 직접 확인할 수 있습니다. 단순히 감각에 의존하지 않고, 실제 영상을 통해 상태를 진단하기 때문에 더욱 정밀한 리프팅 계획이 가능합니다.
+                <AccordionTrigger className="acco-tit">
+                  <span className="num">1.</span>피부층을 직접 확인하는 정밀 진단
+                </AccordionTrigger>
+                <AccordionContent className="acco-info">
+                  일반 울쎄라와 다르게 VSCAN과 울쎄라 SCAN은 ‘진단용 초음파를 활용’하여 피부의 두께,
+                  지방층, 근육층까지 직접 확인할 수 있습니다. 단순히 감각에 의존하지 않고, 실제
+                  영상을 통해 상태를 진단하기 때문에 더욱 정밀한 리프팅 계획이 가능합니다.
                 </AccordionContent>
               </AccordionItem>
 
               <AccordionItem value="item-2" className="acco-list">
-                <AccordionTrigger className="acco-tit"><span className="num">2.</span>맞춤 설계가 가능한 커스텀 리프팅</AccordionTrigger>
-                <AccordionContent className="acco-info">피부 상태를 스캔한 결과를 토대로 환자 개개인의 탄력 저하 부위와 두께에 맞춘 시술 설계가 이루어집니다. 이를 통해 불필요한 조사 없이 필요한 부분에만 정확히 에너지를 전달하여 안전하면서도 효과적인 결과를 기대할 수 있습니다.
+                <AccordionTrigger className="acco-tit">
+                  <span className="num">2.</span>맞춤 설계가 가능한 커스텀 리프팅
+                </AccordionTrigger>
+                <AccordionContent className="acco-info">
+                  피부 상태를 스캔한 결과를 토대로 환자 개개인의 탄력 저하 부위와 두께에 맞춘 시술
+                  설계가 이루어집니다. 이를 통해 불필요한 조사 없이 필요한 부분에만 정확히 에너지를
+                  전달하여 안전하면서도 효과적인 결과를 기대할 수 있습니다.
                 </AccordionContent>
               </AccordionItem>
 
               <AccordionItem value="item-3" className="acco-list">
-                <AccordionTrigger className="acco-tit"><span className="num">3.</span>안전성과 신뢰성 강화</AccordionTrigger>
-                <AccordionContent className="acco-info">실시간 초음파 영상을 보며 시술하기 때문에 피부 속 어느 층에 에너지가 도달하는지 확인할 수 있습니다. 이는 불필요한 손상을 줄이고, 부작용 가능성을 낮추어 환자가 안심하고 시술을 받을 수 있는 환경을 제공합니다.
+                <AccordionTrigger className="acco-tit">
+                  <span className="num">3.</span>안전성과 신뢰성 강화
+                </AccordionTrigger>
+                <AccordionContent className="acco-info">
+                  실시간 초음파 영상을 보며 시술하기 때문에 피부 속 어느 층에 에너지가 도달하는지
+                  확인할 수 있습니다. 이는 불필요한 손상을 줄이고, 부작용 가능성을 낮추어 환자가
+                  안심하고 시술을 받을 수 있는 환경을 제공합니다.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
           </div>
           <div className="right-box box-area">
             <div className="img-box">
-              <Image src={"/images/sub/img-acco-ulthera01.png"} alt="" width={710} height={675} />
+              <Image src={'/images/sub/img-acco-ulthera01.png'} alt="" width={710} height={675} />
             </div>
           </div>
+        </div>
+      </div>
+      <div className="tit-sec hands-section" ref={handsSec}>
+        <div className="tit-wrap">
+          <div className="sub-tit">Gold J Scan Ulthera Speciality</div>
+          <div className="tit">
+            골드제이
+            <br />
+            스캔 울쎄라의 특별함
+          </div>
+          <div className="img-box">
+            <img src="/images/common/img-hands-on.png" alt="" className="path-out" ref={hands} />
+            <img src="/images/common/img-hands-off.png" alt="" />
+          </div>
+        </div>
+        <div className="content">
+          <HandsSwiper data={handsData} />
         </div>
       </div>
     </>
