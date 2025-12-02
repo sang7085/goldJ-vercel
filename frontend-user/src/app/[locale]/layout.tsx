@@ -4,6 +4,7 @@ import { getMessages, getTimeZone } from 'next-intl/server';
 import Header from '@/components/header/Header';
 import Footer from '@/components/footer/Footer';
 import CustomMousePointer from '@/components/cursor/CustomMousePointer';
+import dynamic from "next/dynamic";
 
 export const metadata = {
   title: '골드제이의원',
@@ -22,6 +23,11 @@ export default async function LocaleLayout({
   // 서버 컴포넌트에서 messages 가져오기
   const messages = await getMessages();
   const timeZone = await getTimeZone();
+
+  
+  // const Header = dynamic(() => import('@/components/header/Header'), {
+  //   ssr: false,
+  // });
 
   return (
     <>
