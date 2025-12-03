@@ -505,6 +505,8 @@ input {
       .num {
         @include pos($type: relative);
         @include flex-center();
+        align-self: flex-start;
+        flex-shrink: 0;
         width: 4.8rem;
         height: 4.8rem;
         font-family: $fahkwang;
