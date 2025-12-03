@@ -284,21 +284,25 @@ const recommendData = [
 // synergey section data
 const synergyData = [
   {
+    url: "",
     img: '/images/sub/img-synergy-ulthera01.jpg',
     tit: '디자인 인모드',
     txt: <>불필요한 지방을 제거하고 콜라겐을 리모델링하여 동안 피부를 만들어주는 고주파 시술</>,
   },
   {
+    url: "",
     img: '/images/sub/img-synergy-ulthera02.jpg',
     tit: '커스텀 스킨 부스터',
     txt: <>개인별 피부 고민을 맞춰 디테일하고 안전하게 피부 볼륨을 만들어주는 시술</>,
   },
   {
+    url: "",
     img: '/images/sub/img-synergy-ulthera03.jpg',
     tit: '밸런스 리프팅',
     txt: <>개인의 노화 진행 단계와 얼굴 구조에 따른 고민을 복합적으로 개선하는 시술</>,
   },
   {
+    url: "",
     img: '/images/sub/img-synergy-ulthera04.jpg',
     tit: '골드컷 지방분해솔루션',
     txt: <>NO 스테로이드, NO PCC로 우수한 안정성을 갖춘 반영구적인 지방세포 파괴효과 시술</>,

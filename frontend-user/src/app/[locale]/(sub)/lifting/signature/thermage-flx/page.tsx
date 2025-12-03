@@ -34,7 +34,8 @@ const cards = [
     title: '진피층 깊은 곳까지 자극하는 고주파 리프팅',
     txt: (
       <>
-        고주파 에너지가 피부 속 진피층을 직접 가열하여 콜라겐을 수축시키고, 새로운 콜라겐 생성을 촉진합니다.
+        고주파 에너지가 피부 속 진피층을 직접 가열하여 콜라겐을<br />
+        수축시키고, 새로운 콜라겐 생성을 촉진합니다. <br />
         시간이 지날수록 피부가 점점 탄탄하고 매끄럽게 변합니다.
       </>
     ),
@@ -44,7 +45,8 @@ const cards = [
     title: '균일한 열 전달로 자극 최소화',
     txt: (
       <>
-        정교한 팁 구조와 쿨링 시스템으로 피부 표면은 보호하고, 필요한 부위에만 에너지를 균일하게 전달합니다.
+        정교한 팁 구조와 쿨링 시스템으로 피부 표면은 보호하고,<br />
+        필요한 부위에만 에너지를 균일하게 전달합니다. <br />
         불필요한 자극 없이 편안하고 안정적인 시술이 가능합니다.
       </>
     ),
@@ -54,7 +56,8 @@ const cards = [
     title: '모공축소와 피부결 개선 ',
     txt: (
       <>
-        리프팅 효과뿐 아니라 모공 축소와 피부 결 개선 효과도 있어 전반적인 피부 톤과 질감 개선에 도움을 줍니다.
+        리프팅 효과뿐 아니라 모공 축소와 피부 결 개선 효과도<br />
+        있어 전반적인 피부 톤과 질감 개선에 도움을 줍니다.
       </>
     ),
     img: '/images/sub/img-thermage-card03.jpg',
@@ -268,22 +271,26 @@ const recommendData = [
 // synergey section data
 const synergyData = [
   {
-    img: "/images/sub/img-synergy-ulthera01.jpg",
-    tit: "디자인 인모드",
+    url: "",
+    img: "/images/sub/img-synergy-thermage01.jpg",
+    tit: "스캔울쎄라",
     txt: <>불필요한 지방을 제거하고 콜라겐을 리모델링하여 동안 피부를 만들어주는 고주파 시술</>
   },
   {
-    img: "/images/sub/img-synergy-ulthera02.jpg",
+    url: "",
+    img: "/images/sub/img-synergy-thermage02.jpg",
     tit: "커스텀 스킨 부스터",
     txt: <>개인별 피부 고민을 맞춰 디테일하고 안전하게 피부 볼륨을 만들어주는 시술</>
   },
   {
-    img: "/images/sub/img-synergy-ulthera03.jpg",
+    url: "",
+    img: "/images/sub/img-synergy-thermage03.jpg",
     tit: "밸런스 리프팅",
     txt: <>개인의 노화 진행 단계와 얼굴 구조에 따른 고민을 복합적으로 개선하는 시술</>
   },
   {
-    img: "/images/sub/img-synergy-ulthera04.jpg",
+    url: "",
+    img: "/images/sub/img-synergy-thermage04.jpg",
     tit: "골드컷 지방분해솔루션",
     txt: <>NO 스테로이드, NO PCC로 우수한 안정성을 갖춘 반영구적인 지방세포 파괴효과 시술</>
   },
@@ -531,7 +538,7 @@ export default function ScanUltheraPage() {
       <div className="tit-sec synergy-section">
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Signature Synergy</div>
-          <div className="tit">골드제이 스캔 울쎄라와 <br /> 함께하면 좋은 시술</div>
+          <div className="tit">골드제이 웜업 써마지 FLX와<br />  함께하면 좋은 시술 </div>
         </div>
         <div className="content" data-aos="fade-up">
           <SynergySwiper data={synergyData} />

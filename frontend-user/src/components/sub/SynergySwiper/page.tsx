@@ -11,6 +11,7 @@ type SynergyItem = {
   img: string;
   tit: string;
   txt: React.ReactNode;
+  url: string;
 };
 
 interface SynergySwiperProps {
@@ -24,7 +25,7 @@ export default function SynergySwiper({ data }: SynergySwiperProps) {
     <Swiper className="synergy-swiper" slidesPerView={'auto'}  allowTouchMove={isDevice === "mobile" ? true : false}>
       {data.map((item, i) => (
         <SwiperSlide className="synergy-list" key={i}>
-          <Link href={""}>
+          <Link href={item.url}>
             <div className="img-box">
               <Image src={item.img} alt="" width={320} height={532} priority />
             </div>
