@@ -363,262 +363,6 @@ input {
   }
 }
 
-.sub-mask-section {
-  @include pos($type: relative);
-  padding-bottom: 0;
-  max-width: 100%;
-  background-image: linear-gradient(180deg, var(--Brand-GJ-White, #fdfcf9) 24.65%, #e9dcc0 100%);
-
-  .content {
-    @include pos($type: relative);
-    margin-top: 6rem;
-    width: 100%;
-    height: 64rem;
-
-    .swiper {
-      @include pos($type: absolute, $top: 50%, $right: 34.3rem, $left: unset, $transY: -50%);
-      width: 38.5rem;
-      height: 22rem;
-      filter: drop-shadow(0 4px 30px rgba(152, 118, 84, 0.2));
-    }
-
-    .swiper-slide {
-      @include flex($direction: column, $justify: center, $align: center);
-      text-align: center;
-
-      .img-box {
-        width: 32.1rem;
-        height: 33.1rem;
-      }
-      .info-box {
-        @include pos($type: relative);
-        @include flex($direction: column, $justify: center, $align: center);
-        padding: 0 3rem;
-        width: 100%;
-        height: 100%;
-        background: url('/images/sub/img-sub-mask-bg.png') no-repeat 0 / cover;
-
-        .btn-prev {
-          @include pos($type: absolute, $top: 50%, $left: 1rem, $transY: -50%);
-          width: 2rem;
-          height: 2rem;
-          background: url('/images/sub/icon-sub-prev.svg') no-repeat 0 / cover;
-        }
-        .btn-next {
-          @include pos($type: absolute, $top: 50%, $right: 1rem);
-          transform: translateY(-50%) rotate(180deg);
-          width: 2rem;
-          height: 2rem;
-          background: url('/images/sub/icon-sub-prev.svg') no-repeat 0 / cover;
-        }
-      }
-
-      .tit {
-        font-size: 2rem;
-        font-weight: 500;
-        line-height: 150%;
-        color: $color-gray-800;
-      }
-      .sub-tit {
-        margin-top: 0.4rem;
-        font-family: $fahkwang;
-        font-size: 2rem;
-        font-weight: 300;
-        line-height: 130%;
-        color: $color-shadow;
-      }
-      .txt {
-        margin-top: 1.8rem;
-        font-size: 1.8rem;
-        font-weight: 400;
-        line-height: 160%;
-        color: $color-gray-700;
-      }
-    }
-
-    .tab-menu {
-      @include pos($type: absolute, $top: 0, $left: 50%, $transX: -50%);
-      display: block;
-      width: 42.7rem;
-      height: 64rem;
-      background: url('/images/sub/img-mask-front.png') no-repeat 0 / cover;
-      .tab-btn {
-        @include pos($type: absolute);
-        width: 2.2rem;
-        height: 2.2rem;
-
-        span {
-          @include posAbsolCenter();
-          z-index: 1;
-          display: inline-block;
-          width: 100%;
-          height: 100%;
-          background: url('/images/sub/icon-sub-mask-btn-off.svg') no-repeat 0 / cover;
-          cursor: pointer;
-        }
-
-        &::after {
-          @include posAbsolCenter();
-          z-index: 0;
-          content: '';
-          width: 3.4rem;
-          height: 3.4rem;
-          border-radius: 9999px;
-          background: rgba(152, 118, 84, 0.2);
-          opacity: 0;
-          transition: opacity 0.6s ease;
-        }
-
-        &.active {
-          span {
-            background: url('/images/sub/icon-sub-mask-btn-on.svg') no-repeat 0 / cover;
-          }
-          &::after {
-            opacity: 1;
-          }
-        }
-      }
-    }
-  }
-
-  .floating-txt {
-    @include pos($type: relative, $bottom: 0);
-    width: 100%;
-    overflow: hidden;
-    opacity: 0.3;
-
-    .track {
-      display: inline-flex;
-      white-space: nowrap;
-      will-change: transform;
-      animation: scroll-text 20s linear infinite;
-    }
-
-    .item {
-      display: inline-block;
-      font-family: $fahkwang;
-      font-size: 11rem;
-      font-weight: 300;
-      color: $color-white;
-      padding-right: 5rem;
-    }
-  }
-}
-
-@keyframes scroll-text {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@media (max-width: 1023px) {
-  .sub-mask-section {
-    width: 100%;
-    .content {
-      height: 32rem;
-      .swiper {
-        @include pos($type: absolute, $top: 50%, $right: 10%, $transY: -50%);
-        width: 32.5rem;
-        height: 18.5rem;
-        .swiper-slide {
-          .tit {
-            font-size: 1.6rem;
-          }
-          .sub-tit {
-            margin-top: 0.3rem;
-            font-size: 1.4rem;
-          }
-          .txt {
-            margin-top: 1.6rem;
-            font-size: 1.5rem;
-          }
-        }
-      }
-      .tab-menu {
-        @include pos($type: absolute, $top: 50%, $left: 10%, $transX: 0, $transY: -50%);
-        width: 22rem;
-        height: 33rem;
-        .tab-btn {
-          @include pos($type: absolute);
-          width: 1.6rem;
-          height: 1.6rem;
-
-          span {
-            @include posAbsolCenter();
-            z-index: 1;
-            display: inline-block;
-            width: 100%;
-            height: 100%;
-            background: url('/images/sub/icon-sub-mask-btn-off.svg') no-repeat 0 / cover;
-            cursor: pointer;
-          }
-
-          &::after {
-            @include posAbsolCenter();
-            z-index: 0;
-            content: '';
-            width: 2.6rem;
-            height: 2.6rem;
-            border-radius: 9999px;
-            background: rgba(152, 118, 84, 0.2);
-            opacity: 0;
-            transition: opacity 0.6s ease;
-          }
-
-          &.active {
-            span {
-              background: url('/images/sub/icon-sub-mask-btn-on.svg') no-repeat 0 / cover;
-            }
-            &::after {
-              opacity: 1;
-            }
-          }
-        }
-      }
-    }
-
-    .floating-txt {
-      .item {
-        font-size: 7rem;
-      }
-    }
-  }
-}
-
-@media (max-width: 767px) {
-  .sub-mask-section {
-    .content {
-      margin-top: 3rem;
-      height: auto;
-      .swiper {
-        @include pos($type: relative, $top: 0, $left: 0, $right: 0);
-        width: 100%;
-        height: 100%;
-        filter: drop-shadow(0);
-        .swiper-slide {
-          .info-box {
-            padding: 0 5rem;
-            margin-top: 1.6rem;
-            width: 32rem;
-            height: 18.2rem;
-          }
-        }
-      }
-      .tab-menu {
-        display: none;
-      }
-    }
-    .floating-txt {
-      .item {
-        font-size: 6.8rem;
-      }
-    }
-  }
-}
-
 .tab-process-section {
   .tab-con {
     margin-top: 5rem;
@@ -726,123 +470,6 @@ input {
           font-weight: 400;
           line-height: 160%;
           color: $color-gray-700;
-        }
-      }
-    }
-  }
-}
-
-.accordion-section {
-  padding: 14rem 0 0;
-  max-width: 100%;
-  background: linear-gradient(180deg, var(--Brand-GJ-White, #fdfcf9) 24.65%, #e9dcc0 100%);
-  .content {
-    @include flex();
-    gap: 2rem;
-    max-width: 144rem;
-    width: 100%;
-
-    .box-area {
-      width: 50%;
-      .tit {
-        font-family: $fahkwang;
-        font-size: 4.2rem;
-        font-weight: 300;
-        line-height: 130%;
-        color: $color-gray-900;
-      }
-      .accordion-wrap {
-        @include flex($direction: column);
-        margin-top: 5rem;
-        gap: 2.4rem;
-      }
-      .acco-list {
-        @include pos($type: relative);
-        overflow: hidden;
-        border-radius: 1.2rem;
-        border: 1px solid $color-shadow;
-        &[data-state='open'] {
-          border: 2px solid $color-shadow;
-          &::after {
-            transform: rotate(180deg);
-          }
-        }
-        svg {
-          display: none;
-        }
-        &::after {
-          @include pos($type: absolute, $top: 2.7rem, $right: 4rem);
-          content: '';
-          width: 2.8rem;
-          height: 2.8rem;
-          background: url('/images/sub/icon-acco-arrow.svg') no-repeat 0 / cover;
-          transition: transform 0.3s ease;
-        }
-      }
-      .acco-tit {
-        padding: 2.6rem 4rem;
-        justify-content: flex-start;
-        font-size: 2rem;
-        font-weight: 500;
-        line-height: 150%;
-        color: var(--Gray-800, #262626);
-        background: $color-white;
-        text-decoration: none;
-        .num {
-          color: $color-shadow;
-        }
-      }
-      .acco-info {
-        padding: 2.6rem 4rem;
-        font-size: 1.8rem;
-        font-weight: 400;
-        line-height: 160%;
-        color: $color-gray-700;
-        background: #eee5d2;
-      }
-    }
-  }
-}
-
-@media (max-width: 1023px) {
-  .accordion-section {
-    padding: 10rem 2rem 0;
-    width: 100%;
-    .content {
-      @include flex($direction: column);
-      .box-area {
-        width: 100%;
-      }
-    }
-  }
-}
-@media (max-width: 767px) {
-  .accordion-section {
-    background: linear-gradient(180deg, var(--Brand-GJ-White, #fdfcf9) 54.16%, #f2e8d2 100%);
-    .content {
-      .box-area {
-        .tit {
-          font-size: 2.2rem;
-          text-align: center;
-        }
-        .accordion-wrap {
-          margin-top: 3rem;
-          gap: 1.6rem;
-        }
-        .acco-list {
-          &::after {
-            @include pos($type: absolute, $top: 2rem, $right: 2rem);
-            width: 2.2rem;
-            height: 2.2rem;
-          }
-        }
-        .acco-tit {
-          padding: 2rem;
-          font-size: 1.5rem;
-        }
-        .acco-info {
-          padding: 2rem;
-          font-size: 1.5rem;
         }
       }
     }
@@ -972,7 +599,7 @@ input {
     .review-swiper {
       width: 100%;
     }
-    .review-list {      
+    .review-list {
       width: calc((100% - 4rem) / 3);
 
       & + .review-list {
@@ -998,7 +625,7 @@ input {
         .after {
           @include pos($type: relative);
           overflow: hidden;
-          background: rgba(0, 0, 0, 0.20);
+          background: rgba(0, 0, 0, 0.2);
           border-left: 1px solid $color-white;
 
           .filter-txt {
@@ -1009,7 +636,7 @@ input {
             font-size: 1.4rem;
             font-weight: 500;
             line-height: 150%;
-            color: var(--Gray-00, #FFF);
+            color: var(--Gray-00, #fff);
           }
           img {
             filter: blur(13px);
@@ -1036,7 +663,7 @@ input {
 @media (max-width: 1023px) {
   .review-section {
     .content {
-      .review-list {      
+      .review-list {
         .img-box {
           .after {
             .filter-txt {
@@ -1063,9 +690,9 @@ input {
     }
     .content {
       margin-top: 3rem;
-      .review-list {      
+      .review-list {
         width: 100%;
-  
+
         & + .review-list {
           margin-left: 0;
         }
@@ -1082,6 +709,183 @@ input {
       }
       .primary-btn {
         margin-top: 3rem;
+      }
+    }
+  }
+}
+
+.core-value-section {
+  max-width: 100%;
+  background: $color-ivory;
+  .content {
+    @include pos($type: relative);
+    max-width: 144rem;
+    width: 100%;
+    .coreval-swiper {
+      .btn-wrap {
+        @include pos($type: absolute, $bottom: 4.2rem, $right: 40.2rem);
+        @include flex();
+        z-index: 1;
+        gap: 0.8rem;
+        .btn-prev {
+          width: 2.8rem;
+          height: 2.8rem;
+          background: url("/images/sub/icon-core-value-arrow.svg") no-repeat 0 / cover;
+        }
+        .btn-next {
+          transform: rotate(180deg);
+          width: 2.8rem;
+          height: 2.8rem;
+          background: url("/images/sub/icon-core-value-arrow.svg") no-repeat 0 / cover;
+        }
+        .swiper-button-disabled {
+          opacity: 0.3;
+          pointer-events: none;
+        }
+      }
+    }
+    .coreval-list {
+      @include flex();
+      gap: 14.4rem;
+      width: 100%;
+    }
+    .left-box {
+      .img-box {
+        width: 100%;
+      }
+    }
+    .right-box {
+      margin-top: 4.2rem;
+      flex-shrink: 0;
+      width: 46.6rem;
+      .tit-wrap {
+        .sub-tit {
+          text-align: left;
+        }
+        .tit {
+          text-align: left;
+        }
+      }
+      .img-box {
+        @include pos($type: relative);
+        margin-top: 5rem;
+        width: 8rem;
+        height: 8rem;
+      }
+      .txt-box {
+        margin-top: 3rem;
+        .tit {
+          font-size: 2rem;
+          font-weight: 500;
+          line-height: 150%;
+          color: $color-gray-800;
+        }
+        .txt {
+          margin-top: 0.8rem;
+          font-size: 1.8rem;
+          font-weight: 400;
+          line-height: 160%;
+          color: $color-gray-700;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .core-value-section {
+    padding: 10rem 2rem;
+    width: 100%;
+    .content {
+      .coreval-swiper {
+        .btn-wrap {
+          @include pos($type: absolute, $bottom: 4.2rem, $right: 55.2rem);
+        }
+      }
+      .coreval-list {
+        gap: 4rem;
+        width: 100%;
+      }
+      .right-box {
+        margin-top: 0;
+        width: 50%;
+        .tit-wrap {
+          .sub-tit {
+            font-size: 1.4rem;
+          }
+          .tit {
+            font-size: 2rem;
+          }
+        }
+        .img-box {
+          margin-top: 3rem;
+          width: 6rem;
+          height: 6rem;
+        }
+        .txt-box {
+          margin-top: 3rem;
+          .tit {
+            font-size: 1.6rem;
+          }
+          .txt {
+            font-size: 1.5rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .core-value-section {
+    padding: 6rem 2rem;
+    .content {
+      margin-top: 3rem;
+      .coreval-swiper {
+        padding-bottom: 5.4rem;
+        .btn-wrap {
+          @include pos($type: absolute, $bottom: 0, $right: unset, $left: 50%, $transX: -50%);
+          gap: 2rem;
+          .btn-prev {
+            width: 2.4rem;
+            height: 2.4rem;
+            background: url("/images/sub/icon-core-value-arrow.svg") no-repeat 0 / cover;
+          }
+          .btn-next {
+            transform: rotate(180deg);
+            width: 2.4rem;
+            height: 2.4rem;
+            background: url("/images/sub/icon-core-value-arrow.svg") no-repeat 0 / cover;
+          }
+          .swiper-button-disabled {
+            opacity: 0.3;
+            pointer-events: none;
+          }
+        }
+      }
+      .coreval-list {
+        @include flex($direction: column);
+        gap: 4rem;
+        width: 100%;
+      }
+      .right-box {
+        margin: 0 auto;
+        width: 100%;
+        text-align: center;
+        .img-box {
+          margin-top: 0;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        .txt-box {
+          margin-top: 3rem;
+          .tit {
+            font-size: 1.6rem;
+          }
+          .txt {
+            font-size: 1.5rem;
+          }
+        }
       }
     }
   }
