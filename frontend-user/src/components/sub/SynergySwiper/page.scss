@@ -60,7 +60,10 @@
       width: 100%;
       .content {
         margin-top: 3rem;
-        padding-left: 2rem;
+        // padding-left: 2rem;
+        .synergy-swiper {
+          padding: 0 2rem;
+        }
         .synergy-list {
           width: calc(100% - 10.7rem);
           & + .synergy-list {

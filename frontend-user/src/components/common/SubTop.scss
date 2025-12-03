@@ -164,11 +164,13 @@
       justify-content: flex-start;
     }
     .btn-wrap {
+      width: 16.3rem;
       .active-list {
         padding: 1rem 1rem 1rem 0;
+        font-size: 1.4rem;
       }
       .list-wrap {
-        @include pos($type: absolute, $top: 4.7rem);
+        @include pos($type: absolute, $top: 4.5rem);
       }
     }
     
