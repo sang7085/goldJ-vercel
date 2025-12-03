@@ -599,7 +599,7 @@ input {
     .review-swiper {
       width: 100%;
     }
-    .review-list {      
+    .review-list {
       width: calc((100% - 4rem) / 3);
 
       & + .review-list {
@@ -625,7 +625,7 @@ input {
         .after {
           @include pos($type: relative);
           overflow: hidden;
-          background: rgba(0, 0, 0, 0.20);
+          background: rgba(0, 0, 0, 0.2);
           border-left: 1px solid $color-white;
 
           .filter-txt {
@@ -636,7 +636,7 @@ input {
             font-size: 1.4rem;
             font-weight: 500;
             line-height: 150%;
-            color: var(--Gray-00, #FFF);
+            color: var(--Gray-00, #fff);
           }
           img {
             filter: blur(13px);
@@ -663,7 +663,7 @@ input {
 @media (max-width: 1023px) {
   .review-section {
     .content {
-      .review-list {      
+      .review-list {
         .img-box {
           .after {
             .filter-txt {
@@ -690,9 +690,9 @@ input {
     }
     .content {
       margin-top: 3rem;
-      .review-list {      
+      .review-list {
         width: 100%;
-  
+
         & + .review-list {
           margin-left: 0;
         }
@@ -709,6 +709,183 @@ input {
       }
       .primary-btn {
         margin-top: 3rem;
+      }
+    }
+  }
+}
+
+.core-value-section {
+  max-width: 100%;
+  background: $color-ivory;
+  .content {
+    @include pos($type: relative);
+    max-width: 144rem;
+    width: 100%;
+    .coreval-swiper {
+      .btn-wrap {
+        @include pos($type: absolute, $bottom: 4.2rem, $right: 40.2rem);
+        @include flex();
+        z-index: 1;
+        gap: 0.8rem;
+        .btn-prev {
+          width: 2.8rem;
+          height: 2.8rem;
+          background: url("/images/sub/icon-core-value-arrow.svg") no-repeat 0 / cover;
+        }
+        .btn-next {
+          transform: rotate(180deg);
+          width: 2.8rem;
+          height: 2.8rem;
+          background: url("/images/sub/icon-core-value-arrow.svg") no-repeat 0 / cover;
+        }
+        .swiper-button-disabled {
+          opacity: 0.3;
+          pointer-events: none;
+        }
+      }
+    }
+    .coreval-list {
+      @include flex();
+      gap: 14.4rem;
+      width: 100%;
+    }
+    .left-box {
+      .img-box {
+        width: 100%;
+      }
+    }
+    .right-box {
+      margin-top: 4.2rem;
+      flex-shrink: 0;
+      width: 46.6rem;
+      .tit-wrap {
+        .sub-tit {
+          text-align: left;
+        }
+        .tit {
+          text-align: left;
+        }
+      }
+      .img-box {
+        @include pos($type: relative);
+        margin-top: 5rem;
+        width: 8rem;
+        height: 8rem;
+      }
+      .txt-box {
+        margin-top: 3rem;
+        .tit {
+          font-size: 2rem;
+          font-weight: 500;
+          line-height: 150%;
+          color: $color-gray-800;
+        }
+        .txt {
+          margin-top: 0.8rem;
+          font-size: 1.8rem;
+          font-weight: 400;
+          line-height: 160%;
+          color: $color-gray-700;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .core-value-section {
+    padding: 10rem 2rem;
+    width: 100%;
+    .content {
+      .coreval-swiper {
+        .btn-wrap {
+          @include pos($type: absolute, $bottom: 4.2rem, $right: 55.2rem);
+        }
+      }
+      .coreval-list {
+        gap: 4rem;
+        width: 100%;
+      }
+      .right-box {
+        margin-top: 0;
+        width: 50%;
+        .tit-wrap {
+          .sub-tit {
+            font-size: 1.4rem;
+          }
+          .tit {
+            font-size: 2rem;
+          }
+        }
+        .img-box {
+          margin-top: 3rem;
+          width: 6rem;
+          height: 6rem;
+        }
+        .txt-box {
+          margin-top: 3rem;
+          .tit {
+            font-size: 1.6rem;
+          }
+          .txt {
+            font-size: 1.5rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .core-value-section {
+    padding: 6rem 2rem;
+    .content {
+      margin-top: 3rem;
+      .coreval-swiper {
+        padding-bottom: 5.4rem;
+        .btn-wrap {
+          @include pos($type: absolute, $bottom: 0, $right: unset, $left: 50%, $transX: -50%);
+          gap: 2rem;
+          .btn-prev {
+            width: 2.4rem;
+            height: 2.4rem;
+            background: url("/images/sub/icon-core-value-arrow.svg") no-repeat 0 / cover;
+          }
+          .btn-next {
+            transform: rotate(180deg);
+            width: 2.4rem;
+            height: 2.4rem;
+            background: url("/images/sub/icon-core-value-arrow.svg") no-repeat 0 / cover;
+          }
+          .swiper-button-disabled {
+            opacity: 0.3;
+            pointer-events: none;
+          }
+        }
+      }
+      .coreval-list {
+        @include flex($direction: column);
+        gap: 4rem;
+        width: 100%;
+      }
+      .right-box {
+        margin: 0 auto;
+        width: 100%;
+        text-align: center;
+        .img-box {
+          margin-top: 0;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        .txt-box {
+          margin-top: 3rem;
+          .tit {
+            font-size: 1.6rem;
+          }
+          .txt {
+            font-size: 1.5rem;
+          }
+        }
       }
     }
   }

@@ -1,7 +1,8 @@
 'use client';
 
+// css
+import './page.scss';
 import Image from 'next/image';
-import { ReactNode } from 'react';
 
 import {
   Accordion,
@@ -13,7 +14,7 @@ import {
 export type AccordionItemData = {
   num: string;
   title: string;
-  text: ReactNode;
+  txt: React.ReactNode;
 };
 
 export interface AccordionSectionData {
@@ -43,7 +44,7 @@ export default function SubAccordionSection({ data }: SubAccordionSectionProps) 
               </AccordionTrigger>
 
               <AccordionContent className="acco-info">
-                {item.text}
+                {item.txt}
               </AccordionContent>
             </AccordionItemRoot>
           ))}

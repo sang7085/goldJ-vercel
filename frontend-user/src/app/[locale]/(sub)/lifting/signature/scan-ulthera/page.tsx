@@ -20,6 +20,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
+import { EffectFade, Pagination, Navigation } from 'swiper/modules';
 import {
   Accordion,
   AccordionItem,
@@ -178,38 +179,40 @@ const tabProcessData = [
 
 // accordion section data
 const accordionData = {
-  title: "VSCAN & Ulthera SCAN",
-  image: "/images/sub/img-acco-ulthera01.png",
+  title: 'VSCAN & Ulthera SCAN',
+  image: '/images/sub/img-acco-ulthera01.png',
   items: [
     {
-      num: "1.",
-      title: "피부층을 직접 확인하는 정밀 진단",
-      text: (
+      num: '1.',
+      title: '피부층을 직접 확인하는 정밀 진단',
+      txt: (
         <>
-          일반 울쎄라와 다르게 VSCAN과 울쎄라 SCAN은 ‘진단용 초음파를 활용’하여
-          피부의 두께, 지방층, 근육층까지 직접 확인할 수 있습니다.
+          일반 울쎄라와 다르게 VSCAN과 울쎄라 SCAN은 ‘진단용 초음파를 활용’하여 피부의 두께, 지방층,
+          근육층까지 직접 확인할 수 있습니다.
         </>
-      )
+      ),
     },
     {
-      num: "2.",
-      title: "맞춤 설계가 가능한 커스텀 리프팅",
-      text: (
+      num: '2.',
+      title: '맞춤 설계가 가능한 커스텀 리프팅',
+      txt: (
         <>
-          피부 상태를 스캔한 결과를 토대로 환자 개개인의 탄력 저하 부위와 두께에 맞춘 시술 설계가 이루어집니다.
+          피부 상태를 스캔한 결과를 토대로 환자 개개인의 탄력 저하 부위와 두께에 맞춘 시술 설계가
+          이루어집니다.
         </>
-      )
+      ),
     },
     {
-      num: "3.",
-      title: "안전성과 신뢰성 강화",
-      text: (
+      num: '3.',
+      title: '안전성과 신뢰성 강화',
+      txt: (
         <>
-          실시간 초음파 영상을 보며 시술하기 때문에 피부 속 어느 층에 에너지가 도달하는지 확인할 수 있습니다.
+          실시간 초음파 영상을 보며 시술하기 때문에 피부 속 어느 층에 에너지가 도달하는지 확인할 수
+          있습니다.
         </>
-      )
-    }
-  ]
+      ),
+    },
+  ],
 };
 
 // hands section data
@@ -284,26 +287,64 @@ const recommendData = [
 // synergey section data
 const synergyData = [
   {
-    img: "/images/sub/img-synergy-ulthera01.jpg",
-    tit: "디자인 인모드",
-    txt: <>불필요한 지방을 제거하고 콜라겐을 리모델링하여 동안 피부를 만들어주는 고주파 시술</>
+    img: '/images/sub/img-synergy-ulthera01.jpg',
+    tit: '디자인 인모드',
+    txt: <>불필요한 지방을 제거하고 콜라겐을 리모델링하여 동안 피부를 만들어주는 고주파 시술</>,
   },
   {
-    img: "/images/sub/img-synergy-ulthera02.jpg",
-    tit: "커스텀 스킨 부스터",
-    txt: <>개인별 피부 고민을 맞춰 디테일하고 안전하게 피부 볼륨을 만들어주는 시술</>
+    img: '/images/sub/img-synergy-ulthera02.jpg',
+    tit: '커스텀 스킨 부스터',
+    txt: <>개인별 피부 고민을 맞춰 디테일하고 안전하게 피부 볼륨을 만들어주는 시술</>,
   },
   {
-    img: "/images/sub/img-synergy-ulthera03.jpg",
-    tit: "밸런스 리프팅",
-    txt: <>개인의 노화 진행 단계와 얼굴 구조에 따른 고민을 복합적으로 개선하는 시술</>
+    img: '/images/sub/img-synergy-ulthera03.jpg',
+    tit: '밸런스 리프팅',
+    txt: <>개인의 노화 진행 단계와 얼굴 구조에 따른 고민을 복합적으로 개선하는 시술</>,
   },
   {
-    img: "/images/sub/img-synergy-ulthera04.jpg",
-    tit: "골드컷 지방분해솔루션",
-    txt: <>NO 스테로이드, NO PCC로 우수한 안정성을 갖춘 반영구적인 지방세포 파괴효과 시술</>
+    img: '/images/sub/img-synergy-ulthera04.jpg',
+    tit: '골드컷 지방분해솔루션',
+    txt: <>NO 스테로이드, NO PCC로 우수한 안정성을 갖춘 반영구적인 지방세포 파괴효과 시술</>,
   },
-]
+];
+
+// core-value section data
+const coreValueData = [
+  {
+    iconImg: '/images/sub/icon-core-value01.svg',
+    img: '/images/sub/img-core-value01.jpg',
+    imgMob: '/images/sub/img-core-value01-mob.jpg',
+    tit: '1. 황금비율을 향한 원장님의 진심 어린 1:1 디자인',
+    txt: (
+      <>
+        골드제이 원장님은 고객님의 이야기를 경청하고, 얼굴 윤곽, 표정 습관, 노화 패턴 등을 손수
+        파악하여 황금비율에 가까운 맞춤 디자인을 직접 설계합니다.
+      </>
+    ),
+  },
+  {
+    iconImg: '/images/sub/icon-core-value02.svg',
+    img: '/images/sub/img-core-value02.jpg',
+    imgMob: '/images/sub/img-core-value02-mob.jpg',
+    tit: '2. 눈에 보이는 과학적 정밀 시스템',
+    txt: (
+      <>
+        골드제이는 감(感)에 의존하지 않습니다. 초음파를 비롯한 전문 진단 장비를 활용하여 피부 속 상태를 정확하게 측정합니다.
+      </>
+    ),
+  },
+  {
+    iconImg: '/images/sub/icon-core-value03.svg',
+    img: '/images/sub/img-core-value03.jpg',
+    imgMob: '/images/sub/img-core-value03-mob.jpg',
+    tit: '3. 안전하고 섬세한 시술로 완성하는 자연스러운 결과',
+    txt: (
+      <>
+        진단과 디자인이 아무리 좋아도 시술이 섬세하지 못하면 부자연스럽습니다. 골드제이 원장님은 정밀 진단 데이터를 바탕으로 오차 없는 정교한 테크닉을 적용합니다.
+      </>
+    ),
+  },
+];
 
 export default function ScanUltheraPage() {
   const isDevice = useDevice();
@@ -383,7 +424,9 @@ export default function ScanUltheraPage() {
           <div className="sub-tit">Ulthera Treatment</div>
           <div className="tit">울쎄라 리프팅 시술 가능 부위</div>
         </div>
-        <SubMaskSection data={maskData} />
+        <div className="content" data-aos="fade-up">
+          <SubMaskSection data={maskData} />
+        </div>
         <div className="floating-txt">
           <div className="track">
             <div className="item">Gold J Scan Ulthera Gold J Scan Ulthera</div>
@@ -506,6 +549,72 @@ export default function ScanUltheraPage() {
         </div>
       </div>
       {/* recommend section end */}
+      {/* snergy section start */}
+      <div className="tit-sec synergy-section">
+        <div className="tit-wrap" data-aos="fade-up">
+          <div className="sub-tit">Gold J Signature Synergy</div>
+          <div className="tit">
+            골드제이 스캔 울쎄라와 <br /> 함께하면 좋은 시술
+          </div>
+        </div>
+        <div className="content" data-aos="fade-up">
+          <SynergySwiper data={synergyData} />
+        </div>
+      </div>
+      {/* snergy section end */}
+      {/* coreValue section start */}
+      <div className="tit-sec core-value-section" data-aos="fade-up">
+        <div className="tit-wrap only-mob">
+          <div className="sub-tit">Core Values of Gold J Clinic</div>
+          <div className="tit">골드제이의원의 핵심가치</div>
+        </div>
+        <div className="content">
+          <Swiper
+            modules={[EffectFade, Pagination, Navigation]}
+            className="coreval-swiper"
+            effect="fade"
+            fadeEffect={{ crossFade: true }}
+            slidesPerView={1}
+            navigation={{
+              nextEl: ".btn-next",
+              prevEl: ".btn-prev",
+            }}
+          >
+            {coreValueData.map((item, i) => (
+              <SwiperSlide className="coreval-list" key={i}>
+                <div className="left-box box-area">
+                  <div className="img-box">
+                    <Image
+                      src={`${isDevice === "pc" ? item.img : item.imgMob }`}
+                      alt=""
+                      width={832}
+                      height={539}
+                    />
+                  </div>
+                </div>
+                <div className="right-box box-area">
+                  <div className="tit-wrap only-pc">
+                    <div className="sub-tit">Core Values of Gold J Clinic</div>
+                    <div className="tit">골드제이의원의 핵심가치</div>
+                  </div>
+                  <div className="img-box">
+                    <Image src={item.iconImg} alt="" fill />
+                  </div>
+                  <div className="txt-box">
+                    <div className="tit">{item.tit}</div>
+                    <p className="txt">{item.txt}</p>
+                  </div>
+                </div>
+              </SwiperSlide>
+            ))}
+            <div className="btn-wrap">
+              <button className="btn-prev"></button>
+              <button className="btn-next"></button>
+            </div>
+          </Swiper>
+        </div>
+      </div>
+      {/* coreValue section end */}
       {/* review section start */}
       <div className="tit-sec review-section">
         <div className="tit-wrap" data-aos="fade-up">
@@ -604,21 +713,12 @@ export default function ScanUltheraPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center"><span>비포 & 애프터 전체보기</span></button>
+          <button className="primary-btn big center">
+            <span>비포 & 애프터 전체보기</span>
+          </button>
         </div>
       </div>
       {/* review section end */}
-      {/* snergy section start */}
-      <div className="tit-sec synergy-section">
-        <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">Gold J Signature Synergy</div>
-          <div className="tit">골드제이 스캔 울쎄라와 <br /> 함께하면 좋은 시술</div>
-        </div>
-        <div className="content" data-aos="fade-up">
-          <SynergySwiper data={synergyData} />
-        </div>
-      </div>
-      {/* snergy section end */}
     </>
   );
 }
