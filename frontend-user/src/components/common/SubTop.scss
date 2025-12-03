@@ -172,6 +172,10 @@
       .list-wrap {
         @include pos($type: absolute, $top: 4.5rem);
       }
+      
+      .btn-item {
+        font-size: 1.4rem;
+      }
     }
     
     .tit-wrap {
