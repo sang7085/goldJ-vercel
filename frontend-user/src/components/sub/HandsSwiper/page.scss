@@ -84,6 +84,8 @@
       .img-box {
         @include pos($type: relative);
         margin: 2rem auto 0;
+        width: 13.5rem;
+        height: 10rem;
       }
     }
     .content {
