@@ -1,0 +1,37 @@
+'use client';
+
+import './page.scss';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import Image from 'next/image';
+import 'swiper/css';
+import { useDevice } from '@/hooks/useDevice';
+
+type SynergyItem = {
+  img: string;
+  tit: string;
+  txt: React.ReactNode;
+};
+
+interface SynergySwiperProps {
+  data: SynergyItem[];
+}
+
+export default function SynergySwiper({ data }: SynergySwiperProps) {
+  const isDevice = useDevice();
+
+  return (
+    <Swiper className="synergy-swiper" slidesPerView={'auto'}>
+      {data.map((item, i) => (
+        <SwiperSlide className="synergy-list" key={i}>
+          <div className="img-box">
+            <Image src={item.img} alt="" width={320} height={532} priority />
+          </div>
+          <div className="info-box">
+            <div className="tit">{item.tit}</div>
+            <p className="txt">{item.txt}</p>
+          </div>
+        </SwiperSlide>
+      ))}
+    </Swiper>
+  );
+}

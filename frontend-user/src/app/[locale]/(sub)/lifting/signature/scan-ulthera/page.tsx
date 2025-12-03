@@ -1,9 +1,9 @@
 'use client';
 
-import styles from './page.module.scss';
 import { useDevice } from '@/hooks/useDevice';
 import SubCardSection from '@/components/sub/SubCardSection/page';
 import HandsSwiper from '@/components/sub/HandsSwiper/page';
+import SynergySwiper from '@/components/sub/SynergySwiper/page';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
@@ -661,22 +661,7 @@ export default function ScanUltheraPage() {
           <div className="tit">골드제이 스캔 울쎄라와 <br /> 함께하면 좋은 시술</div>
         </div>
         <div className="content">
-          <Swiper
-            className="synergy-swiper"
-            slidesPerView={"auto"}
-          >
-            {synergyData.map((item, i) => (
-              <SwiperSlide className="synergy-list" key={i}>
-                <div className="img-box">
-                  <Image src={item.img} alt="" width={320} height={532} priority/>
-                </div>
-                <div className="info-box">
-                  <div className="tit">{item.tit}</div>
-                  <p className="txt">{item.txt}</p>
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+          <SynergySwiper data={synergyData} />
         </div>
       </div>
     </>
