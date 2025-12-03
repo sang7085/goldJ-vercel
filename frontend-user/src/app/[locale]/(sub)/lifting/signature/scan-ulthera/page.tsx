@@ -1,19 +1,25 @@
 'use client';
 
-import { useDevice } from '@/hooks/useDevice';
+// component
 import SubCardSection from '@/components/sub/SubCardSection/page';
+import SubAccordionSection from '@/components/sub/SubAccordionSection/page';
 import HandsSwiper from '@/components/sub/HandsSwiper/page';
+import SubMaskSection from '@/components/sub/SubMaskSection/page';
 import SynergySwiper from '@/components/sub/SynergySwiper/page';
-import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
 
+// hooks
+import { useEffect, useRef, useState } from 'react';
+import { useDevice } from '@/hooks/useDevice';
+import { gsap } from 'gsap';
+import Image from 'next/image';
+
+// plugin
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination, Navigation, EffectFade, FreeMode } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
-
 import {
   Accordion,
   AccordionItem,
@@ -170,6 +176,42 @@ const tabProcessData = [
   },
 ];
 
+// accordion section data
+const accordionData = {
+  title: "VSCAN & Ulthera SCAN",
+  image: "/images/sub/img-acco-ulthera01.png",
+  items: [
+    {
+      num: "1.",
+      title: "피부층을 직접 확인하는 정밀 진단",
+      text: (
+        <>
+          일반 울쎄라와 다르게 VSCAN과 울쎄라 SCAN은 ‘진단용 초음파를 활용’하여
+          피부의 두께, 지방층, 근육층까지 직접 확인할 수 있습니다.
+        </>
+      )
+    },
+    {
+      num: "2.",
+      title: "맞춤 설계가 가능한 커스텀 리프팅",
+      text: (
+        <>
+          피부 상태를 스캔한 결과를 토대로 환자 개개인의 탄력 저하 부위와 두께에 맞춘 시술 설계가 이루어집니다.
+        </>
+      )
+    },
+    {
+      num: "3.",
+      title: "안전성과 신뢰성 강화",
+      text: (
+        <>
+          실시간 초음파 영상을 보며 시술하기 때문에 피부 속 어느 층에 에너지가 도달하는지 확인할 수 있습니다.
+        </>
+      )
+    }
+  ]
+};
+
 // hands section data
 const handsData = [
   {
@@ -215,6 +257,7 @@ const handsData = [
   },
 ];
 
+// recommend section data
 const recommendData = [
   {
     num: '1',
@@ -238,6 +281,7 @@ const recommendData = [
   },
 ];
 
+// synergey section data
 const synergyData = [
   {
     img: "/images/sub/img-synergy-ulthera01.jpg",
@@ -268,15 +312,14 @@ export default function ScanUltheraPage() {
   const handsSec = useRef<any>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [tabActiveIndex, setTabActiveIndex] = useState(1);
-  // const [activeLogin, setActiveLogin] = useState(false);
 
-  // const toggleLogin = () => {
-  //   if(!activeLogin) {
-  //     setActiveLogin(true);
-  //   } else {
-  //     setActiveLogin(false);
-  //   }
-  // }
+  // Aos
+  useEffect(() => {
+    AOS.init({
+      duration: 800,
+      once: true,
+    });
+  }, []);
 
   // hands section
   useEffect(() => {
@@ -293,7 +336,7 @@ export default function ScanUltheraPage() {
     <>
       {/* sub hero section start */}
       <div className={`tit-sec sub-hero-section`}>
-        <div className="tit-wrap">
+        <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">About Ulthera</div>
           <div className="tit">울쎄라 리프팅이란?</div>
           <p className="txt">
@@ -303,7 +346,7 @@ export default function ScanUltheraPage() {
             자연스럽고 강력한 안티에이징 효과를 선사합니다.
           </p>
         </div>
-        <div className="img-box">
+        <div className="img-box" data-aos="fade-up">
           <Image
             className="only-pc"
             src={'/images/sub/img-scan-ulthera01.png'}
@@ -323,11 +366,11 @@ export default function ScanUltheraPage() {
       {/* tab text section end */}
       {/* card section start */}
       <div className="tit-sec sub-card-section">
-        <div className="tit-wrap">
+        <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Advantages of Ulthera</div>
           <div className="tit">울쎄라 리프팅의 장점</div>
         </div>
-        <div className={`card-wrap col-${cards.length}`}>
+        <div className={`card-wrap col-${cards.length}`} data-aos="fade-up">
           {cards.map((item, i) => (
             <SubCardSection key={i} {...item} />
           ))}
@@ -336,61 +379,11 @@ export default function ScanUltheraPage() {
       {/* card section end */}
       {/* mask section start */}
       <div className="tit-sec sub-mask-section">
-        <div className="tit-wrap">
+        <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Ulthera Treatment</div>
           <div className="tit">울쎄라 리프팅 시술 가능 부위</div>
         </div>
-        <div className="content">
-          <Swiper
-            onSwiper={(swiper) => (swiperRef.current = swiper)}
-            onSlideChange={(swiper) => {
-              setActiveIndex(swiper.activeIndex);
-            }}
-            className="mask-swiper"
-            modules={[Pagination, EffectFade, Navigation]}
-            effect="fade"
-            fadeEffect={{ crossFade: true }}
-            navigation={{
-              nextEl: '.btn-next',
-              prevEl: '.btn-prev',
-            }}
-          >
-            {maskData.map((item) => (
-              <SwiperSlide key={item.id}>
-                <div className="img-box only-mob">
-                  <img src={item.img} alt="" />
-                </div>
-                <div className="info-box">
-                  <div className="tit">{item.tit}</div>
-                  <div className="sub-tit">{item.subTit}</div>
-                  <p className="txt">{item.txt}</p>
-                  <button className="btn-prev only-mob"></button>
-                  <button className="btn-next only-mob"></button>
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-          <div className="tab-menu">
-            {maskData.map((item, i) => {
-              const pos =
-                isDevice === 'pc' ? item.pos.pc : isDevice === 'tablet' ? item.pos.tablet : {};
-
-              return (
-                <button
-                  key={item.id}
-                  className={`tab-btn ${activeIndex === i ? 'active' : ''}`}
-                  onClick={() => {
-                    swiperRef.current?.slideTo(i);
-                    setActiveIndex(i);
-                  }}
-                  style={pos}
-                >
-                  <span></span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <SubMaskSection data={maskData} />
         <div className="floating-txt">
           <div className="track">
             <div className="item">Gold J Scan Ulthera Gold J Scan Ulthera</div>
@@ -401,14 +394,14 @@ export default function ScanUltheraPage() {
       {/* mask section end */}
       {/* tab text section start */}
       <div className="tit-sec tab-process-section">
-        <div className="tit-wrap">
+        <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Ulthera Treatment Process</div>
           <div className="tit">울쎄라 시술 과정</div>
         </div>
         {isDevice === 'pc' || isDevice === 'tablet' ? (
           <>
             {/* pc, tablet */}
-            <div className="tab-con">
+            <div className="tab-con" data-aos="fade-up">
               <div className="tab-btn-wrap">
                 {tabProcessData.map((item, i) => (
                   <div
@@ -438,7 +431,7 @@ export default function ScanUltheraPage() {
         ) : (
           <>
             {/* mobile */}
-            <div className="content">
+            <div className="content" data-aos="fade-up">
               <div className="txt-box">
                 {tabProcessData.map((item, i) => (
                   <div className="txt-list" key={i}>
@@ -463,55 +456,14 @@ export default function ScanUltheraPage() {
       {/* tab text section end */}
       {/* accordion section start */}
       <div className="tit-sec accordion-section">
-        <div className="content">
-          <div className="left-box box-area">
-            <div className="tit">VSCAN & Ulthera SCAN</div>
-            <Accordion type="single" collapsible defaultValue="item-1" className="accordion-wrap">
-              <AccordionItem value="item-1" className="acco-list">
-                <AccordionTrigger className="acco-tit">
-                  <span className="num">1.</span>피부층을 직접 확인하는 정밀 진단
-                </AccordionTrigger>
-                <AccordionContent className="acco-info">
-                  일반 울쎄라와 다르게 VSCAN과 울쎄라 SCAN은 ‘진단용 초음파를 활용’하여 피부의 두께,
-                  지방층, 근육층까지 직접 확인할 수 있습니다. 단순히 감각에 의존하지 않고, 실제
-                  영상을 통해 상태를 진단하기 때문에 더욱 정밀한 리프팅 계획이 가능합니다.
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="item-2" className="acco-list">
-                <AccordionTrigger className="acco-tit">
-                  <span className="num">2.</span>맞춤 설계가 가능한 커스텀 리프팅
-                </AccordionTrigger>
-                <AccordionContent className="acco-info">
-                  피부 상태를 스캔한 결과를 토대로 환자 개개인의 탄력 저하 부위와 두께에 맞춘 시술
-                  설계가 이루어집니다. 이를 통해 불필요한 조사 없이 필요한 부분에만 정확히 에너지를
-                  전달하여 안전하면서도 효과적인 결과를 기대할 수 있습니다.
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="item-3" className="acco-list">
-                <AccordionTrigger className="acco-tit">
-                  <span className="num">3.</span>안전성과 신뢰성 강화
-                </AccordionTrigger>
-                <AccordionContent className="acco-info">
-                  실시간 초음파 영상을 보며 시술하기 때문에 피부 속 어느 층에 에너지가 도달하는지
-                  확인할 수 있습니다. 이는 불필요한 손상을 줄이고, 부작용 가능성을 낮추어 환자가
-                  안심하고 시술을 받을 수 있는 환경을 제공합니다.
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-          </div>
-          <div className="right-box box-area">
-            <div className="img-box">
-              <Image src={'/images/sub/img-acco-ulthera01.png'} alt="" width={710} height={675} />
-            </div>
-          </div>
+        <div className="content" data-aos="fade-up">
+          <SubAccordionSection data={accordionData} />
         </div>
       </div>
       {/* accordion section end */}
       {/* hands section start */}
       <div className="tit-sec hands-section" ref={handsSec}>
-        <div className="tit-wrap">
+        <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Scan Ulthera Speciality</div>
           <div className="tit">
             골드제이
@@ -523,14 +475,14 @@ export default function ScanUltheraPage() {
             <img src="/images/common/img-hands-off.png" alt="" />
           </div>
         </div>
-        <div className="content">
+        <div className="content" data-aos="fade-up">
           <HandsSwiper data={handsData} />
         </div>
       </div>
       {/* hands section start */}
       {/* recommend section start */}
       <div className="tit-sec recommend-section">
-        <div className="content">
+        <div className="content" data-aos="fade-up">
           <div className="tit-wrap">
             <div className="sub-tit">Gold J Scan Ulthera</div>
             <div className="tit">스캔울쎄라 이런 분들께 권장합니다.</div>
@@ -549,17 +501,17 @@ export default function ScanUltheraPage() {
             ))}
           </div>
         </div>
-        <div className="img-box">
+        <div className="img-box" data-aos="fade-up">
           <Image src={'/images/sub/img-sub-recommend.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}
       {/* review section start */}
       <div className="tit-sec review-section">
-        <div className="tit-wrap">
+        <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Before & After</div>
         </div>
-        <div className="content">
+        <div className="content" data-aos="fade-up">
           <Swiper className="review-swiper" slidesPerView={'auto'}>
             <SwiperSlide className="review-list login">
               <button>
@@ -655,15 +607,18 @@ export default function ScanUltheraPage() {
           <button className="primary-btn big center"><span>비포 & 애프터 전체보기</span></button>
         </div>
       </div>
+      {/* review section end */}
+      {/* snergy section start */}
       <div className="tit-sec synergy-section">
-        <div className="tit-wrap">
+        <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Signature Synergy</div>
           <div className="tit">골드제이 스캔 울쎄라와 <br /> 함께하면 좋은 시술</div>
         </div>
-        <div className="content">
+        <div className="content" data-aos="fade-up">
           <SynergySwiper data={synergyData} />
         </div>
       </div>
+      {/* snergy section end */}
     </>
   );
 }

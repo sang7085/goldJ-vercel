@@ -1,29 +1,40 @@
 'use client';
 
-import styles from './page.module.scss';
-import { useDevice } from '@/hooks/useDevice';
+// component
 import SubCardSection from '@/components/sub/SubCardSection/page';
-import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
+import HandsSwiper from '@/components/sub/HandsSwiper/page';
+import SubMaskSection from '@/components/sub/SubMaskSection/page';
+import SynergySwiper from '@/components/sub/SynergySwiper/page';
 
+// hooks
+import { useEffect, useRef, useState } from 'react';
+import { useDevice } from '@/hooks/useDevice';
+import { gsap } from 'gsap';
+import Image from 'next/image';
+
+// plugin
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination, Navigation ,EffectFade } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from '@/components/ui/accordion';
 
 const cards = [
   {
     title: "진피층 깊은 곳까지 자극하는 고주파 리프팅",
-    txt: <>고주파 에너지가 피부 속 진피층을 직접 가열하여 콜라겐을 수축시키고, 새로운 콜라겐 생성을 촉진합니다.
-시간이 지날수록 피부가 점점 탄탄하고 매끄럽게 변합니다.</>,
+    txt: <>고주파 에너지가 피부 속 진피층을 직접 가열하여 콜라겐을 수축시키고, 새로운 콜라겐 생성을 촉진합니다. 시간이 지날수록 피부가 점점 탄탄하고 매끄럽게 변합니다.</>,
     img: "/images/sub/img-thermage-card01.jpg",
   },
   {
     title: "균일한 열 전달로 자극 최소화",
-    txt: <>정교한 팁 구조와 쿨링 시스템으로 피부 표면은 보호하고, 필요한 부위에만 에너지를 균일하게 전달합니다.
-불필요한 자극 없이 편안하고 안정적인 시술이 가능합니다.</>,
+    txt: <>정교한 팁 구조와 쿨링 시스템으로 피부 표면은 보호하고, 필요한 부위에만 에너지를 균일하게 전달합니다. 불필요한 자극 없이 편안하고 안정적인 시술이 가능합니다.</>,
     img: "/images/sub/img-thermage-card02.jpg",
   },
   {
@@ -137,61 +148,7 @@ export default function ThermageFlxPage() {
           <div className="sub-tit">Thermage Treatment</div>
           <div className="tit">웜업 써마지 FLX 시술 가능 부위</div>
         </div>
-        <div className="content">
-          <Swiper
-            onSwiper={(swiper) => (swiperRef.current = swiper)}
-            onSlideChange={(swiper) => {
-              setActiveIndex(swiper.activeIndex);
-            }}
-            className="mask-swiper"
-            modules={[Pagination, EffectFade, Navigation]}
-            effect="fade"
-            fadeEffect={{ crossFade: true }}
-            navigation={{
-              nextEl: ".btn-next",
-              prevEl: ".btn-prev",
-            }}
-          >
-            {maskData.map((item) => (
-              <SwiperSlide key={item.id}>
-                <div className="img-box only-mob">
-                  <img src={item.img} alt="" />
-                </div>
-                <div className="info-box">
-                  <div className="tit">{item.tit}</div>
-                  <div className="sub-tit">{item.subTit}</div>
-                  <p className="txt">{item.txt}</p>
-                  <button className="btn-prev only-mob"></button>
-                  <button className="btn-next only-mob"></button>
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-          <div className="tab-menu">
-            {maskData.map((item, i) => {
-              const pos =
-                isDevice === "pc"
-                  ? item.pos.pc
-                  : isDevice === "tablet"
-                  ? item.pos.tablet
-                  : {};
-
-              return (
-                <button
-                  key={item.id}
-                  className={`tab-btn ${activeIndex === i ? "active" : ""}`}
-                  onClick={() => {
-                    swiperRef.current?.slideTo(i);
-                    setActiveIndex(i);
-                  }}
-                  style={pos}
-                >
-                  <span></span>  
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <SubMaskSection data={maskData} />
         <div className="floating-txt">
           <div className="track">
             <div className="item">Gold J Thermage FLX Gold J Thermage FLX</div>

@@ -1,0 +1,258 @@
+@use '@/styles/abstracts/variables' as *;
+@use '@/styles/abstracts/mixins' as *;
+
+.sub-mask-section {
+    @include pos($type: relative);
+    padding-bottom: 0;
+    max-width: 100%;
+    background-image: linear-gradient(180deg, var(--Brand-GJ-White, #fdfcf9) 24.65%, #e9dcc0 100%);
+  
+    .content {
+      @include pos($type: relative);
+      margin-top: 6rem;
+      width: 100%;
+      height: 64rem;
+  
+      .swiper {
+        @include pos($type: absolute, $top: 50%, $right: 34.3rem, $left: unset, $transY: -50%);
+        width: 38.5rem;
+        height: 22rem;
+        filter: drop-shadow(0 4px 30px rgba(152, 118, 84, 0.2));
+      }
+  
+      .swiper-slide {
+        @include flex($direction: column, $justify: center, $align: center);
+        text-align: center;
+  
+        .img-box {
+          width: 32.1rem;
+          height: 33.1rem;
+        }
+        .info-box {
+          @include pos($type: relative);
+          @include flex($direction: column, $justify: center, $align: center);
+          padding: 0 3rem;
+          width: 100%;
+          height: 100%;
+          background: url('/images/sub/img-sub-mask-bg.png') no-repeat 0 / cover;
+  
+          .btn-prev {
+            @include pos($type: absolute, $top: 50%, $left: 1rem, $transY: -50%);
+            width: 2rem;
+            height: 2rem;
+            background: url('/images/sub/icon-sub-prev.svg') no-repeat 0 / cover;
+          }
+          .btn-next {
+            @include pos($type: absolute, $top: 50%, $right: 1rem);
+            transform: translateY(-50%) rotate(180deg);
+            width: 2rem;
+            height: 2rem;
+            background: url('/images/sub/icon-sub-prev.svg') no-repeat 0 / cover;
+          }
+        }
+  
+        .tit {
+          font-size: 2rem;
+          font-weight: 500;
+          line-height: 150%;
+          color: $color-gray-800;
+        }
+        .sub-tit {
+          margin-top: 0.4rem;
+          font-family: $fahkwang;
+          font-size: 2rem;
+          font-weight: 300;
+          line-height: 130%;
+          color: $color-shadow;
+        }
+        .txt {
+          margin-top: 1.8rem;
+          font-size: 1.8rem;
+          font-weight: 400;
+          line-height: 160%;
+          color: $color-gray-700;
+        }
+      }
+  
+      .tab-menu {
+        @include pos($type: absolute, $top: 0, $left: 50%, $transX: -50%);
+        display: block;
+        width: 42.7rem;
+        height: 64rem;
+        background: url('/images/sub/img-mask-front.png') no-repeat 0 / cover;
+        .tab-btn {
+          @include pos($type: absolute);
+          width: 2.2rem;
+          height: 2.2rem;
+  
+          span {
+            @include posAbsolCenter();
+            z-index: 1;
+            display: inline-block;
+            width: 100%;
+            height: 100%;
+            background: url('/images/sub/icon-sub-mask-btn-off.svg') no-repeat 0 / cover;
+            cursor: pointer;
+          }
+  
+          &::after {
+            @include posAbsolCenter();
+            z-index: 0;
+            content: '';
+            width: 3.4rem;
+            height: 3.4rem;
+            border-radius: 9999px;
+            background: rgba(152, 118, 84, 0.2);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+          }
+  
+          &.active {
+            span {
+              background: url('/images/sub/icon-sub-mask-btn-on.svg') no-repeat 0 / cover;
+            }
+            &::after {
+              opacity: 1;
+            }
+          }
+        }
+      }
+    }
+  
+    .floating-txt {
+      @include pos($type: relative, $bottom: 0);
+      width: 100%;
+      overflow: hidden;
+      opacity: 0.3;
+  
+      .track {
+        display: inline-flex;
+        white-space: nowrap;
+        will-change: transform;
+        animation: scroll-text 20s linear infinite;
+      }
+  
+      .item {
+        display: inline-block;
+        font-family: $fahkwang;
+        font-size: 11rem;
+        font-weight: 300;
+        color: $color-white;
+        padding-right: 5rem;
+      }
+    }
+  }
+  
+  @keyframes scroll-text {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  
+  @media (max-width: 1023px) {
+    .sub-mask-section {
+      width: 100%;
+      .content {
+        height: 32rem;
+        .swiper {
+          @include pos($type: absolute, $top: 50%, $right: 10%, $transY: -50%);
+          width: 32.5rem;
+          height: 18.5rem;
+          .swiper-slide {
+            .tit {
+              font-size: 1.6rem;
+            }
+            .sub-tit {
+              margin-top: 0.3rem;
+              font-size: 1.4rem;
+            }
+            .txt {
+              margin-top: 1.6rem;
+              font-size: 1.5rem;
+            }
+          }
+        }
+        .tab-menu {
+          @include pos($type: absolute, $top: 50%, $left: 10%, $transX: 0, $transY: -50%);
+          width: 22rem;
+          height: 33rem;
+          .tab-btn {
+            @include pos($type: absolute);
+            width: 1.6rem;
+            height: 1.6rem;
+  
+            span {
+              @include posAbsolCenter();
+              z-index: 1;
+              display: inline-block;
+              width: 100%;
+              height: 100%;
+              background: url('/images/sub/icon-sub-mask-btn-off.svg') no-repeat 0 / cover;
+              cursor: pointer;
+            }
+  
+            &::after {
+              @include posAbsolCenter();
+              z-index: 0;
+              content: '';
+              width: 2.6rem;
+              height: 2.6rem;
+              border-radius: 9999px;
+              background: rgba(152, 118, 84, 0.2);
+              opacity: 0;
+              transition: opacity 0.6s ease;
+            }
+  
+            &.active {
+              span {
+                background: url('/images/sub/icon-sub-mask-btn-on.svg') no-repeat 0 / cover;
+              }
+              &::after {
+                opacity: 1;
+              }
+            }
+          }
+        }
+      }
+  
+      .floating-txt {
+        .item {
+          font-size: 7rem;
+        }
+      }
+    }
+  }
+  
+  @media (max-width: 767px) {
+    .sub-mask-section {
+      .content {
+        margin-top: 3rem;
+        height: auto;
+        .swiper {
+          @include pos($type: relative, $top: 0, $left: 0, $right: 0);
+          width: 100%;
+          height: 100%;
+          filter: drop-shadow(0);
+          .swiper-slide {
+            .info-box {
+              padding: 0 5rem;
+              margin-top: 1.6rem;
+              width: 32rem;
+              height: 18.2rem;
+            }
+          }
+        }
+        .tab-menu {
+          display: none;
+        }
+      }
+      .floating-txt {
+        .item {
+          font-size: 6.8rem;
+        }
+      }
+    }
+  }
