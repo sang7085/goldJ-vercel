@@ -334,7 +334,7 @@ const coreValueData = [
   },
 ];
 
-export default function ScanUltheraPage() {
+export default function ThermagePage() {
   const isDevice = useDevice();
   const swiperRef = useRef<any>(null);
   const hands = useRef<any>(null);
