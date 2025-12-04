@@ -3,6 +3,7 @@
 // component
 import SubCardSection from '@/components/sub/SubCardSection/page';
 import SubAccordionSection from '@/components/sub/SubAccordionSection/page';
+import Test from '@/components/sub/DragImage/page';
 import HandsSwiper from '@/components/sub/HandsSwiper/page';
 import SubMaskSection from '@/components/sub/SubMaskSection/page';
 import SynergySwiper from '@/components/sub/SynergySwiper/page';
@@ -388,6 +389,7 @@ export default function TiveRookPage() {
             height={173}
           />
         </div>
+        <Test />
       </div>
       {/* tab text section end */}
       {/* card section start */}
