@@ -3,7 +3,7 @@
 // component
 import SubCardSection from '@/components/sub/SubCardSection/page';
 import SubAccordionSection from '@/components/sub/SubAccordionSection/page';
-import Test from '@/components/sub/DragImage/page';
+import DragImage from '@/components/sub/DragImage/page';
 import HandsSwiper from '@/components/sub/HandsSwiper/page';
 import SubMaskSection from '@/components/sub/SubMaskSection/page';
 import SynergySwiper from '@/components/sub/SynergySwiper/page';
@@ -28,6 +28,24 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from '@/components/ui/accordion';
+
+// drag section data
+const dragData = [
+  {
+    afterImg: "/images/sub/img-drag-after-tiverook.jpg",
+    beforeImg: "/images/sub/img-drag-before-tiverook.jpg",
+  }
+]
+
+// cert section data
+const certData = [
+  {
+    bgImage: "/images/sub/img-cert-tiverook.jpg",
+    tit: "티베룩 프로그램",
+    txt: <>골드제이의원은 피부 과학의 새로운 패러다임을 열기 위해 끊임없는 연구와 노하우를 바탕으로, 티타늄 리프팅과 쥬베룩을 결합한 '티베룩' 시그니처 프로그램을 개발·운영하고 있습니다.</>,
+    certTxt: <>티베룩<br /> 특허 상표권 등록</>,
+  }
+]
 
 // card section data
 const cards = [
@@ -364,8 +382,8 @@ export default function TiveRookPage() {
 
   return (
     <>
-      {/* sub hero section start */}
-      <div className={`tit-sec sub-hero-section`}>
+      {/* drag section start */}
+      <div className={`tit-sec drag-section`}>
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">About warm-up Thermage FLX</div>
           <div className="tit">웜엄 써마지 FLX란?</div>
@@ -373,25 +391,32 @@ export default function TiveRookPage() {
             웜업 써마지 FLX는 강력한 써마지 리프팅 효과는 그대로 유지하면서 시술 전 서서히 열을 가하는 '웜업 단계'를 통해 통증에 대한 부담을 획기적으로 낮춘 혁신적인 솔루션입니다. 이 새로운 방식을 통해 피부 자극은 줄이고 콜라겐 생성을 더욱 서서히 유도하여, 편안하게 만족도 높은 탄력 개선 효과를 경험할 수 있습니다.
           </p>
         </div>
-        <div className="img-box" data-aos="fade-up">
-          <Image
-            className="only-pc"
-            src={'/images/sub/img-thermage-flx01.png'}
-            alt=""
-            width={845}
-            height={480}
-          />
-          <Image
-            className="only-mob"
-            src={'/images/sub/img-thermage-flx01-mob.png'}
-            alt=""
-            width={335}
-            height={173}
-          />
-        </div>
-        <Test />
+        <DragImage data={dragData} />
       </div>
-      {/* tab text section end */}
+      {/* drag section end */}
+      {/* cert section start */}
+      <div className="tit-sec cert-section" style={{background: `url(${certData[0]!.bgImage}) no-repeat 0 / cover`}}>
+        <div className="content" data-aos="fade-up">
+          <div className="tit-wrap">
+            <div className="box-tit">골드제이만의 독자적인 기술력과 노하우를 담았습니다.</div>
+            <div className="sub-tit">오직 골드제이에서만 만날 수 있는</div>
+            <div className="tit">{certData[0]?.tit}</div>
+            <p className="txt">{certData[0]?.txt}</p>
+          </div>
+          <div className="img-box">
+            <p className="txt">{certData[0]?.certTxt}</p>
+          </div>
+          <div className="cert-box">
+            <Image src={"/images/sub/img-cert-tiverook-mob.jpg"} alt="" width={212} height={300} />
+          </div>
+          <div className="txt-box">
+            <p className="txt">본 명칭은 골드제이의원의 등록상표로, 지적재산권의 보호를 받습니다.<br className="only-pc" />
+            무단 도용 복제 사용 시 상표법 및 부정경쟁방지법에 따라 민형사상 법적 책임이 부과됩니다.
+            골드제이의원은 지적재산권 보호를 위해 모든 법적 조치를 취할 것입니다.</p>
+          </div>
+        </div>
+      </div>
+      {/* cert section end */}
       {/* card section start */}
       <div className="tit-sec sub-card-section">
         <div className="tit-wrap" data-aos="fade-up">

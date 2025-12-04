@@ -1,3 +1,4 @@
+
 // ✅ SubTop에서 쓸 데이터 타입
 export type SubTopData = {
   title: string;
