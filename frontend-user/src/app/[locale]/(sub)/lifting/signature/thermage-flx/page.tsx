@@ -619,7 +619,7 @@ export default function ThermagePage() {
                   </div>
                   <div className="after">
                     <div className="filter-txt">
-                      <p>골드제이의원은 의료법를 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
                     </div>
                     <Image
                       src={'/images/sub/img-review-after-demo.jpg'}
@@ -649,7 +649,7 @@ export default function ThermagePage() {
                   </div>
                   <div className="after">
                     <div className="filter-txt">
-                      <p>골드제이의원은 의료법를 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
                     </div>
                     <Image
                       src={'/images/sub/img-review-after-demo.jpg'}
@@ -679,7 +679,7 @@ export default function ThermagePage() {
                   </div>
                   <div className="after">
                     <div className="filter-txt">
-                      <p>골드제이의원은 의료법를 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
                     </div>
                     <Image
                       src={'/images/sub/img-review-after-demo.jpg'}
