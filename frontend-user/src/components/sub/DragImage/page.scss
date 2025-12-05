@@ -1,3 +1,139 @@
 @use '@/styles/abstracts/variables' as *;
 @use '@/styles/abstracts/mixins' as *;
 
+.drag-box {
+  @include pos($type: relative);
+  margin-top: 8rem;
+  width: 100%;
+  height: 50rem;
+  overflow: hidden;
+
+  &.active {
+    .hover-img {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  .after-box {
+    @include pos($type: absolute, $top: 0, $left: 0);
+    width: 100%;
+    height: 100%;
+  }
+
+  .before-box {
+    @include pos($type: absolute, $top: 0, $left: 0);
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+    overflow: hidden,
+  }
+
+  .slider-wrap {
+    @include pos($type: absolute, $top: 0, $left: 50%, $transX: -50%);
+    height: 100%;
+    .line {
+      @include pos($type: absolute);
+      width: 1px;
+      height: calc(50% - 4rem);
+      background: $color-white;
+      &.top {
+        top: 0
+      }
+      &.bottom {
+        bottom: 0
+      }
+    }
+    .drag-btn {
+      @include posAbsolCenter();
+      width: 8rem;
+      height: 8rem;
+    }
+  }
+
+  .txt-wrap {
+    @include pos($type: absolute);
+    width: 100%;
+    height: 100%;
+    .float-txt {
+      @include pos($type: absolute);
+      font-family: $fahkwang;
+      font-size: 4.2rem;
+      font-weight: 300;
+      line-height: 130%;
+      color: $color-white;
+    }
+
+    .before-txt {
+      top: 50%;
+      right: 10rem;
+      transform: translateY(-50%);
+    }
+
+    .after-txt {
+      top: 50%;
+      left: 10rem;
+      transform: translateY(-50%);
+    }
+  }
+  .hover-img {
+    @include pos($type: absolute, $right: 12rem, $top: 50%, $transY: -50%);
+    width: 20rem;
+    height: 20rem;
+    border-radius: 999px;
+    background: $color-white;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.15);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .3s ease, visibility .3s ease;
+
+    .content {
+      @include flex($direction: column, $align: center, $justify: center);
+      gap: 1rem;
+      width: 100%;
+      height: 100%;
+      .img-box {
+        @include pos($type: relative);
+        width: 4rem;
+        height: 4rem;
+      }
+      .txt {
+        text-align: center;
+        font-size: 1.4rem;
+        font-weight: 500;
+        line-height: 150%;
+        color: $color-gray-500;
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .drag-box {
+    .txt-wrap {
+      .before-txt {
+        right: 5rem;
+      }
+  
+      .after-txt {
+        left: 5rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .drag-box {
+    margin-top: 4rem;
+    height: 18rem;
+    .slider-wrap {
+      .line {
+        height: calc(50% - 2rem);
+      }
+      .drag-btn {
+        width: 4rem;
+        height: 4rem;
+      }
+    }
+  } 
+}

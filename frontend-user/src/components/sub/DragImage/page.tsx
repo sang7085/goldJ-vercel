@@ -1,12 +1,24 @@
 'use client';
 
+import './page.scss';
 import { useRef, useEffect } from 'react';
+import Image from 'next/image';
 
-export default function TestSlider() {
+interface DragItem {
+  beforeImg: string;
+  afterImg: string;
+}
+
+interface DragImageProps {
+  data: DragItem[];
+}
+
+export default function DragImage({ data }: DragImageProps) {
+  const { beforeImg, afterImg } = data[0]!;
   const boxRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
   const rightRef = useRef<HTMLDivElement>(null);
-
+  
   useEffect(() => {
     const box = boxRef.current;
     const slider = sliderRef.current;
@@ -29,14 +41,18 @@ export default function TestSlider() {
       right.style.clipPath = `polygon(${percent}% 0, 100% 0, 100% 100%, ${percent}% 100%)`;
     };
 
+    // hover img 제거 이벤트
+    const handleHover = () => {
+      box.classList.add('active');
+    };
+    box.addEventListener('mouseenter', handleHover);
+
     // 드래그 중 이동
     const handleMove = (event: MouseEvent | TouchEvent) => {
       if (!isDragging) return;
 
       const clientX =
-        event instanceof TouchEvent
-          ? event.touches?.[0]?.clientX ?? 0
-          : event.clientX;
+        event instanceof TouchEvent ? (event.touches?.[0]?.clientX ?? 0) : event.clientX;
 
       if (!ticking) {
         requestAnimationFrame(() => {
@@ -93,56 +109,35 @@ export default function TestSlider() {
   }, []);
 
   return (
-    <div className="drag-box"  ref={boxRef} style={{ position: 'relative', width: '1440px', height: '599px', margin: '40px auto', overflow: 'hidden',}}>
-      {/* LEFT IMAGE */}
-      <img src="/images/sub/img-drag-before-tiverook.jpg" alt=""
-        style={{
-          width: '100%',
-          height: '100%',
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          objectFit: 'cover',
-        }}
-      />
-
-      {/* RIGHT IMAGE */}
-      <div
-        ref={rightRef}
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          clipPath: 'polygon(50% 0, 100% 0, 100% 100%, 50% 100%)',
-          overflow: 'hidden',
-        }}
-      >
-        <img
-          src="/images/sub/img-drag-after-tiverook.jpg"
-          alt="after"
-        />
+    <div className="drag-box" ref={boxRef}>
+      <div className="after-box">
+        <Image src={afterImg} alt="after" fill sizes="100%" />
       </div>
 
-      {/* SLIDER HANDLE */}
-      <div
-        ref={sliderRef}
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: '50%',
-          height: '100%',
-          transform: 'translateX(-50%)',
-          width: '32px',
-          background: 'rgba(255,255,255,0.7)',
-          border: '2px solid #333',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          cursor: 'ew-resize',
-        }}
-      >
+      <div className="before-box" ref={rightRef}>
+        <Image src={beforeImg} alt="before" fill sizes="100%" />
+      </div>
+      <div className="txt-wrap only-pc">
+        <p className="before-txt float-txt">Before</p>
+        <p className="after-txt float-txt">After</p>
+      </div>
+      <div className="slider-wrap" ref={sliderRef}>
+        <div className="line top"></div>
+        <button className="drag-btn">
+          <Image src="/images/sub/icon-drag-btn.svg" alt="" width={80} height={80} />
+        </button>
+        <div className="line bottom"></div>
+      </div>
+      <div className="hover-img only-pc">
+        <div className="content">
+          <div className="img-box">
+            <Image src="/images/sub/icon-drag-hover.svg" alt="" width={40} height={40} />
+          </div>
+          <p className="txt">
+            핸들을 좌우로 움직여 <br />
+            시술전후를 확인하세요
+          </p>
+        </div>
       </div>
     </div>
   );

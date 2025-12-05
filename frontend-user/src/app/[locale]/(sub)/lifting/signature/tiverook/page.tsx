@@ -3,7 +3,7 @@
 // component
 import SubCardSection from '@/components/sub/SubCardSection/page';
 import SubAccordionSection from '@/components/sub/SubAccordionSection/page';
-import Test from '@/components/sub/DragImage/page';
+import DragImage from '@/components/sub/DragImage/page';
 import HandsSwiper from '@/components/sub/HandsSwiper/page';
 import SubMaskSection from '@/components/sub/SubMaskSection/page';
 import SynergySwiper from '@/components/sub/SynergySwiper/page';
@@ -29,39 +29,59 @@ import {
   AccordionContent,
 } from '@/components/ui/accordion';
 
+// drag section data
+const dragData = [
+  {
+    afterImg: "/images/sub/img-drag-after-tiverook.jpg",
+    beforeImg: "/images/sub/img-drag-before-tiverook.jpg",
+  }
+]
+
+// cert section data
+const certData = [
+  {
+    bgImage: "/images/sub/img-cert-tiverook.jpg",
+    tit: "티베룩 프로그램",
+    txt: <>골드제이의원은 피부 과학의 새로운 패러다임을 열기 위해 끊임없는 연구와 노하우를 바탕으로, 티타늄 리프팅과 쥬베룩을 결합한 '티베룩' 시그니처 프로그램을 개발·운영하고 있습니다.</>,
+    certTxt: <>티베룩<br /> 특허 상표권 등록</>,
+    certImg: "/images/sub/img-cert-tiverook-mob.jpg",
+  }
+]
+
 // card section data
 const cards = [
   {
-    title: '진피층 깊은 곳까지 자극하는 고주파 리프팅',
+    title: '즉각적인 리프팅 + 장기적인 탄력 개선',
     txt: (
       <>
-        고주파 에너지가 피부 속 진피층을 직접 가열하여 콜라겐을<br />
-        수축시키고, 새로운 콜라겐 생성을 촉진합니다. <br />
-        시간이 지날수록 피부가 점점 탄탄하고 매끄럽게 변합니다.
+        티타늄리프팅으로 처진 피부를 즉시 당겨주고, <br />
+        쥬베룩이 진피층에서 콜라겐 생성을 촉진해 <br />
+        시간이 지날수록 더욱 탄탄해지는 리프팅 효과를 <br />
+        유지합니다.
       </>
     ),
-    img: '/images/sub/img-thermage-card01.jpg',
+    img: '/images/sub/img-tiverook-card01.jpg',
   },
   {
-    title: '균일한 열 전달로 자극 최소화',
+    title: '복합 시술로 완성되는 입체적 탄력 개선',
     txt: (
       <>
-        정교한 팁 구조와 쿨링 시스템으로 피부 표면은 보호하고,<br />
-        필요한 부위에만 에너지를 균일하게 전달합니다. <br />
-        불필요한 자극 없이 편안하고 안정적인 시술이 가능합니다.
+        하나의 시술로 리프팅과 피부결 개선을 동시에 구현합니다.<br />
+        표면 탄력뿐 아니라 피부 속 구조와 밀도까지 함께 <br />
+        보강됩니다.
       </>
     ),
-    img: '/images/sub/img-thermage-card02.jpg',
+    img: '/images/sub/img-tiverook-card02.jpg',
   },
   {
-    title: '모공축소와 피부결 개선 ',
+    title: '통증과 다운타임 부담 감소',
     txt: (
       <>
-        리프팅 효과뿐 아니라 모공 축소와 피부 결 개선 효과도<br />
-        있어 전반적인 피부 톤과 질감 개선에 도움을 줍니다.
+        두 시술 모두 통증이 적고 회복 기간(다운타임)이<br />
+        짧아 일상생활에 지장이 거의 없습니다. 
       </>
     ),
-    img: '/images/sub/img-thermage-card03.jpg',
+    img: '/images/sub/img-tiverook-card03.jpg',
   },
 ];
 
@@ -69,20 +89,9 @@ const cards = [
 const maskData = [
   {
     id: '1',
-    tit: '이마',
-    subTit: 'Forehead',
-    txt: <>고주파 열로 이마 피부 속 콜라겐을 활성화해 주름을 완화하고 표면을 매끄럽게 정돈합니다.</>,
-    img: '/images/sub/img-mask-forehead.png',
-    pos: {
-      pc: { top: '11.8rem', left: '50%', transform: 'translateX(-50%)' },
-      tablet: { top: '4.8rem', left: '50%', transform: 'translateX(-50%)' },
-    },
-  },
-  {
-    id: '2',
     tit: '눈가',
     subTit: 'Eye area',
-    txt: <>눈가의 처짐과 잔주름을 완화하여 또렷하고 생기 넘치는 눈매를 되찾아줍니다.</>,
+    txt: <>얇은 피부층의 잔주름과 탄력 저하를 부드럽게 개선하여 피부결이 매끈하고 맑아집니다.</>,
     img: '/images/sub/img-mask-eyearea.png',
     pos: {
       pc: { top: '20.7rem', right: '11.3rem' },
@@ -90,10 +99,10 @@ const maskData = [
     },
   },
   {
-    id: '3',
+    id: '2',
     tit: '볼',
     subTit: 'Cheek',
-    txt: <>진피층의 콜라겐 재생을 촉진해 피부 결 탄력을 되살리고, 볼 전체의 윤기와 밀도를 높여줍니다.</>,
+    txt: <>티타늄리프팅으로 중안면부의 처진 볼살을 당기고, 쥬베룩으로 진피층을 채워 탄력을 보완합니다. 가장 핵심이 되는 시술 부위입니다.</>,
     img: '/images/sub/img-mask-cheek.png',
     pos: {
       pc: { top: '26.6rem', right: '13.1rem' },
@@ -101,21 +110,10 @@ const maskData = [
     },
   },
   {
-    id: '4',
-    tit: '입가',
-    subTit: 'Mouth area',
-    txt: <>고주파 에너지가 진피층을 따뜻하게 자극하여 팔자주름 등 표정선 주름을 완화하고 부드러운 인상을 만듭니다.</>,
-    img: '/images/sub/img-mask-moutharea.png',
-    pos: {
-      pc: { top: '32.1rem', left: '14rem' },
-      tablet: { top: '16rem', left: '7rem' },
-    },
-  },
-  {
-    id: '5',
+    id: '3',
     tit: '턱선',
     subTit: 'Jawline',
-    txt: <>피부 속 콜라겐 층을 균일하게 수축시켜 늘어진 피부를 조여주고, 탄력 있는 윤곽으로 정돈합니다.</>,
+    txt: <>리프팅 에너지를 통해 윤곽을 정리하고, 피부 속 콜라겐을 채워 무너진 턱선을 잡아줍니다. 즉각적 리프팅 효과가 확실히 나타나는 부위입니다.</>,
     img: '/images/sub/img-mask-jawline.png',
     pos: {
       pc: { bottom: '22.3rem', left: '50%', transform: 'translateX(-50%)' },
@@ -123,10 +121,21 @@ const maskData = [
     },
   },
   {
+    id: '4',
+    tit: '입가',
+    subTit: 'Mouth area',
+    txt: <>팔자주름이나 입가 처짐 등 깊은 주름 부위에 콜라겐을 보강하여 부드럽고 어려 보이는 인상을 만듭니다.</>,
+    img: '/images/sub/img-mask-moutharea.png',
+    pos: {
+      pc: { top: '32.1rem', left: '14rem' },
+      tablet: { top: '16rem', left: '7rem' },
+    },
+  },
+  {
     id: '6',
     tit: '목',
     subTit: 'Neck',
-    txt: <>열 에너지로 목 피부의 탄력섬유를 강화해 세로 주름 및 늘어진 피부를 매끄럽게 개선합니다.</>,
+    txt: <>피부가 얇고 잔주름이 많은 부위로, 쥬베룩의 콜라겐 재생 효과를 활용해 탄력 복원과 피부결 개선이 가능합니다.</>,
     img: '/images/sub/img-mask-neck.png',
     pos: {
       pc: { bottom: '16.8rem', left: '50%', transform: 'translateX(-50%)' },
@@ -142,27 +151,25 @@ const tabProcessData = [
     tab: '피부 상태 진단',
     txt: (
       <>
-        피부 두께와 탄력 상태를 확인한 뒤, 개선이 필요한 부위를 중심으로 맞춤형 시술 디자인을 진행합니다.
+        피부 탄력, 볼륨 손실 부위, 주름 깊이를 진단하여 티타늄리프팅과 쥬베룩의 시술 부위를 설계합니다.
       </>
     ),
   },
   {
     num: '2',
-    tab: '고주파 에너지 조사',
+    tab: '티타늄리프팅 시술',
     txt: (
       <>
-        고주파 에너지를 진피층 깊숙이 전달하여 콜라겐 섬유를 수축시키고 새롭게 재생되도록 유도합니다.<br />
-        이때 표피는 쿨링 시스템으로 보호되어 안전하게 진행됩니다.
+        특수 팁을 이용해 고강도의 에너지를 피부 깊숙이 전달하여 즉각적인 리프팅 효과를 유도합니다.
       </>
     ),
   },
   {
     num: '3',
-    tab: '콜라겐 재생 및 탄력 회복',
+    tab: '쥬베룩 주입',
     txt: (
       <>
-        시시술 직후 피부의 당김과 탄력이 느껴지며, 이후 수주에 걸쳐 콜라겐 재생이 활성화됩니다.<br />
-        피부 속 구조가 점차 탄탄해지고 리프팅 효과가 오래 지속됩니다.
+        리프팅된 피부 구조를 유지하도록 진피층에 쥬베룩을 주입, 콜라겐 재생과 볼륨 복원을 유도합니다.
       </>
     ),
   },
@@ -170,22 +177,21 @@ const tabProcessData = [
 
 // accordion section data
 const accordionData = {
-  title: "Thermage FLX",
-  image: "/images/sub/img-acco-thermage01.png",
+  title: "TIVEROOK",
+  image: "/images/sub/img-acco-tiverook01.png",
   items: [
     {
       num: "1.",
-      title: "균일한 에너지 분포로 효율 극대화",
+      title: "(티타늄리프팅) 고집적 초음파 리프팅 시스템",
       txt: (
         <>
-          정밀 제어된 고주파 에너지가 일정한 깊이로 전달되어 전체 부위가 균일하게 가열됩니다.
-          불필요한 손상 없이 피부 속 콜라겐만 정확히 자극합니다.
+          티타늄리프팅은 고강도 집속 초음파 에너지를 이용해 피부의 SMAS층(근막층)까지 에너지를  전달합니다. 강력한 리프팅 에너지가 피부 구조를 단단히 당겨주며, 시술 직후 즉각적인 탄력 개선이 나타납니다. 또한 열 자극이 피부 속 균일하게 분포되어 자극은 최소, 효과는 극대화합니다.
         </>
       )
     },
     {
       num: "2.",
-      title: "맞춤형 강도 조절 시스템",
+      title: "(쥬베룩) PLLA 기반 콜라겐 재생 주사",
       txt: (
         <>
           피부 두께, 탄력 정도, 민감도에 따라 에너지 강도를 조절하여 모든 피부 타입에 안전하게 적용할 수 있습니다.
@@ -194,11 +200,10 @@ const accordionData = {
     },
     {
       num: "3.",
-      title: "쿨링 & 모니터링 기능",
+      title: "복합 시술로 인한 입체적 탄력 개선",
       txt: (
         <>
-          피부 표면 온도를 실시간으로 감지하여 열 자극을 최소화합니다.
-          시술 내내 일정한 온도를 유지해 통증을 줄이고 안정적인 리프팅 효과를 제공합니다.
+          티타늄리프팅으로 구조를 리프팅하고, 쥬베룩으로 콜라겐을 채워 유지력과 피부결을 강화하는 2단 시너지 구조입니다. 하나의 장비 효과로는 얻기 어려운 즉각적 + 장기적 탄력 개선 효과를 동시에 제공합니다
         </>
       )
     }
@@ -208,38 +213,38 @@ const accordionData = {
 // hands section data
 const handsData = [
   {
-    img: '/images/sub/img-hand-thermage01.jpg',
-    tit: '에너지 손실 없는 예열 시스템',
+    img: '/images/sub/img-hand-tiverook01.jpg',
+    tit: '골드제이 시그니처 리프팅 기술',
     txt: (
       <>
-        골드제이의 웜업써마지 FLX는 시술 전 피부를 일정 온도로 예열해 고주파 에너지가 안정적으로 전달되도록 합니다. 이 과정 덕분에 첫 샷부터 에너지 손실 없이 정확한 열 전달이 가능하며 모든 샷이 일정한 효과로 작용해 시술 효율을 극대화합니다.
+        티베룩은 골드제이의원이 단독으로 개발하고 상표 등록을 완료한 독자적 복합 리프팅 시술로, 즉각적인 리프팅과 장기적인 탄력 개선을 하나의 프로세스로 완성합니다.
       </>
     ),
   },
   {
-    img: '/images/sub/img-hand-thermage02.jpg',
-    tit: '근본적 탄력 개선',
+    img: '/images/sub/img-hand-tiverook02.jpg',
+    tit: '티타늄리프팅+ 쥬베룩의 조합 시너지',
     txt: (
       <>
-        3.78MHz의 고주파 에너지가 피부 진피층까지 깊고 균일하게 전달되어, 기존 콜라겐의 수축과 신생 콜라겐 형성을 동시에 촉진합니다. 이로써 처진 피부는 탄력을 되찾고, 주름과 피부결이 점차 매끄러워집니다.
+        티타늄리프팅으로 처진 구조를 빠르게 당기고, 쥬베룩으로 진피층을 촘촘히 채워 표면 탄력부터 깊은 볼륨 개선까지 입체적인 효과를 냅니다.
       </>
     ),
   },
   {
-    img: '/images/sub/img-hand-thermage03.jpg',
-    tit: '부위별 맞춤 에너지 조절 시스템',
+    img: '/images/sub/img-hand-tiverook03.jpg',
+    tit: '부위별 맞춤 에너지 및 주입량 조절',
     txt: (
       <>
-        써마지 FLX에 적용된 AccuREP™ 기술은 시술 시마다 자동으로 에너지를 미세 조정해 부위별 피부 두께와 저항도에 따라 최적의 열량을 균일하게 전달합니다. 즉, 모든 샷(REP)에 정밀한 튜닝 펄스가 적용되어, 더 효율적이고 안전한 시술이 가능합니다.
+        부위별 피부 두께와 탄력도에 따라 리프팅 강도 및 주입량을 정밀 조절해, 효과는 극대화하고 자극은 최소화합니다.
       </>
     ),
   },
   {
-    img: '/images/sub/img-hand-thermage04.jpg',
-    tit: '단극성 고주파 깊은 열 전달',
+    img: '/images/sub/img-hand-tiverook04.jpg',
+    tit: '자연스러운 볼륨과 피부결 개선',
     txt: (
       <>
-        써마지 FLX는 단극성 고주파를 사용하여 피부 표면이 아닌 진피층 전반을 부드럽게 가열합니다. 이 방식은 피부 속 전체 볼륨을 따뜻하게 자극하는 용적 가열(Bulk Heating) 로 작용하여 열이 깊숙이 퍼지면서 피부 속부터 탄력을 되살려주는 것이 특징입니다.
+        리프팅 후 인위적인 느낌 없이 자연스럽게 피부가 채워지며 매끄럽고 탄력 있는 결로 개선됩니다.
       </>
     ),
   },
@@ -249,33 +254,33 @@ const handsData = [
 const recommendData = [
   {
     num: '1',
-    tit: '피부 전반의 탄력 저하와 주름이 고민인 분',
-    txt: <>고주파 열 에너지로 진피층을 자극해 피부 전체의 탄력 저하와 주름을 개선하고 싶은 분께 적합합니다.</>,
+    tit: '리프팅과 콜라겐 재생을 동시에 원하는 분',
+    txt: <>즉각적인 리프팅과 장기적인 탄력 개선을 한 번에 받고 싶은 분께 적합합니다.</>,
   },
   {
     num: '2',
-    tit: '피부결과 모공까지 함께 관리하고 싶은 분',
-    txt: <>리프팅뿐 아니라 피부결 정돈과 모공 탄력까지 동시에 개선하고 싶은 분께 도움이 됩니다.</>,
+    tit: '피부가 처지고 볼륨이 줄어 탄력이 떨어진 분',
+    txt: <>중안면부나 턱선이 무너진 얼굴 윤곽을 다시 잡고 싶은 분께 권장됩니다.</>,
   },
   {
     num: '3',
-    tit: '통증이 적고 회복이 빠른 리프팅을 원하는 분',
-    txt: <>시술 직후에도 피부 자극이 적고 일상생활 복귀가 빠른, 부담 없는 리프팅을 찾는 분께 권장됩니다.</>,
+    tit: '울쎄라·써마지 시술 후 탄력 유지가 필요한 분',
+    txt: <>기존 리프팅 후 콜라겐 관리 및 볼륨 보강용으로 적합합니다.</>,
   },
   {
     num: '4',
-    tit: '울쎄라 이후 유지 관리나 보완 시술을 고려하는 분',
-    txt: <>깊은층 리프팅 이후, 표층 탄력과 피부결 유지를 위한 후속 관리 시술로 적합합니다.</>,
+    tit: '수술이나 필러 대신 자연스러운 탄력 복원을 원하는 분',
+    txt: <>피부 본연의 콜라겐을 되살려 자연스러운 리프팅 효과를 원하시는 분께 추천됩니다.</>,
   },
 ];
 
 // synergey section data
 const synergyData = [
   {
-    url: "",
+    url: "/ko/lifting/signature/scan-ulthera",
     img: "/images/sub/img-synergy-thermage01.jpg",
     tit: "스캔울쎄라",
-    txt: <>불필요한 지방을 제거하고 콜라겐을 리모델링하여 동안 피부를 만들어주는 고주파 시술</>
+    txt: <>처진 지방은 태우고, 콜라겐은 생성하여 무너진 얼굴라인을 개선</>
   },
   {
     url: "",
@@ -341,7 +346,7 @@ export default function TiveRookPage() {
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [tabActiveIndex, setTabActiveIndex] = useState(1);
+  const [tabActiveIndex, setTabActiveIndex] = useState(0);
 
   // Aos
   useEffect(() => {
@@ -364,39 +369,48 @@ export default function TiveRookPage() {
 
   return (
     <>
-      {/* sub hero section start */}
-      <div className={`tit-sec sub-hero-section`}>
+      {/* drag section start */}
+      <div className={`tit-sec drag-section`}>
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">About warm-up Thermage FLX</div>
-          <div className="tit">웜엄 써마지 FLX란?</div>
+          <div className="sub-tit">About TIVEROOK</div>
+          <div className="tit">티베룩이란?</div>
           <p className="txt">
-            웜업 써마지 FLX는 강력한 써마지 리프팅 효과는 그대로 유지하면서 시술 전 서서히 열을 가하는 '웜업 단계'를 통해 통증에 대한 부담을 획기적으로 낮춘 혁신적인 솔루션입니다. 이 새로운 방식을 통해 피부 자극은 줄이고 콜라겐 생성을 더욱 서서히 유도하여, 편안하게 만족도 높은 탄력 개선 효과를 경험할 수 있습니다.
+            티베룩(TIVEROOK) 은 골드제이의원에서 자체 개발하고 상표권까지 출원된 시그니처 리프팅 프로그램입니다. <br />
+            즉각적인 탄력 개선을 돕는 ‘티타늄 리프팅’과 피부 속 콜라겐을 재생시키는 ‘쥬베룩 주사’를 결합한 복합 리프팅 시술입니다. <br />
+            피부의 탄성섬유가 약해지거나 잔주름이 생긴 부위에 근본적인 볼륨 복원과 탄력 회복을 기대할 수 있습니다.
           </p>
         </div>
-        <div className="img-box" data-aos="fade-up">
-          <Image
-            className="only-pc"
-            src={'/images/sub/img-thermage-flx01.png'}
-            alt=""
-            width={845}
-            height={480}
-          />
-          <Image
-            className="only-mob"
-            src={'/images/sub/img-thermage-flx01-mob.png'}
-            alt=""
-            width={335}
-            height={173}
-          />
-        </div>
-        <Test />
+        <DragImage data={dragData} />
       </div>
-      {/* tab text section end */}
+      {/* drag section end */}
+      {/* cert section start */}
+      <div className="tit-sec cert-section" style={{background: `url(${certData[0]!.bgImage}) no-repeat 0 / cover`}}>
+        <div className="content" data-aos="fade-up">
+          <div className="tit-wrap">
+            <div className="box-tit">골드제이만의 독자적인 기술력과 노하우를 담았습니다.</div>
+            <div className="sub-tit">오직 골드제이에서만 만날 수 있는</div>
+            <div className="tit">{certData[0]?.tit}</div>
+            <p className="txt">{certData[0]?.txt}</p>
+          </div>
+          <div className="img-box">
+            <p className="txt">{certData[0]?.certTxt}</p>
+          </div>
+          <div className="cert-box">
+            <Image src={certData[0]!.certImg} alt="" width={212} height={300} />
+          </div>
+          <div className="txt-box">
+            <p className="txt">본 명칭은 골드제이의원의 등록상표로, 지적재산권의 보호를 받습니다.<br className="only-pc" />
+            무단 도용 복제 사용 시 상표법 및 부정경쟁방지법에 따라 민형사상 법적 책임이 부과됩니다.
+            골드제이의원은 지적재산권 보호를 위해 모든 법적 조치를 취할 것입니다.</p>
+          </div>
+        </div>
+      </div>
+      {/* cert section end */}
       {/* card section start */}
       <div className="tit-sec sub-card-section">
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">Advantages of Thermage FLX</div>
-          <div className="tit">웜업 써마지 FLX의 장점</div>
+          <div className="sub-tit">Advantages of TIVEROOK</div>
+          <div className="tit">티베룩의 장점</div>
         </div>
         <div className={`card-wrap col-${cards.length}`} data-aos="fade-up">
           {cards.map((item, i) => (
@@ -408,16 +422,16 @@ export default function TiveRookPage() {
       {/* mask section start */}
       <div className="tit-sec sub-mask-section">
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">Thermage Treatment</div>
-          <div className="tit">웜업 써마지 FLX 시술 가능 부위</div>
+          <div className="sub-tit">TIVEROOK Treatment</div>
+          <div className="tit">티베룩 시술 가능 부위</div>
         </div>
         <div className="content" data-aos="fade-up">
           <SubMaskSection data={maskData} />
         </div>
         <div className="floating-txt">
           <div className="track">
-            <div className="item">Gold J Thermage FLX Gold J Thermage FLX</div>
-            <div className="item">Gold J Thermage FLX Gold J Thermage FLX</div>
+            <div className="item">Gold J TIVEROOK Gold J TIVEROOK</div>
+            <div className="item">Gold J TIVEROOK Gold J TIVEROOK</div>
           </div>
         </div>
       </div>
@@ -494,11 +508,10 @@ export default function TiveRookPage() {
       {/* hands section start */}
       <div className="tit-sec hands-section" ref={handsSec}>
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">Gold J Thermage FLX Speciality</div>
+          <div className="sub-tit">Gold J TIVEROOK Speciality</div>
           <div className="tit">
-            골드제이<br />
-            웜업 써마지 FLX의 <br />
-            특별함
+            골드제이 <br />
+            티베룩의 특별함
           </div>
           <div className="img-box">
             <img src="/images/common/img-hands-on.png" alt="" className="path-out" ref={hands} />
@@ -514,8 +527,8 @@ export default function TiveRookPage() {
       <div className="tit-sec recommend-section">
         <div className="content" data-aos="fade-up">
           <div className="tit-wrap">
-            <div className="sub-tit">Gold J Thermage FLX</div>
-            <div className="tit">웜업 써마지 FLX 이런 분들께 권장합니다.</div>
+            <div className="sub-tit">Gold J TIVEROOK</div>
+            <div className="tit">티베룩 이런 분들께 권장합니다.</div>
           </div>
           <div className="info-wrap">
             {recommendData.map((item, i) => (
@@ -540,7 +553,7 @@ export default function TiveRookPage() {
       <div className="tit-sec synergy-section">
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Signature Synergy</div>
-          <div className="tit">골드제이 웜업 써마지 FLX와<br />  함께하면 좋은 시술 </div>
+          <div className="tit">골드제이 티베룩과<br/> 함께하면 좋은 시술</div>
         </div>
         <div className="content" data-aos="fade-up">
           <SynergySwiper data={synergyData} />

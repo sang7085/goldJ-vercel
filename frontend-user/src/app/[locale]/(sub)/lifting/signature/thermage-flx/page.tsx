@@ -271,7 +271,7 @@ const recommendData = [
 // synergey section data
 const synergyData = [
   {
-    url: "",
+    url: "/ko/lifting/signature/scan-ulthera",
     img: "/images/sub/img-synergy-thermage01.jpg",
     tit: "스캔울쎄라",
     txt: <>불필요한 지방을 제거하고 콜라겐을 리모델링하여 동안 피부를 만들어주는 고주파 시술</>
@@ -340,7 +340,7 @@ export default function ThermagePage() {
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [tabActiveIndex, setTabActiveIndex] = useState(1);
+  const [tabActiveIndex, setTabActiveIndex] = useState(0);
 
   // Aos
   useEffect(() => {
