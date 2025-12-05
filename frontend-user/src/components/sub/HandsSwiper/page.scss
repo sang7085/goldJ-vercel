@@ -97,7 +97,12 @@
       }
       .hands-list {
         width: 100%;
+        .img-box {
+          margin: 0 auto;
+          width: 50%;
+        }
         .info-box {
+          text-align: center;
           width: 100%;
         }
       }
@@ -108,6 +113,10 @@
   .hands-section {
     .content {
       .hands-list {
+        .img-box {
+          margin: 0 auto;
+          width: 100%;
+        }
         .info-box {
           margin-top: 2rem;
           width: 100%;

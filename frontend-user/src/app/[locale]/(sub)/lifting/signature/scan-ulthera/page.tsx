@@ -353,7 +353,7 @@ export default function ScanUltheraPage() {
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [tabActiveIndex, setTabActiveIndex] = useState(1);
+  const [tabActiveIndex, setTabActiveIndex] = useState(0);
 
   // Aos
   useEffect(() => {

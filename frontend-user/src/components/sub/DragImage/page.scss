@@ -108,6 +108,20 @@
   }
 }
 
+@media (max-width: 1023px) {
+  .drag-box {
+    .txt-wrap {
+      .before-txt {
+        right: 5rem;
+      }
+  
+      .after-txt {
+        left: 5rem;
+      }
+    }
+  }
+}
+
 @media (max-width: 767px) {
   .drag-box {
     margin-top: 4rem;
