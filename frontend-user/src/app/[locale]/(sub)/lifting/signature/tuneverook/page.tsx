@@ -59,7 +59,7 @@ const cards = [
         전반적인 안티에이징 효과가 뛰어납니다.
       </>
     ),
-    img: '/images/sub/img-tiverook-card01.jpg',
+    img: '/images/sub/img-tuneverook-card01.jpg',
   },
   {
     title: '즉각적인 리프팅과 자연스러운 볼륨 개선',
@@ -70,7 +70,7 @@ const cards = [
         리프팅과 볼륨 보강이 한 번에 가능합니다.
       </>
     ),
-    img: '/images/sub/img-tiverook-card02.jpg',
+    img: '/images/sub/img-tuneverook-card02.jpg',
   },
   {
     title: '피부결 · 탄력 · 윤기 동시 개선',
@@ -81,7 +81,7 @@ const cards = [
         회복됩니다.
       </>
     ),
-    img: '/images/sub/img-tiverook-card03.jpg',
+    img: '/images/sub/img-tuneverook-card03.jpg',
   },
 ];
 
@@ -167,7 +167,7 @@ const tabProcessData = [
 // accordion section data
 const accordionData = {
   title: "TUNEVEROOK",
-  image: "/images/sub/img-acco-tiverook01.png",
+  image: "/images/sub/img-acco-tuneverook01.png",
   items: [
     {
       num: "1.",
@@ -203,7 +203,7 @@ const accordionData = {
 // hands section data
 const handsData = [
   {
-    img: '/images/sub/img-hand-tiverook01.jpg',
+    img: '/images/sub/img-hand-tuneverook01.jpg',
     tit: '골드제이 시그니처 리프팅 기술',
     txt: (
       <>
@@ -213,7 +213,7 @@ const handsData = [
     ),
   },
   {
-    img: '/images/sub/img-hand-tiverook02.jpg',
+    img: '/images/sub/img-hand-tuneverook02.jpg',
     tit: '즉각적인 탄력 개선과 지속적인 피부 회복',
     txt: (
       <>
@@ -222,7 +222,7 @@ const handsData = [
     ),
   },
   {
-    img: '/images/sub/img-hand-tiverook03.jpg',
+    img: '/images/sub/img-hand-tuneverook03.jpg',
     tit: '맞춤 설계형 시술 시스템',
     txt: (
       <>
@@ -232,7 +232,7 @@ const handsData = [
     ),
   },
   {
-    img: '/images/sub/img-hand-tiverook04.jpg',
+    img: '/images/sub/img-hand-tuneverook04.jpg',
     tit: '자연스러운 볼륨과 윤기 있는 피부결',
     txt: (
       <>
