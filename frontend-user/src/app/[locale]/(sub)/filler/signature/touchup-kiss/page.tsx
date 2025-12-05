@@ -104,6 +104,8 @@ export default function TouchUpKissPage() {
           <div className="sub-tit">The Authority in Lip Filler</div>
           <div className="tit">입술 디자인의 기준을 만듭니다.</div>
           <div className="txt">
+            레스틸렌 공식 LMT가 직접 연구 · 시술하는 ‘터치업 키스’
+            <br className="only-pc"/>
             입술 시술은 단순한 볼륨 주입이 아니라, 움직임 · 탄성 · 윤곽을 모두 고려한 정교한 디자인
             시술입니다.
             <br className="only-pc"/>
