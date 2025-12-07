@@ -13,13 +13,77 @@
   
       .box-area {
         width: 50%;
+
+        &.right-box {
+          @include pos($type: relative);
+          width: 71rem;
+          height: 67.5rem;
+
+          &.tab-margin {
+            margin-top: 4rem;
+          }
+
+          .img-box {
+            @include pos($type: absolute, $bottom: 0, $left: 0);
+            opacity: 0;
+            transition: opacity .3s ease;
+            
+            &.active {
+              opacity: 1;
+            }
+          }
+        }
+
         .tit {
           font-family: $fahkwang;
           font-size: 4.2rem;
           font-weight: 300;
           line-height: 130%;
           color: $color-gray-900;
+          &.ko {
+            font-family: $NanumMyeongjo;
+            font-size: 3.8rem;
+            font-weight: 400;
+            line-height: 150%;
+          }
         }
+
+        .sub-tit {
+          margin-bottom: 0.8rem;
+          font-size: 2rem;
+          font-weight: 500;
+          line-height: 150%;
+          color: $color-shadow;
+          
+          &.en {
+            font-family: $fahkwang;
+            font-weight: 300;
+            line-height: 130%;
+          }
+        }
+        
+        .tab-btn-wrap {
+          @include flex();
+          margin-top: 5rem;
+          gap: 1rem;
+
+          .tab-list {
+            padding: 1rem 3rem;
+            font-size: 1.8rem;
+            font-weight: 500;
+            line-height: 160%;
+            color: $color-gray-800;
+            background-color: $color-white;
+            border: 1px solid $color-shadow;
+            border-radius: 9999px;
+
+            &.active {
+              background: $color-shadow;
+              color: $color-white;
+            }
+          }
+        }
+
         .accordion-wrap {
           @include flex($direction: column);
           margin-top: 5rem;
@@ -82,6 +146,12 @@
         @include flex($direction: column);
         .box-area {
           width: 100%;
+
+          &.right-box {
+            &.tab-margin {
+              margin-top: 0;
+            }
+          }
         }
       }
     }
@@ -91,6 +161,10 @@
       background: linear-gradient(180deg, var(--Brand-GJ-White, #fdfcf9) 54.16%, #f2e8d2 100%);
       .content {
         .box-area {
+          &.right-box {
+            width: 100%;
+            height: 33rem;
+          }
           .tit {
             font-size: 2.2rem;
             text-align: center;
