@@ -118,6 +118,21 @@
           }
         }
       }
+      .kiss-txt-wrap {
+        @include pos($type: absolute, $top: 26.4rem, $left: 34.3rem);
+        transform: skewX(-8deg);
+        width: 38rem;
+        .txt {
+          font-family: $NanumMyeongjo;
+          font-size: 3.6rem;
+          font-weight: 400;
+          line-height: 150%;
+          color: $color-shadow;
+          & + .txt {
+            text-align: right;
+          }
+        }
+      }
     }
   
     .floating-txt {
@@ -216,6 +231,9 @@
               }
             }
           }
+        }
+        .kiss-txt-wrap {
+          display: none;
         }
       }
   

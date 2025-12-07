@@ -1,8 +1,8 @@
 'use client';
 
-// css
 import './page.scss';
 import Image from 'next/image';
+import { useState } from 'react';
 
 import {
   Accordion,
@@ -18,9 +18,15 @@ export type AccordionItemData = {
 };
 
 export interface AccordionSectionData {
-  title: string;
-  image: string;
-  items: AccordionItemData[];
+  title?: string;
+  titleKo?: string;
+  subTitEn?: string;
+  subTitKo?: string;
+  image?: string;
+  images?: string[];
+  tabs?: string[];
+  items?: AccordionItemData[];
+  tabList?: { items: AccordionItemData[] }[];
 }
 
 export interface SubAccordionSectionProps {
@@ -28,33 +34,93 @@ export interface SubAccordionSectionProps {
 }
 
 export default function SubAccordionSection({ data }: SubAccordionSectionProps) {
-  const { title, image, items } = data;
+  const {
+    title,
+    titleKo,
+    image,
+    images = [],
+    tabs = [],
+    items = [],
+    tabList = [],
+    subTitEn,
+    subTitKo,
+  } = data;
+
+  const [activeTab, setActiveTab] = useState(0);
+
+  // 탭 여부
+  const hasTabs = tabList.length > 1 && tabs.length > 1;
+
+  // 현재 아코디언 그룹
+  const currentItems =
+    hasTabs ? tabList[activeTab]?.items ?? [] : items;
 
   return (
     <>
       <div className="left-box box-area">
-        <div className="tit">{title}</div>
 
-        <Accordion type="single" collapsible defaultValue="item-1" className="accordion-wrap">
-          {items.map((item, i) => (
-            <AccordionItemRoot key={i} value={`item-${i + 1}`} className="acco-list">
-              <AccordionTrigger className="acco-tit">
-                <span className="num">{item.num}</span>
-                {item.title}
-              </AccordionTrigger>
+        {subTitEn && <div className="sub-tit en">{subTitEn}</div>}
+        {subTitKo && <div className="sub-tit">{subTitKo}</div>}
+        {title && <div className="tit">{title}</div>}
+        {titleKo && <div className="tit ko">{titleKo}</div>}
 
-              <AccordionContent className="acco-info">
-                {item.txt}
-              </AccordionContent>
-            </AccordionItemRoot>
-          ))}
-        </Accordion>
+        {hasTabs && (
+          <div className="tab-btn-wrap">
+            {tabs.map((tab, index) => (
+              <button
+                key={index}
+                className={`tab-list ${activeTab === index ? 'active' : ''}`}
+                onClick={() => setActiveTab(index)}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="tab-list-wrap">
+          <div className="tab-list">
+            <Accordion
+              type="single"
+              collapsible
+              defaultValue="item-1"
+              className="accordion-wrap"
+            >
+              {currentItems.map((item, i) => (
+                <AccordionItemRoot
+                  key={i}
+                  value={`item-${i + 1}`}
+                  className="acco-list"
+                >
+                  <AccordionTrigger className="acco-tit">
+                    <span className="num">{item.num}</span>
+                    {item.title}
+                  </AccordionTrigger>
+                  <AccordionContent className="acco-info">
+                    {item.txt}
+                  </AccordionContent>
+                </AccordionItemRoot>
+              ))}
+            </Accordion>
+          </div>
+        </div>
       </div>
 
-      <div className="right-box box-area">
-        <div className="img-box">
-          <Image src={image} alt="" width={710} height={675} />
-        </div>
+      <div className={`right-box box-area ${hasTabs ? 'tab-margin' : ''}`}>
+        {hasTabs && images.length > 0 ? (
+          images.map((img, i) => (
+            <div
+              key={i}
+              className={`img-box ${activeTab === i ? 'active' : ''}`}
+            >
+              <Image src={img} alt="" width={710} height={675} />
+            </div>
+          ))
+        ) : (
+          <div className="img-box active">
+            {image && <Image src={image} alt="" width={710} height={675} />}
+          </div>
+        )}
       </div>
     </>
   );
