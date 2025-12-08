@@ -543,7 +543,7 @@ export default function TouchUpKissPage() {
           </div>
           <Swiper className="balance-swiper" slidesPerView={'auto'}>
             <SwiperSlide className="balance-list">
-              <Link href="#">
+              <Link href="/ko/filler/signature/touchup-kiss">
                 <div className="img-box">
                   <Image
                     src={'/images/sub/img-balance-touchup-kiss.jpg'}
@@ -553,13 +553,13 @@ export default function TouchUpKissPage() {
                   />
                 </div>
 								<div className="info-wrap">
-									<div className="tit">브라이트 아이즈</div>
-									<p className="txt">브라이트아이즈에 터치업키스를 더하면 눈가의 밝기와 입술의 입체감이 조화롭게 연결되며 전체적인 인상이 한층 더 선명하고 부드럽게 완성됩니다.</p>
+									<div className="tit">터치업 키스</div>
+									<p className="txt">커스텀이마필러에 터치업키스를 함께하면 이마의 곡선 라인은 매끄럽게 입술 라인은 선명하게 잡혀 얼굴 실루엣이 더 조화롭게 연결됩니다.</p>
 								</div>
               </Link>
             </SwiperSlide>
             <SwiperSlide className="balance-list">
-              <Link href="#">
+              <Link href="/ko/filler/signature/custom-forehead">
                 <div className="img-box">
                   <Image
                     src={'/images/sub/img-balance-custom-forehead-filler.jpg'}
