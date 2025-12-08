@@ -722,7 +722,7 @@ export default function BrightEyesPage() {
           </div>
           <Swiper className="balance-swiper" slidesPerView={'auto'}>
             <SwiperSlide className="balance-list">
-              <Link href="#">
+              <Link href="/ko/filler/signature/bright-eyes">
                 <div className="img-box">
                   <Image
                     src={'/images/sub/img-balance-bright-eyes.jpg'}
@@ -738,7 +738,7 @@ export default function BrightEyesPage() {
               </Link>
             </SwiperSlide>
             <SwiperSlide className="balance-list">
-              <Link href="#">
+              <Link href="/ko/filler/signature/custom-forehead">
                 <div className="img-box">
                   <Image
                     src={'/images/sub/img-balance-custom-forehead-filler.jpg'}
