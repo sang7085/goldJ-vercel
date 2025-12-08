@@ -221,7 +221,7 @@ const handsData = [
     ),
   },
   {
-    img: '/images/sub/img-hand-oligio03.jpg',
+    img: '/images/sub/img-hand-demo.jpg',
     tit: '맞춤 에너지 설계로 모든 피부에 안전',
     txt: (
       <>
