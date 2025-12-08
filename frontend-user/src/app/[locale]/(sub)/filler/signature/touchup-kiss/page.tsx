@@ -300,7 +300,7 @@ const recommendData = [
   },
 ];
 
-export default function TouchUpKissPage() {
+export default function BrightEyesPage() {
   const isDevice = useDevice();
   const swiperRef = useRef<any>(null);
   const hands = useRef<any>(null);
@@ -388,7 +388,7 @@ export default function TouchUpKissPage() {
           />
           <Image
             className="only-mob"
-            src={'/images/sub/img-touchup-kiss01-mob.png'}
+            src={'/images/sub/img-touchup-kiss01.png'}
             alt=""
             width={332}
             height={133}
@@ -725,7 +725,7 @@ export default function TouchUpKissPage() {
               <Link href="#">
                 <div className="img-box">
                   <Image
-                    src={'/images/sub/img-balance-touchup-kiss01.jpg'}
+                    src={'/images/sub/img-balance-bright-eyes.jpg'}
                     alt=""
                     width={300}
                     height={352}
@@ -741,7 +741,7 @@ export default function TouchUpKissPage() {
               <Link href="#">
                 <div className="img-box">
                   <Image
-                    src={'/images/sub/img-balance-touchup-kiss02.jpg'}
+                    src={'/images/sub/img-balance-custom-forehead-filler.jpg'}
                     alt=""
                     width={300}
                     height={352}
