@@ -714,7 +714,7 @@ export default function BrightEyesPage() {
         </div>
         <div className="right-box" data-aos="fade-up">
           <div className="tit-wrap">
-            <div className="sub-tit">Before & After</div>
+            <div className="sub-tit">More Balanced Beauty</div>
             <div className="tit">
               완성도를 더하는 시너지 조합
               <br /> GJ 밸런스 시술 추천
@@ -756,6 +756,7 @@ export default function BrightEyesPage() {
           </Swiper>
         </div>
       </div>
+      {/* balance section end */}
     </>
   );
 }

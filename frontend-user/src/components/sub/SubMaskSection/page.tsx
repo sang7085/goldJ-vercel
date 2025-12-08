@@ -29,9 +29,10 @@ type MaskItem = {
 
 interface MaskContentProps {
   data: MaskItem[];
+  tabMenuClass?: string;
 }
 
-export default function SubMaskSection({ data }: MaskContentProps) {
+export default function SubMaskSection({ data, tabMenuClass }: MaskContentProps) {
   const swiperRef = useRef<any>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const isDevice = useDevice();
@@ -68,7 +69,7 @@ export default function SubMaskSection({ data }: MaskContentProps) {
         ))}
       </Swiper>
 
-      <div className="tab-menu">
+      <div className={`tab-menu ${tabMenuClass ? "side-face" : ""}`}>
         {data.map((item, i) => {
           const pos =
             isDevice === 'pc' ? item.pos.pc : isDevice === 'tablet' ? item.pos.tablet : {};

@@ -133,7 +133,7 @@ const accordionData = {
   subTitEn: 'Types of Custom Forehead Filler',
   // tab 있을 때 start
   tabs: ['더채움', '레스틸렌','쥬비덤', '벨로테로'],
-  images: ['/images/sub/img-acco-custom-forehead01.png', '/images/sub/img-acco-custom-forehead02.png', '/images/sub/img-acco-custom-forehead03.png', '/images/sub/img-acco-custom-forehead04.png'],
+  images: ['/images/sub/img-acco-chaeum.png', '/images/sub/img-acco-restulane.png', '/images/sub/img-acco-juvederm.png', '/images/sub/img-acco-belotero.png'],
   // tab 있을 때 end
   tabList: [
     {
@@ -242,7 +242,7 @@ const accordionData = {
 // hands section data
 const handsData = [
   {
-    img: '/images/sub/img-hand-custom-forehead01.jpg',
+    img: '/images/sub/img-hand-demo.jpg',
     tit: '이중 필러 레이어링 기술',
     txt: (
       <>
@@ -681,7 +681,7 @@ export default function BrightEyesPage() {
         </div>
         <div className="right-box" data-aos="fade-up">
           <div className="tit-wrap">
-            <div className="sub-tit">Before & After</div>
+            <div className="sub-tit">More Balanced Beauty</div>
             <div className="tit">
               완성도를 더하는 시너지 조합
               <br /> GJ 밸런스 시술 추천
