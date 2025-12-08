@@ -11,6 +11,15 @@ export type SubTopData = {
 };
   
   export const subTopDataMap: Record<string, SubTopData> = {
+    "about/clinic": {
+      title: "Gold J Clinic",
+      subTitle: "골드제이의원",
+      desc: "손끝에 담긴 진심이 완성하는 아름다운 순간 \n 골드제이에서 당신의 가장 빛나는 시간을 경험하세요.",
+      img: "/images/sub/subTop/sub-top-clinic.webp",
+      imgMob: "/images/sub/subTop/sub-top-clinic-mob.webp",
+      white: true,
+      size: "large",
+    },
     "lifting/signature/scan-ulthera": {
       title: "Scan Ulthera",
       subTitle: "스캔 울쎄라",
