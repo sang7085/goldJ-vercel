@@ -569,7 +569,7 @@ input {
       }
       .letter-wrap {
         @include pos($top: 6rem, $transX: -50%, $transY: 0);
-        @include flex($direction: column, $align: center);
+        @include flex($direction: column, $align: center, $justify: center);
         padding: 3rem 0 0;
         width: calc(100% - 5rem);
         height: calc(100% - 18rem);
