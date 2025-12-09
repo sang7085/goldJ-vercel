@@ -313,7 +313,7 @@ useEffect(() => {
         trigger: el,
         start: devicePoint,
         end: "bottom top",
-        // markers: true,
+        markers: true,
         onEnter: () => {
           const year = el.getAttribute("data-year");
           if (year) yearRef.current.textContent = year;
