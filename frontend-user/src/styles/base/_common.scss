@@ -1027,6 +1027,62 @@ body {
   }
 }
 
+.brand-message-section {
+  margin: 0 auto;
+  padding: 14rem 0;
+  max-width: 144rem;
+  .tit-wrap {
+    @include flex($justify: space-between);
+    .tit {
+      font-family: $NanumMyeongjo;
+      font-size: 3.2rem;
+      font-weight: 400;
+      line-height: 150%;
+      color: $color-gray-900;
+    }
+    .txt {
+      width: 78rem;
+      font-size: 1.8rem;
+      font-weight: 400;
+      line-height: 160%;
+      color: $color-gray-700;
+    }
+  }
+  .img-box {
+    margin-top: 6rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .brand-message-section {
+    padding: 10rem 2rem;
+    .tit-wrap {
+      @include flex($direction: column);
+      gap: 3rem;
+      .txt {
+        width: 100%;
+      }
+    }
+    .img-box {
+      margin-top: 3rem;
+    }
+  }
+}
+@media (max-width: 767px) {
+  .brand-message-section {
+    padding: 6rem 2rem;
+    .tit-wrap {
+      text-align: center;
+      .tit {
+        font-size: 2rem;
+      }
+      .txt {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
+
 .sub-hero-section {
   .img-box {
     @include pos($type: relative);
