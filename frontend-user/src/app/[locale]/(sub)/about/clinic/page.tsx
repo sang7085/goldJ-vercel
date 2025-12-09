@@ -312,6 +312,7 @@ useEffect(() => {
       scrollTrigger: {
         trigger: el,
         start: devicePoint,
+        end: "bottom top",
         // markers: true,
         onEnter: () => {
           const year = el.getAttribute("data-year");
