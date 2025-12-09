@@ -469,6 +469,14 @@ input {
   }
 }
 
+body {
+  &.kakao-webview {
+    .letter-section {
+      height: calc(var(--vh) * 500) !important;
+    }
+  }
+}
+
 .letter-section {
   @include pos($type: relative);
   width: 100%;
@@ -591,6 +599,15 @@ input {
       .desc {
         font-size: 1.5rem;
       }
+    }
+  }
+}
+
+body {
+  &.kakao-webview {
+    .philsophy-section {
+      height: calc(var(--vh) * 800) !important;
+
     }
   }
 }
