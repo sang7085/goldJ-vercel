@@ -294,39 +294,39 @@ export default function ClinicPage() {
     });
   }, []);
 
-// history
-useEffect(() => {
-  if (!yearRef.current) return;
+  // history
+  useEffect(() => {
+    if (!yearRef.current) return;
 
-  const devicePoint =
-    isDevice === "pc"
-      ? "top +=15%"
-      : isDevice === "tablet"
-      ? "top +=30%"
-      : "top +=30%";
+    const devicePointStart =
+      isDevice === 'pc' ? 'top +=15%' : isDevice === 'tablet' ? 'top +=30%' : 'top +=30%';
 
-  historyItemRefs.current.forEach((el: HTMLElement | null) => {
-    if (!el) return;
+    const devicePointEnd =
+      isDevice === 'pc' ? 'bottom +=15%' : isDevice === 'tablet' ? 'bottom +=30%' : 'bottom +=30%';
 
-    gsap.to({}, {
-      scrollTrigger: {
-        trigger: el,
-        start: devicePoint,
-        end: "bottom top",
-        // markers: true,
-        onEnter: () => {
-          const year = el.getAttribute("data-year");
-          if (year) yearRef.current.textContent = year;
-        },
-        onEnterBack: () => {
-          const year = el.getAttribute("data-year");
-          if (year) yearRef.current.textContent = year;
+    historyItemRefs.current.forEach((el: HTMLElement | null) => {
+      if (!el) return;
+
+      gsap.to(
+        {},
+        {
+          scrollTrigger: {
+            trigger: el,
+            start: devicePointStart,
+            end: devicePointEnd,
+            onEnter: () => {
+              const year = el.getAttribute('data-year');
+              if (year) yearRef.current.textContent = year;
+            },
+            onEnterBack: () => {
+              const year = el.getAttribute('data-year');
+              if (year) yearRef.current.textContent = year;
+            },
+          },
         }
-      }
+      );
     });
-  });
-}, []);
-
+  }, []);
 
   return (
     <>
@@ -516,8 +516,22 @@ useEffect(() => {
             <div className="img-scrub">
               {philImgs.map((item, i) => (
                 <div className="img-box" key={i} ref={(el) => void (imgRefs.current[i] = el)}>
-                  <Image className="only-pc" src={item.img} alt="" width={849} height={944} priority />
-                  <Image className="only-mob" src={item.imgMob} alt="" width={375} height={678} priority />
+                  <Image
+                    className="only-pc"
+                    src={item.img}
+                    alt=""
+                    width={849}
+                    height={944}
+                    priority
+                  />
+                  <Image
+                    className="only-mob"
+                    src={item.imgMob}
+                    alt=""
+                    width={375}
+                    height={678}
+                    priority
+                  />
                 </div>
               ))}
             </div>
@@ -653,7 +667,14 @@ useEffect(() => {
           </div>
           <div className="info">
             {historyData.map((item, i) => (
-              <div className="item-list" data-year={item.year} ref={(el) => {historyItemRefs.current[i] = el;}} key={i}>
+              <div
+                className="item-list"
+                data-year={item.year}
+                ref={(el) => {
+                  historyItemRefs.current[i] = el;
+                }}
+                key={i}
+              >
                 <div className="month">{item.month}</div>
                 <div className="info-box">
                   {item.items.map((block, j) => (
