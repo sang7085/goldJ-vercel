@@ -241,7 +241,7 @@ input {
 
 @media (max-width: 1023px) {
   .sub-intro-section {
-    .content{
+    .content {
       @include flex($direction: column, $align: center);
       .left-box {
         transform: translateX(0);
@@ -267,9 +267,12 @@ input {
 .ability-section {
   padding: 14rem 24rem 0;
   max-width: 100%;
-  background: var(--Linear-bg-1, linear-gradient(180deg, var(--Brand-GJ-White, #FDFCF9) 24.65%, #E9DCC0 100%));
+  background: var(
+    --Linear-bg-1,
+    linear-gradient(180deg, var(--Brand-GJ-White, #fdfcf9) 24.65%, #e9dcc0 100%)
+  );
   .content {
-    @include flex($direction:row-reverse);
+    @include flex($direction: row-reverse);
     gap: 16.6rem;
     .left-box {
       .tit-wrap {
@@ -320,7 +323,7 @@ input {
     padding: 10rem 2rem 0;
     width: 100%;
     .content {
-      @include flex($direction:column);
+      @include flex($direction: column);
       gap: 3rem;
       width: 100%;
       .left-box {
@@ -352,7 +355,7 @@ input {
     padding: 6rem 2rem 0;
     width: 100%;
     .content {
-      @include flex($direction:column);
+      @include flex($direction: column);
       gap: 3rem;
       width: 100%;
       .left-box {
@@ -368,7 +371,7 @@ input {
             margin-top: 3rem;
             .swiper-slide {
               width: 100%;
-              
+
               & + .swiper-slide {
                 margin-left: 0;
               }
@@ -392,7 +395,7 @@ input {
             z-index: 1;
             width: 2rem;
             height: 2rem;
-            background: url("/images/sub/icon-sub-ability-arrow.svg") no-repeat 0 / cover;
+            background: url('/images/sub/icon-sub-ability-arrow.svg') no-repeat 0 / cover;
           }
           .next-btn {
             right: 0;
@@ -474,11 +477,11 @@ input {
     @include pos($type: sticky, $top: 0, $left: 0);
     width: 100%;
     height: calc(100% / 5);
-    background: url("/images/sub/img-letter-bg.jpg")no-repeat 0 / cover;
+    background: url('/images/sub/img-letter-bg.jpg') no-repeat 0 / cover;
     .letter-img-box {
       @include pos($type: absolute, $bottom: 0, $left: 50%, $transX: -50%);
       width: 109rem;
-    } 
+    }
     .letter-wrap {
       @include posAbsolCenter();
       @include flex($direction: column, $align: center);
@@ -550,6 +553,9 @@ input {
         padding: 0;
         width: 90%;
       }
+      .desc {
+        margin-top: 3rem;
+      }
     }
   }
 }
@@ -558,7 +564,7 @@ input {
   .letter-section {
     .content {
       .letter-img-box {
-        @include pos($bottom: 6rem, $transX: -50%,);
+        @include pos($bottom: 6rem, $transX: -50%);
         width: calc(100% - 2.8rem);
       }
       .letter-wrap {
@@ -583,7 +589,6 @@ input {
         }
       }
       .desc {
-        margin-top: 3rem;
         font-size: 1.5rem;
       }
     }
@@ -610,7 +615,7 @@ input {
           clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
 
           &:first-child {
-            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);          
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
           }
         }
       }
@@ -669,14 +674,14 @@ input {
             @include flex($align: center);
             gap: 28.3rem;
             padding: 2.6rem 1.6rem;
-            
+
             .num {
               font-family: $fahkwang;
               font-size: 3.6rem;
               font-weight: 300;
               line-height: 140%;
               color: $color-gray-800;
-              transition: color .3s ease;
+              transition: color 0.3s ease;
             }
             .tit {
               font-family: $fahkwang;
@@ -696,7 +701,7 @@ input {
             color: $color-gray-700;
             max-height: 0;
             opacity: 0;
-            transition: all .6s ease;
+            transition: all 0.6s ease;
           }
         }
       }
@@ -757,7 +762,6 @@ input {
               .num {
                 font-size: 2rem;
                 color: $color-white;
-
               }
               .tit {
                 font-size: 2rem;
@@ -765,6 +769,7 @@ input {
               }
             }
             .hide-txt {
+              font-size: 1.5rem;
               color: $color-white;
             }
           }
@@ -773,8 +778,236 @@ input {
     }
   }
 }
-@media (max-width: 767px) {
 
+.specialty-section {
+  .content {
+    @include flex();
+    gap: 7.4rem;
+    margin-top: 7rem;
+    width: 100%;
+    .content-list {
+      @include flex($align: flex-end);
+      gap: 3rem;
+      width: calc(100% / 3);
+      height: 40rem;
+      .img-box {
+        flex-shrink: 0;
+        width: 20rem;
+      }
+      .info-box {
+        .tit {
+          font-size: 2rem;
+          font-weight: 500;
+          line-height: 150%;
+          color: $color-gray-800;
+        }
+        .txt {
+          margin-top: 0.8rem;
+          font-size: 1.8rem;
+          font-weight: 400;
+          line-height: 160%;
+          color: $color-gray-700;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .specialty-section {
+    .content {
+      gap: 3rem;
+      margin-top: 3rem;
+      .content-list {
+        display: block;
+        height: auto;
+        .img-box {
+          width: 100%;
+        }
+        .info-box {
+          margin-top: 2rem;
+          text-align: center;
+          .tit {
+            font-size: 1.6rem;
+          }
+          .txt {
+            font-size: 1.5rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .specialty-section {
+    .content {
+      @include flex($direction: column);
+      .content-list {
+        width: 100%;
+        .info-box {
+          margin-top: 2rem;
+          text-align: center;
+          .tit {
+            font-size: 1.6rem;
+          }
+          .txt {
+            font-size: 1.5rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+.history-section {
+  @include pos($type: relative);
+  padding: 14rem 0;
+  margin: 0 auto;
+  max-width: 144rem;
+  .content {
+    @include flex($justify: space-between);
+    gap: 10rem;
+    width: 100%;
+    .year-wrap {
+      @include pos($type: sticky, $top: 10rem);
+      @include flex();
+      gap: 7.2rem;
+      align-self: flex-start;
+      .line {
+        margin-top: 4.8rem;
+        width: 26.6rem;
+        height: 1px;
+        background: $color-cotton;
+      }
+      .tit-wrap {
+        .year {
+          font-family: $fahkwang;
+          font-size: 10rem;
+          font-weight: 300;
+          line-height: 100%;
+          color: var(--Gray-900, #171717);
+        }
+        .sub-tit {
+          font-family: $fahkwang;
+          font-size: 2rem;
+          font-weight: 300;
+          line-height: 130%;
+          color: $color-shadow;
+        }
+      }
+    }
+    .info {
+      margin-top: 3rem;
+      .item-list {
+        @include flex();
+        gap: 4.3rem;
+
+        & + .item-list {
+          margin-top: 5rem;
+        }
+        .month {
+          font-family: $fahkwang;
+          font-size: 3.6rem;
+          font-weight: 300;
+          line-height: 100%;
+          color: $color-gray-800;
+        }
+      }
+      .info-box {
+        .info-list {
+
+          & + .info-list {
+            margin-top: 2.4rem;
+          }
+          .txt {
+            font-size: 1.8rem;
+            font-weight: 400;
+            line-height: 160%;
+            color: $color-gray-800;
+          }
+          .img-box {
+            margin-top: 1.6rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .history-section {
+    padding: 10rem 2rem;
+    .content {
+      display: block;
+      .year-wrap {
+        @include pos($type: sticky, $top: 0);
+        padding: 5.2rem 0 2rem;
+        background: $color-gj-white;
+        .tit-wrap {
+          width: 100%;
+          text-align: center;
+        }
+        .line {
+          display: none;
+        }
+      }
+      .info {
+        .item-list {
+          @include flex($justify: space-between);
+          .info-box {
+            width: 64rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .history-section {
+    padding: 0 2rem 6rem;
+    .content {
+      .year-wrap {
+        .tit-wrap {
+          .year {
+            font-size: 6rem;
+          }
+          .sub-tit {
+            font-size: 1.4rem;
+          }
+        }
+      }
+      .info {
+        .item-list {
+          gap: 3.4rem;
+
+          & + .item-list {
+            margin-top: 1.6rem;
+          }
+
+          .month {
+            font-size: 2rem; 
+          }
+        }
+        .info-box {
+          width: 100%;
+          .info-list {
+            & + .info-list {
+              margin-top: 1.6rem;
+            }
+
+            .txt {
+              font-size: 1.5rem;     
+            }
+            .img-box {
+              margin-top: 1.2rem;  
+            }
+          }
+        }
+      }
+    }
+  }
 }
 
 .sub-hero-section {

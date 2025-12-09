@@ -39,45 +39,161 @@ const pencilTxt = [
 
 const philImgs = [
   {
-    img: "/images/sub/img-philsophy01.jpg",
-    imgMob: "/images/sub/img-philsophy01-mob.jpg",
+    img: '/images/sub/img-philsophy01.jpg',
+    imgMob: '/images/sub/img-philsophy01-mob.jpg',
   },
   {
-    img: "/images/sub/img-philsophy02.jpg",
-    imgMob: "/images/sub/img-philsophy02-mob.jpg",
+    img: '/images/sub/img-philsophy02.jpg',
+    imgMob: '/images/sub/img-philsophy02-mob.jpg',
   },
   {
-    img: "/images/sub/img-philsophy01.jpg",
-    imgMob: "/images/sub/img-philsophy01-mob.jpg",
+    img: '/images/sub/img-philsophy01.jpg',
+    imgMob: '/images/sub/img-philsophy01-mob.jpg',
   },
   {
-    img: "/images/sub/img-philsophy02.jpg",
-    imgMob: "/images/sub/img-philsophy02-mob.jpg",
+    img: '/images/sub/img-philsophy02.jpg',
+    imgMob: '/images/sub/img-philsophy02-mob.jpg',
   },
 ];
 
 const philTxt = [
   {
-    num: "1",
-    tit: "Gold Hyun Joo",
-    hideTxt: <>골드제이는 빛나는 피부를 위해 이현주 원장님이<br className="only-pc" /> 직접 진단하고 노하우 기반의 맞춤 솔루션을 제공합니다.</> 
+    num: '1',
+    tit: 'Gold Hyun Joo',
+    hideTxt: (
+      <>
+        골드제이는 빛나는 피부를 위해 이현주 원장님이
+        <br className="only-pc" /> 직접 진단하고 노하우 기반의 맞춤 솔루션을 제공합니다.
+      </>
+    ),
   },
   {
-    num: "2",
-    tit: "Give Joy",
-    hideTxt: <>골드제이는 피부 변화를 통해 고객이 스스로를 사랑하고, <br className="only-pc" />행복한 삶을 누릴 수 있도록 돕습니다.</> 
+    num: '2',
+    tit: 'Give Joy',
+    hideTxt: (
+      <>
+        골드제이는 피부 변화를 통해 고객이 스스로를 사랑하고, <br className="only-pc" />
+        행복한 삶을 누릴 수 있도록 돕습니다.
+      </>
+    ),
   },
   {
-    num: "3",
-    tit: "Gift Justly",
-    hideTxt: <>당신의 피부와 삶이 함께 빛나도록,<br className="only-pc" /> 골드제이는 아름다움의 진심을 선물합니다.</> 
+    num: '3',
+    tit: 'Gift Justly',
+    hideTxt: (
+      <>
+        당신의 피부와 삶이 함께 빛나도록,
+        <br className="only-pc" /> 골드제이는 아름다움의 진심을 선물합니다.
+      </>
+    ),
   },
   {
-    num: "4",
-    tit: "Gold J Clinic",
-    hideTxt: <>프리미엄 감각이 담긴 프라이빗 공간에서<br className="only-pc" /> 편안하고 안심할 수 있는 치료 환경을 제공합니다.</> 
+    num: '4',
+    tit: 'Gold J Clinic',
+    hideTxt: (
+      <>
+        프리미엄 감각이 담긴 프라이빗 공간에서
+        <br className="only-pc" /> 편안하고 안심할 수 있는 치료 환경을 제공합니다.
+      </>
+    ),
   },
-]
+];
+
+const historyData = [
+  // 달마다 느는 구조
+  {
+    year: 2023,
+    month: '03',
+    items: [
+      {
+        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        img: '/images/sub/img-history01.jpg',
+      },
+      {
+        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        img: '',
+      },
+    ],
+  },
+  {
+    year: 2023,
+    month: '01',
+    items: [
+      {
+        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        img: '',
+      },
+      {
+        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        img: '',
+      },
+    ],
+  },
+  {
+    year: 2022,
+    month: '08',
+    items: [
+      {
+        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        img: '/images/sub/img-history01.jpg',
+      },
+      {
+        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        img: '',
+      },
+    ],
+  },
+  {
+    year: 2021,
+    month: '08',
+    items: [
+      {
+        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        img: '/images/sub/img-history01.jpg',
+      },
+      {
+        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        img: '',
+      },
+    ],
+  },
+  {
+    year: 2021,
+    month: '07',
+    items: [
+      {
+        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        img: '/images/sub/img-history01.jpg',
+      },
+      {
+        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        img: '',
+      },
+    ],
+  },
+  {
+    year: 2021,
+    month: '05',
+    items: [
+      {
+        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        img: '/images/sub/img-history01.jpg',
+      },
+      {
+        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        img: '',
+      },
+      {
+        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        img: '',
+      },
+      {
+        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        img: '',
+      },
+    ],
+  },
+];
 
 export default function ClinicPage() {
   const isDevice = useDevice();
@@ -94,6 +210,10 @@ export default function ClinicPage() {
   const philsophySecRef = useRef<any>(null);
   const imgRefs = useRef<(HTMLElement | null)[]>([]);
   const infoRefs = useRef<(HTMLElement | null)[]>([]);
+
+  // history 관련
+  const yearRef = useRef<any>(null);
+  const historyItemRefs = useRef<any[]>([]);
 
   // Aos
   useEffect(() => {
@@ -131,14 +251,18 @@ export default function ClinicPage() {
 
     liRefs.current.forEach((el: HTMLLIElement | null, i: number) => {
       if (!el) return;
-      tl.to(el,{
+      tl.to(
+        el,
+        {
           duration: 1,
           maskPositionX: '0',
-        }, i);
+        },
+        i
+      );
     });
   }, []);
 
-  // philsophy 
+  // philsophy
   useEffect(() => {
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -151,20 +275,57 @@ export default function ClinicPage() {
           const progress = self.progress;
           const total = imgRefs.current.length;
           const index = Math.floor(progress * total);
-  
-          infoRefs.current.forEach((el) => el?.classList.remove("active"));
-          infoRefs.current[index]?.classList.add("active");
-        }
+
+          infoRefs.current.forEach((el) => el?.classList.remove('active'));
+          infoRefs.current[index]?.classList.add('active');
+        },
       },
     });
     imgRefs.current.forEach((el, i) => {
       if (!el) return;
-      tl.to(el, {
+      tl.to(
+        el,
+        {
           duration: 1,
-          clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
-        }, i)
+          clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+        },
+        i
+      );
     });
-  }, [])
+  }, []);
+
+// history
+useEffect(() => {
+  if (!yearRef.current) return;
+
+  const devicePoint =
+    isDevice === "pc"
+      ? "top +=15%"
+      : isDevice === "tablet"
+      ? "top +=30%"
+      : "top +=30%";
+
+  historyItemRefs.current.forEach((el: HTMLElement | null) => {
+    if (!el) return;
+
+    gsap.to({}, {
+      scrollTrigger: {
+        trigger: el,
+        start: devicePoint,
+        // markers: true,
+        onEnter: () => {
+          const year = el.getAttribute("data-year");
+          if (year) yearRef.current.textContent = year;
+        },
+        onEnterBack: () => {
+          const year = el.getAttribute("data-year");
+          if (year) yearRef.current.textContent = year;
+        }
+      }
+    });
+  });
+}, []);
+
 
   return (
     <>
@@ -186,7 +347,13 @@ export default function ClinicPage() {
           </div>
           <div className="right-box">
             <div className="img-box">
-              <Image src={'/images/sub/img-clinic01.jpg'} alt="" width={976} height={600} priority />
+              <Image
+                src={'/images/sub/img-clinic01.jpg'}
+                alt=""
+                width={976}
+                height={600}
+                priority
+              />
             </div>
           </div>
         </div>
@@ -217,7 +384,13 @@ export default function ClinicPage() {
               >
                 <SwiperSlide>
                   <div className="img-box">
-                    <Image src={'/images/sub/img-ability01.jpg'} alt="" width={344} height={340} priority />
+                    <Image
+                      src={'/images/sub/img-ability01.jpg'}
+                      alt=""
+                      width={344}
+                      height={340}
+                      priority
+                    />
                   </div>
                   <div className="info-box">
                     <div className="tit">레스틸렌 선정 공식 자문위원</div>
@@ -230,7 +403,13 @@ export default function ClinicPage() {
                 </SwiperSlide>
                 <SwiperSlide>
                   <div className="img-box">
-                    <Image src={'/images/sub/img-ability02.jpg'} alt="" width={344} height={340} priority />
+                    <Image
+                      src={'/images/sub/img-ability02.jpg'}
+                      alt=""
+                      width={344}
+                      height={340}
+                      priority
+                    />
                   </div>
                   <div className="info-box">
                     <div className="tit">하이드라페이셜 공식 키닥터</div>
@@ -252,7 +431,13 @@ export default function ClinicPage() {
           </div>
           <div className="right-box">
             <div className="img-box">
-              <Image src={'/images/sub/img-ability-doctor.png'} alt="" width={508} height={818} priority />
+              <Image
+                src={'/images/sub/img-ability-doctor.png'}
+                alt=""
+                width={508}
+                height={818}
+                priority
+              />
             </div>
           </div>
         </div>
@@ -278,6 +463,7 @@ export default function ClinicPage() {
             alt=""
             width={954}
             height={344}
+            priority
           />
           <Image
             className="only-mob"
@@ -285,6 +471,7 @@ export default function ClinicPage() {
             alt=""
             width={240}
             height={666}
+            priority
           />
         </div>
       </div>
@@ -293,7 +480,13 @@ export default function ClinicPage() {
       <div className="letter-section" ref={sectionRef}>
         <div className="content">
           <div className="letter-img-box">
-            <Image src={'/images/sub/img-letter-bg.png'} alt="" width={1090} height={739} priority />
+            <Image
+              src={'/images/sub/img-letter-bg.png'}
+              alt=""
+              width={1090}
+              height={739}
+              priority
+            />
           </div>
           <div className="letter-wrap">
             <div className="img-box">
@@ -308,7 +501,9 @@ export default function ClinicPage() {
                 </li>
               ))}
             </ul>
-            <div className="desc" ref={descRef}>골드제이 의료진 일동</div>
+            <div className="desc" ref={descRef}>
+              골드제이 의료진 일동
+            </div>
           </div>
         </div>
       </div>
@@ -320,8 +515,8 @@ export default function ClinicPage() {
             <div className="img-scrub">
               {philImgs.map((item, i) => (
                 <div className="img-box" key={i} ref={(el) => void (imgRefs.current[i] = el)}>
-                  <Image className="only-pc" src={item.img} alt="" width={849} height={944}/>
-                  <Image className="only-mob" src={item.imgMob} alt="" width={375} height={678}/>
+                  <Image className="only-pc" src={item.img} alt="" width={849} height={944} priority />
+                  <Image className="only-mob" src={item.imgMob} alt="" width={375} height={678} priority />
                 </div>
               ))}
             </div>
@@ -334,7 +529,11 @@ export default function ClinicPage() {
             </div>
             <ul className="info-wrap">
               {philTxt.map((item, i) => (
-                <li className={`info-list ${i === 0 ? "active" : ""}`} key={i} ref={(el) => void (infoRefs.current[i] = el)}>
+                <li
+                  className={`info-list ${i === 0 ? 'active' : ''}`}
+                  key={i}
+                  ref={(el) => void (infoRefs.current[i] = el)}
+                >
                   <div className="num-tit">
                     <div className="num">{item.num}</div>
                     <div className="tit">{item.tit}</div>
@@ -347,6 +546,137 @@ export default function ClinicPage() {
         </div>
       </div>
       {/* sub Philsophy section end */}
+      {/* sub Specialty section start */}
+      <div className="tit-sec specialty-section">
+        <div className="tit-wrap">
+          <div className="sub-tit">Gold J Specialty</div>
+          <div className="tit">
+            황금비율 디자인,
+            <br className="only-mob" /> 정교함이 만든 자연스러움
+          </div>
+          <p className="txt">
+            우리는 얼굴을 채우지 않습니다.
+            <br className="only-mob" /> 흐름과 균형을 디자인합니다.
+          </p>
+        </div>
+        <div className="content">
+          <div className="content-list">
+            <div className="img-box">
+              <Image
+                className="only-pc"
+                src={'/images/sub/img-specialty01.jpg'}
+                alt=""
+                width={200}
+                height={400}
+                priority
+              />
+              <Image
+                className="only-mob"
+                src={'/images/sub/img-specialty01-mob.jpg'}
+                alt=""
+                width={335}
+                height={130}
+                priority
+              />
+            </div>
+            <div className="info-box">
+              <div className="tit">필러, 보톡스, 리프팅</div>
+              <p className="txt">숫자가 아닌 감각으로 황금비율을 완성합니다.</p>
+            </div>
+          </div>
+          <div className="content-list">
+            <div className="img-box">
+              <Image
+                className="only-pc"
+                src={'/images/sub/img-specialty02.jpg'}
+                alt=""
+                width={200}
+                height={400}
+                priority
+              />
+              <Image
+                className="only-mob"
+                src={'/images/sub/img-specialty02-mob.jpg'}
+                alt=""
+                width={335}
+                height={130}
+                priority
+              />
+            </div>
+            <div className="info-box">
+              <div className="tit">
+                자연스러운 볼륨, <br className="only-pc" />
+                부드러운 인상
+              </div>
+              <p className="txt">그 속에 숨은 정교함이 Gold J의 기술입니다.</p>
+            </div>
+          </div>
+          <div className="content-list">
+            <div className="img-box">
+              <Image
+                className="only-pc"
+                src={'/images/sub/img-specialty03.jpg'}
+                alt=""
+                width={200}
+                height={400}
+                priority
+              />
+              <Image
+                className="only-mob"
+                src={'/images/sub/img-specialty03-mob.jpg'}
+                alt=""
+                width={335}
+                height={130}
+                priority
+              />
+            </div>
+            <div className="info-box">
+              <div className="tit">정품, 정량, 정밀</div>
+              <p className="txt">세 가지의 원칙으로 신뢰를 빚습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* sub Specialty section end */}
+      {/* sub History section start */}
+      <div className="history-section">
+        <div className="content">
+          <div className="year-wrap">
+            <div className="tit-wrap">
+              <div className="year">
+                <span ref={yearRef}>2023</span>
+              </div>
+              <div className="sub-tit">The History of Gold J Clinic</div>
+            </div>
+            <div className="line"></div>
+          </div>
+          <div className="info">
+            {historyData.map((item, i) => (
+              <div className="item-list" data-year={item.year} ref={(el) => {historyItemRefs.current[i] = el;}} key={i}>
+                <div className="month">{item.month}</div>
+                <div className="info-box">
+                  {item.items.map((block, j) => (
+                    <div className="info-list" key={j}>
+                      {block.txt.map((txtItem, k) => (
+                        <div className="txt" key={k}>
+                          {txtItem}
+                        </div>
+                      ))}
+
+                      {block.img && (
+                        <div className="img-box">
+                          <Image src={block.img} alt="" width={640} height={400} priority />
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      {/* sub History section end */}
     </>
   );
 }
