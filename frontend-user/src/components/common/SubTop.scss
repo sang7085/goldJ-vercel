@@ -56,11 +56,11 @@
     @include pos($type: relative);
     margin-top: 2.8rem;
     display: block;
-    width: 19.6rem;
+    width: auto;
 
     .active-list {
       @include pos($type: relative);
-      padding: 1.4rem 1rem 1.4rem 0;
+      padding: 1.4rem 7.4rem 1.4rem 5rem;
       display: block;
       width: 100%;
       text-align: center;
@@ -162,11 +162,18 @@
 
     .content {
       justify-content: flex-start;
+      
+      &.center {
+        justify-content: center;
+        .tit-wrap {
+          padding: 0;
+        }
+      }
     }
+
     .btn-wrap {
-      width: 16.3rem;
       .active-list {
-        padding: 1rem 1rem 1rem 0;
+        padding: 1rem 6rem 1rem 4rem;
         font-size: 1.4rem;
       }
       .list-wrap {

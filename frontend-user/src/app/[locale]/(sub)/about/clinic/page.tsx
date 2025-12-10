@@ -1,13 +1,4 @@
 'use client';
-
-// component
-import SubCardSection from '@/components/sub/SubCardSection/page';
-import SubAccordionSection from '@/components/sub/SubAccordionSection/page';
-import DragImage from '@/components/sub/DragImage/page';
-import HandsSwiper from '@/components/sub/HandsSwiper/page';
-import SubMaskSection from '@/components/sub/SubMaskSection/page';
-import SynergySwiper from '@/components/sub/SynergySwiper/page';
-
 // hooks
 import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
@@ -374,7 +365,7 @@ export default function ClinicPage() {
   return (
     <>
       {/* sub intro section start */}
-      <div className="tit-sec sub-intro-section">
+      <div className="tit-sec con-1440 sub-intro-section">
         <div className="content" data-aos="fade-up">
           <div className="left-box">
             <div className="tit-wrap">
@@ -404,7 +395,7 @@ export default function ClinicPage() {
       </div>
       {/* sub intro section end */}
       {/* sub ability section start */}
-      <div className="tit-sec ability-section">
+      <div className="tit-sec con-1440 ability-section">
         <div className="content">
           <div className="left-box">
             <div className="tit-wrap">
@@ -488,7 +479,7 @@ export default function ClinicPage() {
       </div>
       {/* sub ability section end */}
       {/* sub heritage section start */}
-      <div className="tit-sec heritage-section">
+      <div className="tit-sec con-1440 heritage-section">
         <div className="left-box">
           <div className="tit-wrap">
             <div className="sub-tit">The Heritage of Gold J Expertise</div>
@@ -605,7 +596,7 @@ export default function ClinicPage() {
       </div>
       {/* sub Philsophy section end */}
       {/* sub Specialty section start */}
-      <div className="tit-sec specialty-section">
+      <div className="tit-sec con-1440 specialty-section">
         <div className="tit-wrap">
           <div className="sub-tit">Gold J Specialty</div>
           <div className="tit">
@@ -697,7 +688,7 @@ export default function ClinicPage() {
       </div>
       {/* sub Specialty section end */}
       {/* sub History section start */}
-      <div className="history-section">
+      <div className="history-section con-1440">
         <div className="content">
           <div className="year-wrap">
             <div className="tit-wrap">
@@ -743,7 +734,7 @@ export default function ClinicPage() {
       </div>
       {/* sub History section end */}
       {/* coreValue section start */}
-      <div className="tit-sec core-value-section" data-aos="fade-up">
+      <div className="tit-sec con-1440 core-value-section" data-aos="fade-up">
         <div className="tit-wrap only-mob">
           <div className="sub-tit">Core Values of Gold J Clinic</div>
           <div className="tit">골드제이의원의 핵심가치</div>
@@ -796,7 +787,7 @@ export default function ClinicPage() {
       </div>
       {/* coreValue section end */}
       {/* Brand Message section start */}
-      <div className="brand-message-section">
+      <div className="brand-message-section con-1440">
         <div className="tit-wrap">
           <div className="tit">당신의 가장 빛나는 순간,<br/> 지금 골드제이에서</div>
           <p className="txt">

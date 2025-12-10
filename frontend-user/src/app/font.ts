@@ -1,5 +1,5 @@
 import localFont from 'next/font/local';
-import { Nanum_Myeongjo, Fahkwang } from 'next/font/google';
+import { Nanum_Myeongjo, Fahkwang} from 'next/font/google';
 
 // pretendard
 export const pretendard = localFont({
@@ -51,6 +51,39 @@ export const pretendard = localFont({
     },
   ],
   variable: '--font-pretendard',
+  display: 'swap',
+  fallback: ['system-ui', 'arial'],
+});
+
+export const bricolageGrotesque = localFont({
+  src: [
+    {
+      path: '../../public/fonts/BricolageGrotesque/BricolageGrotesque-Light.woff2',
+      weight: '300',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/BricolageGrotesque/BricolageGrotesque-Regular.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/BricolageGrotesque/BricolageGrotesque-Medium.woff2',
+      weight: '500',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/BricolageGrotesque/BricolageGrotesque-SemiBold.woff2',
+      weight: '600',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/BricolageGrotesque/BricolageGrotesque-Bold.woff2',
+      weight: '700',
+      style: 'normal',
+    },
+  ],
+  variable: '--font-bricolageGrotesque',
   display: 'swap',
   fallback: ['system-ui', 'arial'],
 });

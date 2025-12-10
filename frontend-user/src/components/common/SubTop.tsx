@@ -51,7 +51,7 @@ export default function SubTop() {
         <Image className="img-pc" src={`${bgImage}`} alt="" width={1920} height={1080} sizes="100vw" />
         <Image className="img-mob" src={`${bgImage}`} alt="" width={767} height={56} sizes="100vw" />
       </div> */}
-      <div className="content">
+      <div className={`content ${data?.center ? "center" : ""}`}>
         {/* title */}
         <div className={`tit-wrap ${data?.white ? "white" : ""}`}>
           <div className="tit">{data?.title}</div>

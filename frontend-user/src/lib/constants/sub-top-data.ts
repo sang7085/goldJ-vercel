@@ -8,6 +8,7 @@ export type SubTopData = {
   imgMob?: string;
   white?: boolean;
   size?: string;
+  center?: boolean;
 };
   
   export const subTopDataMap: Record<string, SubTopData> = {
@@ -19,6 +20,37 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-clinic-mob.webp",
       white: true,
       size: "large",
+      center: true,
+    },
+    "about/doctors": {
+      title: "Gold J Clinic",
+      subTitle: "의료진 소개",
+      desc: "풍부한 임상 경험과 감각적인 안목으로 \n 아름다움을 디자인하는 GJ 의료진입니다.",
+      img: "/images/sub/subTop/sub-top-clinic.webp",
+      imgMob: "/images/sub/subTop/sub-top-clinic-mob.webp",
+      white: true,
+      size: "small",
+      center: true,
+    },
+    "about/interior": {
+      title: "Gold J Clinic",
+      subTitle: "둘러보기",
+      desc: "오직 당신에게만 집중하는 공간의 미학",
+      img: "/images/sub/subTop/sub-top-clinic.webp",
+      imgMob: "/images/sub/subTop/sub-top-clinic-mob.webp",
+      white: true,
+      size: "small",
+      center: true,
+    },
+    "about/location": {
+      title: "Gold J Clinic",
+      subTitle: "진료안내 및 오시는 길",
+      desc: "편안하고 정확한 방문을 위한 모든 정보를 확인하세요",
+      img: "/images/sub/subTop/sub-top-clinic.webp",
+      imgMob: "/images/sub/subTop/sub-top-clinic-mob.webp",
+      white: true,
+      size: "small",
+      center: true,
     },
     "lifting/signature/scan-ulthera": {
       title: "Scan Ulthera",
@@ -28,6 +60,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-scanulthera-mob.webp",
       white: false,
       size: "large",
+      center: false,
     },
     "lifting/signature/thermage-flx": {
       title: "Thermage FLX",
@@ -37,6 +70,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-thermage-mob.webp",
       white: false,
       size: "large",
+      center: false,
     },
     "lifting/signature/tiverook": {
       title: "TIVEROOK",
@@ -46,6 +80,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-tiverook-mob.webp",
       white: false,
       size: "large",
+      center: false,
     },
     "lifting/signature/tuneverook": {
       title: "TUNEVEROOK",
@@ -55,6 +90,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-tuneverook-mob.webp",
       white: false,
       size: "large",
+      center: false,
     },
     "lifting/standard/titanium": {
       title: "Titanium Lifting",
@@ -64,6 +100,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-titanium-mob.webp",
       white: false,
       size: "large",
+      center: false,
     },
     "lifting/standard/tuneface": {
       title: "Titanium Lifting",
@@ -73,6 +110,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-tuneface-mob.webp",
       white: false,
       size: "large",
+      center: false,
     },
     "lifting/standard/inmode": {
       title: "INMODE",
@@ -82,6 +120,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-inmode-mob.webp",
       white: false,
       size: "large",
+      center: false,
     },
     "lifting/standard/linearz": {
       title: "LINEARZ",
@@ -91,6 +130,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-linearz-mob.webp",
       white: false,
       size: "large",
+      center: false,
     },
     "lifting/standard/oligio": {
       title: "Oligio Lifting",
@@ -100,6 +140,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-oligio-mob.webp",
       white: false,
       size: "large",
+      center: false,
     },
     "lifting/standard/revinas": {
       title: "REVINAS",
@@ -109,6 +150,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-revinas-mob.webp",
       white: false,
       size: "large",
+      center: false,
     },
 
     "filler/signature/touchup-kiss": {
@@ -119,6 +161,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-touchup-kiss-mob.jpg",
       white: true,
       size: "small",
+      center: false,
     },
     "filler/signature/bright-eyes": {
       title: "Bright Eyes",
@@ -128,6 +171,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-bright-eyes-mob.jpg",
       white: true,
       size: "small",
+      center: false,
     },
     "filler/signature/custom-forehead": {
       title: "Custom Forehead Filler",
@@ -137,6 +181,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-custom-forehead-mob.jpg",
       white: true,
       size: "small",
+      center: false,
     },
     "filler/standard/lip": {
       title: "Lip filler",
@@ -146,6 +191,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-lip-mob.jpg",
       white: true,
       size: "small",
+      center: false,
     },
     "filler/standard/eye": {
       title: "Eye filler",
@@ -155,6 +201,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-eye-mob.jpg",
       white: true,
       size: "small",
+      center: false,
     },
     "filler/standard/ear": {
       title: "Ear filler",
@@ -164,6 +211,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-ear-mob.jpg",
       white: true,
       size: "small",
+      center: false,
     },
     "filler/standard/neck": {
       title: "Neck filler",
@@ -173,6 +221,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-neck-mob.jpg",
       white: true,
       size: "small",
+      center: false,
     },
 
     "skin/signature/triple-glow": {
@@ -183,6 +232,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-triple-glow-mob.jpg",
       white: true,
       size: "small",
+      center: false,
     },
     "skin/signature/hydra-facial": {
       title: "The Golden Formula",
@@ -192,6 +242,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-hydra-facial-mob.jpg",
       white: true,
       size: "small",
+      center: false,
     },
     "skin/signature/geneo-x": {
       title: "The Golden Formula",
@@ -201,6 +252,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-geneo-x-mob.jpg",
       white: true,
       size: "small",
+      center: false,
     },
     "skin/signature/omnivore": {
       title: "The Golden Formula",
@@ -210,6 +262,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-omnivore-mob.jpg",
       white: true,
       size: "small",
+      center: false,
     },
     "skin/standard/custom-skin-clinic": {
       title: "The Golden Formula",
@@ -219,6 +272,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-custom-skin-clinic-mob.jpg",
       white: true,
       size: "small",
+      center: false,
     },
     "skin/standard/acne-scars": {
       title: "The Golden Formula",
@@ -228,6 +282,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-acne-scars-mob.jpg",
       white: true,
       size: "small",
+      center: false,
     },
     "skin/standard/custom-skinbooster": {
       title: "The Golden Formula",
@@ -237,6 +292,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-custom-skinbooster-mob.jpg",
       white: true,
       size: "small",
+      center: false,
     },
   };
   
