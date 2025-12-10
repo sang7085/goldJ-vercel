@@ -459,7 +459,7 @@ export default function TuneVerookPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-tab-demo-bg.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process06.jpg'} alt="" width={1440} height={520} />
               </div>
             </div>
           </>

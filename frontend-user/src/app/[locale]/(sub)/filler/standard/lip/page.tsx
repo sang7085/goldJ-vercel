@@ -79,7 +79,7 @@ const maskData = [
     tit: '입술중앙',
     subTit: 'Central Lip Zone',
     txt: <>입술 중심부를 가로로 확장해 균형 잡힌 입술 폭을 만듭니다.</>,
-    img: '/images/sub/img-mask-face.png',
+    img: '/images/sub/img-mask-central-lip-zone.png',
     pos: {
       pc: { top: '31.5rem', left: '50%', transform: 'translateX(-50%)' },
       tablet: { top: '15.5rem', left: '50%', transform: 'translateX(-50%)' },
@@ -90,7 +90,7 @@ const maskData = [
     tit: '입꼬리 리프트',
     subTit: 'Lip Corner Line',
     txt: <>입꼬리 양 끝을 부드럽게 들어올려 미소선이 자연스럽게 이어지도록 디자인합니다.</>,
-    img: '/images/sub/img-mask-forehead.png',
+    img: '/images/sub/img-mask-lip-corner-line.png',
     pos: {
       pc: { top: '31.9rem', right: '14.3rem' },
       tablet: { top: '16.5rem', right: '8.1rem' },
@@ -101,7 +101,7 @@ const maskData = [
     tit: '하부 입술',
     subTit: 'Lower Lip',
     txt: <>상하 볼륨 밸런스를 맞춰 전체적인 입술 조화를 완성합니다.</>,
-    img: '/images/sub/img-mask-jawline.png',
+    img: '/images/sub/img-mask-lower-lip.png',
     pos: {
       pc: { top: '34.1rem', left: '50%', transform: 'translateX(-50%)' },
       tablet: { top: '17rem', left: '50%', transform: 'translateX(-50%)' },

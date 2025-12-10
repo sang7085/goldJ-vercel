@@ -52,6 +52,16 @@ export type SubTopData = {
       size: "small",
       center: true,
     },
+    "about/equipment": {
+      title: "Gold J Clinic",
+      subTitle: "보유장비",
+      desc: "골드제이는 정확한 진단과 최적의 시술을 위한\n 국내외 프리미엄 장비 시스템을 구축했습니다",
+      img: "/images/sub/subTop/sub-top-clinic.webp",
+      imgMob: "/images/sub/subTop/sub-top-clinic-mob.webp",
+      white: true,
+      size: "large",
+      center: true,
+    },
     "lifting/signature/scan-ulthera": {
       title: "Scan Ulthera",
       subTitle: "스캔 울쎄라",

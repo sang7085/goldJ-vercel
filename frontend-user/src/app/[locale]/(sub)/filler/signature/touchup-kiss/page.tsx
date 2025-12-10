@@ -73,9 +73,9 @@ const maskData = [
   {
     id: '1',
     tit: '입꼬리 리프트',
-    subTit: 'Forehead',
+    subTit: 'Lip Corner Line',
     txt: <>입꼬리의 각도를 부드럽게 조정하여 자연스럽고 밝은 인상을 연출합니다.</>,
-    img: '/images/sub/img-mask-forehead.png',
+    img: '/images/sub/img-mask-lip-corner-line.png',
     pos: {
       pc: { top: '31.9rem', right: '14.3rem' },
       tablet: { top: '16.5rem', right: '8.1rem' },
@@ -84,9 +84,9 @@ const maskData = [
   {
     id: '2',
     tit: '입술 중앙 볼륨',
-    subTit: 'FACE',
+    subTit: 'Central Lip Zone',
     txt: <>입술의 중심부 볼륨을 채워 입체적이고 생기 있는 입술을 완성합니다.</>,
-    img: '/images/sub/img-mask-face.png',
+    img: '/images/sub/img-mask-central-lip-zone.png',
     pos: {
       pc: { top: '31.5rem', left: '50%', transform: 'translateX(-50%)' },
       tablet: { top: '15.5rem', left: '50%', transform: 'translateX(-50%)' },

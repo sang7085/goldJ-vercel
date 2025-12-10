@@ -79,7 +79,7 @@ const maskData = [
     tit: '눈밑 함몰 부위',
     subTit: 'Tear Trough',
     txt: <>피부와 근막 사이의 꺼진 부위를 자연스럽게 채워 그림자 개선과 탄력 복원을 동시에 실현합니다.</>,
-    img: '/images/sub/img-mask-face.png',
+    img: '/images/sub/img-mask-tear-trough.png',
     pos: {
       pc: { top: '22.3rem', right: '14rem',},
       tablet: { top: '11.5rem', right: '7rem',},
@@ -90,7 +90,7 @@ const maskData = [
     tit: '입광대 하부',
     subTit: 'Infraorbital Area',
     txt: <>눈 밑과 볼의 경계선을 매끄럽게 연결해 피로감이 덜하고 부드러운 인상을 만듭니다.</>,
-    img: '/images/sub/img-mask-forehead.png',
+    img: '/images/sub/img-mask-infraorbital-area.png',
     pos: {
       pc: { top: '25.2rem', left: '14.5rem' },
       tablet: { top: '12.6rem', left: '7rem' },

@@ -79,7 +79,7 @@ const maskData = [
     tit: '목 중앙 주름선',
     subTit: 'Horizontal Neck Lines',
     txt: <>가장 깊게 자리한 가로 주름을 완화하고 피부결을 매끄럽게 정리합니다.</>,
-    img: '/images/sub/img-mask-face.png',
+    img: '/images/sub/img-mask-horizontal-neck-lines.png',
     pos: {
       pc: { bottom: '18rem', left: '50%', transform: 'translateX(-50%)' },
       tablet: { bottom: '9rem', left: '50%', transform: 'translateX(-50%)' },
@@ -90,7 +90,7 @@ const maskData = [
     tit: '목 측면 잔주름',
     subTit: 'Fine Lines on Sides',
     txt: <>움직임이 잦은 옆목 부위의 미세한 주름까지 자연스럽게 펴줍니다.</>,
-    img: '/images/sub/img-mask-forehead.png',
+    img: '/images/sub/img-mask-fine-lines-on-sides.png',
     pos: {
       pc: { bottom: '19.6rem', left: '14.5rem' },
       tablet: { bottom: '10rem', left: '7rem' },
@@ -101,7 +101,7 @@ const maskData = [
     tit: '쇄골 상단 피부',
     subTit: 'Upper Chest Line',
     txt: <>목과 이어지는 쇄골 위쪽의 얇은 피부층에 수분과 탄력을 더해</>,
-    img: '/images/sub/img-mask-jawline.png',
+    img: '/images/sub/img-mask-upper-chest-line.png',
     pos: {
       pc: { bottom: '12.4rem', right: '12rem' },
       tablet: { bottom: '6rem', right: '6rem' },

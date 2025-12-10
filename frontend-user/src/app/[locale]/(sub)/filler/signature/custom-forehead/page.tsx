@@ -70,7 +70,7 @@ const maskData = [
     tit: '이마 중앙',
     subTit: 'Frontal Center',
     txt: <>볼륨이 부족한 중앙부에 자연스러운 볼륨을 더해 얼굴 비율을 부드럽게 조정합니다.</>,
-    img: '/images/sub/img-mask-forehead.png',
+    img: '/images/sub/img-mask-frontal-center.png',
     pos: {
       pc: { top: '11.7rem', left: '50%', transform: 'translateX(-50%)' },
       tablet: { top: '6rem', left: '50%', transform: 'translateX(-50%)' },
@@ -81,7 +81,7 @@ const maskData = [
     tit: '이마 양 옆',
     subTit: 'Lateral Forehead',
     txt: <>옆 라인을 채워 이마의 넓이와 둥근 곡선을 자연스럽게 완성합니다.</>,
-    img: '/images/sub/img-mask-face.png',
+    img: '/images/sub/img-mask-lateral-forehead.png',
     pos: {
       pc: { top: '17.2rem', left: '50%', transform: 'translateX(-50%)' },
       tablet: { top: '9.2rem', left: '50%', transform: 'translateX(-50%)' },
@@ -92,7 +92,7 @@ const maskData = [
     tit: '미간 윗부분',
     subTit: 'Glabella Upper Zone',
     txt: <>눈썹과 이마의 경계가 부드럽게 이어지도록 볼륨을 보정해 부드럽고 온화한 인상을 형성합니다.</>,
-    img: '/images/sub/img-mask-jawline.png',
+    img: '/images/sub/img-mask-glabella-upper-zone.png',
     pos: {
       pc: { top: '14.4rem', right: '12rem',},
       tablet: { top: '7rem', right: '6rem',},
@@ -242,7 +242,7 @@ const accordionData = {
 // hands section data
 const handsData = [
   {
-    img: '/images/sub/img-hand-demo.jpg',
+    img: '/images/sub/img-hand-custom-forehead01.jpg',
     tit: '이중 필러 레이어링 기술',
     txt: (
       <>
@@ -486,7 +486,7 @@ export default function BrightEyesPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-tab-demo-bg.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process01.jpg'} alt="" width={1440} height={520} />
               </div>
             </div>
           </>
@@ -676,7 +676,7 @@ export default function BrightEyesPage() {
       <div className="tit-sec balance-section">
         <div className="left-box" data-aos="fade-up">
           <div className="img-box">
-            <Image src={'/images/sub/img-balance-demo.jpg'} alt="" width={610} height={680} />
+            <Image src={'/images/sub/img-sub-balance01.jpg'} alt="" width={610} height={680} />
           </div>
         </div>
         <div className="right-box" data-aos="fade-up">

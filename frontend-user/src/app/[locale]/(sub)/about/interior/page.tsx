@@ -58,7 +58,7 @@ export default function InteriorPage() {
 
   return (
     <>
-      <div className="interior-section">
+      <div className="interior-section con-1440">
         <div className="tit-wrap">
           <div className="tit">
             골드제이의원은 일상에서 벗어나, 당신의 아름다움만을 위한 여정에

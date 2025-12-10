@@ -104,7 +104,7 @@ const maskData = [
     tit: '광대·팔자 주변',
     subTit: 'Midface',
     txt: <>충격파가 진피층을 자극해 콜라겐 생성을 촉진하고, 볼륨 밸런스를 개선합니다.</>,
-    img: '/images/sub/img-mask-eyearea.png',
+    img: '/images/sub/img-mask-midface.png',
     pos: {
       pc: { top: '28.5rem', left: '16rem' },
       tablet: { top: '14.2rem', left: '8rem' },
