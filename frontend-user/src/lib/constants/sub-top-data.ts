@@ -62,6 +62,7 @@ export type SubTopData = {
       size: "large",
       center: true,
     },
+    // 리프팅
     "lifting/signature/scan-ulthera": {
       title: "Scan Ulthera",
       subTitle: "스캔 울쎄라",
@@ -162,7 +163,7 @@ export type SubTopData = {
       size: "large",
       center: false,
     },
-
+    // 필러
     "filler/signature/touchup-kiss": {
       title: "Touchup Kiss",
       subTitle: "터치업 키스",
@@ -234,6 +235,7 @@ export type SubTopData = {
       center: false,
     },
 
+    // 피부교정
     "skin/signature/triple-glow": {
       title: "The Golden Formula",
       subTitle: "트리플 글로우",
@@ -299,6 +301,18 @@ export type SubTopData = {
       subTitle: "커스텀 스킨 부스터",
       desc: "피부 속부터 채워지는 콜라겐 부스터",
       img: "/images/sub/subTop/sub-top-custom-skinbooster.jpg",
+      imgMob: "/images/sub/subTop/sub-top-custom-skinbooster-mob.jpg",
+      white: true,
+      size: "small",
+      center: false,
+    },
+
+    // 골드컷
+    "gold-cut/premium": {
+      title: "Gold Cut",
+      subTitle: "프리미엄 지방분해 솔루션",
+      desc: "체중이 아닌 라인을 디자인하다",
+      img: "/images/sub/subTop/sub-top-premium.jpg",
       imgMob: "/images/sub/subTop/sub-top-custom-skinbooster-mob.jpg",
       white: true,
       size: "small",

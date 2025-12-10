@@ -361,6 +361,7 @@ export default function BrightEyesPage() {
       },
     });
   }, []);
+  
   return (
     <>
       {/* sub hero section start */}

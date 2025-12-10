@@ -125,7 +125,7 @@ export const menuStructure: any[] = [
   },
   {
     id: 'goldCut',
-    url: '/gold-cut',
+    url: '/gold-cut/premium',
     depth2: [
       {
         url: '/gold-cut/premium',

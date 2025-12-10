@@ -217,17 +217,26 @@ input {
       line-height: 150%;
       color: $color-gray-800;
     }
+    .txt-box {
+      @include flex($justify: center);
+      margin-top: 1rem;
+      span {
+        padding: 0.6rem 2rem;
+        background: $color-sand;
+        color: $color-white;
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.8px;
+      }
+    }
   }
 }
 @media (max-width: 1023px) {
   .tit-sec {
     padding: 10rem 0;
     width: calc(100% - 4rem);
-  }
-}
-@media (max-width: 767px) {
-  .tit-sec {
-    padding: 6rem 0;
     .tit-wrap {
       .sub-tit {
         font-size: 1.4rem;
@@ -239,10 +248,23 @@ input {
       .txt {
         font-size: 1.5rem;
       }
+      .txt-box {
+        span {
+          width: 100%;
+          font-size: 1.5rem;
+          font-weight: 400;
+        }
+      }
     }
   }
 }
+@media (max-width: 767px) {
+  .tit-sec {
+    padding: 6rem 0;
+  }
+}
 
+// Gold J Clinic section
 .sub-intro-section {
   .content {
     @include flex($align: center);
@@ -296,10 +318,7 @@ input {
 .ability-section {
   padding: 14rem 24rem 0;
   max-width: 100%;
-  background: var(
-    --Linear-bg-1,
-    linear-gradient(180deg, var(--Brand-GJ-White, #fdfcf9) 24.65%, #e9dcc0 100%)
-  );
+  background: linear-gradient(180deg, var(--Brand-GJ-White, #fdfcf9) 24.65%, #e9dcc0 100%);
   .content {
     @include flex($direction: row-reverse);
     gap: 16.6rem;
@@ -2329,6 +2348,8 @@ body {
   }
 }
 
+// 시그니처 리프팅, 필러
+
 .sub-hero-section {
   .img-box {
     @include pos($type: relative);
@@ -3576,4 +3597,547 @@ body {
       }
     }
   }
+}
+
+
+// 골드컷 프리미엄 지방 start
+
+
+// 피부교정 start
+// 트리플 글로우
+
+.triple-intro-section {
+  .tit-wrap {
+    .sub-tit {
+      font-family: $NanumMyeongjo;
+      font-size: 3rem;
+      font-weight: 400;
+      line-height: 150%;
+      color: $color-shadow;
+    }
+    .tit {
+      margin-top: 1rem;
+      span {
+        font-family: $yleeMHIM;
+        font-size: 6rem;
+        font-weight: 400;
+        line-height: 100%;
+        color: $color-pencil;
+      }
+    }
+  }
+  .content {
+    @include flex($align: center, $justify: space-between);
+    gap: 12.3rem;
+    margin-top: 5.6rem;
+    width: 100%;
+    .left-box {
+      @include pos($type: relative);
+      flex-shrink: 0;
+      width: 70.9rem;
+      .img-box {
+        &.person {
+          width: 51.1rem;
+          filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.20));
+        }
+        &.gall {
+          @include pos($type: absolute, $top: 22rem, $right: 0);
+          width: 29.1rem;
+          filter: drop-shadow(1.979px 7.916px 3.958px rgba(0, 0, 0, 0.30))
+        }
+      }
+    }
+    .right-box {
+      .tit-wrap {
+        .tit {
+          text-align: left;
+        }
+        .txt {
+          margin-top: 4rem;
+          text-align: left;
+          &.txt-shadow {
+            margin-top: 1rem;
+            color: $color-shadow;
+          }
+        }
+        .sign-wrap {
+          margin-top: 4.8rem;
+          text-align: right;
+        }
+        .sign {
+          transform: skewX(-15deg);
+          font-family: $yleeMHIM;
+          font-size: 6rem;
+          font-weight: 400;
+          line-height: 100%;
+          color: $color-pencil;
+        }
+        .sign-enter {
+          margin-top: 0.4rem;
+          font-size: 1.8rem;
+          font-weight: 400;
+          line-height: 160%;
+          color: $color-gray-400;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .triple-intro-section {
+    .tit-wrap {
+      .tit {
+        span {
+          font-size: 3.2rem;
+        }
+      }
+    }
+    .content {
+      @include flex($direction: column);
+      gap: 4rem;
+      .left-box {
+        width: 100%;
+      }
+      .right-box {
+        .tit-wrap {
+          .tit {
+            margin-top: 0;
+          }
+          .txt {
+            margin-top: 2rem;
+          }
+          .sign-wrap {
+            margin-top: 2rem;
+            .sign {
+              font-size: 3.2rem;
+            }
+            .sign-enter {
+              margin-top: 0;
+              font-size: 1rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+@media (max-width: 767px) {
+  .triple-intro-section {
+    .content {
+      .left-box {
+        .img-box {
+          &.person {
+            width: 23.9rem;
+          }
+          &.gall {
+            top: 9.8rem;
+            width: 13.7rem;
+          }
+        }
+      }
+      .right-box {
+        .tit-wrap {
+          .tit {
+            font-size: 1.6rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+.triple-signature-section {
+  .tit-wrap {
+    .txt {
+      margin-top: 2rem;
+    }
+  }
+  .content {
+    width: 100%;
+    .img-box {
+      margin: 8rem 0 0;
+    }
+  }
+}
+@media (max-width: 767px) {
+  .triple-signature-section {
+    .content {
+      .img-box {
+        margin: 3rem auto 0;
+        width: 24rem;
+      }
+    }
+  }
+}
+
+body {
+  &.kakao-webview {
+    .triple-pin-section {
+      height: calc(var(--vh) * 600) !important;
+    }
+  }
+}
+
+.triple-pin-section {
+  @include pos($type: relative);
+  width: 100%;
+  height: 600vh;
+  .content {
+    @include pos($type: sticky, $top: 0);
+    width: 100%;
+    height: 100vh;
+    .bg {
+      @include pos($type: absolute);
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+
+      &.active {
+        opacity: 1;
+      }
+
+      &.bg1 {
+        background: url("/images/sub/img-sub-triple-pin01.jpg") no-repeat 0 / cover;
+      }
+      &.bg2 {
+        background: url("/images/sub/img-sub-triple-pin02.jpg") no-repeat 0 / cover;
+      }
+      &.bg3 {
+        background: url("/images/sub/img-sub-triple-pin03.jpg") no-repeat 0 / cover;
+      }
+    }
+    .item {
+      @include flex();
+      margin: 0 auto;
+      max-width: 144rem;
+      width: 100%;
+      height: 100%;
+      .item-list {
+        @include pos($type: relative);
+        @include flex($direction: column, $justify: center);
+        padding: 0 5.6rem;
+        text-align: center;
+        width: calc(100% / 3);
+        transition: color .3s ease;
+
+        &.active {
+          .tit-wrap {
+            opacity: 1;
+          }
+          .num {
+            color: $color-white;
+            -webkit-text-stroke-width: 0;
+            -webkit-text-stroke-color: transparent;
+          }
+        }
+        .tit-wrap {
+          opacity: 0;
+          transition: opacity .3s ease;
+        }
+        .tit {
+          font-family: $NanumMyeongjo;
+          font-size: 3.8rem;
+          font-weight: 400;
+          line-height: 150%;
+          letter-spacing: -1.52px;
+          color: $color-gray-900;
+        }
+        .sub-tit {
+          margin-top: 0.8rem;
+          font-family: $NanumMyeongjo;
+          font-size: 3rem;
+          font-weight: 400;
+          line-height: 150%;
+          letter-spacing: -1.2px;
+          color: $color-gray-900;
+        }
+        .txt {
+          margin-top: 4rem;
+          font-size: 1.8rem;
+          font-weight: 400;
+          line-height: 160%;
+          letter-spacing: -0.36px;
+          color: $color-gray-700;
+        }
+        .num {
+          @include pos($type: absolute, $bottom: 1rem, $left: 50%, $transX: -50%);
+          font-family: $fahkwang;
+          font-size: 12rem;
+          font-weight: 300;
+          line-height: 140%;
+          color: transparent;
+          -webkit-text-stroke-width: 1px;
+          -webkit-text-stroke-color: $color-white;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .triple-pin-section {
+    .content {
+      .bg {
+        &::before {
+          @include pos($type: absolute);
+          content: "";
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.5);
+        }
+        &.bg1 {
+          background: url("/images/sub/img-sub-triple-pin01.jpg") no-repeat 0 / cover;
+        }
+        &.bg2 {
+          background: url("/images/sub/img-sub-triple-pin02.jpg") no-repeat 0 / cover;
+        }
+        &.bg3 {
+          background: url("/images/sub/img-sub-triple-pin03.jpg") no-repeat 0 / cover;
+        }
+      }
+      .item {
+        display: grid;
+        grid-template-columns: 1fr;
+        .item-list {
+          grid-area: 1 / 1;
+          min-width: 100%;
+
+          &.active {
+            .num {
+              opacity: 1;
+            }
+          }
+          .tit {
+            font-size: 2rem;
+            color: $color-white;
+          }
+          .sub-tit {
+            font-size: 1.8rem;
+            color: $color-white;
+          }
+          .txt {
+            font-size: 1.5rem;
+            color: $color-white;
+          }
+          .num {
+            bottom: 2rem;
+            font-size: 6rem;
+            opacity: 0;
+          }
+        }
+      }
+    }
+  } 
+}
+@media (max-width: 767px) {
+  .triple-pin-section {
+    .content {
+      .bg {
+        &::before {
+          background: rgba(0, 0, 0, 0);
+        }
+        &.bg1 {
+          background: url("/images/sub/img-sub-triple-pin-mob01.jpg") no-repeat 0 / cover;
+        }
+        &.bg2 {
+          background: url("/images/sub/img-sub-triple-pin-mob02.jpg") no-repeat 0 / cover;
+        }
+        &.bg3 {
+          background: url("/images/sub/img-sub-triple-pin-mob03.jpg") no-repeat 0 / cover;
+        }
+      }
+    }
+  } 
+}
+
+.skin-change-section {
+  @include flex();
+  gap: 17.2rem;
+  .left-box {
+    flex-shrink: 0;
+    width: 53rem;
+    .tit-wrap {
+      .sub-tit {
+        font-family: $fahkwang;
+        font-size: 2rem;
+        font-weight: 300;
+        line-height: 130%;
+        color: $color-shadow;
+      }
+      .tit {
+        margin-top: 0.8rem;
+        font-family: $NanumMyeongjo;
+        font-size: 3.4rem;
+        font-weight: 400;
+        line-height: 150%;
+        color: $color-gray-900;
+      }
+      .txt {
+        margin-top: 4rem;
+        font-size: 1.8rem;
+        font-weight: 400;
+        line-height: 160%;
+        letter-spacing: -0.36px;
+        color: $color-gray-700;
+      }
+    }
+  }
+  .right-box {
+    .item-wrap {
+      @include flex();
+      gap: 1.6rem;
+      .item {
+        width: calc((100% - 1.6rem) / 2);
+        box-shadow: 0 4px 30px 0 rgba(152, 118, 84, 0.20);
+        .info-box {
+          padding: 2rem 3.6rem 3rem;
+          color: $color-shadow;
+          background: $color-white;
+          .upper {
+            font-size: 1.8rem;
+            font-weight: 500;
+            line-height: 160%;
+            .tit {
+              margin-bottom: 1rem;
+            }
+            .txt {
+              color: $color-gray-600;
+
+              &.highlight {
+                display: inline-block;
+                background: #D4C2B1;
+              }
+
+              span {
+                color: $color-gray-800;
+              }
+            }
+          }
+          .rower {
+            font-size: 1.6rem;
+            font-weight: 500;
+            line-height: 160%;
+            .tit {
+              margin-bottom: 1rem;
+              font-size: 1.8rem;
+            }
+            .bar {
+              @include flex($justify: space-between, $align: center);
+              margin-top: 0.4rem;
+              gap: 1rem;
+              .txt {
+                width: 6rem;
+                color: $color-gray-600;
+              }
+              .progress {
+                @include pos($type: relative);
+                width: 16rem;
+                height: 0.8rem;
+                background: $color-ivory;
+                .gauge {
+                  @include pos($type: absolute);
+                  height: 100%;
+                  background: $color-shadow;
+
+                  &.gauge1 {
+                    width: 60%;
+                  }
+                  &.gauge2 {
+                    width: 71.8%;
+                  }
+                  &.gauge3 {
+                    width: 53.7%;
+                  }
+                  &.gauge4 {
+                    width: 80%;
+                  }
+                  &.gauge5 {
+                    width: 71.8%;
+                  }
+                  &.gauge6 {
+                    width: 81%;
+                  }
+                }
+              }
+              .per {
+                &.highlight {
+                  background: #D4C2B1;
+                }
+              }
+            }
+          }
+          .hr {
+            margin: 3rem 0;
+            width: 100%;
+            height: 1px;
+            background: $color-cotton;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+ .skin-change-section {
+  @include flex($direction: column);
+  gap: 4rem;
+  .left-box {
+    width: 100%;
+    .tit-wrap {
+      width: 100%;
+      text-align: center;
+      .sub-tit {
+        font-size: 1.4rem;
+      }
+      .tit {
+        font-size: 2rem;
+      }
+      .txt {
+        margin-top: 3rem;
+        font-size: 1.5rem;
+      }
+    }
+  }
+  .right-box {
+    width: 100%;
+    .item-wrap {
+      gap: 2.2rem;
+      .item {
+        .info-box {
+          .upper {
+            font-size: 1.5rem;
+          }
+          .rower {
+            font-size: 1.3rem;
+            .tit {
+              font-size: 1.5rem;
+            }
+          }
+          .hr {
+            margin: 2.4rem 0;
+          }
+        }
+      }
+    }
+  }
+ } 
+}
+@media (max-width: 767px) {
+  @media (max-width: 1023px) {
+    .skin-change-section {
+     @include flex($direction: column);
+     gap: 4rem;
+     .right-box {
+      .item-wrap {
+        @include flex($direction: column);
+        .item {
+          width: 100%;
+        }
+      }
+     }
+    } 
+   }
 }
