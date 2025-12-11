@@ -25,42 +25,139 @@ import {
 const tabs = [
   {
     button: '리프팅 (Lifting)',
-    tit: "Lifting",
-    images: [
-      '/images/sub/img-interior1-01.jpg',
-      '/images/sub/img-interior1-02.jpg',
-      '/images/sub/img-interior1-03.jpg',
+    tit: 'Lifting',
+    slides: [
+      {
+        img: '/images/sub/img-equipment1-01.png',
+        title: '울쎄라 (Ulthera)',
+        tags: ['HIFO', 'FDA 인증', '리프팅'],
+        desc: '여기에 설명 들어갈 수도 있음',
+      },
+      {
+        img: '/images/sub/img-equipment1-02.png',
+        title: '울쎄라 프라임 (Ultherapy Prime)',
+        tags: ['HIFO'],
+      },
+      {
+        img: '/images/sub/img-equipment1-03.png',
+        title: '써마지 FLX (Thermage FLX)',
+        tags: ['RF', '고주파'],
+      },
+      {
+        img: '/images/sub/img-equipment1-04.png',
+        title: '울쎄라 (Ulthera)',
+        tags: [],
+      },
+      {
+        img: '/images/sub/img-equipment1-04.png',
+        title: '울쎄라 (Ulthera)',
+        tags: [],
+      },
+      {
+        img: '/images/sub/img-equipment1-04.png',
+        title: '울쎄라 (Ulthera)',
+        tags: [],
+      },
+      {
+        img: '/images/sub/img-equipment1-04.png',
+        title: '울쎄라 (Ulthera)',
+        tags: [],
+      },
     ],
   },
   {
-    button: '스킨케어 (Skincare)',
-    tit: "Skincare",
-    images: [
-      '/images/sub/img-interior2-01.jpg',
-      '/images/sub/img-interior2-02.jpg',
-      '/images/sub/img-interior2-03.jpg',
+    button: '리프팅 (Lifting)',
+    tit: 'Lifting',
+    slides: [
+      {
+        img: '/images/sub/img-equipment1-01.png',
+        title: '울쎄라 (Ulthera)',
+        tags: ['HIFO', 'FDA 인증', '리프팅'],
+        desc: '여기에 설명 들어갈 수도 있음',
+      },
+      {
+        img: '/images/sub/img-equipment1-02.png',
+        title: '울쎄라 프라임 (Ultherapy Prime)',
+        tags: ['HIFO'],
+      },
+      {
+        img: '/images/sub/img-equipment1-03.png',
+        title: '써마지 FLX (Thermage FLX)',
+        tags: ['RF', '고주파'],
+      },
+      {
+        img: '/images/sub/img-equipment1-04.png',
+        title: '울쎄라 (Ulthera)',
+        tags: [],
+      },
     ],
   },
   {
-    button: '색소 치료(Pigment Treatment)',
-    tit: "Pigment Treatment",
-    images: [
-      '/images/sub/img-interior3-01.jpg',
-      '/images/sub/img-interior3-02.jpg',
-      '/images/sub/img-interior3-03.jpg',
-      '/images/sub/img-interior3-04.jpg',
+    button: '리프팅 (Lifting)',
+    tit: 'Lifting',
+    slides: [
+      {
+        img: '/images/sub/img-equipment1-01.png',
+        title: '울쎄라 (Ulthera)',
+        tags: ['HIFO', 'FDA 인증', '리프팅'],
+        desc: '여기에 설명 들어갈 수도 있음',
+      },
+      {
+        img: '/images/sub/img-equipment1-02.png',
+        title: '울쎄라 프라임 (Ultherapy Prime)',
+        tags: ['HIFO'],
+      },
+      {
+        img: '/images/sub/img-equipment1-03.png',
+        title: '써마지 FLX (Thermage FLX)',
+        tags: ['RF', '고주파'],
+      },
+      {
+        img: '/images/sub/img-equipment1-04.png',
+        title: '울쎄라 (Ulthera)',
+        tags: [],
+      },
+    ],
+  },
+  {
+    button: '리프팅 (Lifting)',
+    tit: 'Lifting',
+    slides: [
+      {
+        img: '/images/sub/img-equipment1-01.png',
+        title: '울쎄라 (Ulthera)',
+        tags: ['HIFO', 'FDA 인증', '리프팅'],
+        desc: '여기에 설명 들어갈 수도 있음',
+      },
+      {
+        img: '/images/sub/img-equipment1-02.png',
+        title: '울쎄라 프라임 (Ultherapy Prime)',
+        tags: ['HIFO'],
+      },
+      {
+        img: '/images/sub/img-equipment1-03.png',
+        title: '써마지 FLX (Thermage FLX)',
+        tags: ['RF', '고주파'],
+      },
+      {
+        img: '/images/sub/img-equipment1-04.png',
+        title: '울쎄라 (Ulthera)',
+        tags: [],
+      },
     ],
   },
 ];
 
 export default function EquipmentPage() {
   const [activeTab, setActiveTab] = useState(0);
+
   return (
     <>
       <div className="equipment-section con-1440">
         <div className="tit-wrap">
           <div className="tit">
-            골드제이는 정확한 진단과 최적의 시술을 위한<br/>
+            골드제이는 정확한 진단과 최적의 시술을 위한
+            <br />
             국내외 프리미엄 장비 시스템을 구축했습니다.
           </div>
           <div className="img-box">
@@ -71,40 +168,54 @@ export default function EquipmentPage() {
         <div className="content">
           <div className="tab-btn-wrap">
             {tabs.map((tab, i) => (
-              <button
+              <Link
+                href={`#tab-${i}`}
                 key={i}
                 className={`tab-btn ${activeTab === i ? 'active' : ''}`}
                 onClick={() => setActiveTab(i)}
               >
                 {tab.button}
-              </button>
+              </Link>
             ))}
           </div>
 
           <div className="tab-panel">
             {tabs.map((tab, i) => (
-              <div key={i} className={`tab-list ${activeTab === i ? 'active' : ''}`}>
+              <div
+                key={i}
+                id={`tab-${i}`}
+                className={`tab-list ${activeTab === i ? 'active' : ''}`}
+              >
+                <div className="tit">{tab.tit}</div>
                 <div className="con">
                   <Swiper
                     className="equipment-swiper"
-                    modules={[Navigation]}
-                    navigation={{
-                      prevEl: '.prev',
-                      nextEl: '.next',
-                    }}
+                    slidesPerView={'auto'}
+                    modules={[Pagination]}
+                    pagination={{ clickable: true }}
                   >
-                    {tab.images.map((src, idx) => (
+                    {tab.slides?.map((slide, idx) => (
                       <SwiperSlide key={idx}>
                         <div className="img-box">
-                          <Image src={src} alt="" width={1440} height={800} />
+                          <Image src={slide.img} alt="" width={320} height={360} />
+                        </div>
+
+                        <div className="info-box">
+                          <div className="tit">{slide.title}</div>
+
+                          <div className="tag-wrap">
+                            {slide.tags?.map((t, j) => (
+                              <div className="tag" key={j}>
+                                {t}
+                              </div>
+                            ))}
+                          </div>
+
+                          {slide.desc && <p className="txt">{slide.desc}</p>}
                         </div>
                       </SwiperSlide>
                     ))}
                   </Swiper>
-                  <div className="swiper-btn">
-                    <button className="btn prev"></button>
-                    <button className="btn next"></button>
-                  </div>
                 </div>
               </div>
             ))}

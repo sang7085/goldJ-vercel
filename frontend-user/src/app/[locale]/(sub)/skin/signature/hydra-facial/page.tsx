@@ -222,6 +222,8 @@ export default function HydraFacialPage() {
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
   const [activeTab, setActiveTab] = useState(0);
+
+  // tab section 관련 Ref
   const videoRefs = useRef<HTMLVideoElement[]>([]);
   const autoTabRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -243,7 +245,7 @@ export default function HydraFacialPage() {
     const bgList = gsap.utils.toArray('.skin-pin-section .bg') as HTMLElement[];
     const itemList = gsap.utils.toArray('.skin-pin-section .item-list') as HTMLElement[];
 
-    ScrollTrigger.create({
+    const st = ScrollTrigger.create({
       trigger: section,
       start: 'top top',
       end: 'bottom bottom',
@@ -265,7 +267,7 @@ export default function HydraFacialPage() {
     });
 
     return () => {
-      ScrollTrigger.getAll().forEach((st) => st.kill());
+      st.kill();
     };
   }, []);
 
@@ -287,16 +289,29 @@ export default function HydraFacialPage() {
 
   // tab active 시간초
   useEffect(() => {
-    autoTabRef.current = setInterval(() => {
-      setActiveTab((prev) => (prev + 1) % skinTabs.length);
-    }, 3000);
+    gsap.registerPlugin(ScrollTrigger);
+  
+    const st = ScrollTrigger.create({
+      trigger: ".skin-tab-section",
+      start: "top center",
+      onEnter: () => {
+        if (!autoTabRef.current) {
+          autoTabRef.current = setInterval(() => {
+            setActiveTab((prev) => (prev + 1) % skinTabs.length);
+          }, 3000);
+        }
+      },
+    });
   
     return () => {
-      if (autoTabRef.current) clearInterval(autoTabRef.current);
+      st.kill();
+      if (autoTabRef.current) {
+        clearInterval(autoTabRef.current);
+        autoTabRef.current = null;
+      }
     };
   }, []);
   
-
   // hands section
   useEffect(() => {
     gsap.to(hands.current, {

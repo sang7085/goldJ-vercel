@@ -1959,41 +1959,84 @@ body {
     }
     .tab-panel {
       @include pos($type: relative);
-      margin-top: 8rem;
-      display: grid;
-      grid-template-columns: 1fr;
       width: 100%;
       .tab-list {
-        grid-area: 1 / 1;
-        min-width: 100%;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-        &.active {
-          z-index: 1;
-          opacity: 1;
-        }
-        .txt {
-          font-size: 1.8rem;
-          font-weight: 400;
-          line-height: 160%;
-          color: $color-gray-800;
+        .tit {
+          margin: 8rem 0;
+          text-align: center;
+          font-family: $fahkwang;
+          font-size: 4.6rem;
+          font-weight: 300;
+          line-height: 140%;
+          color: $color-gray-900;
         }
         .con {
           @include pos($type: relative);
           width: 100%;
-          .btn {
-            @include pos($type: absolute, $top: 50%, $transY: -50%);
-            z-index: 1;
-            width: 4.8rem;
-            height: 4.8rem;
-            background: url('/images/sub/icon-interior-arrow.svg') no-repeat 0 / cover;
 
-            &.prev {
-              left: 3rem;
+          .equipment-swiper {
+            padding-bottom: 8rem;
+            .swiper-pagination {
+              bottom: 0;
             }
-            &.next {
-              right: 3rem;
-              transform: rotate(180deg) translateY(50%);
+            .swiper-pagination-bullet {
+              margin: 0;
+              width: 5rem;
+              height: 0.2rem;
+              border-radius: 0;
+              background: $color-gray-300;
+              opacity: 1;
+              border: 0;
+
+              & + .swiper-pagination-bullet {
+                margin-left: 1rem;
+              }
+            }
+
+            .swiper-pagination-bullet-active {
+              background: $color-gray-900;
+            }
+          }
+
+          .swiper-slide {
+            width: calc((100% - 16rem) / 4);
+            & + .swiper-slide {
+              margin-left: 5.3rem;
+            }
+          }
+
+          .img-box {
+            
+          }
+
+          .info-box {
+            margin-top: 3rem;
+            .tit {
+              margin: 0;
+              text-align: left;
+              font-family: Pretendard;
+              font-size: 2rem;
+              font-weight: 500;
+              line-height: 150%;
+              letter-spacing: -0.8px;
+              color: $color-gray-800;
+            }
+            .tag-wrap {
+              margin: 0.8rem 0;
+              .tag {
+                display: inline-block;
+                padding: 0 0.4rem;
+                font-size: 1.4rem;
+                font-weight: 500;
+                line-height: 150%;
+                letter-spacing: -0.28px;
+                color: $color-gj-white;
+                background: $color-sand;
+
+                & + .tag {
+                  margin-left: 0.4rem;
+                }
+              }
             }
           }
         }
@@ -4866,6 +4909,7 @@ body {
           border-bottom: 1px solid $color-gray-300;
           border-radius: 0;
           transition: none;
+          filter: none;
 
           &.active {
             border-bottom: 2px solid $color-shadow;
