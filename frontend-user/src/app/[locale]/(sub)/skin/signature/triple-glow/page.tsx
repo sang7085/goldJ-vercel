@@ -114,8 +114,8 @@ export default function TripleGlowPage() {
     const section = document.querySelector('.skin-pin-section') as HTMLElement | null;
     if (!section) return;
 
-    const bgList = gsap.utils.toArray('.bg') as HTMLElement[];
-    const itemList = gsap.utils.toArray('.item-list') as HTMLElement[];
+    const bgList = gsap.utils.toArray('.skin-pin-section .bg') as HTMLElement[];
+const itemList = gsap.utils.toArray('.skin-pin-section .item-list') as HTMLElement[];
 
     ScrollTrigger.create({
       trigger: section,

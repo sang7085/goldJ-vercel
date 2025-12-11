@@ -28,6 +28,50 @@ import {
   AccordionContent,
 } from '@/components/ui/accordion';
 
+const skinTabs = [
+  {
+    btnImgOn: '/images/sub/img-hydra-tab-on01.png',
+    btnImgOff: '/images/sub/img-hydra-tab-off01.png',
+    info: {
+      tit: '1단계 클렌징 + 필링',
+      txt: (
+        <>
+          자극받은 피부와 환경 스트레스 요인에
+          <br />
+          정기적으로 노출되는 피부 치료
+        </>
+      ),
+    },
+    video: "/videos/sub-hydra-video01.mp4"
+  },
+  {
+    btnImgOn: '/images/sub/img-hydra-tab-on02.png',
+    btnImgOff: '/images/sub/img-hydra-tab-off02.png',
+    info: {
+      tit: '2단계 노폐물 추출 + 수분 공급',
+      txt: (
+        <>
+          히알루론산 함유로<br/> 건조하고 칙칙한 피부 케어
+        </>
+      ),
+    },
+    video: "/videos/sub-hydra-video02.mp4"
+  },
+  {
+    btnImgOn: '/images/sub/img-hydra-tab-on03.png',
+    btnImgOff: '/images/sub/img-hydra-tab-off03.png',
+    info: {
+      tit: ' 3단계 침투 + 보호',
+      txt: (
+        <>
+          금, 실크 아미노산, 로즈힙 오일 함유로<br/> 노화의 초기 징후 예방
+        </>
+      ),
+    },
+    video: "/videos/sub-hydra-video03.mp4"
+  },
+];
+
 // card section data
 const cards = [
   {
@@ -177,6 +221,9 @@ export default function HydraFacialPage() {
   const isDevice = useDevice();
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
+  const [activeTab, setActiveTab] = useState(0);
+  const videoRefs = useRef<HTMLVideoElement[]>([]);
+  const autoTabRef = useRef<NodeJS.Timeout | null>(null);
 
   // Aos
   useEffect(() => {
@@ -186,14 +233,15 @@ export default function HydraFacialPage() {
     });
   }, []);
 
+  // pin section
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const section = document.querySelector('.skin-pin-section') as HTMLElement | null;
     if (!section) return;
 
-    const bgList = gsap.utils.toArray('.bg') as HTMLElement[];
-    const itemList = gsap.utils.toArray('.item-list') as HTMLElement[];
+    const bgList = gsap.utils.toArray('.skin-pin-section .bg') as HTMLElement[];
+    const itemList = gsap.utils.toArray('.skin-pin-section .item-list') as HTMLElement[];
 
     ScrollTrigger.create({
       trigger: section,
@@ -220,6 +268,34 @@ export default function HydraFacialPage() {
       ScrollTrigger.getAll().forEach((st) => st.kill());
     };
   }, []);
+
+  // tab video
+  useEffect(() => {
+    videoRefs.current.forEach((video, i) => {
+      if (!video) return;
+  
+      if (i === activeTab) {
+        video.currentTime = 0;
+        video.play();
+      } else {
+        video.pause();
+        video.currentTime = 0;
+      }
+    });
+  }, [activeTab]);
+
+
+  // tab active 시간초
+  useEffect(() => {
+    autoTabRef.current = setInterval(() => {
+      setActiveTab((prev) => (prev + 1) % skinTabs.length);
+    }, 3000);
+  
+    return () => {
+      if (autoTabRef.current) clearInterval(autoTabRef.current);
+    };
+  }, []);
+  
 
   // hands section
   useEffect(() => {
@@ -261,6 +337,65 @@ export default function HydraFacialPage() {
         </div>
       </div>
       {/* skin intro end */}
+      {/* oxy tab section start */}
+      <div className="skin-tab-section con-1440 type-video">
+        <div className="left-box">
+          <div className="tit-wrap">
+            <div className="sub-tit">30분 만에 내 피부의 광채를 되찾다</div>
+            <div className="tit">하이드라페이셜 <br/>시그니처 시술 단계</div>
+          </div>
+
+          {/* tab buttons */}
+          <div className="tab-btn-wrap">
+            {skinTabs.map((tab, i) => (
+              <button
+                key={i}
+                className={`tab-btn ${activeTab === i ? 'active' : ''}`}
+                onClick={() => {
+                  setActiveTab(i);
+              
+                  // 탭1번이라도 누르면 자동재생 멈추게
+                  if (autoTabRef.current) {
+                    clearInterval(autoTabRef.current);
+                    autoTabRef.current = null;
+                  }
+                }}
+              >
+                <div className="img-box">
+                  <Image className="on" src={tab.btnImgOn} alt="" width={120} height={120} />
+                  <Image className="off" src={tab.btnImgOff} alt="" width={120} height={120} />
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* tab infos */}
+          <div className="tab-info-wrap">
+            {skinTabs.map((tab, i) => (
+              <div className={`tab-info ${activeTab === i ? 'active' : ''}`} key={i}>
+                <div className="tit-wrap">
+                  <div className="tit">{tab.info.tit}</div>
+                  <p className="txt">{tab.info.txt}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* tab panels */}
+        <div className="right-box">
+          <div className="tab-panel">
+            {skinTabs.map((tab, i) => (
+              <div className={`tab-list ${activeTab === i ? 'active' : ''}`} key={i}>
+                <div className="video-box">
+                <video src={tab.video} muted playsInline ref={(el) => {if (el) videoRefs.current[i] = el; }}/>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      {/* oxy tab section end */}
       {/* card section start */}
       <div className="tit-sec sub-card-section">
         <div className="tit-wrap" data-aos="fade-up">

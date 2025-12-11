@@ -228,7 +228,7 @@ const coreValueData = [
   },
 ];
 
-export default function TripleGlowPage() {
+export default function GeneoXPage() {
   const isDevice = useDevice();
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
@@ -248,8 +248,8 @@ export default function TripleGlowPage() {
     const section = document.querySelector('.skin-pin-section') as HTMLElement | null;
     if (!section) return;
 
-    const bgList = gsap.utils.toArray('.bg') as HTMLElement[];
-    const itemList = gsap.utils.toArray('.item-list') as HTMLElement[];
+    const bgList = gsap.utils.toArray('.skin-pin-section .bg') as HTMLElement[];
+const itemList = gsap.utils.toArray('.skin-pin-section .item-list') as HTMLElement[];
 
     ScrollTrigger.create({
       trigger: section,
@@ -445,7 +445,6 @@ export default function TripleGlowPage() {
           </div>
         </div>
       </div>
-
       {/* oxy tab section end */}
       {/* skin recommended start */}
       <div className="con-1440 tit-sec skin-recommended-section">
