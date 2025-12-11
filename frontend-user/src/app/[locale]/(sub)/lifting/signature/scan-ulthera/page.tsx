@@ -405,7 +405,7 @@ export default function ScanUltheraPage() {
           />
         </div>
       </div>
-      {/* tab text section end */}
+      {/* sub here section end */}
       {/* card section start */}
       <div className="tit-sec sub-card-section">
         <div className="tit-wrap" data-aos="fade-up">
@@ -558,7 +558,7 @@ export default function ScanUltheraPage() {
             골드제이 스캔 울쎄라와 <br /> 함께하면 좋은 시술
           </div>
         </div>
-        <div className="content">
+        <div className="content" data-aos="fade-up">
           <SynergySwiper data={synergyData} />
         </div>
       </div>

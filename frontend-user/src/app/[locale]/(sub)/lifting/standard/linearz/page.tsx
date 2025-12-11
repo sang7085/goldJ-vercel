@@ -525,7 +525,7 @@ export default function TitaniumPage() {
             골드제이 스캔 울쎄라와 <br /> 함께하면 좋은 시술
           </div>
         </div>
-        <div className="content">
+        <div className="content" data-aos="fade-up">
           <SynergySwiper data={synergyData} />
         </div>
       </div>

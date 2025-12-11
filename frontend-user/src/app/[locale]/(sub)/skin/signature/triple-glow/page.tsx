@@ -1,12 +1,7 @@
 'use client';
 
 // component
-import SubCardSection from '@/components/sub/SubCardSection/page';
-import SubAccordionSection from '@/components/sub/SubAccordionSection/page';
-import DragImage from '@/components/sub/DragImage/page';
 import HandsSwiper from '@/components/sub/HandsSwiper/page';
-import SubMaskSection from '@/components/sub/SubMaskSection/page';
-import SynergySwiper from '@/components/sub/SynergySwiper/page';
 
 // hooks
 import { useEffect, useRef, useState } from 'react';
@@ -34,43 +29,29 @@ import {
 // hands section data
 const handsData = [
   {
-    img: '/images/sub/img-hand-touchup-kiss01.jpg',
-    tit: '당겨주는 리프팅',
+    img: '/images/sub/img-hand-triple-glow01.jpg',
+    tit: '바이리즌 스킨부스터 키닥터',
     txt: (
       <>
-        노화로 인해 처진 얼굴의 SMAS(근막)층을 3단계로 나누어 리프팅함으로써 피부 속 깊은 곳까지
-        탄력을 되살려줍니다. 단순한 겉 피부 개선이 아닌 근본적인 리프팅 효과를 기대할 수 있습니다.
+        정형화된 시술이 아닌 피부 타입, 노화 정도, 라이프 스타일에 맞춘 '최적의 조합’을 설계합니다.
       </>
     ),
   },
   {
-    img: '/images/sub/img-hand-touchup-kiss02.jpg',
-    tit: '불필요한 자극 없는 정밀 시술',
+    img: '/images/sub/img-hand-triple-glow02.jpg',
+    tit: '하이드라페이셜 키닥터',
     txt: (
       <>
-        초음파 스캔으로 피부 두께와 상태를 정확히 확인한 뒤, 꼭 필요한 부위에만 에너지를 조사합니다.
-        1.5mm~4.5mm 깊이의 피부층을 정밀하게 타깃팅하기 때문에 불필요한 자극을 줄이고 효과는
-        극대화할 수 있습니다.
+        통증을 최소화하는 특화 장비와 숙련된 테크닉을 적용하여 편안한 시술 경험을 선사합니다.
       </>
     ),
   },
   {
-    img: '/images/sub/img-hand-touchup-kiss03.jpg',
-    tit: '빠르고 간편한 시술',
+    img: '/images/sub/img-hand-triple-glow03.jpg',
+    tit: '하이드라페이셜 블랙 다이아몬드 센터 지정',
     txt: (
       <>
-        강력한 초음파 에너지를 활용해 짧은 시간 안에 시술이 가능하며, 통증과 불편감이 적습니다. 시술
-        직후에도 일상생활이 가능할 정도로 회복이 빠른 것이 큰 장점입니다.
-      </>
-    ),
-  },
-  {
-    img: '/images/sub/img-hand-touchup-kiss04.jpg',
-    tit: '다양한 카트리지 적용',
-    txt: (
-      <>
-        피부 두께, 피부 타입, 노화 정도에 따라 맞춤 선택이 가능한 다양한 카트리지를 보유하고
-        있습니다. 개인별 특성을 고려한 세밀한 설계로 보다 안전하고 효과적인 시술이 가능합니다.
+        정품 인증 제품만을 정량 사용하여 안전하고 신뢰할 수 있는 결과를 약속합니다.
       </>
     ),
   },
@@ -130,7 +111,7 @@ export default function TripleGlowPage() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    const section = document.querySelector('.triple-pin-section') as HTMLElement | null;
+    const section = document.querySelector('.skin-pin-section') as HTMLElement | null;
     if (!section) return;
 
     const bgList = gsap.utils.toArray('.bg') as HTMLElement[];
@@ -175,8 +156,8 @@ export default function TripleGlowPage() {
 
   return (
     <>
-      {/* triple intro start */}
-      <div className="con-1440 tit-sec triple-intro-section">
+      {/* skin intro start */}
+      <div className="con-1440 tit-sec skin-intro-section">
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">골드제이 시그니쳐</div>
           <div className="tit">
@@ -225,7 +206,7 @@ export default function TripleGlowPage() {
           </div>
         </div>
       </div>
-      {/* triple intro end */}
+      {/* skin intro end */}
       {/* triple signature start */}
       <div className="tit-sec con-1440 triple-signature-section">
         <div className="tit-wrap" data-aos="fade-up">
@@ -261,8 +242,8 @@ export default function TripleGlowPage() {
         </div>
       </div>
       {/* triple signature end */}
-      {/* triple pin section start */}
-      <div className="triple-pin-section">
+      {/* skin pin section start */}
+      <div className="skin-pin-section">
         <div className="content">
           <div className="bg-wrap">
             <div className="bg bg1 active"></div>
@@ -309,7 +290,7 @@ export default function TripleGlowPage() {
           </div>
         </div>
       </div>
-      {/* triple pin section end */}
+      {/* skin pin section end */}
       {/* skin change section start */}
       <div className="skin-change-section con-1440">
         <div className="left-box" data-aos="fade-up">
@@ -439,7 +420,7 @@ export default function TripleGlowPage() {
       {/* hands section start */}
       <div className="tit-sec hands-section" ref={handsSec}>
         <div className="tit-wrap small" data-aos="fade-up">
-          <div className="sub-tit">Gold J Touchup Kiss Speciality</div>
+          <div className="sub-tit">Gold J Triple Glow Speciality</div>
           <div className="tit">
             골드제이 시그니처 라인은<br/>
             잠깐의 트렌드가 아닌<br/>
@@ -455,8 +436,8 @@ export default function TripleGlowPage() {
         </div>
       </div>
       {/* hands section start */}
-      {/* triple recommended start */}
-      <div className="con-1440 tit-sec triple-recommended-section">
+      {/* skin recommended start */}
+      <div className="con-1440 tit-sec skin-recommended-section">
         <div className="left-box" data-aos="fade-up">
           <div className="tit-wrap">
             <div className="sub-tit">Gold J Triple Glow</div>
@@ -490,7 +471,7 @@ export default function TripleGlowPage() {
           />
         </div>
       </div>
-      {/* triple recommended end */}
+      {/* skin recommended end */}
       {/* coreValue section start */}
       <div className="tit-sec core-value-section" data-aos="fade-up">
         <div className="tit-wrap only-mob">
