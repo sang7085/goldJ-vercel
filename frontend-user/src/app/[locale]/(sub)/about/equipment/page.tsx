@@ -6,6 +6,7 @@ import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useLenis } from '@/provider/lenisProvider';
 
 // plugin
 import AOS from 'aos';
@@ -75,7 +76,7 @@ const tabs = [
         tags: ['체외충격파', '심부 자극'],
         desc: '체외충격파(ESWT) 등을 이용하여 피부 심부 근막층을 자극하고 리프팅 및 통증 완화에 사용됩니다.',
       },
-    ]
+    ],
   },
   {
     button: '스킨케어 (Skincare)',
@@ -165,6 +166,17 @@ const tabs = [
 
 export default function EquipmentPage() {
   const [activeTab, setActiveTab] = useState(0);
+  const lenis = useLenis();
+
+  const scrollToTab = (index: number) => {
+    const el = document.getElementById(`tab-${index}`);
+    if (!el || !lenis) return;
+
+    lenis.scrollTo(el, {
+      duration: 1.2,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+    });
+  };
 
   return (
     <>
@@ -172,7 +184,7 @@ export default function EquipmentPage() {
         <div className="tit-wrap">
           <div className="tit">
             골드제이는 정확한 진단과 최적의 시술을 위한
-            <br />
+            <br className="only-pc" />
             국내외 프리미엄 장비 시스템을 구축했습니다.
           </div>
           <div className="img-box">
@@ -183,14 +195,16 @@ export default function EquipmentPage() {
         <div className="content">
           <div className="tab-btn-wrap">
             {tabs.map((tab, i) => (
-              <Link
-                href={`#tab-${i}`}
+              <button
                 key={i}
                 className={`tab-btn ${activeTab === i ? 'active' : ''}`}
-                onClick={() => setActiveTab(i)}
+                onClick={() => {
+                  setActiveTab(i);
+                  scrollToTab(i);
+                }}
               >
                 {tab.button}
-              </Link>
+              </button>
             ))}
           </div>
 
@@ -198,7 +212,6 @@ export default function EquipmentPage() {
             {tabs.map((tab, i) => (
               <div
                 key={i}
-                id={`tab-${i}`}
                 className={`tab-list ${activeTab === i ? 'active' : ''}`}
               >
                 <div className="tit">{tab.tit}</div>

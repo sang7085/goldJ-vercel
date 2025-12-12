@@ -1924,11 +1924,15 @@ body {
   .content {
     margin-top: 7rem;
     .tab-btn-wrap {
+      @include flex();
       padding-bottom: 4rem;
+      width: 100%;
+      overflow-x: auto;
       border-bottom: 1px solid $color-gray-300;
       .tab-btn {
         @include pos($type: relative);
         padding-left: 2rem;
+        flex-shrink: 0;
         font-size: 2rem;
         font-weight: 500;
         line-height: 150%;
@@ -1962,7 +1966,7 @@ body {
       width: 100%;
       .tab-list {
         .tit {
-          margin: 8rem 0;
+          margin: 20rem 0 8rem;
           text-align: center;
           font-family: $fahkwang;
           font-size: 4.6rem;
@@ -2065,9 +2069,115 @@ body {
         height: 6rem;
       }
     }
+    .content {
+      margin-top: 1.8rem;
+      .tab-btn-wrap {
+        padding-bottom: 1.8rem;
+        .tab-btn {
+          padding-left: 1.2rem;
+          font-size: 1.6rem;
+          &::before {
+            width: 0.8rem;
+              height: 0.8rem;
+          }
+
+          & + .tab-btn {
+            margin-left: 1.2rem;
+          }
+        }
+      }
+      .tab-panel {
+        .tab-list {
+          &:first-child {
+            .tit {
+              margin: 4rem 0;
+            }
+          }
+          .tit {
+            margin: 10rem 0 4rem;
+            font-size: 2.2rem;
+          }
+          .con {
+            .equipment-swiper {
+              padding-bottom: 3rem;
+              .swiper-pagination {
+                display: none;
+              }
+            }
+            .swiper-slide {
+              width: calc((100% - 4rem ) / 2);
+            }
+            .info-box {
+              .tit {
+                font-size: 1.6rem;
+              }
+              .tag-wrap {
+                .tag {
+                  font-size: 1.2rem;
+                }
+              }
+              .txt {
+                font-size: 1.5rem;
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }
-@media (max-width: 767px) {}
+@media (max-width: 767px) {
+  .equipment-section {
+    width: 100%;
+    .tit-wrap {
+      padding: 0 2rem;
+      .tit {
+        width: 100%;
+        font-size: 1.6rem;
+      }
+      .img-box {
+        width: 6rem;
+        height: 6rem;
+      }
+    }
+    .content {
+      margin-top: 1.8rem;
+      .tab-btn-wrap {
+        padding: 0 2rem 1.8rem;
+      }
+      .tab-panel {
+        .tab-list {
+
+          &:first-child {
+            .tit {
+              margin: 4rem 0;
+            }
+          }
+
+          .tit {
+            margin: 10rem 0 4rem;
+            font-size: 2.2rem;
+          }
+          .con {
+            .equipment-swiper {
+              padding: 0 3rem 3rem;
+              .swiper-pagination {
+                display: none;
+              }
+            }
+            .swiper-slide {
+              width: 64%;
+
+              & + .swiper-slide {
+                margin-left: 4rem;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
 
 .location-section {
   margin: 0 auto;
