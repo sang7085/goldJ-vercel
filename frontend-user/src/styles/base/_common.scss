@@ -201,6 +201,13 @@ input {
         font-family: $NanumMyeongjo;
         font-size: 3rem;
       }
+
+      &.small-ko {
+        font-family: Pretendard;
+        font-size: 2rem;
+        font-weight: 500;
+        line-height: 150%;
+      }
     }
     .tit {
       margin-top: 0.8rem;
@@ -223,6 +230,10 @@ input {
       line-height: 160%;
       letter-spacing: -0.36px;
       color: $color-gray-700;
+      
+      &.mg-small {
+        margin-top: 0.8rem;
+      }
     }
     .txt-bold {
       margin-top: 0.8rem;
