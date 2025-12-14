@@ -617,7 +617,7 @@ export default function CustomSkinClinicPage() {
               <Image src={'/images/sub/img-color-process01.png'} alt="" width={344} height={344} />
             </div>
             <div className="txt">
-              {' '}
+              
               After
               <br />
               some time

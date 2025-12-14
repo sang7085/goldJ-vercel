@@ -819,7 +819,7 @@ export default function BalanceLiftingPage() {
           <div className="tit">터치업 키스란?</div>
           <p className="txt">
             입술은 '입체감'과 '라인'의 조화가 중요합니다. <br />
-            골드제이의 기존 가로확장 입술필러는 자연스러운 볼륨감을 살리는 데 초점을 맞춘 시술이며{' '}
+            골드제이의 기존 가로확장 입술필러는 자연스러운 볼륨감을 살리는 데 초점을 맞춘 시술이며
             <br />
             여기에 입술 라인을 더 정리하고 싶은 분들을 위해 새로운 솔루션인 Touchup Kiss 프로그램을
             선보이게 되었습니다. <br />

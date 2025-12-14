@@ -303,12 +303,12 @@ export default function OmnivorePage() {
                   <br className="only-mob" /> 재발 없는 피부 관리 로드맵
                 </div>
                 <div className="txt">
-                  여드름 옴니보어는 염증, 피지, 흉터, 붉은 자국까지 단계별로{' '}
+                  여드름 옴니보어는 염증, 피지, 흉터, 붉은 자국까지 단계별로
                   <br className="only-pc" />
                   개선하며 재발의 고리를 근본적으로 끊는 데 집중합니다. <br className="only-pc" />
-                  포텐자, 미라젯, 하이드라페이셜 등 그날그날 피부의 상태에 따라{' '}
+                  포텐자, 미라젯, 하이드라페이셜 등 그날그날 피부의 상태에 따라
                   <br className="only-pc" />
-                  조합을 달리하며 염증, 피지, 흉터, 붉은 자국까지 단계별로{' '}
+                  조합을 달리하며 염증, 피지, 흉터, 붉은 자국까지 단계별로
                   <br className="only-pc" />
                   개선합니다.
                 </div>
@@ -365,10 +365,10 @@ export default function OmnivorePage() {
                   <br className="only-mob" /> ‘광채 커스터마이징 케어’
                 </div>
                 <div className="txt">
-                  색소와 혈관, 피부결과 수분까지 전반적인 피부 환경을 케어하여{' '}
+                  색소와 혈관, 피부결과 수분까지 전반적인 피부 환경을 케어하여
                   <br className="only-pc" />
                   속부터 맑고 촉촉한, 빛이 도는 투명한 피부를 완성합니다. <br className="only-pc" />
-                  원장님의 안목으로 '리프팅(탄력)'과 '톤/결(색소, 수분)' 케어를{' '}
+                  원장님의 안목으로 '리프팅(탄력)'과 '톤/결(색소, 수분)' 케어를
                   <br className="only-pc" />
                   유기적으로 연결합니다.
                 </div>

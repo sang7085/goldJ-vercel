@@ -374,7 +374,7 @@ export default function ClinicPage() {
               <p className="txt">
                 아름다운은 기술이 아닌 ‘금손닥터의 섬세한 노하우'로 완성됩니다.
                 <br className="only-pc" />
-                골드제이는 ‘금손의료진'의 정교한 디자인으로 당신의 아름다움을{' '}
+                골드제이는 ‘금손의료진'의 정교한 디자인으로 당신의 아름다움을
                 <br className="only-pc" />
                 다시 설계합니다.
               </p>
