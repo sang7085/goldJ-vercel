@@ -260,42 +260,41 @@ const equipData = [
 // hands section data
 const handsData = [
   {
-    img: '/images/sub/img-hand-custom-skin-clinic01.jpg',
-    tit: '0.1mm 단위, 색소 깊이 정밀 진단',
+    img: '/images/sub/img-hand-acne-scars01.jpg',
+    tit: '1:1 전담 의료진 책임 진료',
     txt: (
       <>
-        육안 진단을 넘어 첨단 장비를 통해 색소의 위치(표피/진피/복합)와 밀도를 정밀하게 분석하여
-        재발 없는 치료의 근거를 마련합니다.
+        상담부터 시술, 사후 관리까지 원장님이 직접 진행하여 
+        일관성 있는 결과를 약속합니다.
       </>
     ),
   },
   {
-    img: '/images/sub/img-hand-custom-skin-clinic02.jpg',
-    tit: '색소 깊이별, 복합 레이저 커스텀 치료',
+    img: '/images/sub/img-hand-acne-scars02.jpg',
+    tit: '통증 관리 시스템',
     txt: (
       <>
-        진단 결과에 따라 다양한 레이저를 표피/진피/복합형에 맞게 조합하여 난치성 색소까지 뿌리부터
-        정확하게 타겟하여 제거합니다.
+        고성능 냉각 및 첨단 장비를 활용하여 통증을 완화하고 
+        시술 시 불편함을 최소화합니다.
       </>
     ),
   },
   {
-    img: '/images/sub/img-hand-custom-skin-clinic03.jpg',
-    tit: '재발을 막는 진피 환경 강화 케어',
+    img: '/images/sub/img-hand-acne-scars03.jpg',
+    tit: '재생 골든타임 케어',
     txt: (
       <>
-        색소 재발의 근본 원인인 진피층의 환경을 개선하고 멜라닌 생성을 억제하는 명품 DMS 앰플 및
-        맞춤 기기 관리를 병행합니다.
+        시술 후 LDM 등 재생 관리를 통합 제공하여 피부 회복 
+        기간을 단축합니다.
       </>
     ),
   },
   {
-    img: '/images/sub/img-hand-custom-skin-clinic04.jpg',
-    tit: '숙련도 차이, 섬세함으로 완성되는 결과',
+    img: '/images/sub/img-hand-acne-scars04.jpg',
+    tit: '철저한 위생 및 정품 시스템',
     txt: (
       <>
-        수많은 임상 경험을 가진 숙련된 의료진이 시술 강도와 파장을 개인의 피부 반응에 맞춰 조절하여,
-        높은 완성도와 안전성을 약속합니다.
+        1회용 멸균 도구 사용 원칙, 정품 / 정량 제품 사용을 철저히 준수합니다.
       </>
     ),
   },
@@ -363,6 +362,8 @@ export default function AcneScarsPage() {
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef<any>(null);
   const btnWrapRef = useRef<HTMLDivElement | null>(null);
+  const graphRef = useRef<any>(null);
+  gsap.registerPlugin(ScrollTrigger);
 
   // Aos
   useEffect(() => {
@@ -373,7 +374,18 @@ export default function AcneScarsPage() {
   }, []);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    const graph = document.querySelector(".graph-wrap");
+    ScrollTrigger.create({
+      trigger: graphRef.current,
+      start: "top center",
+      // markers: true,
+      onEnter() {
+        graph?.classList.remove('active');
+      }
+    })
+  }, []);
+
+  useEffect(() => {
 
     const section = document.querySelector('.skin-pin-section') as HTMLElement | null;
     if (!section) return;
@@ -544,125 +556,94 @@ export default function AcneScarsPage() {
         </div>
       </div>
       {/* card section end */}
-      {/* color tab section start */}
-      <div className="color-tab-section tit-sec con-1440">
-        <div className="tit-wrap" data-aos="fade-up">
-          <div className="tit">심층적 원인 분석 & 골드제이 커스텀 색소 치료</div>
-          <p className="txt-box">
-            <span>
-              모든 색소는 같지 않습니다. 색소의 위치와 동반된 혈관 문제를 정확히 알아야 올바른
-              치료가 가능합니다.
-            </span>
-          </p>
-        </div>
-        <div className="content" data-aos="fade-up">
-          <div className="left-box">
-            <div className="tab-img-box">
-              {colorTabs.map((tab, i) => (
-                <div key={i} className={`img-box ${activeIndex === i ? 'active' : ''}`}>
-                  <Image src={tab.img} alt="" width={250} height={300} />
-                </div>
-              ))}
-            </div>
-            <div className="tab-btn-wrap">
-              {colorTabs.map((tab, i) => (
-                <button
-                  key={i}
-                  className={`tab-btn ${activeIndex === i ? 'active' : ''}`}
-                  onClick={() => setActiveIndex(i)}
-                >
-                  {tab.btn}
-                </button>
-              ))}
-            </div>
-            <div className="info-txt-wrap">
-              {colorTabs.map((tab, i) => (
-                <div key={i} className={`info-txt ${activeIndex === i ? 'active' : ''}`}>
-                  <p className="txt">{tab.info}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="right-box">
-            <div className="bg-wrap">
-              {colorTabs.map((tab, i) => (
-                <div className={`bg ${activeIndex === i ? 'active' : ''}`} key={i}>
-                  <Image src={tab.bg} alt="" width={435} height={620} />
-                </div>
-              ))}
-            </div>
-            <div className="tab-arrow-wrap">
-              {colorTabs.map((tab, i) => (
-                <div key={i} className={`item-list ${activeIndex === i ? 'active' : ''}`}>
-                  {tab.items.map((item, j) => (
-                    <div className="tab-arrow" key={j}>
-                      <div className="arrow">
-                        <div className="circle"></div>
-                        <div className="line"></div>
-                      </div>
-                      <div className="info-txt">
-                        <div className="tit">{item.title}</div>
-                        <p className="txt">{item.txt}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-            <div className="hide-box">
-              <div className="item-wrap">
-                {colorTabs.map((tab, i) => (
-                  <div key={i} className={`item-list ${activeIndex === i ? 'active' : ''}`}>
-                    {tab.items.map((item, j) => (
-                      <div className={`item`} key={j}>
-                        <dl>
-                          <dt>{item.title}</dt>
-                          <dd>{item.txt}</dd>
-                        </dl>
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      {/* color tab section end */}
-      {/* color process section start */}
-      <div className="color-process-section">
+      {/* skin graph section start */}
+      <div className="skin-graph-section" ref={graphRef}>
         <div className="content">
           <div className="left-box" data-aos="fade-up">
             <div className="tit-wrap">
-              <div className="tit">
-                <span>획일적인 치료는 NO!</span>
-                <br />
-                색소의 깊이까지 진단하고
-                <br /> 뿌리부터 지웁니다.
+              <div className="tit"><span>여드름 흉터 치료</span>도 골드제이</div>
+              <p className="txt">주변의 정상 피부보다 깊이 패여 피부가 우둘투둘한 상태로<br className="only-pc" /> 한번 생긴 흉터는 저절로 없어지지 않으므로 반드시 전문진료가 필요합니다.</p>
+            </div>
+            <div className="graph-box">
+              <div className="info-box">
+                <div className="graph-wrap">
+                  <div className="graph-list">
+                    <div className="graph">
+                      <div className="bar"></div>
+                    </div>
+                    <p className="graph-txt">여드름 발생 & 반복 시기</p>
+                  </div>
+                  <div className="graph-list">
+                    <div className="graph">
+                      <div className="bar"></div>
+                    </div>
+                    <p className="graph-txt">‘붉은 자국’ 형성 & 흉터 골든타임</p>
+                  </div>
+                  <div className="graph-list">
+                    <div className="graph">
+                      <div className="bar"></div>
+                    </div>
+                    <p className="graph-txt">‘고착화된 흉터’ 시기</p>
+                  </div>
+                </div>
               </div>
-              <p className="txt">
-                골드제이는 표피, 진피, 복합형 색소병변 모두를 타겟하는 복합 솔루션으로 난치성
-                색소까지 빠르고 정확하게 제거합니다.
-              </p>
+              <div className="info-txt">이 시기를 놓치면, <span>치료 기간은 2배</span>로<br/>
+              <span>만족도는 절반 이하</span>로 줄어들 수 있습니다.</div>
             </div>
           </div>
           <div className="right-box" data-aos="fade-up">
             <div className="img-box">
-              <Image src={'/images/sub/img-color-process01.png'} alt="" width={344} height={344} />
-            </div>
-            <div className="txt">
-              {' '}
-              After
-              <br />
-              some time
+              <Image src={'/images/sub/img-skin-graph-face.png'} alt="" width={513} height={635} />
             </div>
             <div className="img-box">
-              <Image src={'/images/sub/img-color-process02.png'} alt="" width={344} height={344} />
+              <Image src={'/images/sub/img-skin-graph-highlight.png'} alt="" width={274} height={354} />
             </div>
           </div>
         </div>
       </div>
-      {/* color process section end */}
+      {/* skin graph section end */}
+      {/* scar type section start */}
+      <div className="scar-type-section con-1440 tit-sec">
+          <div className="tit-wrap" data-aos="fade-up">
+            <div className="tit">흉터 유형별 맞춤 복합 치료</div>
+            <p className="txt">여드름 흉터는 겉으로 보면 표면이 단순히 패여 보이지만 흉터에 따라 깊이, 모양이 다릅니다.<br/>
+            모양과 유형에 따라 피부의 겉부터 속까지 복합적으로 치료하는 것이 만족스러운 흉터치료의 핵심입니다.</p>
+          </div>
+          <div className="scar-type-wrap" data-aos="fade-up">
+            <div className="scar-list">
+              <div className="info-box">
+                <div className="img-box">
+                  <Image src={'/images/sub/icon-scar-type01.svg'} alt="" width={120} height={134} />
+                </div>
+                <p className="txt">V형</p>
+              </div>
+            </div>
+            <div className="scar-list">
+              <div className="info-box">
+                <div className="img-box">
+                  <Image src={'/images/sub/icon-scar-type02.svg'} alt="" width={120} height={134} />
+                </div>
+                <p className="txt">U형</p>
+              </div>
+            </div>
+            <div className="scar-list">
+              <div className="info-box">
+                <div className="img-box">
+                  <Image src={'/images/sub/icon-scar-type03.svg'} alt="" width={120} height={134} />
+                </div>
+                <p className="txt">박스형</p>
+              </div>
+            </div><div className="scar-list">
+              <div className="info-box">
+                <div className="img-box">
+                  <Image src={'/images/sub/icon-scar-type04.svg'} alt="" width={120} height={134} />
+                </div>
+                <p className="txt">켈로이드형</p>
+              </div>
+            </div>
+          </div>
+      </div>
+      {/* scar type section end */}
       {/* color eqip section start */}
       <div className="color-eqip-section">
         <div className="content">
@@ -739,9 +720,8 @@ export default function AcneScarsPage() {
         <div className="tit-wrap small" data-aos="fade-up">
           <div className="sub-tit">Gold J Pigmentation Treatment Speciality</div>
           <div className="tit">
-            골드제이 <br />
-            커스텀 색소 치료의
-            <br />
+            골드제이 <br/>
+            여드름/흉터 치료의<br/>
             특별함
           </div>
           <div className="img-box">

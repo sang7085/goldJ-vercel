@@ -29,6 +29,71 @@ import {
   AccordionContent,
 } from '@/components/ui/accordion';
 
+const handAngle = [
+  { hour: 0, minute: 180 },
+  { hour: 90, minute: 180 },
+  { hour: 180, minute: 180 },
+  { hour: 270, minute: 180 },
+];
+
+const clockData = [
+  {
+    hourTxt: <>Age reset solution</>,
+    img: '/images/sub/img-clock-bg-sub01.png',
+    tit: 'Age reset solution',
+    subTit: '에이지 리셋 솔루션',
+    desc: (
+      <>
+        골드제이의 에이지 리셋 솔루션은 단순한 리프팅이 아닌 얼굴의 <br className="only-pc" />
+        균형 · 탄력 · 표정까지 섬세하게 조율하는 프리미엄 프로그램입니다.<br className="only-pc" />
+        대표 시그니처인 밸런스 리프팅, 글로우핏 아이즈, 밸런스드 스마일을 <br className="only-pc" />
+        통해 당신의 시간을 되돌리는 듯한 변화를 경험해보세요.
+      </>
+    ),
+  },
+  {
+    hourTxt: <>Age reset solution</>,
+    img: '/images/sub/img-clock-bg-sub02.png',
+    tit: 'Age reset solution',
+    subTit: '밸런스 리프팅',
+    desc: (
+      <>
+        골드제이 밸런스 리프팅은 실리프팅, 필러, 보톡스를 <br className="only-pc" />
+        피부 상태 · 볼륨 · 탄력 저하 정도에 맞춰 조합하는 맞춤 시술로 <br className="only-pc" />
+        자연스러운 인상 개선과 조화로운 윤곽을 동시에 완성합니다.
+      </>
+    ),
+  },
+  {
+    hourTxt: <>Age reset solution</>,
+    img: '/images/sub/img-clock-bg-sub03.png',
+    tit: 'Age reset solution',
+    subTit: '밸런스드 스마일',
+    desc: (
+      <>
+        골드제이 글로우핏 아이즈(GLOW FIT EYES) 는 <br className="only-pc" />
+        눈가 주변부의 탄력 저하, 주름, 꺼짐, 다크서클 등을 개선하는 <br className="only-pc" />
+        에이지 리셋(AGE RESET) 시그니처 복합 프로그램입니다.
+      </>
+    ),
+  },
+  {
+    hourTxt: <>Age reset solution</>,
+    img: '/images/sub/img-clock-bg-sub04.png',
+    tit: 'Age reset solution',
+    subTit: '에이지 리셋 솔루션',
+    desc: (
+      <>
+        골드제이 밸런스드 스마일(Balanced Smile) 은 <br className="only-pc" />
+        입가 주변의 팔자주름, 마리오네트라인, 입가 세로주름 등 <br className="only-pc" />
+        노화로 인해 탄력이 떨어진 부위를 집중적으로 개선하는 <br className="only-pc" />
+        입가 전용 시그니처 복합 리프팅 프로그램입니다.
+      </>
+    ),
+  },
+];
+
+
 // card section data
 const cards = [
   {
@@ -305,7 +370,6 @@ export default function BalanceLiftingPage() {
   const swiperRef = useRef<any>(null);
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
   const [tabActiveIndex, setTabActiveIndex] = useState(0);
 
   // video motion start
@@ -313,6 +377,30 @@ export default function BalanceLiftingPage() {
   const videoRef = useRef<HTMLDivElement | null>(null);
   const wallLeftRef = useRef<HTMLDivElement | null>(null);
   const wallRightRef = useRef<HTMLDivElement | null>(null);
+
+
+
+  // clock
+  const [isAutoPlay, setIsAutoPlay] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const MAX_INDEX = clockData.length - 1;
+
+  const handlePrev = () => {
+    setIsAutoPlay(false);
+    if (intervalRef.current) clearInterval(intervalRef.current);
+  
+    setActiveIndex((prev) =>
+      prev === 0 ? clockData.length - 1 : prev - 1
+    );
+  };
+  
+  const handleNext = () => {
+    setIsAutoPlay(false);
+    if (intervalRef.current) clearInterval(intervalRef.current);
+  
+    setActiveIndex((prev) => (prev + 1) % clockData.length);
+  };
 
   // Aos
   useEffect(() => {
@@ -363,6 +451,73 @@ export default function BalanceLiftingPage() {
   }, []);
   return (
     <>
+      {/* sub clock section start */}
+      <div className="sub-clock-section">
+        <div className="content">
+          <div className="left-box">
+            <div className="hour-txt">
+              <div className="txt">Age reset solution</div>
+              <div className="txt">Balance <br />Lifting</div>
+              <div className="txt">Glow Fit Eyes</div>
+              <div className="txt">Balanced <br />Smile</div>
+            </div>
+            <div className="tab-panel">
+              {clockData.map((item, i) => (
+                <div
+                  key={i}
+                  className={`tab-list ${activeIndex === i ? 'active' : ''}`}
+                >
+                  <Image src={item.img} alt="" width={393} height={393} />
+                </div>
+              ))}
+            </div>
+            <div className="clock-hands">
+              <div className="hour-hand" style={{
+                transform: `translateX(-50%) rotate(${handAngle[activeIndex]?.hour}deg)`
+              }}>
+              </div>
+              <div
+                className="minute-hand"
+                style={{
+                  transform: `translateX(-50%) rotate(${handAngle[activeIndex]?.minute}deg)`
+                }}
+              >
+              </div>
+              <div className="clock-circle"></div>
+            </div>
+            <div className="clock"></div>
+          </div>
+          <div className="right-box">
+            <div className="tit-wrap">
+              <div className="sub-tit">GJ Age reset solution</div>
+              <div className="tit">골드제이에서 당신의 시간을 되돌리는 듯한 변화를 경험해보세요.</div>
+            </div>
+            <div className="tab-info">
+              {clockData.map((item, i) => (
+                <div
+                  key={i}
+                  className={`info-list ${activeIndex === i ? 'active' : ''}`}
+                >
+                  <div className="tit">{item.tit}</div>
+                  <div className="sub-tit">{item.subTit}</div>
+                  <p className="txt">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+            <div className="tab-btn-wrap">
+              <button
+                className="tab-btn prev"
+                onClick={handlePrev}
+              />
+              <button
+                className="tab-btn next"
+                onClick={handleNext}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* sub clock section end */}
       {/* sub hero section start */}
       <div className={`tit-sec sub-hero-section`}>
         <div className="tit-wrap" data-aos="fade-up">
@@ -731,10 +886,10 @@ export default function BalanceLiftingPage() {
                     height={352}
                   />
                 </div>
-								<div className="info-wrap">
-									<div className="tit">브라이트 아이즈</div>
-									<p className="txt">터치업키스에 브라이트아이즈를 더하면 눈가의 밝기까지 개선되어 얼굴의 균형과 인상이 한층 더 자연스럽게 정돈됩니다.</p>
-								</div>
+                <div className="info-wrap">
+                  <div className="tit">브라이트 아이즈</div>
+                  <p className="txt">터치업키스에 브라이트아이즈를 더하면 눈가의 밝기까지 개선되어 얼굴의 균형과 인상이 한층 더 자연스럽게 정돈됩니다.</p>
+                </div>
               </Link>
             </SwiperSlide>
             <SwiperSlide className="balance-list">
@@ -747,10 +902,10 @@ export default function BalanceLiftingPage() {
                     height={352}
                   />
                 </div>
-								<div className="info-wrap">
-									<div className="tit">커스텀 이마 필러</div>
-									<p className="txt">터치업키스에 커스텀 이마 필러를 더한 조합은 입술 중앙의 입체감과 이마 볼륨을 동시에 보완해 상·하안면의 비율과 윤곽이 더 부드럽게 맞춰지는 시너지를 줍니다.</p>
-								</div>
+                <div className="info-wrap">
+                  <div className="tit">커스텀 이마 필러</div>
+                  <p className="txt">터치업키스에 커스텀 이마 필러를 더한 조합은 입술 중앙의 입체감과 이마 볼륨을 동시에 보완해 상·하안면의 비율과 윤곽이 더 부드럽게 맞춰지는 시너지를 줍니다.</p>
+                </div>
               </Link>
             </SwiperSlide>
           </Swiper>
