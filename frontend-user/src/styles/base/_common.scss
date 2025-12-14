@@ -174,14 +174,15 @@ input {
 
 @media (max-width: 1023px) {
   .con-1440 {
-    padding: 10rem 0;
-    width: calc(100% - 4rem);
+    padding: 10rem 2rem;
+    width: 100%;
   }
 }
 
 @media (max-width: 767px) {
   .con-1440 {
-    padding: 6rem 0;
+    padding: 6rem 2rem;
+    width: 100%;
   }
 }
 
@@ -575,6 +576,40 @@ input {
       }
     }
   }
+
+  // 콜라겐 센터
+  &.type2 {
+    max-width: 100%;
+    background: $color-ivory;
+    .content {
+      @include flex($justify: space-between, $align: center);
+      width: 100%;
+      max-width: 144rem;
+      margin: 0 auto;
+      .left-box {
+        width: 48.8rem;
+        .tit-wrap {
+          .img-box {
+            margin: 4rem 0;
+            width: 9rem;
+          }
+          .tit {
+            font-family: $fahkwang;
+            font-size: 5.8rem;
+            font-weight: 300;
+          }
+          .txt {
+            & + .txt {
+              margin-top: 2rem;
+            }
+          }
+        }
+      }
+      .right-box {
+        width: 70.5rem;
+      }
+    }
+  }
 }
 
 @media (max-width: 1023px) {
@@ -603,6 +638,39 @@ input {
     .right-box {
       width: 100%;
     }
+
+    &.type2 {
+      padding: 10rem 2rem;
+      max-width: 100%;
+      width: 100%;
+      .content {
+        @include flex($direction: column);
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        .left-box {
+          width: 100%;
+          .tit-wrap {
+            .img-box {
+              margin: 3rem auto;
+              width: 5rem;
+            }
+            .tit {
+              font-size: 3.6rem;
+            }
+            .txt {
+              & + .txt {
+                margin-top: 2rem;
+              }
+            }
+          }
+        }
+        .right-box {
+          margin: 5rem auto 0;
+          width: 50%;
+        }
+      }
+    }
   }
 }
 
@@ -613,6 +681,15 @@ input {
     .right-box {
       margin: 0 auto;
       width: 24rem;
+    }
+
+    &.type2 {
+      padding: 6rem 2rem;
+      .content {
+        .right-box {
+          width: 100%;
+        }
+      }
     }
   }
 }
@@ -5859,6 +5936,99 @@ body {
       }
     }
   }
+
+  // 에이지리셋 콜라겐 센터
+  &.type-age {
+    .left-box {
+      width: 70rem;
+      .tit-wrap {
+        .sub-tit {
+          font-family: $fahkwang;
+          font-weight: 300;
+        }
+      }
+
+      .hide-img {
+        display: none;
+      }
+
+      .tab-btn-wrap {
+        gap: 0;
+        .tab-btn {
+          filter: none;
+          border: 0;
+          border-bottom: 1px solid $color-ivory;
+          border-radius: 0;
+          transition: none;
+
+          &.active {
+            border-bottom: 2px solid $color-shadow;
+          }
+          
+          .img-box {
+            width: 14rem;
+          }
+        }
+      }
+      .tab-info-wrap {
+        .tit-wrap {
+          .tit {
+            @include flex($align: center);
+            gap: 1.2rem;
+            font-family: Pretendard;
+            font-size: 2rem;
+            font-weight: 500;
+            line-height: 150%;
+            letter-spacing: -0.8px;
+            color: var(--Brand-GJ-Shadow, #987654);
+            color: var(--Brand-GJ-Shadow, #987654);
+            .num {
+              @include flex-center();
+              padding: 0.4rem 0.9rem;
+              font-family: $fahkwang;
+              font-size: 1.6rem;
+              font-weight: 400;
+              line-height: normal;
+              color: $color-white;
+              border-radius: 9999px;
+              background: $color-shadow;
+            }
+          }
+        }
+        .tab-info {
+          margin-top: 5rem;
+          .tag-wrap {
+            @include flex();
+            gap: 0.8rem;
+            margin-top: 1.6rem;
+            .tag {
+              padding: 0.6rem 1.8rem;
+              font-size: 1.4rem;
+              font-weight: 500;
+              line-height: 150%;
+              letter-spacing: -0.28px;
+              border: 1px solid $color-shadow;
+              color: $color-shadow;
+              border-radius: 9999px;
+            }
+
+            & + .txt {
+              margin-top: 2.4rem;
+            }
+          }
+        }
+      }
+    }
+    .right-box {
+      width: 58.8rem;
+      flex-shrink: 0;
+      .tab-panel {
+        .tab-list {
+          width: 100%;
+        }
+      }
+    }
+  }
 }
 
 @media (max-width: 1023px) {
@@ -5982,13 +6152,79 @@ body {
         }
       }
     }
+
+    // 에이지리셋 콜라겐 센터
+  &.type-age {
+    .left-box {
+      width: 100%;
+
+      .hide-img {
+        display: grid;
+        grid-template-columns: 1fr;
+
+        .img-box {
+          grid-area: 1 / 1;
+          margin: 5rem auto;
+          width: 50%;
+          opacity: 0;
+          transition: opacity .3s ease;
+          
+          &.active {
+            opacity: 1;
+          }
+        }
+      }
+
+      .tab-btn-wrap {
+        padding: 0;
+        .tab-btn {
+          .img-box {
+            width: 6.6rem;
+          }
+        }
+      }
+      .tab-info-wrap {
+        margin-top: 4rem;
+        .tit-wrap {
+          .tit {
+            gap: 0.8rem;
+            font-size: 1.6rem;
+            .num {
+              @include flex-center();
+              padding: 0.3rem 0.6rem;
+              font-size: 1rem;
+            }
+          }
+        }
+        .tab-info {
+          margin-top: 0;
+          text-align: left;
+          .tag-wrap {
+            @include flex();
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+            .tag {
+              padding: 0.6rem 1.2rem;
+              font-size: 1.2rem;
+            }
+
+            & + .txt {
+              margin-top: 1.6rem;
+            }
+          }
+        }
+      }
+    }
+    .right-box {
+      display: none;
+    }
+  }
   }
 }
 
 @media (max-width: 767px) {
   .skin-tab-section {
     width: 100%;
-
     .left-box {
       .tab-btn-wrap {
         @include flex($justify: flex-start);
@@ -6002,6 +6238,16 @@ body {
 
       .img-box {
         width: 100%;
+      }
+    }
+
+    &.type-age {
+      .left-box {
+        .hide-img {
+          .img-box {
+            width: 18.8rem;
+          }
+        }
       }
     }
   }
@@ -8569,5 +8815,204 @@ body {
 @media (max-width: 767px) {
   .sub-clock-section {
     padding: 6rem 2rem;
+  }
+}
+
+.counting-section {
+  .tit-wrap {
+    text-align: center;
+    .sub-tit {
+      font-size: 2rem;
+      font-weight: 500;
+      line-height: 150%;
+      letter-spacing: -0.8px;
+      color: $color-shadow;
+    }
+    .tit {
+      margin-top: 0.4rem;
+      font-family: $NanumMyeongjo;
+      font-size: 3.8rem;
+      font-weight: 400;
+      line-height: 150%;
+      letter-spacing: -1.52px;
+      color: $color-gray-900;
+    }
+    .txt {
+      margin-top: 1.4rem;
+      font-size: 1.8rem;
+      font-weight: 400;
+      line-height: 160%;
+      letter-spacing: -0.36px;
+      color: $color-gray-700;
+    }
+  }
+  .count-wrap {
+    @include flex();
+    margin: 6rem auto;
+    width: 100%;
+    max-width: 144rem;
+    text-align: center;
+    .count {
+      width: calc(100% / 3);
+      font-family: $fahkwang;
+      font-size: 11rem;
+      font-weight: 300;
+      line-height: 100%;
+      color: $color-cotton;
+      border-right: 1px solid $color-ivory;
+
+      &:last-child {
+        border-right: 0;
+      }
+
+      .txt {
+        margin-top: 1rem;
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: 400;
+        line-height: 160%;
+        letter-spacing: -0.36px;
+        color: $color-gray-800;
+      }
+    }
+  }
+  .video-box {
+    @include pos($type: relative);
+    width: 100%;
+    height: 72rem;
+    overflow: hidden;
+    video {
+      @include posAbsolCenter();
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .counting-section {
+    padding: 10rem 0;
+    .tit-wrap {
+      padding: 0 2rem;
+      .sub-tit {
+        font-size: 1.6rem;
+      }
+      .tit {
+        margin-top: 0.8rem;
+        font-size: 2rem;
+      }
+      .txt {
+        margin-top: 3rem;
+        font-size: 1.5rem;
+      }
+    }
+    .count-wrap {
+      margin: 4rem auto;
+      max-width: 100%;
+      padding: 0 2rem;
+      .count {
+        padding: 0.8rem 1.2rem;
+        font-size: 3rem;
+        .txt {
+          font-size: 1.4rem;
+        }
+      }
+    }
+    .video-box {
+      height: 38rem;
+    }
+  }
+}
+@media (max-width: 767px) {
+  .counting-section {
+    padding: 6rem 0;
+  }
+}
+
+.after-care-section {
+  .content {
+    @include flex($direction: row-reverse, $justify: space-between, $align: center);
+    gap: 23.6rem;
+    .left-box {
+      .tit-wrap {
+        .sub-tit {
+          text-align: left;
+        }
+        .tit {
+          text-align: left;
+        }
+        .txt {
+          text-align: left;
+          & + .txt {
+            margin-top: 1.2rem;
+          }
+
+          span {
+            font-weight: 500;
+          }
+        }
+      }
+      .img-wrap {
+        @include flex();
+        gap: 1.2rem;
+        margin-top: 3rem;
+        .img-box {
+          width: 12rem;
+        }
+      }
+    }
+    .right-box {
+      flex-shrink: 0;
+      width: 60rem;
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .after-care-section {
+    .content {
+      @include flex($direction: column, $justify: center);
+      gap: 5rem;
+      .left-box {
+        width: 100%;
+        .tit-wrap {
+          .sub-tit {
+            text-align: center;
+          }
+          .tit {
+            text-align: center;
+          }
+          .txt {
+            text-align: center;
+            & + .txt {
+              margin-top: 1.2rem;
+            }
+  
+            span {
+              font-weight: 500;
+            }
+          }
+        }
+        .img-wrap {
+          @include flex($justify: center);
+          gap: 0.8rem;
+          width: 100%;
+          .img-box {
+            width: 12rem;
+          }
+        }
+      }
+      .right-box {
+        margin: 0 auto;
+        width: 50%;
+      }
+    }
+  }
+}
+@media (max-width: 767px) {
+  .after-care-section {
+    .content {
+      .right-box {
+        width: 24rem;
+      }
+    }
   }
 }

@@ -21,6 +21,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
+import CountUp from 'react-countup';
 import { EffectFade, Pagination, Navigation } from 'swiper/modules';
 import {
   Accordion,
@@ -365,6 +366,109 @@ const recommendData = [
   },
 ];
 
+const skinTabs = [
+  {
+    num: 1,
+    btnImgOn: '/images/sub/img-collagen-tab01.png',
+    info: {
+      tit: '스컬트라 (Sculpter)',
+      txt: (
+        <>
+          스컬트라는 PLLA(Poly lactic Acid)란 성분으로 이루어져 콜라겐 생성을 유도합니다.<br />
+          미국 FDA 승인 및 한국 식약처 허가를 받은 콜라겐 생성 촉진 주사로 체내 콜라겐 생성을
+          활성화하여 볼륨이 꺼진 부위에 자연스럽게 볼륨을 채워줍니다.<br />
+          또한 재생인자를 통해 콜라겐을 자극하여 피부 깊숙한 곳까지 재생시킵니다.
+        </>
+      ),
+    },
+    tag: [
+      "피부결 개선",
+      "주름 개선",
+      "피부 탄력"
+    ],
+    img: "/images/sub/img-collagen01.jpg"
+  },
+  {
+    num: 2,
+    btnImgOn: '/images/sub/img-collagen-tab02.png',
+    info: {
+      tit: '레디어스 (Radiesse)',
+      txt: (
+        <>
+          레디어스는 체내에 존재하는 미네랄 CaHA로 미국 FDA의 승인을 받고 안전성이 입증된 콜라겐 부스터입니다.<br />
+          레디어스는 피부 진피 아래쪽에 직접적으로 콜라겐 합성을 유도하는 물질을 주입하여 즉시 차오르는 볼륨과 피부결, 피부톤, 주름 등을 자연스럽게 개선시켜<br />
+          줍니다.
+        </>
+      ),
+    },
+    tag: [
+      "피부톤 개선",
+      "주름 개선",
+      "피부결 탄력"
+    ],
+    img: "/images/sub/img-collagen02.jpg"
+  },
+  {
+    num: 3,
+    btnImgOn: '/images/sub/img-collagen-tab03.png',
+    info: {
+      tit: '쥬베룩 (JuveLook) - 볼륨, 스킨, I(아이), G(글램)',
+      txt: (
+        <>
+          쥬베룩은 식약처 허가를 받아 안전성을 입증받은 제품으로 미국 FDA의 승인을 받은 <br />
+          물질인 고분자 PLA와 HA(히알루론산)를 결합시킨 콜라겐 생성 주사입니다.<br />
+          자가 콜라겐 생성 촉진이 뛰어나기 때문에 피부결, 잔주름, 모공 및 흉터 개선에 효과가
+          있어 자연스러운 안티에이징이 가능합니다.
+        </>
+      ),
+    },
+    tag: [
+      "피부결 개선",
+      "피부톤 개선",
+      "모공 및 흉터 개선"
+    ],
+    img: "/images/sub/img-collagen03.jpg"
+  },
+  {
+    num: 4,
+    btnImgOn: '/images/sub/img-collagen-tab04.png',
+    info: {
+      tit: '엘라비에 리투오 (Elravie Re2O)',
+      txt: (
+        <>
+          엘라비에 리투오는 무세포동종진피(hADM)를 미분화시켜 가공한 재료로, 콜라겐뿐만 아니라 엘라스틴, 히알루론산 등 실제 피부 ECM(세포외 기질) 성분으로 구성된 차세대 ECM 부스터입니다. <br />
+          피부 속 콜라겐과 엘라스틴을 포함한 즉각적이고, 근본적인 피부 개선에 도움을 줍니다.
+        </>
+      ),
+    },
+    tag: [
+      "피부 탄력 및 밀도 개선",
+      "피부 구조 복원",
+    ],
+    img: "/images/sub/img-collagen04.jpg"
+  },
+  {
+    num: 5,
+    btnImgOn: '/images/sub/img-collagen-tab05.png',
+    info: {
+      tit: '셀안티에이징(줄기 세포 피부 주사)',
+      txt: (
+        <>
+          골드제이의 셀 안티에이징 줄기세포는 인체를 구성하는 다양한 세포나 조직으로 <br />
+          분화할 수 있는 능력과 스스로 증식할 수 있는 능력을 가진 미분화 세포입니다. <br />
+          이는 피부, 장기 기능, 면역력 등 전반적인 신체 기능을 활성화하여 근본적인 건강 개선과 항노화에 <br />
+          도움을 줍니다.
+        </>
+      ),
+    },
+    tag: [
+      "면역 기능 강화",
+      "신체 내부 재생 능력 향상",
+    ],
+    img: "/images/sub/img-collagen05.jpg"
+  },
+];
+
 export default function BalanceLiftingPage() {
   const isDevice = useDevice();
   const swiperRef = useRef<any>(null);
@@ -372,12 +476,16 @@ export default function BalanceLiftingPage() {
   const handsSec = useRef<any>(null);
   const [tabActiveIndex, setTabActiveIndex] = useState(0);
 
+
   // video motion start
   const videoSecRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLDivElement | null>(null);
   const wallLeftRef = useRef<HTMLDivElement | null>(null);
   const wallRightRef = useRef<HTMLDivElement | null>(null);
 
+
+  // tab
+  const [activeTab, setActiveTab] = useState(0);
 
 
   // clock
@@ -389,16 +497,16 @@ export default function BalanceLiftingPage() {
   const handlePrev = () => {
     setIsAutoPlay(false);
     if (intervalRef.current) clearInterval(intervalRef.current);
-  
+
     setActiveIndex((prev) =>
       prev === 0 ? clockData.length - 1 : prev - 1
     );
   };
-  
+
   const handleNext = () => {
     setIsAutoPlay(false);
     if (intervalRef.current) clearInterval(intervalRef.current);
-  
+
     setActiveIndex((prev) => (prev + 1) % clockData.length);
   };
 
@@ -518,6 +626,192 @@ export default function BalanceLiftingPage() {
         </div>
       </div>
       {/* sub clock section end */}
+      {/* oxy tab section start */}
+      <div className="skin-tab-section con-1440 type-age">
+        <div className="left-box">
+          <div className="tit-wrap">
+            <div className="sub-tit">GJ Collagen Center</div>
+            <div className="tit">품질에 기술은 더한<br />
+              골드제이 콜라겐 시술 종류</div>
+          </div>
+          <div className="hide-img">
+            {skinTabs.map((tab, i) => (
+              <div className={`img-box ${activeTab === i ? 'active' : ''}`}>
+                <Image className="on" src={tab.img} alt="" width={188} height={210} />
+              </div>
+            ))}
+          </div>
+          {/* tab buttons */}
+          <div className="tab-btn-wrap">
+            {skinTabs.map((tab, i) => (
+              <button
+                key={i}
+                className={`tab-btn ${activeTab === i ? 'active' : ''}`}
+                onClick={() => { setActiveTab(i) }}
+              >
+                <div className="img-box">
+                  <Image className="on" src={tab.btnImgOn} alt="" width={120} height={120} />
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* tab infos */}
+          <div className="tab-info-wrap">
+            {skinTabs.map((tab, i) => (
+              <div className={`tab-info ${activeTab === i ? 'active' : ''}`} key={i}>
+                <div className="tit-wrap">
+                  <div className="tit"><span className="num">{tab.num}</span>{tab.info.tit}</div>
+                  <div className="tag-wrap">
+                    {tab.tag?.map((tagItem, idx) => (
+                      <div className="tag" key={idx}>
+                        {tagItem}
+                      </div>
+                    ))}
+                  </div>
+                  <p className="txt">{tab.info.txt}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* tab panels */}
+        <div className="right-box">
+          <div className="tab-panel">
+            {skinTabs.map((tab, i) => (
+              <div className={`tab-list ${activeTab === i ? 'active' : ''}`} key={i}>
+                <div className="img-box">
+                  <Image src={tab.img} alt="" width={588} height={686} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      {/* counting section start */}
+      <div className="counting-section">
+        <div className="tit-wrap">
+          <div className="sub-tit">볼륨을 가장 잘 아는 볼륨 전문가가 모여 당신의 노화를 가장 자연스럽게 해결합니다.</div>
+          <div className="tit">GJ 콜라겐 센터 설립</div>
+          <p className="txt">
+            10년이상 볼륨 리프팅 경력, 콜라겐 시술 5000케이스 달성<br />
+            레디어스, 쥬베룩, 스컬트라 공식 인증 병원<br />
+            노화로 인해 볼륨이 감소한 부분을 정확하게 진단하고 고민을 해결하는데 집중합니다
+          </p>
+        </div>
+        <ul className="count-wrap">
+          <li className="count">
+            <CountUp
+              end={3}
+              duration={2}
+              enableScrollSpy
+              scrollSpyOnce
+              startOnMount={false}
+            >
+              {({ countUpRef }) => (
+                <span className="count-num" ref={countUpRef} />
+              )}
+            </CountUp>
+            <p className="txt">콜라겐 <br className="only-mob"/> 닥터 3인</p>
+          </li>
+          <li className="count">
+            <CountUp
+              end={5000}
+              duration={2}
+              enableScrollSpy
+              scrollSpyOnce
+              startOnMount={false}
+            >
+              {({ countUpRef }) => (
+                <span className="count-num" ref={countUpRef} />
+              )}
+            </CountUp>
+            <p className="txt">콜라겐 시술 <br className="only-mob"/> 5000 케이스</p>
+          </li>
+          <li className="count">
+            <CountUp
+              end={1}
+              duration={2}
+              enableScrollSpy
+              scrollSpyOnce
+              startOnMount={false}
+            >
+              {({ countUpRef }) => (
+                <span className="count-num" ref={countUpRef} />
+              )}
+            </CountUp>
+            <p className="txt">정품, 정량 <br className="only-mob"/> 1병(vial) 원칙</p>
+          </li>
+        </ul>
+        <div className="video-box">
+          <video className="only-pc" src="/videos/sub-count.mp4" loop muted playsInline autoPlay />
+          <video className="only-mob" src="/videos/sub-count-mob.mp4" loop muted playsInline autoPlay />
+        </div>
+      </div>
+      {/* counting section end */}
+      {/* after care section start */}
+      <div className="after-care-section con-1440 tit-sec">
+        <div className="content">
+          <div className="left-box">
+            <div className="tit-wrap">
+              <div className="sub-tit">GOLD J After-care Program</div>
+              <div className="tit">당신의 피부, 회복까지 아름답게</div>
+              <p className="txt">
+                시술의 결과는 시술 직후로 끝나지 않습니다.
+                골드제이는 고객의 피부가 더욱 안정적이고 건강하게 회복될 수 있도록  
+                전문적인 애프터 케어 프로그램을 제공합니다.
+              </p>
+              <p className="txt">
+                콜라겐 주사 이후, <span>아르기닌 · 아미노산</span>등 영양 성분을 보충하여 피부 속 
+                콜라겐 합성을 촉진하고, 시술 효과를 극대화합니다. 작은 차이가 결과를 
+                바꾸듯, 골드제이는 시술 후의 케어까지 세심하게 설계합니다.
+              </p>
+            </div>
+            <div className="img-wrap">
+              <div className="img-box">
+                <Image src={"/images/sub/img-after-care-other01.jpg"} alt="" width={170} height={120} />
+              </div>
+              <div className="img-box">
+                <Image src={"/images/sub/img-after-care-other02.jpg"} alt="" width={170} height={120} />
+              </div>
+            </div>
+          </div>
+          <div className="right-box">
+            <div className="img-box">
+              <Image src={"/images/sub/img-after-care.png"} alt="" width={600} height={600} />
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* after care section end */}
+      {/* sub heritage section start */}
+      <div className="tit-sec heritage-section type2">
+        <div className="content">
+          <div className="left-box" data-aos="fade-up">
+            <div className="tit-wrap">
+              <div className="tit">Gold J Heritage</div>
+              <div className="img-box">
+                <Image src={'/images/sub/icon-heritage-type2.svg'} alt="" width={90} height={90}/>
+              </div>
+              <p className="txt">
+                골드제이는 볼륨만 10년 이상 연구한 이현주 원장님의 노하우를 <br className="only-pc" />
+                계승하여 볼륨 리프팅 연구를 위한 <br className="only-pc" />
+                콜라겐 센터를 설립하였습니다.
+              </p>
+              <p className="txt">
+                골드제이 콜라겐 센터는 원장님의 정확한 1:1 개별 커스텀이 진행됩니다.<br className="only-pc" />
+                노화를 예방하는 최적의 시술을 끊임없이 연구하며 <br className="only-pc" />
+                앞으로도 많은분들의 아름다움을 골드제이가 함께하겠습니다.
+              </p>
+            </div>
+          </div>
+          <div className="right-box" data-aos="fade-up">
+            <Image src={'/images/sub/img-heritage-type2.png'} alt="" width={705} height={622}/>
+          </div>
+        </div>
+      </div>
+      {/* sub heritage section end */}
       {/* sub hero section start */}
       <div className={`tit-sec sub-hero-section`}>
         <div className="tit-wrap" data-aos="fade-up">
