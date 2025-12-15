@@ -75,7 +75,6 @@ export default function DoctorsTeam({}) {
   return (
     <>
       <section className="doctors-sec">
-        {isDevice !== 'pc' ? (
           <div className="tab-wrap">
             {doctorsTab.map((tab, i) => (
               <div
@@ -87,13 +86,15 @@ export default function DoctorsTeam({}) {
               </div>
             ))}
           </div>
-        ) : null}
+        {/* {isDevice !== 'pc' ? (
+        ) : null} */}
         <div className="list-wrap">
           {doctors.map((doctor, i) => (
             <div key={i} className={`doctor-list ${activeIndex === i ? 'active' : ''}`}>
               <div className="doctor-wrap">
                 <div className="img-box" onClick={() => setActiveIndex(i)}>
-                  <Image src={isDevice !== 'pc' ? doctor.imgTablet : doctor.img} alt="" fill />
+                  <Image className="only-pc" src={doctor.img} alt="" fill />
+                  <Image className="only-mob" src={doctor.imgTablet} alt="" fill />
                 </div>
                 <div className="doctor-info">
                   <div className="logo-box">
@@ -108,7 +109,7 @@ export default function DoctorsTeam({}) {
                   <div className="txt">{doctor.txt}</div>
                   <Link
                     href={doctor.path}
-                    className={`primary-btn big ${isDevice !== 'pc' ? 'center' : ''}`}
+                    className={`primary-btn big`}
                   >
                     <span>원장님 더 알아보기</span>
                   </Link>

@@ -103,7 +103,7 @@ const maskData = [
     },
   },
   {
-    id: '3',
+    id: '4',
     tit: '입가·팔자 주름',
     subTit: 'Mouth and Nasolabial Fold Area',
     txt: <>처짐과 주름이 도드라지는 부위에 피부 밀도 강화 및 리프팅 효과를 제공합니다.</>,
@@ -199,7 +199,7 @@ const accordionData = {
 // hands section data
 const handsData = [
   {
-    img: '/images/sub/img-hand-elravie-re2o0401.jpg',
+    img: '/images/sub/img-hand-elravie-re2o01.jpg',
     tit: '1:1 원장님 맞춤 상담',
     txt: (
       <>
@@ -208,7 +208,7 @@ const handsData = [
     ),
   },
   {
-    img: '/images/sub/img-hand-elravie-re2o0402.jpg',
+    img: '/images/sub/img-hand-elravie-re2o02.jpg',
     tit: '정품 · 정량 엘라비에 리투오 사용',
     txt: (
       <>
@@ -217,7 +217,7 @@ const handsData = [
     ),
   },
   {
-    img: '/images/sub/img-hand-elravie-re2o0403.jpg',
+    img: '/images/sub/img-hand-elravie-re2o03.jpg',
     tit: '자연스럽고 섬세한 볼륨 디자인',
     txt: (
       <>
@@ -226,7 +226,7 @@ const handsData = [
     ),
   },
   {
-    img: '/images/sub/img-hand-elravie-re2o0404.jpg',
+    img: '/images/sub/img-hand-elravie-re2o04.jpg',
     tit: '안전 중심의 프리미엄 시스템',
     txt: (
       <>

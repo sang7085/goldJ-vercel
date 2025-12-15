@@ -121,35 +121,31 @@ export default function Footer() {
         </div>
       </footer>
 
-      {isDevice && (isDevice === 'tablet' || isDevice === 'mobile') ? (
-        <>
-          <div className={`footer-fixed-menu ${isScroll ? 'scroll-down' : ''}`}>
-            <div className="inp-con">
-              <div className="inp-wrap name">
-                <label htmlFor="name"></label>
-                <input type="text" id="name" name="name" placeholder="이름" />
-              </div>
-              <div className="inp-wrap phone">
-                <label htmlFor="phone"></label>
-                <input type="tel" id="phone" name="phone" placeholder="연락처" />
-              </div>
-              <button className="agree-btn">
-                <span>상담 신청</span>
-              </button>
-            </div>
-            <div className="inp-agree">
-              <div className="inp-wrap agree">
-                <input type="checkbox" id="agree" name="agree" required />
-                <label htmlFor="agree">
-                  <span>[필수] 개인정보 수집·이용 및 활용에 동의합니다</span>
-                </label>
-              </div>
-            </div>
+      <div className={`footer-fixed-menu ${isScroll ? 'scroll-down' : ''}`}>
+        <div className="inp-con">
+          <div className="inp-wrap name">
+            <label htmlFor="name"></label>
+            <input type="text" id="name" name="name" placeholder="이름" />
           </div>
-        </>
-      ) : (
-        <>
-          <div className="quick-menu">
+          <div className="inp-wrap phone">
+            <label htmlFor="phone"></label>
+            <input type="tel" id="phone" name="phone" placeholder="연락처" />
+          </div>
+          <button className="agree-btn">
+            <span>상담 신청</span>
+          </button>
+        </div>
+        <div className="inp-agree">
+          <div className="inp-wrap agree">
+            <input type="checkbox" id="agree" name="agree" required />
+            <label htmlFor="agree">
+              <span>[필수] 개인정보 수집·이용 및 활용에 동의합니다</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div className="quick-menu">
             <ul>
               <li className="quick-list">
                 <Link href="#">
@@ -225,8 +221,37 @@ export default function Footer() {
               <span>빠른 상담</span>
             </button>
           </div>
+
+      {/* {isDevice && (isDevice === 'tablet' || isDevice === 'mobile') ? (
+        <>
+          <div className={`footer-fixed-menu ${isScroll ? 'scroll-down' : ''}`}>
+            <div className="inp-con">
+              <div className="inp-wrap name">
+                <label htmlFor="name"></label>
+                <input type="text" id="name" name="name" placeholder="이름" />
+              </div>
+              <div className="inp-wrap phone">
+                <label htmlFor="phone"></label>
+                <input type="tel" id="phone" name="phone" placeholder="연락처" />
+              </div>
+              <button className="agree-btn">
+                <span>상담 신청</span>
+              </button>
+            </div>
+            <div className="inp-agree">
+              <div className="inp-wrap agree">
+                <input type="checkbox" id="agree" name="agree" required />
+                <label htmlFor="agree">
+                  <span>[필수] 개인정보 수집·이용 및 활용에 동의합니다</span>
+                </label>
+              </div>
+            </div>
+          </div>
         </>
-      )}
+      ) : (
+        <>
+        </>
+      )} */}
     </>
   );
 }

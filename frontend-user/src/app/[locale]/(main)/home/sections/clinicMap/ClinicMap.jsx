@@ -1,5 +1,5 @@
 'use client';
-import "./clinicMap.scss"
+import './clinicMap.scss';
 import { use, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -278,21 +278,22 @@ export default function ClinicMap({}) {
                 <div className="tab-wrap">
                   {mapData.map((tabs, i) => (
                     <li className={`tab-list ${isActive === i ? 'active' : ''}`} key={i}>
-                      <button onClick={() => setIsActive(i)}>
-                        {isDevice === 'mobile' ? tabs.tabTit : tabs.id}
+                      <button className="tab-pc" onClick={() => setIsActive(i)}>
+                        {tabs.id}
+                      </button>
+                      <button className="tab-mob" onClick={() => setIsActive(i)}>
+                        {tabs.tabTit}
                       </button>
                     </li>
                   ))}
                 </div>
               </ul>
-              <div className={`view-tit`}>
-                {isDevice === 'pc'
-                  ? mapData.map((tits, i) => (
-                      <div className={`tit only-pc ${isActive === i ? 'active' : ''}`} key={i}>
-                        {tits.tabTit}
-                      </div>
-                    ))
-                  : null}
+              <div className={`view-tit only-pc`}>
+                {mapData.map((tits, i) => (
+                  <div className={`tit ${isActive === i ? 'active' : ''}`} key={i}>
+                    {tits.tabTit}
+                  </div>
+                ))}
               </div>
               <div className="view-con">
                 {mapData.map((maps, i) => (
@@ -311,13 +312,13 @@ export default function ClinicMap({}) {
                       loop={true}
                       onSwiper={(swiper) => {
                         swiperRef.current[i] = swiper;
-                      
+
                         requestAnimationFrame(() => {
                           if (isDevice !== 'pc') return;
                           if (!swiper) return;
                           if (!swiper.params) return;
                           if (!swiper.params.pagination) return;
-                      
+
                           const pag = paginationRef.current[i];
                           if (!pag) return;
                           swiper.params.pagination.el = pag;
@@ -335,11 +336,8 @@ export default function ClinicMap({}) {
                       {maps.items.map((items, i) => (
                         <SwiperSlide key={i}>
                           {/* {items.mobImg} */}
-                          <Image
-                            src={isDevice === 'mobile' ? items.mobImg : items.img}
-                            alt=""
-                            fill
-                          />
+                          <Image className="only-pc" src={items.img} alt="" fill />
+                          <Image className="only-mob" src={items.mobImg} alt="" fill />
                         </SwiperSlide>
                       ))}
                     </Swiper>

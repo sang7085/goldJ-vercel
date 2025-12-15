@@ -388,16 +388,14 @@ header {
         ul {
           padding: 1rem 3rem;
           li {
+            margin-bottom: 0.6rem;
             font-size: 1.5rem;
             color: $color-gray-600;
             line-height: 160%;
-            &:first-child {
-              margin-bottom: 1.2rem;
-            }
 
-            & + li {
-              margin-bottom: 0.6rem;
-            }
+            // & + li {
+            //   margin-bottom: 0.6rem;
+            // }
 
             &:last-child {
               margin-bottom: 0;
@@ -488,6 +486,7 @@ header {
               color: $color-gray-500;
 
               &.title {
+                margin-bottom: 1.2rem;
                 color: $color-shadow;
               }
             }

@@ -354,7 +354,13 @@ export default function LiftingFillerSec() {
                 <div className="item-wrap">
                   {liftingData.map((item, i) => (
                     <Link href="#" className="item" key={i}>
-                      {isDevice === 'pc' ? (
+                      <Image className="only-pc" src={item.img} alt="" fill />
+                      <Image className="only-pc on" src={item.imgOn} alt="" fill />
+                      <div className="mob-item only-mob">
+                        <Image className="mob-img" src={item.mobImg} alt="" fill />
+                      </div>
+                      <p className="mob-txt only-mob">{item.mobTxt}</p>
+                      {/* {isDevice === 'pc' ? (
                         <>
                           <Image src={item.img} alt="" fill />
                           <Image className="on" src={item.imgOn} alt="" fill />
@@ -366,7 +372,7 @@ export default function LiftingFillerSec() {
                           </div>
                           <p className="mob-txt">{item.mobTxt}</p>
                         </>
-                      )}
+                      )} */}
                     </Link>
                   ))}
                 </div>
@@ -395,7 +401,13 @@ export default function LiftingFillerSec() {
                 <div className="item-wrap">
                   {fillerData.map((item, i) => (
                     <Link href="#" className="item" key={i}>
-                      {isDevice === 'pc' ? (
+                      <Image className="only-pc" src={item.img} alt="" fill />
+                      <Image className="on only-pc" src={item.imgOn} alt="" fill />
+                      <div className="mob-item only-mob">
+                        <Image className="mob-img" src={item.mobImg} alt="" fill />
+                      </div>
+                      <p className="mob-txt only-mob">{item.mobTxt}</p>
+                      {/* {isDevice === 'pc' ? (
                         <>
                           <Image src={item.img} alt="" fill />
                           <Image className="on" src={item.imgOn} alt="" fill />
@@ -407,7 +419,7 @@ export default function LiftingFillerSec() {
                           </div>
                           <p className="mob-txt">{item.mobTxt}</p>
                         </>
-                      )}
+                      )} */}
                     </Link>
                   ))}
                 </div>

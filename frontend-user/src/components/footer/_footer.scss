@@ -243,7 +243,6 @@ footer {
     }
   }
 }
-
 .card-folded {
   @include pos($type: fixed, $right: 3rem, $bottom: 1rem);
   z-index: 99;
@@ -286,6 +285,7 @@ footer {
 }
 
 .footer-fixed-menu {
+  display: none;
   @include pos($type: fixed, $bottom: 0);
   transform: translateY(9.7rem);
   z-index: 11;
@@ -315,6 +315,15 @@ footer {
 
 // 2.태블릿용
 @media (max-width: 1023px) {
+  .quick-menu {
+    display: none;
+  }
+  .quick-card {
+    display: none;
+  }
+  .card-folded {
+    display: none;
+  }
   footer {
     height: auto;
     .footer-info {
@@ -366,6 +375,7 @@ footer {
   }
 
   .footer-fixed-menu {
+    display: block;
     .inp-con {
       @include flex();
       gap: 0.4rem;

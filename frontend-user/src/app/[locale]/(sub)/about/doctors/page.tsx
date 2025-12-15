@@ -369,8 +369,6 @@ export default function DoctorsPage() {
             <button className="num active">1</button>
             <button className="num">2</button>
             <button className="num">3</button>
-            <button className="num">4</button>
-            <button className="num">5</button>
           </div>
           <div className="next-wrap">
             <button className="prev more"></button>

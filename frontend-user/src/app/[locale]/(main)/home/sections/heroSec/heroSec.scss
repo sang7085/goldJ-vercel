@@ -163,6 +163,15 @@ body {
       }
     }
     .hero-item {
+      
+      .only-pc {
+        display: none;
+      }
+
+      .only-mob {
+        display: block;
+      }
+
       &:nth-child(1) {
         @include pos($type: absolute, $bottom: 33%, $left: 36%);
         width: 19rem;

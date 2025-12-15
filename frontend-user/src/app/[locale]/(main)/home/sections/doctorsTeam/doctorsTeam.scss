@@ -10,7 +10,8 @@
   background: $color-gj-white;
   
   .tab-wrap {
-    @include flex();
+    // @include flex();
+    display: none;
     .tab-list {
       padding: 2rem 0;
       width: 25%;
@@ -117,6 +118,9 @@
         line-height: 160%;
         color: $color-gray-700;
       }
+      .primary-btn {
+        margin: 0;
+      }
     }
   }
 
@@ -157,6 +161,10 @@
   .doctors-sec {
     padding: 6rem 2rem;
     height: auto;
+    .tab-wrap {
+      @include flex();
+    }
+
     .doctor-wrap {
       @include flex($direction: column, $align: center);
       gap: 4rem;
@@ -165,6 +173,14 @@
         width: 50%;
         height: 36rem;
         cursor: unset;
+
+        .only-pc {
+          display: none;
+        }
+
+        .only-mob {
+          display: block;
+        }
       }
       .doctor-info {
         text-align: center;
@@ -189,6 +205,10 @@
         .txt {
           margin: 3rem 0;
           font-size: 1.5rem;
+        }
+
+        .primary-btn {
+          margin: 0 auto;
         }
       }
     }

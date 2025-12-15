@@ -155,6 +155,378 @@ input {
   }
 }
 
+// ----------------- pagination ------------------
+.pagination-wrap {
+  @include flex($justify: center);
+  margin-top: 6rem;
+
+  .prev-wrap {
+    .prev {
+      width: 4rem;
+      height: 4rem;
+      background: url('/images/sub/icon-academics-arrow.svg') no-repeat 0 / cover;
+
+      &.more {
+        background: url('/images/sub/icon-academics-arrow-more.svg') no-repeat 0 / cover;
+      }
+
+      &.disabled {
+        opacity: 0.2;
+      }
+    }
+  }
+
+  .next-wrap {
+    .prev {
+      width: 4rem;
+      height: 4rem;
+      background: url('/images/sub/icon-academics-arrow.svg') no-repeat 0 / cover;
+      transform: rotate(180deg);
+
+      &.more {
+        background: url('/images/sub/icon-academics-arrow-more.svg') no-repeat 0 / cover;
+      }
+
+      &.disabled {
+        opacity: 0.2;
+      }
+    }
+  }
+
+  .num-wrap {
+    @include flex();
+    gap: 2rem;
+
+    .num {
+      padding: 1.2rem;
+      max-height: 4rem;
+      font-family: $bricolageGrotesque;
+      font-size: 1.6rem;
+      font-weight: 400;
+      line-height: 100%;
+      color: $color-gray-700;
+
+      &.active {
+        border-bottom: 1px solid $color-gray-800;
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .pagination-wrap {
+    @include flex($justify: center);
+    margin-top: 6rem;
+
+    .prev-wrap {
+      flex-shrink: 0;
+    }
+
+    .next-wrap {
+      flex-shrink: 0;
+    }
+  }
+}
+
+// ------------------- notice --------------------
+.notice-sec {
+  .board-top {
+    @include flex($align: flex-end, $justify: space-between);
+    padding-bottom: 2rem;
+    border-bottom: 1px solid $color-gray-300;
+
+    .total-count {
+      font-size: 1.6rem;
+      font-weight: 400;
+      line-height: 160%;
+      letter-spacing: -0.32px;
+      color: $color-gray-800;
+      span {
+        margin-left: 1rem;
+      }
+    }
+
+    .search-wrap {
+      @include pos($type: relative);
+      width: 30rem;
+
+      .search-input {
+        width: 100%;
+        padding: 1.2rem 0;
+        font-size: 1.6rem;
+        border-bottom: 1px solid $color-gray-800;
+
+        &::placeholder {
+          color: $color-gray-500;
+        }
+      }
+
+      .search-btn {
+        @include pos($type: absolute, $right: 0, $top: 50%, $transY: -50%);
+        width: 2.4rem;
+        height: 2.4rem;
+        background: url('/images/sub/icon-notice-search.svg') no-repeat 0 / cover;
+      }
+    }
+  }
+
+  .board-wrap {
+    .board-body {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      .board-row {
+        @include flex($align: center);
+        padding: 4rem 3rem 4rem 0;
+        border-bottom: 1px solid #eee;
+
+        .col-num {
+          flex-shrink: 0;
+          width: 10rem;
+          text-align: center;
+          font-family: 'Bricolage Grotesque';
+          font-size: 2rem;
+          font-style: normal;
+          font-weight: 300;
+          line-height: 100%;
+          letter-spacing: 0.8px;
+          color: $color-gray-700;
+        }
+
+        .col-title {
+          flex: 1 1 auto;
+          margin-left: 2rem;
+          font-size: 2rem;
+          font-weight: 500;
+          line-height: 150%;
+          letter-spacing: -0.8px;
+          color: $color-gray-800;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .col-date {
+          flex-shrink: 0;
+          width: 15rem;
+          text-align: right;
+          font-family: 'Bricolage Grotesque';
+          font-size: 2rem;
+          font-weight: 300;
+          line-height: 100%;
+          letter-spacing: 0.8px;
+          color: $color-gray-700;
+        }
+      }
+    }
+  }
+
+  // 카드형
+  &.type-gallery {
+    .board-top {
+      @include flex($align: flex-end, $justify: space-between);
+      padding-bottom: 6rem;
+      border-bottom: 0;
+    }
+    .board-wrap {
+      .board-body {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6rem;
+        .board-row {
+          align-items: flex-start;
+          width: 100%;
+          padding: 0;
+          border-bottom: 0;
+          .txt {
+            max-width: 100%;
+            margin-top: 1.2rem;
+            font-size: 1.8rem;
+            font-weight: 400;
+            line-height: 160%;
+            letter-spacing: -0.36px;
+            color: $color-gray-800;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .notice-sec {
+    .board-top {
+      padding-bottom: 3rem;
+
+      .total-count {
+        font-size: 1.4rem;
+        span {
+          margin-left: 0.8rem;
+        }
+      }
+
+      .search-wrap {
+        @include pos($type: relative);
+        width: 24.5rem;
+
+        .search-input {
+          padding: 1rem 0;
+          font-size: 1.4rem;
+        }
+
+        .search-btn {
+          @include pos($type: absolute, $right: 0, $top: 50%, $transY: -50%);
+          width: 2.4rem;
+          height: 2.4rem;
+          background: url('/images/sub/icon-notice-search.svg') no-repeat 0 / cover;
+        }
+      }
+    }
+
+    .board-wrap {
+      .board-body {
+        .board-row {
+          padding: 1.8rem 0.8rem 1.8rem 0;
+          .col-num {
+            width: 2rem;
+            font-size: 2rem;
+          }
+
+          .col-title {
+            margin-left: 0.4rem;
+            font-size: 1.5rem;
+          }
+
+          .col-date {
+            width: 6rem;
+            font-size: 1.2rem;
+          }
+        }
+      }
+    }
+
+    // 카드형
+    &.type-gallery {
+      .board-top {
+        @include flex($align: flex-end, $justify: space-between);
+        padding-bottom: 4rem;
+        border-bottom: 0;
+      }
+      .board-wrap {
+        .board-body {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          row-gap: 3rem;
+          column-gap: 1rem;
+          .board-row {
+            .txt {
+              margin-top: 0.8rem;
+              font-size: 1.5rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.promo-detail-section {
+  .tit-wrap {
+    margin-bottom: 5rem;
+    text-align: center;
+    .tit {
+      font-family: $NanumMyeongjo;
+      font-size: 3rem;
+      font-weight: 400;
+      line-height: 150%;
+      letter-spacing: -1.2px;
+      color: $color-gray-800
+    }
+    .date {
+      margin-top: 2rem;
+      font-family: "Bricolage Grotesque";
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 100%;
+      letter-spacing: 0.8px;
+      color: $color-gray-700
+    }
+  }
+  .content {
+    padding: 5rem 0;
+    border-top: 1px solid $color-gray-300;
+    border-bottom: 1px solid $color-gray-300;
+    .img-box {
+      margin: 0 auto;
+      width: 90rem;
+    }
+  }
+  .primary-btn {
+    margin-top: 6rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .promo-detail-section {
+    .tit-wrap {
+      margin-bottom: 2rem;
+      text-align: left;
+      .tit {
+        font-size: 1.8rem;
+      }
+      .date {
+        margin-top: 1.2rem;
+        font-size: 1.4rem;
+      }
+    }
+    .content {
+      padding: 3rem 0;
+      .img-box {
+        margin: 0 auto;
+        width: 50%;
+      }
+    }
+    .primary-btn {
+      margin-top: 3rem;
+    }
+  }
+}
+@media (max-width: 767px) {
+  .promo-detail-section {
+    .content {
+      .img-box {
+        width: 100%;
+      }
+    }
+  }
+}
+
+// ------------------- 전후사진 ------------------
+.before-after-section {
+  .tit-wrap {
+    @include flex($justify: space-between);
+
+    .img-box {
+      flex-shrink: 0;
+    }
+
+    .tit {
+      width: 70.5rem;
+      font-family: $NanumMyeongjo;
+      font-size: 2.6rem;
+      font-weight: 400;
+      line-height: 180%;
+      letter-spacing: -1.04px;
+      color: $color-gray-800;
+    }
+  }
+}
+
 // ------------------- sub -------------------
 .con-1440 {
   margin: 0 auto;
@@ -1948,63 +2320,6 @@ body {
       }
     }
   }
-
-  .pagination-wrap {
-    @include flex($justify: center);
-    margin-top: 6rem;
-
-    .prev-wrap {
-      .prev {
-        width: 4rem;
-        height: 4rem;
-        background: url('/images/sub/icon-academics-arrow.svg') no-repeat 0 / cover;
-
-        &.more {
-          background: url('/images/sub/icon-academics-arrow-more.svg') no-repeat 0 / cover;
-        }
-
-        &.disabled {
-          opacity: 0.2;
-        }
-      }
-    }
-
-    .next-wrap {
-      .prev {
-        width: 4rem;
-        height: 4rem;
-        background: url('/images/sub/icon-academics-arrow.svg') no-repeat 0 / cover;
-        transform: rotate(180deg);
-
-        &.more {
-          background: url('/images/sub/icon-academics-arrow-more.svg') no-repeat 0 / cover;
-        }
-
-        &.disabled {
-          opacity: 0.2;
-        }
-      }
-    }
-
-    .num-wrap {
-      @include flex();
-      gap: 2rem;
-
-      .num {
-        padding: 1.2rem;
-        max-height: 4rem;
-        font-family: $bricolageGrotesque;
-        font-size: 1.6rem;
-        font-weight: 400;
-        line-height: 100%;
-        color: $color-gray-700;
-
-        &.active {
-          border-bottom: 1px solid $color-gray-800;
-        }
-      }
-    }
-  }
 }
 
 @media (max-width: 1023px) {
@@ -2035,23 +2350,6 @@ body {
             font-size: 1.5rem;
           }
         }
-      }
-    }
-
-    .pagination-wrap {
-      @include flex($justify: center);
-      margin-top: 6rem;
-
-      .prev-wrap {
-        flex-shrink: 0;
-      }
-
-      .next-wrap {
-        flex-shrink: 0;
-      }
-
-      .num-wrap {
-        overflow-x: auto;
       }
     }
   }
@@ -9186,8 +9484,8 @@ body {
         .tab-list {
           grid-area: 1 / 1;
           opacity: 0;
-          transition: opacity .3s ease;
-          
+          transition: opacity 0.3s ease;
+
           &.active {
             opacity: 1;
           }
@@ -9214,7 +9512,7 @@ body {
 .anti-clock-section {
   width: 100%;
   height: 76rem;
-  background: url("/images/sub/img-anti-clock-bg.jpg")no-repeat 0 / 100%;
+  background: url('/images/sub/img-anti-clock-bg.jpg') no-repeat 0 / 100%;
   .content {
     @include flex($justify: space-between, $align: center);
     width: 100%;
@@ -9236,7 +9534,7 @@ body {
         font-weight: 400;
         line-height: 160%;
         letter-spacing: -0.36px;
-        color: var(--Gray-00, #FFF);
+        color: var(--Gray-00, #fff);
       }
     }
     .right-box {
@@ -9265,7 +9563,7 @@ body {
             height: 2.2rem;
             background: $color-ivory;
             border-radius: 9999px;
-            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.30));
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
           }
           .hour-hand {
             @include pos($type: absolute, $top: 4rem, $left: 50%, $transX: -50%);
@@ -9273,20 +9571,20 @@ body {
             width: 0.6rem;
             height: 16rem;
             background: $color-ivory;
-            box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.30);
+            box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.3);
           }
           .minute-hand {
-            @include pos($type: absolute, $top: 3rem, $left: 50%,);
+            @include pos($type: absolute, $top: 3rem, $left: 50%);
             transform: translateX(-50%) rotate(130deg);
             transform-origin: 50% 100%;
             width: 0.2rem;
             height: 17rem;
             background: $color-ivory;
-            box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.30);
+            box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.3);
           }
         }
       }
-    } 
+    }
   }
 }
 
@@ -9295,7 +9593,7 @@ body {
     padding: 10rem 0;
     width: 100%;
     height: auto;
-    background: url("/images/sub/img-anti-clock-bg-mob.jpg")no-repeat 0 / 100%;
+    background: url('/images/sub/img-anti-clock-bg-mob.jpg') no-repeat 0 / 100%;
     .content {
       @include flex($direction: column, $justify: center);
       max-width: 100%;
@@ -9337,14 +9635,14 @@ body {
               height: 9.7rem;
             }
             .minute-hand {
-              @include pos($type: absolute, $top: 1.5rem, $left: 50%,);
+              @include pos($type: absolute, $top: 1.5rem, $left: 50%);
               transform: translateX(-50%) rotate(130deg);
               width: 0.1rem;
               height: 10.4rem;
             }
           }
         }
-      } 
+      }
     }
   }
 }
@@ -9368,6 +9666,79 @@ body {
   .anti-process-section {
     .img-box {
       width: 24rem;
+    }
+  }
+}
+
+// 칼럼
+.column-section {
+  @include flex($justify: space-between);
+  gap: 14.4rem;
+  .left-box {
+    flex-shrink: 0;
+    .img-box {
+      width: 58.8rem;
+    }
+  }
+  .right-box {
+    @include pos($type: relative);
+    width: calc(100% - 58.8rem);
+    .tit-wrap {
+      .sub-tit {
+        text-align: left;
+      }
+      .tit {
+        text-align: left;
+      }
+      .txt {
+        text-align: left;
+      }
+    }
+    .img-box {
+      @include pos($type: absolute, $right: 0, $bottom: 0);
+      margin-left: 51rem;
+      width: 34.4rem;
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .column-section {
+    @include flex($direction: column);
+    gap: 3rem;
+    .left-box {
+      width: 100%;
+      .img-box {
+        margin: 0 auto;
+        width: 50%;
+      }
+    }
+    .right-box {
+      @include pos($type: relative);
+      width: 100%;
+      .tit-wrap {
+        .sub-tit {
+          text-align: center;
+        }
+        .tit {
+          text-align: center;
+        }
+        .txt {
+          text-align: center;
+        }
+      }
+      .img-box {
+        display: none;
+      }
+    }
+  }
+}
+@media (max-width: 767px) {
+  .column-section {
+    .left-box {
+      .img-box {
+        width: 24rem;
+      }
     }
   }
 }

@@ -410,5 +410,41 @@ export type SubTopData = {
       size: "small",
       center: false,
     },
+
+    // 칼럼
+    "column": {
+      title: "Column",
+      subTitle: "칼럼",
+      desc: "환자 한 분, 한 분에게 전하고 싶은 정확한 정보와 \n 진정성 있는 시술 이야기를 전합니다.",
+      img: "/images/sub/subTop/sub-top-column.jpg",
+      imgMob: "/images/sub/subTop/sub-top-column-mob.jpg",
+      white: true,
+      size: "small",
+      center: false,
+    },
+
+    // 프로모션
+    "promotion": {
+      title: "Promotion",
+      subTitle: "프로모션",
+      desc: "당신의 아름다움을 디자인하는 순간, \n 골드제이 프로모션을 만나보세요.",
+      img: "/images/sub/subTop/sub-top-promotion.jpg",
+      imgMob: "/images/sub/subTop/sub-top-promotion-mob.jpg",
+      white: true,
+      size: "small",
+      center: false,
+    },
+
+    // 후기
+    "review": {
+      title: "Before & After",
+      subTitle: "비포에프터",
+      desc: "골드제이의원의 시그니처 노하우로 \n 완성된 실제 시술 결과를 보여드립니다.",
+      img: "/images/sub/subTop/sub-top-review.jpg",
+      imgMob: "/images/sub/subTop/sub-top-review-mob.jpg",
+      white: true,
+      size: "small",
+      center: false,
+    },
   };
   

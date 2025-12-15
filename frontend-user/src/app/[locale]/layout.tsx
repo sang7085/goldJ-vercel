@@ -38,7 +38,6 @@ export default async function LocaleLayout({
           <Footer />
         </AppProviders>
       </IntlErrorHandlingProvider>
-
       <CustomMousePointer />
     </>
   );
