@@ -1,0 +1,152 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+.tiptap.ProseMirror {
+  font-family: "DM Sans", sans-serif;
+}
+
+.content-wrapper {
+  max-height: 520px;
+  overflow-y: auto;
+  position: relative;
+
+  &::-webkit-scrollbar {
+    display: block;
+    width: 0.5rem;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--tt-scrollbar-color);
+    border-radius: 4px;
+  }
+
+  /* Firefox scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--tt-scrollbar-color) transparent;
+}
+
+.simple-editor-content {
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  height: auto;
+}
+
+.simple-editor-content .tiptap.ProseMirror {
+  padding: 1rem 1.5rem;
+  min-height: 520px;
+  height: auto;
+  outline: none;
+  color: #333;
+  background-color: #ffffff;
+  resize: none;
+}
+
+/* 에디터 내부 텍스트 색상/리스트 등도 또렷하게 */
+.simple-editor-content .tiptap.ProseMirror p,
+.simple-editor-content .tiptap.ProseMirror li,
+.simple-editor-content .tiptap.ProseMirror h1,
+.simple-editor-content .tiptap.ProseMirror h2,
+.simple-editor-content .tiptap.ProseMirror h3,
+.simple-editor-content .tiptap.ProseMirror h4,
+.simple-editor-content .tiptap.ProseMirror h5,
+.simple-editor-content .tiptap.ProseMirror h6 {
+  color: #222222;
+}
+
+/* Heading 크기를 명확하게 구분 */
+.simple-editor-content .tiptap.ProseMirror h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0.8rem 0 0.4rem;
+}
+.simple-editor-content .tiptap.ProseMirror h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0.7rem 0 0.35rem;
+}
+.simple-editor-content .tiptap.ProseMirror h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0.6rem 0 0.3rem;
+}
+.simple-editor-content .tiptap.ProseMirror h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0.5rem 0 0.25rem;
+}
+
+/* highlight 마크 - 항상 동일한 연한 노랑 배경, 안의 글자색은 그대로 유지 */
+.simple-editor-content .tiptap.ProseMirror mark {
+  padding: 0 0.05em;
+  border-radius: 2px;
+  background-color: #fff3bf;
+  color: inherit;
+}
+
+@media screen and (max-width: 480px) {
+  .simple-editor-content .tiptap.ProseMirror {
+    padding: 1rem 1.5rem;
+  }
+}
+
+.tiptap-toolbar[data-variant="fixed"] {
+  background-color: #f5f5f5 !important;
+  border-bottom: 1px solid #d0d0d0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.tiptap-toolbar[data-variant="fixed"] .tiptap-button {
+  color: #222;
+}
+
+.tiptap-toolbar[data-variant="fixed"] .tiptap-button .tiptap-button-icon,
+.tiptap-toolbar[data-variant="fixed"] .tiptap-button .tiptap-button-dropdown-arrows {
+  color: #222;
+}
+
+.tiptap-toolbar[data-variant="fixed"] .tiptap-button[data-highlighted="true"],
+.tiptap-toolbar[data-variant="fixed"] .tiptap-button[data-focus-visible="true"] {
+  background-color: #ffffff;
+  color: #111;
+}
+
+/* 툴바에서 활성화된 버튼을 더 눈에 띄게 표시 */
+.tiptap-toolbar .tiptap-button[data-active-state="on"] {
+  background-color: #1971c2;
+  color: #ffffff;
+}
+
+.tiptap-toolbar .tiptap-button[data-active-state="on"] .tiptap-button-icon,
+.tiptap-toolbar .tiptap-button[data-active-state="on"] .tiptap-button-dropdown-arrows {
+  color: #ffffff;
+}
+
+/* 줄간격 드롭다운 - 보기 좋게 정리 */
+.line-height-dropdown-menu {
+  padding: 4px 0;
+  
+}
+
+.line-height-dropdown-item {
+  cursor: pointer;
+  padding: 4px 10px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  border: none;
+  justify-content: center;
+}
+
+.line-height-dropdown-item span {
+  display: block;
+}
+
+.line-height-dropdown-item:hover,
+.line-height-dropdown-item[data-highlighted="true"] {
+  background-color: #f1f3f5;
+  border: none;
+}

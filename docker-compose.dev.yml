@@ -1,0 +1,98 @@
+# 개발 환경 오버라이드 설정
+# 사용법: 
+# docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+# docker compose -f docker-compose.yml -f docker-compose.dev.yml down
+
+services:
+  # =====================================================
+  # Backend - 개발 모드 (Hot Reload)
+  # =====================================================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    command: npm run start:dev
+    env_file:
+      - ./backend/.env.local
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true # 파일 변경 감지 강제 활성화 (NestJS/Webpack)
+      - TSC_WATCHFILE=UsePolling
+      - TSC_WATCHDIRECTORY=UsePolling
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - ./backend/uploads:/app/uploads
+    ports:
+      - "4000:4000"
+      - "9229:9229"  # Node.js debugging port
+
+  # =====================================================
+  # Frontend User - 개발 모드 (Hot Reload)
+  # =====================================================
+  frontend-user:
+    build:
+      context: ./frontend-user
+      dockerfile: Dockerfile.dev
+    command: npm run dev
+    env_file:
+      - ./frontend-user/.env.local
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=http://localhost:4000/api
+      - INTERNAL_API_URL=http://backend:4000/api
+      - WATCHPACK_POLLING=true # 파일 변경 감지 강제 활성화 (Next.js/Webpack)
+    volumes:
+      - ./frontend-user:/app
+      - /app/node_modules
+      - /app/.next
+    ports:
+      - "3000:3000"
+
+  # =====================================================
+  # Frontend Admin - 개발 모드 (Hot Reload)
+  # =====================================================
+  frontend-admin:
+    build:
+      context: ./frontend-admin
+      dockerfile: Dockerfile.dev
+    command: npm run dev
+    env_file:
+      - ./frontend-admin/.env.local
+    environment:
+      - NODE_ENV=development
+      - WATCHPACK_POLLING=true # 파일 변경 감지 강제 활성화 (Next.js/Webpack)
+    volumes:
+      - ./frontend-admin:/app
+      - /app/node_modules
+      - /app/.next
+    ports:
+      - "3001:3000"
+
+  # =====================================================
+  # Nginx - 개발 설정 사용
+  # =====================================================
+  nginx:
+    volumes:
+      - ./nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf
+
+  # =====================================================
+  # PostgreSQL - 로컬 개발용 (선택사항)
+  # Lightsail DB 대신 로컬 DB를 사용하고 싶을 때 주석 해제
+  # =====================================================
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: postgres-dev
+  #   environment:
+  #     POSTGRES_DB: ${POSTGRES_DB:-myapp}
+  #     POSTGRES_USER: ${POSTGRES_USER:-postgres}
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres-data:/var/lib/postgresql/data
+  #   networks:
+  #     - app-network
+
+# volumes:
+#   postgres-data:

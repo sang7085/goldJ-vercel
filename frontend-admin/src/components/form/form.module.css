@@ -1,0 +1,38 @@
+.submit {
+    margin: 0 0 0 auto;
+    padding: 8px 20px;
+    background-color: #569ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.submit p {
+    color: #fff;
+    text-align: center;
+    font-family: "Pretendard";
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 140%;
+}
+
+.cancel {
+    padding: 8px 20px;
+    border-radius: 6px;
+    background: var(--gray-01, #6A6A6A);
+    color: var(--dark-blue-gray-00-white, #FFF);
+    text-align: center;
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Pretendard;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 140%;
+    border: none;
+}

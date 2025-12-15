@@ -1,0 +1,205 @@
+# 프로덕션 환경 - 블루-그린 배포 설정
+# 사용법: docker-compose -f docker-compose.yml -f docker-compose.prod.yml up
+services:
+  # =====================================================
+  # Backend Blue (활성)
+  # =====================================================
+  backend-blue:
+    image: ghcr.io/wacusseoul/1st-eye-backend:latest
+    container_name: backend-blue
+    # ports 섹션 제거 (외부 직접 접속 차단)
+    expose:
+      - "4000" # 내부 네트워크끼리만 통신 가능
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_HOST=redis
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - backend-blue-logs:/app/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  # =====================================================
+  # Backend Green (대기)
+  # =====================================================
+  backend-green:
+    image: ghcr.io/wacusseoul/1st-eye-backend:latest
+    container_name: backend-green
+    # ports 섹션 제거
+    expose:
+      - "4000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_HOST=redis
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - backend-green-logs:/app/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: unless-stopped
+    profiles:
+      - green
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  # =====================================================
+  # Frontend User Blue (활성)
+  # =====================================================
+  frontend-user-blue:
+    image: ghcr.io/wacusseoul/1st-eye-frontend-user:latest
+    container_name: frontend-user-blue
+    # ports 섹션 제거 (중요: 3000포트 직접 접속 차단)
+    expose:
+      - "3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+    networks:
+      - app-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+  # =====================================================
+  # Frontend User Green (대기)
+  # =====================================================
+  frontend-user-green:
+    image: ghcr.io/wacusseoul/1st-eye-frontend-user:latest
+    container_name: frontend-user-green
+    # ports 섹션 제거
+    expose:
+      - "3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+    networks:
+      - app-network
+    restart: unless-stopped
+    profiles:
+      - green
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+  # =====================================================
+  # Frontend Admin Blue (활성)
+  # =====================================================
+  frontend-admin-blue:
+    image: ghcr.io/wacusseoul/1st-eye-frontend-admin:latest
+    container_name: frontend-admin-blue
+    # ports 섹션 제거
+    expose:
+      - "3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+    networks:
+      - app-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+  # =====================================================
+  # Frontend Admin Green (대기)
+  # =====================================================
+  frontend-admin-green:
+    image: ghcr.io/wacusseoul/1st-eye-frontend-admin:latest
+    container_name: frontend-admin-green
+    # ports 섹션 제거
+    expose:
+      - "3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+    networks:
+      - app-network
+    restart: unless-stopped
+    profiles:
+      - green
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+      
+  # =====================================================
+  # Nginx - 프로덕션 설정 (유일한 외부 통로)
+  # =====================================================
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    ports:
+      - "80:80"   # HTTP
+      - "443:443" # HTTPS
+    volumes:
+      - ./nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - certbot-etc:/etc/letsencrypt
+      - certbot-www:/var/www/certbot
+    depends_on:
+      - frontend-user-blue
+      - frontend-admin-blue
+      - backend-blue
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  # =====================================================
+  # Certbot - 프로덕션 설정
+  # =====================================================
+  certbot:
+    image: certbot/certbot:latest
+    container_name: certbot
+    volumes:
+      - certbot-etc:/etc/letsencrypt
+      - certbot-var:/var/lib/letsencrypt
+      - certbot-www:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+    networks:
+      - app-network
+
+volumes:
+  backend-blue-logs:
+  backend-green-logs:
+  certbot-etc:
+  certbot-var:
+  certbot-www:

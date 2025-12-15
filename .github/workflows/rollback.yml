@@ -1,0 +1,264 @@
+name: Rollback Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Reason for rollback'
+        required: true
+        type: string
+
+jobs:
+  # ==============================================
+  # Get Current Environment
+  # ==============================================
+  get-environment:
+    name: Get Current Environment
+    runs-on: ubuntu-latest
+    outputs:
+      current_env: ${{ steps.get-env.outputs.current_env }}
+      rollback_env: ${{ steps.get-env.outputs.rollback_env }}
+
+    steps:
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Get current active environment
+        id: get-env
+        run: |
+          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            "cd ${{ secrets.DEPLOY_PATH }} && grep ACTIVE_ENVIRONMENT .env | cut -d'=' -f2" > current_env.txt
+
+          CURRENT_ENV=$(cat current_env.txt || echo "blue")
+
+          # Determine rollback environment (opposite of current)
+          if [ "$CURRENT_ENV" = "blue" ]; then
+            ROLLBACK_ENV="green"
+          else
+            ROLLBACK_ENV="blue"
+          fi
+
+          echo "current_env=$CURRENT_ENV" >> $GITHUB_OUTPUT
+          echo "rollback_env=$ROLLBACK_ENV" >> $GITHUB_OUTPUT
+          echo "Current environment: $CURRENT_ENV"
+          echo "Will rollback to: $ROLLBACK_ENV"
+
+  # ==============================================
+  # Verify Rollback Target
+  # ==============================================
+  verify-rollback-target:
+    name: Verify Rollback Target
+    runs-on: ubuntu-latest
+    needs: get-environment
+
+    steps:
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Check if rollback environment is running
+        run: |
+          ROLLBACK_ENV="${{ needs.get-environment.outputs.rollback_env }}"
+
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
+            cd ${{ secrets.DEPLOY_PATH }}
+
+            # Check if containers exist and are running
+            if ! docker ps | grep -q "backend-\$ROLLBACK_ENV"; then
+              echo "✗ Rollback target environment (\$ROLLBACK_ENV) is not running"
+              echo "Please deploy to \$ROLLBACK_ENV environment first"
+              exit 1
+            fi
+
+            echo "✓ Rollback target environment (\$ROLLBACK_ENV) is available"
+          EOF
+
+  # ==============================================
+  # Health Check Before Rollback
+  # ==============================================
+  health-check:
+    name: Health Check Rollback Target
+    runs-on: ubuntu-latest
+    needs: [get-environment, verify-rollback-target]
+
+    steps:
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Check rollback environment health
+        run: |
+          ROLLBACK_ENV="${{ needs.get-environment.outputs.rollback_env }}"
+
+          if [ "$ROLLBACK_ENV" = "blue" ]; then
+            BACKEND_PORT=4000
+            FRONTEND_USER_PORT=3000
+            FRONTEND_ADMIN_PORT=3001
+          else
+            BACKEND_PORT=4001
+            FRONTEND_USER_PORT=3002
+            FRONTEND_ADMIN_PORT=3003
+          fi
+
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
+            echo "Checking backend health on port \$BACKEND_PORT..."
+            if ! curl -f http://localhost:\$BACKEND_PORT/api/health > /dev/null 2>&1; then
+              echo "✗ Backend health check failed"
+              exit 1
+            fi
+            echo "✓ Backend is healthy"
+
+            echo "Checking frontend-user health on port \$FRONTEND_USER_PORT..."
+            if ! curl -f http://localhost:\$FRONTEND_USER_PORT/api/health > /dev/null 2>&1; then
+              echo "✗ Frontend User health check failed"
+              exit 1
+            fi
+            echo "✓ Frontend User is healthy"
+
+            echo "Checking frontend-admin health on port \$FRONTEND_ADMIN_PORT..."
+            if ! curl -f http://localhost:\$FRONTEND_ADMIN_PORT/api/health > /dev/null 2>&1; then
+              echo "✗ Frontend Admin health check failed"
+              exit 1
+            fi
+            echo "✓ Frontend Admin is healthy"
+
+            echo "All health checks passed for $ROLLBACK_ENV environment"
+          EOF
+
+  # ==============================================
+  # Execute Rollback
+  # ==============================================
+  rollback:
+    name: Execute Rollback
+    runs-on: ubuntu-latest
+    needs: [get-environment, health-check]
+    environment: production
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Switch traffic to rollback environment
+        run: |
+          ROLLBACK_ENV="${{ needs.get-environment.outputs.rollback_env }}"
+
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
+            cd ${{ secrets.DEPLOY_PATH }}
+
+            echo "================================================"
+            echo "ROLLBACK: Switching traffic from ${{ needs.get-environment.outputs.current_env }} to \$ROLLBACK_ENV"
+            echo "Reason: ${{ github.event.inputs.reason }}"
+            echo "================================================"
+
+            ./scripts/switch-traffic.sh \$ROLLBACK_ENV
+
+            if [ \$? -eq 0 ]; then
+              echo "✓ Rollback completed successfully"
+            else
+              echo "✗ Rollback failed"
+              exit 1
+            fi
+          EOF
+
+      - name: Verify rollback
+        run: |
+          ROLLBACK_ENV="${{ needs.get-environment.outputs.rollback_env }}"
+
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
+            cd ${{ secrets.DEPLOY_PATH }}
+
+            ACTIVE_ENV=\$(grep ACTIVE_ENVIRONMENT .env | cut -d'=' -f2)
+
+            if [ "\$ACTIVE_ENV" = "\$ROLLBACK_ENV" ]; then
+              echo "✓ Rollback verification successful"
+              echo "Active environment is now: \$ACTIVE_ENV"
+            else
+              echo "✗ Rollback verification failed"
+              echo "Expected: \$ROLLBACK_ENV, Got: \$ACTIVE_ENV"
+              exit 1
+            fi
+          EOF
+
+  # ==============================================
+  # Post-Rollback Health Check
+  # ==============================================
+  post-rollback-check:
+    name: Post-Rollback Health Check
+    runs-on: ubuntu-latest
+    needs: [get-environment, rollback]
+
+    steps:
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Final health check
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+            echo "Performing final health check..."
+            sleep 5
+
+            # Check public endpoints through Nginx
+            if ! curl -f http://localhost/health > /dev/null 2>&1; then
+              echo "✗ Public API health check failed"
+              exit 1
+            fi
+            echo "✓ Public API is healthy"
+
+            echo "All post-rollback checks passed"
+          EOF
+
+  # ==============================================
+  # Notification
+  # ==============================================
+  # notify:
+  #   name: Send Rollback Notification
+  #   runs-on: ubuntu-latest
+  #   needs: [get-environment, rollback, post-rollback-check]
+  #   if: always()
+
+  #   steps:
+  #     - name: Send Slack notification
+  #       uses: 8398a7/action-slack@v3
+  #       with:
+  #         status: ${{ job.status }}
+  #         text: |
+  #           🔄 *ROLLBACK EXECUTED*
+  #           From: *${{ needs.get-environment.outputs.current_env }}*
+  #           To: *${{ needs.get-environment.outputs.rollback_env }}*
+  #           Reason: ${{ github.event.inputs.reason }}
+  #           Result: ${{ job.status }}
+  #           Triggered by: ${{ github.actor }}
+  #         webhook_url: ${{ secrets.SLACK_WEBHOOK_URL }}
+  #       # if: always() && secrets.SLACK_WEBHOOK_URL != ''
+
+  #     - name: Create rollback issue
+  #       uses: actions/github-script@v7
+  #       if: failure()
+  #       with:
+  #         script: |
+  #           github.rest.issues.create({
+  #             owner: context.repo.owner,
+  #             repo: context.repo.repo,
+  #             title: `Rollback Failed: ${{ github.event.inputs.reason }}`,
+  #             body: `## Rollback Failure Report
+
+  #             **Reason for Rollback:** ${{ github.event.inputs.reason }}
+  #             **From Environment:** ${{ needs.get-environment.outputs.current_env }}
+  #             **To Environment:** ${{ needs.get-environment.outputs.rollback_env }}
+  #             **Triggered by:** ${{ github.actor }}
+  #             **Workflow Run:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+  #             The rollback process failed. Please investigate immediately.`,
+  #             labels: ['rollback', 'incident', 'urgent']
+  #           })

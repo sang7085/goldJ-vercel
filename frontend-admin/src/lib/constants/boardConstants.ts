@@ -1,0 +1,98 @@
+export const BOARD_FILTERS = {
+  EVENT: [
+    { value: "ongoing", label: "진행중" },
+    { value: "completed", label: "진행마감" },
+  ],
+  NEWS: [
+    { value: "news", label: "첫눈애 소식" },
+    { value: "media", label: "첫눈애 언론" },
+  ],
+  REVIEW: [
+    { value: "cataract", label: "노안 · 백내장" },
+    { value: "vision", label: "시력교정술" },
+  ],
+  YOUTUBE: [
+    { value: "cataract", label: "노안 · 백내장" },
+    { value: "dry", label: "안구건조증" },
+    { value: "vision", label: "시력교정술" },
+    { value: "glaucoma", label: "망막 · 녹내장" },
+    { value: "talktalk", label: "첫눈애톡톡" },
+  ],
+};
+
+export const CATEGORY_LABELS = {
+  YOUTUBE: {
+    cataract: "노안 · 백내장",
+    dry: "안구건조증",
+    vision: "시력교정술",
+    glaucoma: "망막 · 녹내장",
+    talktalk: "첫눈애톡톡",
+  },
+  NEWS: {
+    news: "첫눈애 소식",
+    media: "첫눈애 언론",
+  },
+  REVIEW: {
+    cataract: "노안 · 백내장",
+    vision: "시력교정술",
+  },
+  POPUP: {
+    '/about/differentiation': "차별화",
+    '/about/doctors': "전문의료진",
+    '/about/equipment': "첨단 장비",
+    '/about/facility': "둘러보기",
+    '/about/information': "진료안내",
+    '/smile/zeropoint': "제로포인트 스마일",
+    '/smile/lasik': "스마일 라식",
+    '/smile/pro': "스마일 프로",
+    '/vision/visumax': "비쥬맥스 라식",
+    '/vision/amarisred': "아마리스레드 라섹/투데이라섹",
+    '/vision/revision': "재교정 수술",
+    '/vision/insertion': "렌즈삽입술",
+    '/vision/dreamlens': "드림렌즈",
+    '/cataract/overview': "노안·백내장",
+    '/cataract/presbyopia': "노안 시력교정",
+    '/cataract/advanced': "고난도 백내장",
+    '/cataract/post-refractive': "시력교정수술 후 백내장",
+    '/cataract/pco': "후발성 백내장 치료",
+    '/cataract/iol': "프리미엄 인공수정체",
+    '/cataract/surgery': "노안백내장 수술",
+    '/examination/overview': "안종합검진",
+    '/examination/retina': "안종합검진",
+    '/examination/glaucoma': "망막 질환",
+    '/examination/dryeye': "녹내장",
+    '/examination/event': "이벤트",
+    '/examination/youtube': "첫눈애띠네",
+    '/examination/news': "소식·언론",
+    '/examination/review': "첫눈애 후기",
+    '/support/appointment': "온라인예약",
+    '/support/consultation': "온라인상담",
+    '/support/contact': "제휴/광고 제안",
+  }
+};
+
+export const BOARD_TITLES = {
+  EVENT: "이벤트",
+  NEWS: "소식·언론",
+  REVIEW: "첫눈애 후기",
+  YOUTUBE: "첫눈애띠네(유튜브)",
+  DEFAULT: "게시판",
+  POPUP: "유튜브 팝업",
+};
+
+export const MEDIA_TYPE = {
+  hinews: '하이뉴스',
+  healthchosun: '헬스조선',
+  healthinnews: '헬스인뉴스',
+  biotimes: '바이오타임스',
+  mdtoday: '메디컬투데이',
+  blog: '블로그',
+  mkeconomy: '매일경제',
+  jhealthmedia: '중앙헬스케어',
+  thebigdata: '빅데이터뉴스',
+  mdjournal: '엠디저널',
+  segyebiz: '세계비즈',
+  siminilbo: '시민일보',
+  chosun: '조선일보',
+  hankyung: '한경',
+};

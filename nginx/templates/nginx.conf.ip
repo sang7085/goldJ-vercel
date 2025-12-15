@@ -1,0 +1,112 @@
+resolver 127.0.0.11 valid=5s;
+
+upstream backend {
+    server backend-blue:4000;
+}
+
+upstream frontend_user {
+    server frontend-user-blue:3000;
+}
+
+upstream frontend_admin {
+    server frontend-admin-blue:3000;
+}
+
+# ==============================================
+# User Frontend (메인 - 포트 80)
+# ==============================================
+server {
+    listen 80 default_server;
+    server_name _;
+
+    location / {
+        proxy_pass http://frontend_user;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_buffer_size          512k;
+        proxy_buffers              8 512k;
+        proxy_busy_buffers_size    1024k;
+    }
+
+    # API 요청을 백엔드로 프록시 
+    location /api/ {
+        proxy_pass http://backend/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Next.js HMR
+    location /_next/webpack-hmr {
+        proxy_pass http://frontend_user/_next/webpack-hmr;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+    }
+}
+
+# ==============================================
+# Admin Frontend (포트 8080)
+# ==============================================
+server {
+    listen 8080;
+    server_name _;
+
+    location / {
+        proxy_pass http://frontend_admin;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # API 요청을 백엔드로 프록시 
+    location /api/ {
+        proxy_pass http://backend/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+    
+    # Next.js HMR (Admin)
+    location /_next/webpack-hmr {
+        proxy_pass http://frontend_admin/_next/webpack-hmr;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+    }
+}
+
+# ==============================================
+# Backend API (포트 4000)
+# ==============================================
+server {
+    listen 4001;
+    server_name _;
+
+    location / {
+        proxy_pass http://backend;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+

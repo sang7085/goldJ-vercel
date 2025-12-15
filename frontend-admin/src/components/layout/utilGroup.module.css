@@ -1,0 +1,28 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 15px 20px;
+  box-sizing: border-box;
+  border-top: solid 1px #e6e6e8;
+  background-color: #f7f7f7;
+  margin-bottom: -24px;
+}
+
+.btn_group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn_group button {
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  padding: 8px 20px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #666;
+}

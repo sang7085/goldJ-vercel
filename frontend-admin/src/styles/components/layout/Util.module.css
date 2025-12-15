@@ -1,0 +1,39 @@
+.util {
+  padding: 8px 24px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #666;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.nav_btn_list {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.nav_btn_list > li a {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.nav_btn_list > li a svg {
+  flex-shrink: 0;
+}
+
+.nav_btn_list > li a p {
+  color: rgba(43, 51, 61, 0.9);
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+@media screen and (max-width: 980px) {
+  .util {
+    flex-direction: column;
+  }
+}
