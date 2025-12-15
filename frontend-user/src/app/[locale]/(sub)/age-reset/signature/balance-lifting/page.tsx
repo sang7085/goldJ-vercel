@@ -151,8 +151,8 @@ const maskData = [
     txt: <>입꼬리 아래 처진 선을 개선해 생기 있고 환한 인상을 완성합니다.</>,
     img: '/images/sub/img-mask-marionette.png',
     pos: {
-      pc: { top: '34.5rem', left: '14rem' },
-      tablet: { top: '17rem', left: '7rem'},
+      pc: { top: '33.5rem', left: '14rem' },
+      tablet: { top: '16.5rem', left: '7rem' },
     },
   },
   {
@@ -171,7 +171,7 @@ const maskData = [
     tit: '볼·이마·눈가',
     subTit: 'Cheeks / Forehead / Eye Area',
     txt: <>꺼짐 부위를 채워 자연스러운 볼륨감과 탄력을 복원합니다.</>,
-    img: '/images/sub/img-mask-eyearea.png',
+    img: '/images/sub/img-mask-cheeks-forehead-eyearea.png',
     pos: {
       pc: { top: '20.7rem', right: '11.3rem' },
       tablet: { top: '10.8rem', right: '5.7rem' },
@@ -225,11 +225,7 @@ const tabProcessData = [
   },
   {
     num: '3',
-    txt: (
-      <>
-        꺼짐이 있는 부위에 필러를 주입하여 볼륨감을 되살립니다.
-      </>
-    ),
+    txt: <>꺼짐이 있는 부위에 필러를 주입하여 볼륨감을 되살립니다.</>,
     tab: '필러 주입 및 볼륨 교정',
   },
   {
@@ -245,8 +241,13 @@ const accordionData = {
   // 영문일때 subTitEn, 한글일 때 subTitKo
   subTitEn: 'Types of Balance Lifting Treatment',
   // tab 있을 때 start
-  tabs: ['블루로즈 포르테', '실루엣 소프트', "필러", "보톡스"],
-  images: ['/images/sub/img-acco-bluerose.png', '/images/sub/img-acco-silhouette-soft.png', "/images/sub/img-acco-filler.png", "/images/sub/img-acco-botox.png"],
+  tabs: ['블루로즈 포르테', '실루엣 소프트', '필러', '보톡스'],
+  images: [
+    '/images/sub/img-acco-bluerose.png',
+    '/images/sub/img-acco-silhouette-soft.png',
+    '/images/sub/img-acco-filler.png',
+    '/images/sub/img-acco-botox.png',
+  ],
   // tab 있을 때 end
   tabList: [
     {
@@ -254,18 +255,12 @@ const accordionData = {
         {
           num: '1.',
           title: 'PDO(Polydioxanone) 성분의 프리미엄 리프팅 실',
-          txt: (
-            <>
-              생체 흡수성 실로, 피부 조직을 단단히 견인하며 안전성이 입증되었습니다.
-            </>
-          ),
+          txt: <>생체 흡수성 실로, 피부 조직을 단단히 견인하며 안전성이 입증되었습니다.</>,
         },
         {
           num: '2.',
           title: '강력한 견인력과 높은 유지력',
-          txt: (
-            <>처진 조직을 효과적으로 당겨주며, 탄력 개선과 윤곽 정리에 탁월합니다.</>
-          ),
+          txt: <>처진 조직을 효과적으로 당겨주며, 탄력 개선과 윤곽 정리에 탁월합니다.</>,
         },
         {
           num: '3.',
@@ -283,25 +278,17 @@ const accordionData = {
         {
           num: '1.',
           title: 'PLLA(Poly-L-Lactic Acid) 성분의 프리미엄 리프팅 실',
-          txt: (
-            <>피부 속 콜라겐 생성을 유도하여 시간이 지날수록 탄력 있는 피부로 개선됩니다.</>
-          ),
+          txt: <>피부 속 콜라겐 생성을 유도하여 시간이 지날수록 탄력 있는 피부로 개선됩니다.</>,
         },
         {
           num: '2.',
           title: '자연스러운 볼륨 리프팅 효과',
-          txt: (
-            <>
-              볼륨과 리프팅을 동시에 유도하며, 인위적이지 않은 부드러운 결과를 제공합니다.
-            </>
-          ),
+          txt: <>볼륨과 리프팅을 동시에 유도하며, 인위적이지 않은 부드러운 결과를 제공합니다.</>,
         },
         {
           num: '3.',
           title: '오랜 지속력과 높은 만족도',
-          txt: (
-            <>리프팅 효과가 장기간 유지되며, 다양한 응용 디자인이 가능합니다.</>
-          ),
+          txt: <>리프팅 효과가 장기간 유지되며, 다양한 응용 디자인이 가능합니다.</>,
         },
       ],
     },
@@ -310,25 +297,17 @@ const accordionData = {
         {
           num: '1.',
           title: '히알루론산(Hyaluronic Acid) 성분으로 피부 조직과 자연 결합',
-          txt: (
-            <>피부에 부드럽게 밀착되어 매끄러운 볼륨을 형성합니다.</>
-          ),
+          txt: <>피부에 부드럽게 밀착되어 매끄러운 볼륨을 형성합니다.</>,
         },
         {
           num: '2.',
           title: '꺼진 부위의 볼륨 복원 및 주름 개선',
-          txt: (
-            <>
-              팔자주름·마리오네트·인디언밴드 등 탄력이 부족한 부위에 적합합니다.
-            </>
-          ),
+          txt: <>팔자주름·마리오네트·인디언밴드 등 탄력이 부족한 부위에 적합합니다.</>,
         },
         {
           num: '3.',
           title: '자연스러운 윤곽과 탄력 강화',
-          txt: (
-            <>얼굴 전반의 균형을 맞추며, 탄력 있는 동안 윤곽을 완성합니다.</>
-          ),
+          txt: <>얼굴 전반의 균형을 맞추며, 탄력 있는 동안 윤곽을 완성합니다.</>,
         },
       ],
     },
@@ -337,25 +316,17 @@ const accordionData = {
         {
           num: '1.',
           title: '근육의 움직임을 조절해 주름 완화',
-          txt: (
-            <>표정근 작용을 완화시켜 잔주름과 표정주름을 동시에 개선합니다.</>
-          ),
+          txt: <>표정근 작용을 완화시켜 잔주름과 표정주름을 동시에 개선합니다.</>,
         },
         {
           num: '2.',
           title: '피부결 및 모공 개선 효과',
-          txt: (
-            <>
-              리프팅과 병행 시 피부결이 매끄러워지고 모공이 축소됩니다.
-            </>
-          ),
+          txt: <>리프팅과 병행 시 피부결이 매끄러워지고 모공이 축소됩니다.</>,
         },
         {
           num: '3.',
           title: '자연스럽고 생기 있는 인상 완성',
-          txt: (
-            <>피부 탄력을 높여 맑고 정돈된 인상을 만들어줍니다.</>
-          ),
+          txt: <>피부 탄력을 높여 맑고 정돈된 인상을 만들어줍니다.</>,
         },
       ],
     },
@@ -367,39 +338,23 @@ const handsData = [
   {
     img: '/images/sub/img-hand-balance-lifting01.jpg',
     tit: '노화의 ‘원인’을 개선하는 맞춤 설계',
-    txt: (
-      <>
-        피부층 · 지방층 · 근육층 각각의 문제를 진단해
-        단계별로 복합 개선이 가능합니다.
-      </>
-    ),
+    txt: <>피부층 · 지방층 · 근육층 각각의 문제를 진단해 단계별로 복합 개선이 가능합니다.</>,
   },
   {
     img: '/images/sub/img-hand-balance-lifting02.jpg',
     tit: 'PDO·PLLA 실의 안정적인 리프팅 시스템',
-    txt: (
-      <>
-        인체에 안전한 실을 사용해 강력한 견인력과 긴 지속력을 유지합니다.
-      </>
-    ),
+    txt: <>인체에 안전한 실을 사용해 강력한 견인력과 긴 지속력을 유지합니다.</>,
   },
   {
     img: '/images/sub/img-hand-balance-lifting03.jpg',
     tit: '필러 + 실 + 보톡스의 시너지 효과',
-    txt: (
-      <>
-        즉각적인 리프팅 효과와 장기적인 콜라겐 재생을 동시에 유도합니다.
-      </>
-    ),
+    txt: <>즉각적인 리프팅 효과와 장기적인 콜라겐 재생을 동시에 유도합니다.</>,
   },
   {
     img: '/images/sub/img-hand-balance-lifting04.jpg',
     tit: '개인별 맞춤 디자인 리프팅',
     txt: (
-      <>
-        모두에게 동일한 디자인을 적용하지 않고,
-        얼굴형과 노화 정도에 따라 세밀하게 설계합니다.
-      </>
+      <>모두에게 동일한 디자인을 적용하지 않고, 얼굴형과 노화 정도에 따라 세밀하게 설계합니다.</>
     ),
   },
 ];
@@ -449,7 +404,8 @@ const coreValueData = [
     tit: '2. 눈에 보이는 과학적 정밀 시스템',
     txt: (
       <>
-        골드제이는 감(感)에 의존하지 않습니다. 초음파를 비롯한 전문 진단 장비를 활용하여 피부 속 상태를 정확하게 측정합니다.
+        골드제이는 감(感)에 의존하지 않습니다. 초음파를 비롯한 전문 진단 장비를 활용하여 피부 속
+        상태를 정확하게 측정합니다.
       </>
     ),
   },
@@ -460,7 +416,8 @@ const coreValueData = [
     tit: '3. 안전하고 섬세한 시술로 완성하는 자연스러운 결과',
     txt: (
       <>
-        진단과 디자인이 아무리 좋아도 시술이 섬세하지 못하면 부자연스럽습니다. 골드제이 원장님은 정밀 진단 데이터를 바탕으로 오차 없는 정교한 테크닉을 적용합니다.
+        진단과 디자인이 아무리 좋아도 시술이 섬세하지 못하면 부자연스럽습니다. 골드제이 원장님은
+        정밀 진단 데이터를 바탕으로 오차 없는 정교한 테크닉을 적용합니다.
       </>
     ),
   },
@@ -731,10 +688,10 @@ export default function BalanceLiftingPage() {
           <div className="sub-tit">About Balance Lifting</div>
           <div className="tit">밸런스 리프팅이란?</div>
           <p className="txt">
-            골드제이 밸런스 리프팅(Balance Lifting) 은 개인의 노화 진행 단계와 얼굴 구조에 따라 처진
-            부위, 꺼진 볼륨, 잔주름 등을 복합적으로 개선하는 맞춤형 리프팅 프로그램입니다. 골드제이
-            밸런스 리프팅은 실리프팅 , 필러, 보톡스를 피부 상태 · 볼륨 · 탄력 저하 정도에 맞춰
-            조합하는 맞춤 시술로, 자연스러운 인상 개선과 조화로운 윤곽을 동시에 완성합니다.
+            골드제이 밸런스 리프팅(Balance Lifting) 은 개인의 노화 진행 단계와 얼굴 구조에 따라<br/>
+            처진 부위, 꺼진 볼륨, 잔주름 등을 복합적으로 개선하는 맞춤형 리프팅 프로그램입니다.<br/>
+            골드제이 밸런스 리프팅은 실리프팅 , 필러, 보톡스를 피부 상태 · 볼륨 · 탄력 저하 정도에 맞춰 조합하는 맞춤 시술로,<br/>
+            자연스러운 인상 개선과 조화로운 윤곽을 동시에 완성합니다.
           </p>
         </div>
         <div className="img-box" data-aos="fade-up">
@@ -747,7 +704,7 @@ export default function BalanceLiftingPage() {
           />
           <Image
             className="only-mob"
-            src={'/images/sub/img-balance-lifting01.png'}
+            src={'/images/sub/img-balance-lifting-mob01.png'}
             alt=""
             width={335}
             height={173}
@@ -835,12 +792,7 @@ export default function BalanceLiftingPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image
-                  src={'/images/sub/img-sub-process01.jpg'}
-                  alt=""
-                  width={333}
-                  height={220}
-                />
+                <Image src={'/images/sub/img-sub-process01.jpg'} alt="" width={333} height={220} />
               </div>
             </div>
           </>
@@ -854,15 +806,16 @@ export default function BalanceLiftingPage() {
         </div>
       </div>
       {/* accordion section end */}
-        {/* hands section start */}
+      {/* hands section start */}
       <div className="tit-sec hands-section" ref={handsSec}>
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Balance Lifting Speciality</div>
           <div className="tit">
             골드제이
             <br />
-            밸런스 리프팅의<br />
-             특별함
+            밸런스 리프팅의
+            <br />
+            특별함
           </div>
           <div className="img-box">
             <img src="/images/common/img-hands-on.png" alt="" className="path-out" ref={hands} />
@@ -896,7 +849,7 @@ export default function BalanceLiftingPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}
@@ -929,9 +882,8 @@ export default function BalanceLiftingPage() {
                 <div className="info-wrap">
                   <div className="tit">글로우 핏 아이즈 </div>
                   <p className="txt">
-                    밸런스 리프팅과 함께하면 눈가의 탄력과 
-                    밝기까지 개선되어 얼굴 전체가 더욱 선명하고 
-                    젊은 인상으로 완성됩니다.
+                    밸런스 리프팅과 함께하면 눈가의 탄력과 밝기까지 개선되어 얼굴 전체가 더욱
+                    선명하고 젊은 인상으로 완성됩니다.
                   </p>
                 </div>
               </Link>
@@ -949,8 +901,8 @@ export default function BalanceLiftingPage() {
                 <div className="info-wrap">
                   <div className="tit">밸런스드 스마일</div>
                   <p className="txt">
-                    밸런스 리프팅과 함께하면 전체 리프팅 효과에 
-                    더해 입가 라인까지 자연스럽게 정돈되어한층 부드럽고 생기 있는 인상으로 완성됩니다.
+                    밸런스 리프팅과 함께하면 전체 리프팅 효과에 더해 입가 라인까지 자연스럽게
+                    정돈되어한층 부드럽고 생기 있는 인상으로 완성됩니다.
                   </p>
                 </div>
               </Link>
@@ -973,8 +925,8 @@ export default function BalanceLiftingPage() {
             fadeEffect={{ crossFade: true }}
             slidesPerView={1}
             navigation={{
-              nextEl: ".btn-next",
-              prevEl: ".btn-prev",
+              nextEl: '.btn-next',
+              prevEl: '.btn-prev',
             }}
           >
             {coreValueData.map((item, i) => (
@@ -982,7 +934,7 @@ export default function BalanceLiftingPage() {
                 <div className="left-box box-area">
                   <div className="img-box">
                     <Image
-                      src={`${isDevice === "pc" ? item.img : item.imgMob }`}
+                      src={`${isDevice === 'pc' ? item.img : item.imgMob}`}
                       alt=""
                       width={832}
                       height={539}
@@ -1116,263 +1068,6 @@ export default function BalanceLiftingPage() {
         </div>
       </div>
       {/* review section end */}
-
-      {/* oxy tab section start */}
-      <div className="skin-tab-section con-1440 type-age">
-        <div className="left-box">
-          <div className="tit-wrap">
-            <div className="sub-tit">GJ Collagen Center</div>
-            <div className="tit">
-              품질에 기술은 더한
-              <br />
-              골드제이 콜라겐 시술 종류
-            </div>
-          </div>
-          <div className="hide-img">
-            {skinTabs.map((tab, i) => (
-              <div className={`img-box ${activeTab === i ? 'active' : ''}`} key={i}>
-                <Image className="on" src={tab.img} alt="" width={188} height={210} />
-              </div>
-            ))}
-          </div>
-          {/* tab buttons */}
-          <div className="tab-btn-wrap">
-            {skinTabs.map((tab, i) => (
-              <button
-                key={i}
-                className={`tab-btn ${activeTab === i ? 'active' : ''}`}
-                onClick={() => {
-                  setActiveTab(i);
-                }}
-              >
-                <div className="img-box">
-                  <Image className="on" src={tab.btnImgOn} alt="" width={120} height={120} />
-                </div>
-              </button>
-            ))}
-          </div>
-
-          {/* tab infos */}
-          <div className="tab-info-wrap">
-            {skinTabs.map((tab, i) => (
-              <div className={`tab-info ${activeTab === i ? 'active' : ''}`} key={i}>
-                <div className="tit-wrap">
-                  <div className="tit">
-                    <span className="num">{tab.num}</span>
-                    {tab.info.tit}
-                  </div>
-                  <div className="tag-wrap">
-                    {tab.tag?.map((tagItem, idx) => (
-                      <div className="tag" key={idx}>
-                        {tagItem}
-                      </div>
-                    ))}
-                  </div>
-                  <p className="txt">{tab.info.txt}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* tab panels */}
-        <div className="right-box">
-          <div className="tab-panel">
-            {skinTabs.map((tab, i) => (
-              <div className={`tab-list ${activeTab === i ? 'active' : ''}`} key={i}>
-                <div className="img-box">
-                  <Image src={tab.img} alt="" width={588} height={686} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      {/* counting section start */}
-      <div className="counting-section">
-        <div className="tit-wrap">
-          <div className="sub-tit">
-            볼륨을 가장 잘 아는 볼륨 전문가가 모여 당신의 노화를 가장 자연스럽게 해결합니다.
-          </div>
-          <div className="tit">GJ 콜라겐 센터 설립</div>
-          <p className="txt">
-            10년이상 볼륨 리프팅 경력, 콜라겐 시술 5000케이스 달성
-            <br />
-            레디어스, 쥬베룩, 스컬트라 공식 인증 병원
-            <br />
-            노화로 인해 볼륨이 감소한 부분을 정확하게 진단하고 고민을 해결하는데 집중합니다
-          </p>
-        </div>
-        <ul className="count-wrap">
-          <li className="count">
-            <CountUp end={3} duration={2} enableScrollSpy scrollSpyOnce startOnMount={false}>
-              {({ countUpRef }) => <span className="count-num" ref={countUpRef} />}
-            </CountUp>
-            <p className="txt">
-              콜라겐 <br className="only-mob" /> 닥터 3인
-            </p>
-          </li>
-          <li className="count">
-            <CountUp end={5000} duration={2} enableScrollSpy scrollSpyOnce startOnMount={false}>
-              {({ countUpRef }) => <span className="count-num" ref={countUpRef} />}
-            </CountUp>
-            <p className="txt">
-              콜라겐 시술 <br className="only-mob" /> 5000 케이스
-            </p>
-          </li>
-          <li className="count">
-            <CountUp end={1} duration={2} enableScrollSpy scrollSpyOnce startOnMount={false}>
-              {({ countUpRef }) => <span className="count-num" ref={countUpRef} />}
-            </CountUp>
-            <p className="txt">
-              정품, 정량 <br className="only-mob" /> 1병(vial) 원칙
-            </p>
-          </li>
-        </ul>
-        <div className="video-box">
-          <video className="only-pc" src="/videos/sub-count.mp4" loop muted playsInline autoPlay />
-          <video
-            className="only-mob"
-            src="/videos/sub-count-mob.mp4"
-            loop
-            muted
-            playsInline
-            autoPlay
-          />
-        </div>
-      </div>
-      {/* counting section end */}
-      {/* after care section start */}
-      <div className="after-care-section con-1440 tit-sec">
-        <div className="content">
-          <div className="left-box">
-            <div className="tit-wrap">
-              <div className="sub-tit">GOLD J After-care Program</div>
-              <div className="tit">당신의 피부, 회복까지 아름답게</div>
-              <p className="txt">
-                시술의 결과는 시술 직후로 끝나지 않습니다. 골드제이는 고객의 피부가 더욱 안정적이고
-                건강하게 회복될 수 있도록 전문적인 애프터 케어 프로그램을 제공합니다.
-              </p>
-              <p className="txt">
-                콜라겐 주사 이후, <span>아르기닌 · 아미노산</span>등 영양 성분을 보충하여 피부 속
-                콜라겐 합성을 촉진하고, 시술 효과를 극대화합니다. 작은 차이가 결과를 바꾸듯,
-                골드제이는 시술 후의 케어까지 세심하게 설계합니다.
-              </p>
-            </div>
-            <div className="img-wrap">
-              <div className="img-box">
-                <Image
-                  src={'/images/sub/img-after-care-other01.jpg'}
-                  alt=""
-                  width={170}
-                  height={120}
-                />
-              </div>
-              <div className="img-box">
-                <Image
-                  src={'/images/sub/img-after-care-other02.jpg'}
-                  alt=""
-                  width={170}
-                  height={120}
-                />
-              </div>
-            </div>
-          </div>
-          <div className="right-box">
-            <div className="img-box">
-              <Image src={'/images/sub/img-after-care.png'} alt="" width={600} height={600} />
-            </div>
-          </div>
-        </div>
-      </div>
-      {/* after care section end */}
-      {/* sub heritage section start */}
-      <div className="tit-sec heritage-section type2">
-        <div className="content">
-          <div className="left-box" data-aos="fade-up">
-            <div className="tit-wrap">
-              <div className="tit">Gold J Heritage</div>
-              <div className="img-box">
-                <Image src={'/images/sub/icon-heritage-type2.svg'} alt="" width={90} height={90} />
-              </div>
-              <p className="txt">
-                골드제이는 볼륨만 10년 이상 연구한 이현주 원장님의 노하우를{' '}
-                <br className="only-pc" />
-                계승하여 볼륨 리프팅 연구를 위한 <br className="only-pc" />
-                콜라겐 센터를 설립하였습니다.
-              </p>
-              <p className="txt">
-                골드제이 콜라겐 센터는 원장님의 정확한 1:1 개별 커스텀이 진행됩니다.
-                <br className="only-pc" />
-                노화를 예방하는 최적의 시술을 끊임없이 연구하며 <br className="only-pc" />
-                앞으로도 많은분들의 아름다움을 골드제이가 함께하겠습니다.
-              </p>
-            </div>
-          </div>
-          <div className="right-box" data-aos="fade-up">
-            <Image src={'/images/sub/img-heritage-type2.png'} alt="" width={705} height={622} />
-          </div>
-        </div>
-      </div>
-      {/* sub heritage section end */}
-
-      {/* video section start */}
-      <div className="tit-sec video-visual-section" ref={videoSecRef}>
-        <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">The Authority in Lip Filler</div>
-          <div className="tit">입술 디자인의 기준을 만듭니다.</div>
-          <div className="txt">
-            레스틸렌 공식 LMT가 직접 연구 · 시술하는 ‘터치업 키스’
-            <br className="only-pc" />
-            입술 시술은 단순한 볼륨 주입이 아니라, 움직임 · 탄성 · 윤곽을 모두 고려한 정교한 디자인
-            시술입니다.
-            <br className="only-pc" />
-            골드제이는 갈더마(Galderma) 레스틸렌 공식 LMT(Local Mentor Trainer)로 활동 중인 전문의가
-            직접 프로토콜을 연구 · 개발하며,
-            <br className="only-pc" />
-            안전하고 자연스러운 입체 입술 디자인을 구현하는 ‘터치업키스 프로그램’을 운영합니다.
-          </div>
-        </div>
-        <div className="video-wrap" ref={videoRef}>
-          <div className="video-box">
-            <div className="wall-wrap">
-              <div className="wall left-wall" ref={wallLeftRef}></div>
-              <div className="wall right-wall" ref={wallRightRef}></div>
-            </div>
-            <video src="/videos/sub-video-section01.mp4" autoPlay playsInline muted loop></video>
-          </div>
-        </div>
-      </div>
-      {/* video section end */}
-      {/* cert section start */}
-      <div
-        className="tit-sec cert-section"
-        style={{ background: `url(${certData[0]!.bgImage}) no-repeat 0 / cover` }}
-      >
-        <div className="content" data-aos="fade-up">
-          <div className="tit-wrap">
-            <div className="box-tit">골드제이만의 독자적인 기술력과 노하우를 담았습니다.</div>
-            <div className="sub-tit">오직 골드제이에서만 만날 수 있는</div>
-            <div className="tit">{certData[0]?.tit}</div>
-            <p className="txt">{certData[0]?.txt}</p>
-          </div>
-          <div className="img-box">
-            <p className="txt">{certData[0]?.certTxt}</p>
-          </div>
-          <div className="cert-box">
-            <Image src={certData[0]!.certImg} alt="" width={212} height={300} />
-          </div>
-          <div className="txt-box">
-            <p className="txt">
-              본 명칭은 골드제이의원의 등록상표로, 지적재산권의 보호를 받습니다.
-              <br className="only-pc" />
-              무단 도용 복제 사용 시 상표법 및 부정경쟁방지법에 따라 민형사상 법적 책임이
-              부과됩니다. 골드제이의원은 지적재산권 보호를 위해 모든 법적 조치를 취할 것입니다.
-            </p>
-          </div>
-        </div>
-      </div>
-      {/* cert section end */}
     </>
   );
 }

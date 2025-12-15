@@ -20,6 +20,7 @@
     }
     .tit {
       text-align: left;
+      letter-spacing: -1.52px;
     }
     .img-box {
       @include pos($type: relative);
@@ -61,6 +62,14 @@
         font-weight: 500;
         line-height: 150%;
         color: $color-gray-800;
+
+        &.en {
+          font-family: $fahkwang;
+          font-size: 2rem;
+          font-weight: 300;
+          line-height: 130%;
+          color: $color-gray-800;
+        }
       }
       .txt {
         margin-top: 0.8rem;

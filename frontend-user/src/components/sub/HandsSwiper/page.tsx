@@ -15,11 +15,14 @@ type HandsItem = {
 
 interface HandsSwiperProps {
   data: HandsItem[];
+  infoTitClassName?: string;
 }
 
-export default function HandsSwiper({ data }: HandsSwiperProps) {
-  const isDevice = useDevice(); // pc / tablet / mobile
-
+export default function HandsSwiper({
+  data,
+  infoTitClassName = '',
+}: HandsSwiperProps) {
+  const isDevice = useDevice();
   return (
     <div className="hands-swiper-wrap">
       {isDevice === 'pc' && (
@@ -36,7 +39,7 @@ export default function HandsSwiper({ data }: HandsSwiperProps) {
                 <Image src={item.img} alt="" width={466} height={500} />
               </div>
               <div className="info-box">
-                <div className="tit">{item.tit}</div>
+                <div className={`tit ${infoTitClassName}`}>{item.tit}</div>
                 <p className="txt">{item.txt}</p>
               </div>
             </SwiperSlide>
@@ -51,7 +54,7 @@ export default function HandsSwiper({ data }: HandsSwiperProps) {
                 <Image src={item.img} alt="" width={466} height={500} />
               </div>
               <div className="info-box">
-                <div className="tit">{item.tit}</div>
+                <div className={`tit ${infoTitClassName}`}>{item.tit}</div>
                 <p className="txt">{item.txt}</p>
               </div>
             </div>
