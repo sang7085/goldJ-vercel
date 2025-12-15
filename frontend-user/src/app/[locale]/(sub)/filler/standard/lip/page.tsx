@@ -336,44 +336,6 @@ const synergyData = [
   },
 ]
 
-// core-value section data
-const coreValueData = [
-  {
-    iconImg: '/images/sub/icon-core-value01.svg',
-    img: '/images/sub/img-core-value01.jpg',
-    imgMob: '/images/sub/img-core-value01-mob.jpg',
-    tit: '1. 황금비율을 향한 원장님의 진심 어린 1:1 디자인',
-    txt: (
-      <>
-        골드제이 원장님은 고객님의 이야기를 경청하고, 얼굴 윤곽, 표정 습관, 노화 패턴 등을 손수
-        파악하여 황금비율에 가까운 맞춤 디자인을 직접 설계합니다.
-      </>
-    ),
-  },
-  {
-    iconImg: '/images/sub/icon-core-value02.svg',
-    img: '/images/sub/img-core-value02.jpg',
-    imgMob: '/images/sub/img-core-value02-mob.jpg',
-    tit: '2. 눈에 보이는 과학적 정밀 시스템',
-    txt: (
-      <>
-        골드제이는 감(感)에 의존하지 않습니다. 초음파를 비롯한 전문 진단 장비를 활용하여 피부 속 상태를 정확하게 측정합니다.
-      </>
-    ),
-  },
-  {
-    iconImg: '/images/sub/icon-core-value03.svg',
-    img: '/images/sub/img-core-value03.jpg',
-    imgMob: '/images/sub/img-core-value03-mob.jpg',
-    tit: '3. 안전하고 섬세한 시술로 완성하는 자연스러운 결과',
-    txt: (
-      <>
-        진단과 디자인이 아무리 좋아도 시술이 섬세하지 못하면 부자연스럽습니다. 골드제이 원장님은 정밀 진단 데이터를 바탕으로 오차 없는 정교한 테크닉을 적용합니다.
-      </>
-    ),
-  },
-];
-
 export default function LipFillerPage() {
   const isDevice = useDevice();
   const swiperRef = useRef<any>(null);
