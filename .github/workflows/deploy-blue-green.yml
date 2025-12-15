@@ -1,0 +1,418 @@
+name: Blue-Green Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment (blue or green)"
+        required: true
+        type: choice
+        options:
+          - blue
+          - green
+      auto_switch:
+        description: "Automatically switch traffic after health checks"
+        required: true
+        type: boolean
+        default: false
+
+  # workflow_run:
+  #   workflows: ["CI Pipeline"]
+  #   types:
+  #     - completed
+  #   branches:
+  #     - main
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  # ==============================================
+  # Determine Current Active Environment
+  # ==============================================
+  check-environment:
+    # if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'workflow_dispatch' }}
+    name: Check Current Environment
+    runs-on: ubuntu-latest
+    outputs:
+      current_env: ${{ steps.get-env.outputs.current_env }}
+      target_env: ${{ github.event.inputs.environment }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: |
+            ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Configure SSH (Disable Strict Host Key Checking)
+        run: |
+          mkdir -p ~/.ssh
+          echo -e "Host *\n\tStrictHostKeyChecking no\n\tUserKnownHostsFile=/dev/null" > ~/.ssh/config
+
+      - name: Get current active environment
+        id: get-env
+        run: |
+          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            "cd ${{ secrets.DEPLOY_PATH }} && grep ACTIVE_ENVIRONMENT .env | cut -d'=' -f2" > current_env.txt
+          CURRENT_ENV=$(cat current_env.txt || echo "blue")
+          echo "current_env=$CURRENT_ENV" >> $GITHUB_OUTPUT
+          echo "Current active environment: $CURRENT_ENV"
+          echo "Target deployment environment: ${{ github.event.inputs.environment }}"
+
+  # ==============================================
+  # Deploy to Target Environment
+  # ==============================================
+  deploy:
+    name: Deploy to ${{ github.event.inputs.environment }}
+    runs-on: ubuntu-latest
+    needs: check-environment
+    environment: production
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      # - name: Add server to known hosts
+      #   run: |
+      #     mkdir -p ~/.ssh
+      #     ssh-keyscan -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Configure SSH (Disable Strict Host Key Checking)
+        run: |
+          mkdir -p ~/.ssh
+          echo -e "Host *\n\tStrictHostKeyChecking no\n\tUserKnownHostsFile=/dev/null" > ~/.ssh/config
+
+      - name: Create deployment directory structure
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+            cd ${{ secrets.DEPLOY_PATH }}
+            mkdir -p scripts nginx/conf.d backend frontend-user frontend-admin
+          EOF
+
+      # .env 파일 생성/업데이트 단계
+      - name: Create or Update .env file
+        run: |
+          # 도메인 설정 불러오기
+          source .github/workflows/config.env
+
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
+            cd ${{ secrets.DEPLOY_PATH }}
+            echo "Creating/Updating .env file..."
+            
+            # 기존 .env가 있으면 백업
+            if [ -f .env ]; then cp .env .env.backup; fi
+            
+            # .env 파일 새로 작성 (Secrets 값 주입)
+            DOMAIN="${DOMAIN}"
+            SSL_EMAIL="${SSL_EMAIL}"
+            
+            cat <<ENV > .env
+            # Base Config
+            NODE_ENV=production
+            ACTIVE_ENVIRONMENT=${{ needs.check-environment.outputs.current_env }}
+            HOSTNAME=0.0.0.0
+            
+            # Database
+            DATABASE_URL=${{ secrets.DATABASE_URL }}
+
+            #PostgreSQL
+            POSTGRES_USER=dbmasteruser
+            POSTGRES_PASSWORD='${{ secrets.POSTGRES_PASSWORD }}'
+            POSTGRES_DB=firsteye
+
+            # Security (JWT)
+            JWT_SECRET=${{ secrets.JWT_SECRET }}
+            JWT_REFRESH_SECRET=${{ secrets.JWT_REFRESH_SECRET }}
+            
+            # Docker Registry (GHCR 사용 시 필요)
+            DOCKER_USERNAME=${{ github.actor }}
+
+            # Domain Configuration 
+            DOMAIN=\${DOMAIN}
+            SSL_EMAIL=\${SSL_EMAIL}
+            CORS_ORIGIN=http://\${DOMAIN},http://www.\${DOMAIN},http://admin.\${DOMAIN},https://\${DOMAIN},https://www.\${DOMAIN},https://admin.\${DOMAIN}
+            NEXT_PUBLIC_API_URL=https://api.\${DOMAIN}/api
+            NEXTAUTH_URL=https://\${DOMAIN}
+            AUTH_TRUST_HOST=true
+            NEXTAUTH_SECRET=${{ secrets.NEXTAUTH_SECRET }}
+            INTERNAL_API_URL=http://nginx/api
+
+            AWS_S3_BUCKET_NAME=firsteye-s3-bucket-251113114922
+            AWS_ACCESS_KEY_ID=${{ secrets.AWS_ACCESS_KEY_ID }}
+            AWS_SECRET_ACCESS_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }}
+            AWS_REGION=ap-northeast-2
+            S3_BACKUP_BUCKET=firsteye-s3-backup-bucket
+
+            REDIS_HOST=redis
+            REDIS_PORT=6379
+            REDIS_PASSWORD=
+
+            SMTP_HOST=smtp.naver.com
+            SMTP_PORT=465
+            SMTP_SECURE=true
+            SMTP_USER="dbwowls12345@naver.com"
+            SMTP_PASSWORD=${{ secrets.SMTP_PASSWORD }}
+            SMTP_FROM=dbwowls12345@naver.com
+            MAIL_FROM="첫눈애안과 <dbwowls12345@naver.com>"
+
+            SWAGGER_ENABLED=false
+            SWAGGER_PATH=api/docs
+
+            THROTTLE_TTL=60
+            THROTTLE_LIMIT=100
+
+            LOG_LEVEL=info
+            LOG_DIR=./logs
+
+            GRAFANA_ADMIN_PASSWORD=${{ secrets.GRAFANA_ADMIN_PASSWORD }}
+
+            # 기타 필요한 변수들 (Secrets에 추가 후 여기에 적으세요)
+            # SLACK_WEBHOOK_URL=${{ secrets.SLACK_WEBHOOK_URL }}
+          EOF
+
+      - name: Copy deployment files
+        run: |
+          scp -r ./scripts/* ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}/scripts/
+          scp docker-compose.yml ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}/
+          scp docker-compose.prod.yml ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}/
+          scp -r ./nginx/conf.d/* ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}/nginx/conf.d/
+
+      - name: Configure Nginx with domain
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+            cd ${{ secrets.DEPLOY_PATH }}
+            
+            # .env에서 DOMAIN 변수 읽기
+            source .env
+            
+            # Nginx 설정 파일의 도메인 치환 (백업 후)
+            if [ -f nginx/conf.d/default.conf ]; then
+              # 이미 치환된 파일이면 원본 템플릿에서 다시 시작
+              if [ ! -f nginx/conf.d/default.conf.template ]; then
+                cp nginx/conf.d/default.conf nginx/conf.d/default.conf.template
+              fi
+              
+              # 템플릿에서 DOMAIN 변수 치환
+              sed "s/kyoroho\.com/${DOMAIN}/g" nginx/conf.d/default.conf.template > nginx/conf.d/default.conf
+              echo "✅ Nginx configuration updated for domain: ${DOMAIN}"
+            fi
+          EOF
+
+      - name: Set executable permissions
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+            cd ${{ secrets.DEPLOY_PATH }}
+            chmod +x scripts/*.sh
+          EOF
+
+      - name: Login to GitHub Container Registry
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+            echo ${{ secrets.GITHUB_TOKEN }} | docker login ${{ env.REGISTRY }} -u ${{ github.actor }} --password-stdin
+          EOF
+
+      - name: Pull latest images
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+            cd ${{ secrets.DEPLOY_PATH }}
+            docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-backend:latest
+            docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-frontend-user:latest
+            docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-frontend-admin:latest
+          EOF
+
+      - name: Tag images for deployment
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+            docker tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-backend:latest backend:${{ github.event.inputs.environment }}
+            docker tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-frontend-user:latest frontend-user:${{ github.event.inputs.environment }}
+            docker tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-frontend-admin:latest frontend-admin:${{ github.event.inputs.environment }}
+          EOF
+
+      - name: Deploy to ${{ github.event.inputs.environment }} environment
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+            cd ${{ secrets.DEPLOY_PATH }}
+            ./scripts/deploy-${{ github.event.inputs.environment }}.sh
+          EOF
+
+      - name: Wait for services to be healthy
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+            echo "Waiting for services to be healthy..."
+            sleep 15
+          EOF
+
+      - name: Health check - Backend
+        id: health-backend
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
+
+          if [ "${{ github.event.inputs.environment }}" = "blue" ]; then
+            CONTAINER=backend-blue
+          else
+            CONTAINER=backend-green
+          fi
+
+          for i in {1..30}; do
+            if docker exec \$CONTAINER curl -f http://localhost:4000/api/health > /dev/null 2>&1; then
+              echo "✓ Backend is healthy"
+              exit 0
+            fi
+            echo "Waiting for backend... ($i/30)"
+            sleep 2
+          done
+          echo "✗ Backend health check failed"
+          docker logs \$CONTAINER --tail=20
+          exit 1
+          EOF
+
+      - name: Health check - Frontend User
+        id: health-frontend-user
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
+          if [ "${{ github.event.inputs.environment }}" = "blue" ]; then
+            CONTAINER=frontend-user-blue
+          else
+            CONTAINER=frontend-user-green
+          fi
+
+            for i in {1..30}; do
+              if docker exec \$CONTAINER curl -f http://localhost:3000/api/health > /dev/null 2>&1; then
+                echo "✓ Frontend User is healthy"
+                exit 0
+              fi
+              echo "Waiting for frontend-user... ($i/30)"
+              sleep 2
+            done
+            echo "✗ Frontend User health check failed"
+            docker logs \$CONTAINER --tail=20
+            exit 1
+          EOF
+
+      - name: Health check - Frontend Admin
+        id: health-frontend-admin
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+
+          if [ "${{ github.event.inputs.environment }}" = "blue" ]; then
+            CONTAINER=frontend-admin-blue
+          else
+            CONTAINER=frontend-admin-green
+          fi
+
+            for i in {1..30}; do
+              if docker exec $CONTAINER curl -f http://localhost:3000/api/health > /dev/null 2>&1; then
+                echo "✓ Frontend Admin is healthy"
+                exit 0
+              fi
+              echo "Waiting for frontend-admin... ($i/30)"
+              sleep 2
+            done
+            echo "✗ Frontend Admin health check failed"
+            docker logs $CONTAINER --tail=20
+            exit 1
+          EOF
+
+  # ==============================================
+  # Switch Traffic (Manual or Auto)
+  # ==============================================
+  switch-traffic:
+    name: Switch Traffic to ${{ github.event.inputs.environment }}
+    runs-on: ubuntu-latest
+    needs: deploy
+    if: github.event.inputs.auto_switch == 'true'
+    environment: production
+
+    steps:
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Configure SSH (Disable Strict Host Key Checking)
+        run: |
+          mkdir -p ~/.ssh
+          echo -e "Host *\n\tStrictHostKeyChecking no\n\tUserKnownHostsFile=/dev/null" > ~/.ssh/config
+
+      - name: Switch traffic to ${{ github.event.inputs.environment }}
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+            cd ${{ secrets.DEPLOY_PATH }}
+            ./scripts/switch-traffic.sh ${{ github.event.inputs.environment }}
+          EOF
+
+      - name: Verify traffic switch
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+            ACTIVE_ENV=$(grep ACTIVE_ENVIRONMENT ${{ secrets.DEPLOY_PATH }}/.env | cut -d'=' -f2)
+            if [ "$ACTIVE_ENV" = "${{ github.event.inputs.environment }}" ]; then
+              echo "✓ Traffic successfully switched to ${{ github.event.inputs.environment }}"
+            else
+              echo "✗ Traffic switch verification failed"
+              exit 1
+            fi
+          EOF
+
+  # ==============================================
+  # Cleanup Old Environment
+  # ==============================================
+  cleanup:
+    name: Cleanup Old Environment
+    runs-on: ubuntu-latest
+    needs: [check-environment, switch-traffic]
+    if: |
+      github.event.inputs.auto_switch == 'true' &&
+      needs.check-environment.outputs.current_env != needs.check-environment.outputs.target_env
+
+    steps:
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Configure SSH (Disable Strict Host Key Checking)
+        run: |
+          mkdir -p ~/.ssh
+          echo -e "Host *\n\tStrictHostKeyChecking no\n\tUserKnownHostsFile=/dev/null" > ~/.ssh/config
+
+      - name: Stop old environment containers
+        run: |
+          OLD_ENV="${{ needs.check-environment.outputs.current_env }}"
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
+            cd ${{ secrets.DEPLOY_PATH }}
+            echo "Stopping old environment: \$OLD_ENV"
+            docker-compose -f docker-compose.yml -f docker-compose.prod.yml stop \
+              backend-\$OLD_ENV frontend-user-\$OLD_ENV frontend-admin-\$OLD_ENV || true
+          EOF
+
+  # ==============================================
+  # Notification
+  # ==============================================
+  # notify:
+  #   name: Send Deployment Notification
+  #   runs-on: ubuntu-latest
+  #   needs: [deploy, switch-traffic]
+  #   if: always()
+
+  #   steps:
+  #     - name: Send Slack notification
+  #       uses: 8398a7/action-slack@v3
+  #       with:
+  #         status: ${{ job.status }}
+  #         text: |
+  #           Deployment to *${{ github.event.inputs.environment }}* environment
+  #           Result: ${{ job.status }}
+  #           Auto-switch: ${{ github.event.inputs.auto_switch }}
+  #           Commit: ${{ github.sha }}
+  #         webhook_url: ${{ secrets.SLACK_WEBHOOK_URL }}
+  #       if: always() && secrets.SLACK_WEBHOOK_URL != ''

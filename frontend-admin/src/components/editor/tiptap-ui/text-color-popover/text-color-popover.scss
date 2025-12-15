@@ -1,0 +1,40 @@
+.tiptap-text-color-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  outline: none;
+}
+
+.tiptap-text-color-content .tiptap-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.tiptap-text-color-swatch {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.tiptap-text-color-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.tiptap-text-color-button-letter {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tiptap-text-color-button-underline {
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+}
+
+

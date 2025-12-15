@@ -1,0 +1,43 @@
+groups:
+  - name: firsteye_alerts
+    interval: 30s
+    rules:
+      # 서비스 다운 알림
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "서비스 {{ $labels.job }} 다운"
+          description: "{{ $labels.job }} 서비스가 1분 이상 응답하지 않습니다."
+
+      # 높은 CPU 사용률
+      - alert: HighCPUUsage
+        expr: process_cpu_seconds_total > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "높은 CPU 사용률 감지"
+          description: "{{ $labels.job }}의 CPU 사용률이 5분 동안 80%를 초과했습니다."
+
+      # 높은 메모리 사용률
+      - alert: HighMemoryUsage
+        expr: process_resident_memory_bytes > 1073741824
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "높은 메모리 사용률 감지"
+          description: "{{ $labels.job }}의 메모리 사용량이 1GB를 초과했습니다."
+
+      # HTTP 에러율 증가
+      - alert: HighErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "높은 HTTP 에러율 감지"
+          description: "{{ $labels.job }}에서 5분간 5% 이상의 5xx 에러가 발생했습니다."

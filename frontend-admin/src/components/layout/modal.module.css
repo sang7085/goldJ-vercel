@@ -1,0 +1,84 @@
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 99999999999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal.on {
+    display: flex;
+    z-index: 9999;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #2b333de5;
+    margin-bottom: 30px;
+}
+
+.header h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2b333de5;
+}
+
+.content {
+    position: relative;
+    background-color: #fefefe;
+    margin: auto;
+    padding: 0;
+    width: 90%;
+    max-width: 1500px;
+    text-align: left;
+    background: #fff;
+    box-sizing: border-box;
+    padding: 20px 28px 40px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    -webkit-animation-name: animatetop;
+    -webkit-animation-duration: 0.4s;
+    animation-name: animatetop;
+    animation-duration: 0.4s;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.btnClose {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    position: relative;
+}
+
+.btnClose span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: #000;
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+    transition: transform 0.6s ease-in-out, width 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.btnClose span:nth-child(1) {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.btnClose span:nth-child(2) {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+
+.con {
+    overflow: hidden;
+    overflow-y: auto;
+}

@@ -1,0 +1,21 @@
+# 개발 환경용 Dockerfile (Hot Reload 지원)
+FROM node:20-alpine
+
+WORKDIR /app
+
+# 개발 도구 및 OpenSSL 설치
+RUN apk add --no-cache curl openssl openssl-dev
+
+# package.json 복사 및 의존성 설치
+COPY package*.json ./
+RUN npm install
+
+# Prisma 파일 복사 및 클라이언트 생성
+COPY prisma ./prisma/
+RUN npx prisma generate
+
+# 나머지 파일은 볼륨 마운트로 처리 (Hot Reload)
+
+EXPOSE 4000 9229
+
+CMD ["npm", "run", "start:dev"]

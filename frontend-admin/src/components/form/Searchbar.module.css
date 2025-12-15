@@ -1,0 +1,52 @@
+.input {
+  border-radius: 6px;
+  position: relative;
+}
+
+.input input {
+  width: 100%;
+  padding: 8px 24px 8px 14px;
+  box-sizing: border-box;
+  border: 1px solid #e1e1e1;
+  color: #414050;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.input input:focus,
+.input input:active {
+  outline: none;
+  box-sizing: border-box;
+  border: 1px solid #569ddd;
+  background: #fff;
+  box-shadow: 0px 2px 4px 0px rgba(86, 157, 221, 0.25);
+}
+
+.icon {
+  position: absolute;
+  top: calc(50% - 12px);
+  right: 10px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.btn_reset {
+  padding: 8px 20px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background-color: rgba(43, 47, 61, 0.08);
+  color: #2b333d;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.form_search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

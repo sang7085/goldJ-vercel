@@ -1,0 +1,157 @@
+.thumbImg {
+  max-width: 50px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.card {
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 2px 2px 4px 0px rgba(170, 187, 208, 0.25);
+  padding: 20px 0 0 0;
+  box-sizing: border-box;
+}
+
+.util {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.util h4 {
+  color: #2b333de5;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.util .num {
+  color: #acaab1;
+  font-size: 15px;
+  margin-left: 10px;
+}
+
+.status_select {
+  min-width: 90px;
+  /* padding: 6px 12px; */
+  border-radius: 999px;
+  border: 1px solid #569ddd;
+  background-color: #f5f9ff;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.status_select_wait {
+  color: #4b4b4b;
+}
+
+.status_select_done {
+  color: #fff;
+  background-color: #28c76f;
+  border-color: #28c76f;
+}
+
+.status_select_cancel {
+  color: #fff;
+  background-color: #ff4c51;
+  border-color: #ff4c51;
+}
+
+.memo_box {
+  position: relative;
+  border: 1px solid #e1e1e1;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.memo_textarea {
+  width: 100%;
+  min-height: 50px;
+  resize: none;
+  border: none;
+  padding: 5px 8px 28px 8px; /* 아래쪽 여유 (버튼 자리) */
+  font-size: 15px;
+  box-sizing: border-box;
+  font-family: Pretendard, Helvetica, sans-serif;
+}
+
+.memo_textarea:focus {
+  outline: none;
+}
+
+.memo_save_btn {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  border-radius: 6px;
+  border: 1px solid #569ddd;
+  background-color: #569ddd;
+  color: #fff;
+  cursor: pointer;
+}
+
+.memo_save_btn:disabled {
+  background-color: #e1e1e1;
+  border-color: #e1e1e1;
+  color: #9e9e9e;
+  cursor: default;
+}
+
+.content_textarea {
+  width: 100%;
+  min-height: 60px;
+  max-height: 150px;
+  overflow-y: auto;
+  resize: none;
+  border: none;
+  padding: 0;
+  box-sizing: border-box;
+  font-size: 15px;
+  line-height: 1.4;
+  font-family: Pretendard, Helvetica, sans-serif;
+  background: transparent;
+}
+
+.content_textarea:focus {
+  outline: none;
+}
+
+.status_toast {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: rgba(43, 51, 61, 0.95);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  z-index: 2000;
+  animation: toast-fade-in-out 1.8s ease-in-out forwards;
+}
+
+@keyframes toast-fade-in-out {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}

@@ -1,0 +1,224 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+// Prisma Schema
+// 데이터베이스: PostgreSQL (AWS Lightsail)
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==============================================
+// Enums
+// ==============================================
+enum Role {
+  USER
+  ADMIN
+}
+
+enum BoardType {
+  EVENT // 이벤트
+  BOARD // 
+  NEWS // 소식/언론
+  REVIEW // 후기
+  YOUTUBE // 유튜브(첫눈애띠네)
+  POPUP
+}
+
+enum SubmissionType {
+  RESERVE // 온라인 예약
+  COUNSEL // 온라인 상담
+  ADVERT // 제휴/광고 문의
+  EVENT // 이벤트 파생 상담 폼 
+  QUICK // main 빠른 상담 폼
+}
+
+// ==============================================
+// 사용자 모델
+// ==============================================
+model User {
+  seq       Int      @id @default(autoincrement()) // PK 컬럼, 자동 증가
+  id        String   @unique
+  pwd       String
+  name      String
+  email     String   @unique
+  hp        String
+  role      Role     @default(USER)
+  isActive  Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz(3) // 생성 시각, 기본값은 현재 시각 (UTC)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3) // 수정 시각, 자동 업데이트 (UTC)
+}
+
+// ==============================================
+// 게시판 통합 관리 모델
+// ==============================================
+model Board {
+  seq         Int       @id @default(autoincrement())
+  code        BoardType
+  cate        String?
+  title       String
+  content     String?
+  writer      String?
+  thumbnail   String?
+  attachments Json?
+  etc1        String?
+  etc2        String?
+  etc3        String?
+  hit         Int       @default(0) // 조회수
+  isActive    Int       @default(1)
+  deletedAt   DateTime? @db.Timestamptz(3) // 소프트 삭제(null = 삭제 X, 날짜 = 삭제 O)
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @db.Timestamptz(3)
+}
+
+// ==============================================
+// 사용자 폼 요청 통합 관리 모델 e.g., 예약, 상담 등등
+// ==============================================
+model Submission {
+  seq         Int            @id @default(autoincrement())
+  code        SubmissionType
+  cate        String?
+  name        String
+  hp          String?
+  title       String?
+  content     String?
+  email       String?
+  pwd         String?
+  reserveDate DateTime?      @db.Date
+  reserveTime DateTime?      @db.Time
+  attachments Json?
+  etc1        String?
+  etc2        String?
+  etc3        String?
+  ip          String?
+  memo        String?
+  status      String?
+  deletedAt   DateTime?      @db.Timestamptz(3) // 소프트 삭제(null = 삭제 X, 날짜 = 삭제 O)
+  createdAt   DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime       @updatedAt @db.Timestamptz(3)
+}
+
+model Popup {
+  seq       Int       @id @default(autoincrement())
+  title     String
+  content   String?
+  url       String?
+  width     String?
+  height    String?
+  top       String?
+  left      String?
+  imgPc     String?
+  imgMo     String?
+  startDate DateTime?
+  endDate   DateTime?
+  sort      Int       @default(0)
+  isActive  Int       @default(1)
+  deletedAt DateTime? @db.Timestamptz(3) // 소프트 삭제(null = 삭제 X, 날짜 = 삭제 O)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(3)
+}
+
+model Setting {
+  seq            Int      @id @default(autoincrement())
+  title          String
+  email          String?
+  representative String?
+  description    String?
+  keywords       String?
+  logo           String?
+  url            String?
+  addr           String?
+  hp             String?
+  sanum          String?
+  fax            String?
+  copyright      String?
+  createdAt      DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime @updatedAt @db.Timestamptz(3)
+}
+
+// ==============================================
+// 예약/상담 기본 환경 설정 
+// ==============================================
+model SettingScheduleDefault {
+  seq                 Int      @id @default(autoincrement())
+  isClosedSun         Int      @default(0)
+  isClosedMon         Int      @default(0)
+  isClosedTue         Int      @default(0)
+  isClosedWed         Int      @default(0)
+  isClosedThu         Int      @default(0)
+  isClosedFri         Int      @default(0)
+  isClosedSat         Int      @default(0)
+  openTimeSun         String?
+  closeTimeSun        String?
+  openTimeMon         String?
+  closeTimeMon        String?
+  openTimeTue         String?
+  closeTimeTue        String?
+  openTimeWed         String?
+  closeTimeWed        String?
+  openTimeThu         String?
+  closeTimeThu        String?
+  openTimeFri         String?
+  closeTimeFri        String?
+  openTimeSat         String?
+  closeTimeSat        String?
+  lunchStart          String?
+  lunchEnd            String?
+  slotIntervalMinutes Int      @default(60)
+  createdAt           DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime @updatedAt @db.Timestamptz(3)
+}
+
+// ==============================================
+// 예약/상담 특정일(스케줄) 설정 
+// ==============================================
+model SettingSchedule {
+  seq       Int      @id @default(autoincrement())
+  date      DateTime // 해당 날짜 (yyyy-MM-dd)
+  isClosed  Int      @default(0) // 1: true(휴무), 0: false(운영)
+  openTime  String?
+  closeTime String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([date])
+  @@index([date])
+}
+
+model Views {
+  seq       Int       @id @default(autoincrement())
+  ip        String?
+  referrer  String?
+  homepage  String?
+  device    String?
+  browser   String?
+  os        String?
+  date      DateTime?
+  time      DateTime?
+  timestamp DateTime  @default(now()) @db.Timestamptz(3)
+  stayTime  String?
+  uniqueId  String?
+}
+
+model Visit {
+  seq       Int       @id @default(autoincrement())
+  ip        String?
+  referrer  String?
+  homepage  String?
+  device    String?
+  browser   String?
+  os        String?
+  date      DateTime?
+  time      DateTime?
+  timestamp DateTime  @default(now()) @db.Timestamptz(3)
+  uniqueId  String?
+}

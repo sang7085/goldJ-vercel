@@ -1,0 +1,397 @@
+/* 기본 레이아웃 */
+.admSec {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.headerWrap {
+  flex-shrink: 0;
+}
+
+.contentWrap {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+}
+
+.revBox {
+  display: flex;
+  height: 100%;
+}
+
+.sub1_1 {
+  flex: 1;
+}
+
+.contBox {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.title {
+  padding: 20px 24px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 1px solid #e5e5e5;
+  background-color: #f8f9fa;
+}
+
+.contLayout1 {
+  padding: 0;
+}
+
+.boxShadow {
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* 검색 영역 */
+.garahBoxTitle {
+  background: #fff;
+  padding: 20px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.garahBoxTitle h4 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.searchDate {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.inputDate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inputDate p {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+  white-space: nowrap;
+}
+
+.inputDate div {
+  position: relative;
+}
+
+.inputDate input[type="date"] {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  min-width: 140px;
+  background-color: #fff;
+}
+
+.inputDate input[type="date"]:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* 버튼 영역 */
+.garahBtnBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.goLink1 {
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #007bff;
+  color: white;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.goLink1:hover {
+  background: #0056b3;
+}
+
+.goLinkBox1 {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.garahList li {
+  margin: 0;
+}
+
+.garahList li a {
+  display: block;
+  padding: 6px 12px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.garahList li a:hover {
+  background: #f8f9fa;
+  border-color: #007bff;
+  color: #007bff;
+}
+
+.garahList li a.active {
+  background: #007bff;
+  border-color: #007bff;
+  color: white;
+}
+
+/* 테이블 영역 */
+.line {
+  padding: 20px;
+}
+
+.lineBox {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  background: #fff;
+}
+
+.lineBox._9 th,
+.lineBox._9 td {
+  border: 1px solid #e5e5e5;
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+.lineBox._9 th {
+  background: #f8f9fa;
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+  border-bottom: 2px solid #e5e5e5;
+}
+
+.lineBox._9 td {
+  font-size: 14px;
+  color: #333;
+  background: #fff;
+}
+
+.lineBox._9 tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.lineBox._9 td a {
+  text-decoration: none;
+  word-break: break-all;
+}
+
+/* Emphasized link (접속 URL 전용) */
+.emLink {
+  color: #007bff;
+}
+
+.neutralLink {
+  color: inherit;
+}
+/* Truncate long URLs in visitor table */
+.urlLink {
+  display: inline-block;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.lineBox._9 td a:hover {
+  text-decoration: underline;
+}
+
+/* 하단 버튼 영역 */
+.linePageBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.totalCount {
+  color: #569ddd;
+  font-weight: 600;
+}
+
+.ratioBar {
+  width: 100%;
+  max-width: 240px;
+  height: 10px;
+  background: #eef3f8;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ratioBarFill {
+  height: 100%;
+  background: #569ddd;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.garahBtn1 {
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #28a745;
+  color: white;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.garahBtn1:hover {
+  background: #218838;
+}
+
+.tab1 {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+}
+
+.tab1.bottom li {
+  margin: 0;
+  cursor: pointer;
+  padding: 6px 12px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #333;
+  transition: all 0.2s;
+}
+
+.tab1.bottom li:hover {
+  background: #f8f9fa;
+  border-color: #28a745;
+  color: #28a745;
+}
+
+/* 상태 스타일 */
+.status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.positive {
+  background: #d4edda;
+  color: #155724;
+}
+
+.negative {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .content {
+    padding: 16px;
+  }
+
+  .contLayout1 {
+    padding: 0;
+  }
+
+  .searchDate {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .garahBtnBox {
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  .goLinkBox1 {
+    justify-content: center;
+  }
+
+  .linePageBox {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .lineBox._9 {
+    font-size: 12px;
+  }
+
+  .lineBox._9 th,
+  .lineBox._9 td {
+    padding: 8px;
+  }
+}
+
+/* 로딩 상태 */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  color: #666;
+}
+
+/* 애니메이션 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contBox {
+  animation: fadeIn 0.3s ease-out;
+}

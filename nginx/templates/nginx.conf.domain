@@ -1,0 +1,162 @@
+resolver 127.0.0.11 valid=5s;
+
+# ==============================================
+# 도커 컨테이너 연결 (Upstream)
+# ==============================================
+upstream backend {
+    server backend-blue:4000;
+}
+
+upstream frontend_user {
+    server frontend-user-blue:3000;
+}
+
+upstream frontend_admin {
+    server frontend-admin-blue:3000;
+}
+
+server {
+    listen 80;
+    server_name goldjclinic.com www.goldjclinic.com admin.goldjclinic.com api.goldjclinic.com;
+
+    # Cerybot 인증
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+# =========================================================
+# 백엔드 API (https://api.YOUR_DOMAIN.COM)
+# =========================================================
+server {
+    listen 443 ssl;
+    server_name api.goldjclinic.com;
+
+    # SSL 설정
+    ssl_certificate /etc/letsencrypt/live/goldjclinic.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/goldjclinic.com/privkey.pem;
+    
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    location / {
+        proxy_pass http://backend;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+
+        # 타임아웃 설정
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 60s;
+        proxy_read_timeout 60s;
+    }
+}
+
+# =========================================================
+# 사용자 프론트엔드 (https://www.YOUR_DOMAIN.COM)
+# =========================================================
+server {
+    listen 443 ssl;
+    server_name goldjclinic.com www.goldjclinic.com;
+
+    # SSL 인증서 경로 (Certbot이 발급해주면 이 경로에 생김)
+    ssl_certificate /etc/letsencrypt/live/goldjclinic.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/goldjclinic.com/privkey.pem;
+
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    location / {
+        proxy_pass http://frontend_user;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # Next.js 최적화
+        proxy_buffering off;
+        proxy_cache_bypass $http_upgrade;
+        proxy_buffer_size 128k;
+        proxy_buffers 4 256k;
+        proxy_busy_buffers_size 256k;
+    }
+
+    # API 요청 백엔드로 프록시 
+    location /api/ {
+        proxy_pass http://backend/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Next.js HMR
+    location /_next/webpack-hmr {
+        proxy_pass http://frontend_user/_next/webpack-hmr;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+    }
+}
+
+# =========================================================
+# 관리자 프론트엔드 (https://admin.YOUR_DOMAIN.COM)
+# =========================================================
+server {
+    listen 443 ssl;
+    server_name admin.goldjclinic.com;
+
+    # SSL 설정
+    ssl_certificate /etc/letsencrypt/live/goldjclinic.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/goldjclinic.com/privkey.pem;
+
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    location / {
+        proxy_pass http://frontend_admin;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        proxy_buffering off;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    # API 요청 백엔드로 프록시 
+    location /api/ {
+        proxy_pass http://backend/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Admin HMR
+    location /_next/webpack-hmr {
+        proxy_pass http://frontend_admin/_next/webpack-hmr;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+    }
+}

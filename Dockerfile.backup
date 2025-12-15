@@ -1,0 +1,33 @@
+FROM alpine:latest
+
+# 필요한 패키지 설치
+RUN apk add --no-cache \
+    bash \
+    postgresql-client \
+    aws-cli \
+    tzdata
+
+# 타임존 설정 (서울)
+ENV TZ=Asia/Seoul
+
+# cron 설치
+RUN apk add --no-cache dcron
+
+# 작업 디렉토리
+WORKDIR /app
+
+# 스크립트 복사
+COPY scripts/backup/backup-database.sh /app/scripts/backup/
+COPY scripts/backup/backup-cron.sh /app/scripts/backup/
+
+# 실행 권한 부여
+RUN chmod +x /app/scripts/backup/*.sh
+
+# crontab 설정 (매일 새벽 2시)
+RUN echo "0 2 * * * /app/scripts/backup/backup-cron.sh >> /var/log/backup.log 2>&1" > /etc/crontabs/root
+
+# 로그 디렉토리 생성
+RUN mkdir -p /var/log
+
+# cron 실행
+CMD ["crond", "-f", "-l", "2"]
