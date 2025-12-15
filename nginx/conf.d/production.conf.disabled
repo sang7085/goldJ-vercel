@@ -1,0 +1,225 @@
+# ==============================================
+# 프로덕션 환경 설정 (HTTPS + 블루-그린 배포)
+# ==============================================
+
+# 블루-그린 전환을 위한 변수 설정
+# 이 파일을 수정하여 활성 환경을 전환할 수 있습니다
+# ACTIVE=blue 또는 ACTIVE=green
+
+# Upstream 정의 - Blue (기본 활성)
+upstream backend_blue {
+    server backend-blue:4000 max_fails=3 fail_timeout=30s;
+}
+
+upstream backend_green {
+    server backend-green:4000 max_fails=3 fail_timeout=30s;
+}
+
+upstream frontend_user_blue {
+    server frontend-user-blue:3000 max_fails=3 fail_timeout=30s;
+}
+
+upstream frontend_user_green {
+    server frontend-user-green:3000 max_fails=3 fail_timeout=30s;
+}
+
+upstream frontend_admin_blue {
+    server frontend-admin-blue:3000 max_fails=3 fail_timeout=30s;
+}
+
+upstream frontend_admin_green {
+    server frontend-admin-green:3000 max_fails=3 fail_timeout=30s;
+}
+
+# ==============================================
+# HTTP -> HTTPS 리다이렉트
+# ==============================================
+server {
+    listen 80;
+    server_name yourdomain.com www.yourdomain.com;
+    
+    # Let's Encrypt Challenge
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 80;
+    server_name admin.yourdomain.com;
+    
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 80;
+    server_name api.yourdomain.com;
+    
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+# ==============================================
+# HTTPS - API 서버
+# ==============================================
+server {
+    listen 443 ssl http2;
+    server_name api.yourdomain.com;
+
+    # SSL 인증서
+    ssl_certificate /etc/letsencrypt/live/api.yourdomain.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/api.yourdomain.com/privkey.pem;
+    
+    # SSL 설정
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+    ssl_prefer_server_ciphers on;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 10m;
+
+    # 보안 헤더
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    # Rate Limiting
+    limit_req zone=api_limit burst=20 nodelay;
+
+    # API 프록시 (Blue 환경 - 기본)
+    location / {
+        proxy_pass http://backend_blue;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+        
+        # 타임아웃
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 60s;
+        proxy_read_timeout 60s;
+    }
+
+    # Green 환경으로 전환하려면 위의 proxy_pass를 다음으로 변경:
+    # proxy_pass http://backend_green;
+
+    # Health Check
+    location /health {
+        access_log off;
+        proxy_pass http://backend_blue/health;
+    }
+}
+
+# ==============================================
+# HTTPS - 사용자단 프론트엔드
+# ==============================================
+server {
+    listen 443 ssl http2;
+    server_name yourdomain.com www.yourdomain.com;
+
+    # SSL 인증서
+    ssl_certificate /etc/letsencrypt/live/yourdomain.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/yourdomain.com/privkey.pem;
+    
+    # SSL 설정
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+    ssl_prefer_server_ciphers on;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 10m;
+
+    # 보안 헤더
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    # Rate Limiting
+    limit_req zone=general_limit burst=100 nodelay;
+
+    # Next.js 프록시 (Blue 환경 - 기본)
+    location / {
+        proxy_pass http://frontend_user_blue;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    # Green 환경으로 전환하려면 위의 proxy_pass를 다음으로 변경:
+    # proxy_pass http://frontend_user_green;
+
+    # 정적 파일 캐싱
+    location /_next/static/ {
+        proxy_pass http://frontend_user_blue;
+        proxy_cache_valid 200 60m;
+        proxy_cache_bypass $http_pragma $http_authorization;
+        add_header Cache-Control "public, immutable";
+    }
+}
+
+# ==============================================
+# HTTPS - 어드민단 프론트엔드
+# ==============================================
+server {
+    listen 443 ssl http2;
+    server_name admin.yourdomain.com;
+
+    # SSL 인증서
+    ssl_certificate /etc/letsencrypt/live/admin.yourdomain.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/admin.yourdomain.com/privkey.pem;
+    
+    # SSL 설정
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+    ssl_prefer_server_ciphers on;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 10m;
+
+    # 보안 헤더
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    # Rate Limiting
+    limit_req zone=general_limit burst=100 nodelay;
+
+    # Next.js 프록시 (Blue 환경 - 기본)
+    location / {
+        proxy_pass http://frontend_admin_blue;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    # Green 환경으로 전환하려면 위의 proxy_pass를 다음으로 변경:
+    # proxy_pass http://frontend_admin_green;
+
+    # 정적 파일 캐싱
+    location /_next/static/ {
+        proxy_pass http://frontend_admin_blue;
+        proxy_cache_valid 200 60m;
+        proxy_cache_bypass $http_pragma $http_authorization;
+        add_header Cache-Control "public, immutable";
+    }
+}

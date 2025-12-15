@@ -1,0 +1,61 @@
+# Prometheus 설정 파일
+global:
+  scrape_interval: 15s # 기본 스크래핑 간격
+  evaluation_interval: 15s # 규칙 평가 간격
+  external_labels:
+    cluster: 'firsteye'
+    environment: 'development'
+
+# Alertmanager 설정 (선택사항)
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+          # - alertmanager:9093
+
+# 알림 규칙 파일 로드
+rule_files:
+  - 'alerts.yml'
+
+# 스크래핑 대상 설정
+scrape_configs:
+  # Prometheus 자체 모니터링
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          service: 'prometheus'
+
+  # Backend API 모니터링
+  - job_name: 'backend'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['backend:4000']
+        labels:
+          service: 'backend'
+          app: 'nestjs'
+
+  # Frontend User 모니터링
+  - job_name: 'frontend-user'
+    metrics_path: '/api/metrics'
+    static_configs:
+      - targets: ['frontend-user:3000']
+        labels:
+          service: 'frontend-user'
+          app: 'nextjs'
+
+  # Frontend Admin 모니터링
+  - job_name: 'frontend-admin'
+    metrics_path: '/api/metrics'
+    static_configs:
+      - targets: ['frontend-admin:3000']
+        labels:
+          service: 'frontend-admin'
+          app: 'nextjs'
+
+  # Nginx 모니터링
+  - job_name: 'nginx'
+    static_configs:
+      - targets: ['nginx:80']
+        labels:
+          service: 'nginx'

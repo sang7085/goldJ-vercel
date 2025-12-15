@@ -1,0 +1,36 @@
+.thumbImg {
+  max-width: 50px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.card {
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 2px 2px 4px 0px rgba(170, 187, 208, 0.25);
+  padding: 20px 0 0 0;
+  box-sizing: border-box;
+}
+
+.util {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.util h4 {
+  color: #2b333de5;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.util .num {
+  color: #acaab1;
+  font-size: 15px;
+  margin-left: 10px;
+}

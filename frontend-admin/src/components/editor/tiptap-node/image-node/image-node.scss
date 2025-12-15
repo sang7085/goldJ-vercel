@@ -1,0 +1,43 @@
+.tiptap.ProseMirror {
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block; // 블록 요소로 두고 margin으로 정렬 제어
+    margin: 2rem 0; // 기본은 위아래 여백, 왼쪽 정렬
+  }
+
+  // data-align / text-align 값에 따라 실제 정렬이 보이도록 margin 조정
+  img[data-align="center"],
+  img[style*="text-align: center"] {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  img[data-align="right"],
+  img[style*="text-align: right"] {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  img[data-align="left"],
+  img[style*="text-align: left"] {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  // 에디터 포커스 상태에서 이미지가 선택됐을 때 테두리로 눈에 띄게 표시
+  &.ProseMirror-focused
+    img:not([data-type="emoji"] img).ProseMirror-selectednode {
+    outline: 2px solid var(--tt-brand-color-500);
+    outline-offset: 2px;
+  }
+
+  // Thread image handling
+  .tiptap-thread:has(> img) {
+    margin: 2rem 0;
+  }
+
+  .tiptap-thread img {
+    margin: 0;
+  }
+}

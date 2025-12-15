@@ -1,0 +1,44 @@
+.tiptap-tooltip {
+  --tt-tooltip-bg: #fff;
+  --tt-tooltip-text: #222;
+  --tt-kbd: var(--tt-gray-dark-a-500);
+
+  .dark & {
+    --tt-tooltip-bg: #111;
+    --tt-tooltip-text: #fff;
+    --tt-kbd: var(--tt-gray-light-a-300);
+  }
+}
+
+.tiptap-tooltip {
+  z-index: 200;
+  overflow: hidden;
+  border-radius: var(--tt-radius-md, 0.375rem);
+  background-color: var(--tt-tooltip-bg);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--tt-tooltip-text);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  font-family: 'Noto Sans KR', sans-serif;
+
+  kbd {
+    display: inline-block;
+    text-align: center;
+    vertical-align: baseline;
+    font-family:
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      Arial,
+      "Noto Sans",
+      sans-serif;
+    text-transform: capitalize;
+    color: var(--tt-kbd);
+  }
+}

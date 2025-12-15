@@ -1,0 +1,585 @@
+@font-face {
+  font-family: "GmarketSansMedium";
+  src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff")
+    format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.login_wrap {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "GmarketSansMedium";
+  color: #2b333d;
+}
+
+.login_box {
+  display: flex;
+  background-color: #fff;
+  align-items: center;
+  width: 720px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 2px 2px 4px 0px rgba(170, 187, 208, 0.25);
+}
+
+.login_box > .img_box {
+  /* width: max-content; */
+}
+
+.login_box > .img_box img {
+  display: block;
+  width: 100%;
+}
+
+.login_box .form_box {
+  max-width: 400px;
+  flex: 1;
+  padding: 20px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login_box .form_box h3 {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  font-family: "GmarketSansMedium";
+}
+
+.login_box .form_box .login_input {
+  width: 100%;
+}
+
+.login_box .form_box .login_input input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+.save_id_wrap {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #818181;
+  font-family: "Pretendard";
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.save_id_wrap input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  border: solid 1px #818181;
+  box-sizing: border-box;
+  border-radius: 3px;
+  position: relative;
+}
+
+.save_id_wrap input[type="checkbox"]:checked {
+  background-color: #569ddd;
+  border-color: #569ddd;
+}
+
+.save_id_wrap input[type="checkbox"]:checked::before {
+  content: url("/adm/img/checked.png");
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.save_id_wrap div:nth-child(1) {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.login_btn {
+  border-radius: 6px;
+  background: #569ddd;
+  padding: 10px 0;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.login_btn:active,
+.login_btn:focus {
+  background: #569ddd;
+  border: none;
+}
+
+.finding_box {
+  display: flex;
+  border: solid 1px #569ddd;
+  border-bottom: solid 3px #569ddd;
+}
+
+.finding_box > li:nth-child(1) {
+  border-right: solid 1px #569ddd;
+  box-sizing: border-box;
+}
+
+.finding_box > li {
+  flex: 1;
+  width: 50%;
+}
+
+.finding_box > li a {
+  color: #a9a9a9;
+  text-align: center;
+  font-family: "GmarketSansMedium";
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -0.037px;
+  padding: 8px 0;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  background-color: #fff;
+}
+
+.finding_box > li a:hover {
+  color: #fff;
+  background-color: #569ddd;
+}
+
+.finding_box > li.on a {
+  color: #fff;
+  background-color: #569ddd;
+}
+
+.modal_rel {
+  position: relative;
+}
+
+.id_modal {
+  display: none;
+}
+
+.id_modal .modal_box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 460px;
+  width: 100%;
+  background-color: #fff;
+  padding: 30px 40px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.15);
+}
+
+.modal_box .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #000;
+}
+
+.modal_box .top p {
+  color: #000;
+  text-align: center;
+  font-family: "GmarketSansMedium";
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.042px;
+}
+
+.modal_box .top span {
+  cursor: pointer;
+}
+
+.modal_box .bottom {
+  margin: 20px auto;
+}
+
+.modal_box .bottom p {
+  color: #666;
+  font-family: "GmarketSansMedium";
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: -0.037px;
+}
+
+.modal_box .bottom p > span {
+  font-family: "GmarketSansMedium";
+  color: #569ddd;
+  font-weight: 500;
+}
+
+.modal_box button {
+  border-radius: 6px;
+  background: #569ddd;
+  padding: 10px 0;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+}
+
+@media screen and (max-width: 720px) {
+  .login_box {
+    max-width: 720px;
+    width: 100%;
+    flex-direction: column;
+  }
+}
+
+/* login 끝 */
+
+/* header */
+.header {
+  display: flex;
+  flex-direction: column;
+  position: relative; /* fixed에서 relative로 변경하여 layout 구조와 맞춤 */
+  height: 100vh;
+  overflow-y: auto;
+  width: 100%; /* header_wrap이 260px width를 관리하므로 100%로 설정 */
+  box-sizing: border-box;
+  background-color: #fff;
+}
+
+.header::-webkit-scrollbar {
+  width: 4px;
+}
+
+.header::-webkit-scrollbar-thumb {
+  background-color: #6ab0ff;
+  border-radius: 10px;
+}
+
+.theone_logo {
+  margin-bottom: 15px;
+}
+
+.gnb {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.header_wrap {
+  position: relative;
+  width: 260px;
+  padding: 20px 12px;
+  box-sizing: border-box;
+  box-shadow: 2px 2px 4px 0px rgba(170, 187, 208, 0.25);
+  transition: transform 0.6s ease-in-out;
+}
+
+.dep_1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  color: #2b333d;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.dep_1:hover {
+  background-color: rgba(106, 176, 255, 0.1);
+  color: #569ddd;
+}
+
+.dep_1:hover svg {
+  fill: #569ddd;
+}
+
+.dep_1.on {
+  color: #fff;
+  background: linear-gradient(90deg, #6ab0ff 0%, rgba(106, 176, 255, 0.7) 100%);
+}
+
+.dep_1.on:hover {
+  background: linear-gradient(90deg, #5aa0ef 0%, rgba(90, 160, 239, 0.8) 100%);
+  color: #fff;
+}
+
+.dep_1.on p {
+  color: #fff;
+  font-weight: 600;
+}
+
+.dep_1.on svg {
+  fill: #fff;
+}
+
+.right_arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.right_arrow svg {
+  transform: rotate(0deg);
+  transition: transform 0.3s ease;
+  fill: #5f6368;
+}
+
+.right_arrow.arrow_open svg {
+  transform: rotate(180deg);
+  fill: #5f6368;
+}
+
+.dep_1.on .right_arrow svg {
+  fill: #fff;
+}
+
+.dep_1.on .right_arrow.arrow_open svg {
+  fill: #fff;
+}
+
+.icon_title_box {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dash_alarm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alarm_text {
+  background-color: #ff4c51;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 13px;
+  padding: 5px 13px;
+  box-sizing: border-box;
+  font-weight: 500;
+}
+
+.cat_1_text {
+  padding: 8px 12px;
+  box-sizing: border-box;
+  color: rgba(86, 91, 105, 0.5);
+  font-family: "Pretendard";
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.dep_2 {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dep_2 > .dep_1 {
+  cursor: pointer;
+  user-select: none;
+}
+
+.dep_1:has(+ .dep_2_list) {
+  background: rgba(43, 47, 61, 0.08);
+}
+
+.dep_2_layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dep_2_list {
+  flex-direction: column;
+  gap: 6px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.dep_2_list.on {
+  max-height: 1000px;
+  transition: max-height 0.6s ease;
+}
+
+.dep_2_list > li a {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 28px;
+  box-sizing: border-box;
+  border-radius: 6px;
+}
+
+.dep_2_list > li a {
+  transition: all 0.2s ease;
+}
+
+.dep_2_list > li a:hover {
+  background-color: rgba(106, 176, 255, 0.1);
+}
+
+.dep_2_list > li a:hover p {
+  color: #569ddd;
+}
+
+.dep_2_list > li a:hover svg {
+  fill: #569ddd;
+}
+
+.dep_2_list > li a p {
+  color: #2b333d;
+  font-family: "Pretendard";
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+.header_wrap {
+  transform: translateX(0);
+  transition: transform 0.3s ease-in-out;
+}
+
+.header_wrap.hidden {
+  transform: translateX(-100%);
+}
+
+.btn_header_menu {
+  padding: 0;
+  cursor: pointer;
+  position: fixed;
+  top: 10px;
+  left: 258px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 0 6px 6px 0;
+  background: #6ab0ff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  z-index: 1;
+}
+
+.btn_header_menu span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: #fff;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+  transition: transform 0.6s ease-in-out, width 0.3s ease-in-out,
+    opacity 0.3s ease-in-out;
+}
+
+/* --- 기본 (메뉴 열림 상태) --- */
+.btn_header_menu span:nth-child(1) {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.btn_header_menu span:nth-child(2) {
+  width: 0;
+  opacity: 0;
+}
+
+.btn_header_menu span:nth-child(3) {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* --- hidden (메뉴 닫힘 상태) --- */
+.btn_header_menu.hidden span {
+  position: relative;
+  left: 0;
+  top: 0;
+  transform: none;
+}
+
+.btn_header_menu.hidden span:nth-child(1) {
+  transform: none;
+}
+
+.btn_header_menu.hidden span:nth-child(2) {
+  width: 18px;
+  opacity: 1;
+}
+
+.btn_header_menu.hidden span:nth-child(3) {
+  transform: none;
+}
+
+@media screen and (max-width: 1280px) {
+  .btn_header_menu {
+    left: 260px;
+  }
+}
+
+.dep_2_list a {
+  display: flex;
+  align-items: center;
+}
+
+.dep_2_list .on a {
+  color: #fff;
+  background: linear-gradient(90deg, #6ab0ff 0%, rgba(106, 176, 255, 0.7) 100%),
+    #fff;
+}
+
+.dep_2_list .on p {
+  color: #fff;
+}
+
+.dep_2_list .on svg {
+  fill: #fff;
+}
+
+/* 쿠쿠 캐릭터 - 스크롤에 따라 화면 하단에서 따라다님 */
+.floating_cucu {
+  position: fixed;
+  bottom: 20px;
+  height: 248px; /* 쿠쿠 이미지 높이 + 여유 공간 */
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 10000; /* loading-overlay(9999)보다 높게 설정 */
+  background: linear-gradient(
+    to top,
+    #fff 0%,
+    rgba(255, 255, 255, 0.95) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.floating_cucu img {
+  width: 128px; /* 원래 크기 유지 */
+  height: 228px; /* 원래 크기 유지 */
+  object-fit: contain;
+}
