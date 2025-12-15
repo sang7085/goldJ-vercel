@@ -87,7 +87,8 @@ const skinTabs = [
       subTit: '건성피부',
       txt: (
         <>
-          히알루론산 함유로<br/> 건조하고 칙칙한 피부 케어
+          히알루론산 함유로
+          <br /> 건조하고 칙칙한 피부 케어
         </>
       ),
     },
@@ -100,7 +101,8 @@ const skinTabs = [
       subTit: '피부 탄력',
       txt: (
         <>
-          금, 실크 아미노산, 로즈힙 오일 함유로<br/> 노화의 초기 징후 예방
+          금, 실크 아미노산, 로즈힙 오일 함유로
+          <br /> 노화의 초기 징후 예방
         </>
       ),
     },
@@ -113,7 +115,8 @@ const skinTabs = [
       subTit: '잔주름 개선',
       txt: (
         <>
-          홍조류와 에델바이스 함유로<br/> 피부의 잔주름과 주름 최소화
+          홍조류와 에델바이스 함유로
+          <br /> 피부의 잔주름과 주름 최소화
         </>
       ),
     },
@@ -126,7 +129,8 @@ const skinTabs = [
       subTit: '지성&여드름 피부',
       txt: (
         <>
-          대나무 숲과 버드나무 껍질 함유로<br/> 여드름 나는 피부 치료
+          대나무 숲과 버드나무 껍질 함유로
+          <br /> 여드름 나는 피부 치료
         </>
       ),
     },
@@ -139,7 +143,8 @@ const skinTabs = [
       subTit: '밝고 균일한 피부',
       txt: (
         <>
-          피부를 환하게 밝히고 고르지 않은<br/> 피부 톤과 색소 침착을 개선
+          피부를 환하게 밝히고 고르지 않은
+          <br /> 피부 톤과 색소 침착을 개선
         </>
       ),
     },
@@ -152,7 +157,8 @@ const skinTabs = [
       subTit: '정돈된 피부결',
       txt: (
         <>
-          고르지 못한 피부결, 여드름 흔적,<br/> 잡티 등을 개선하여 피부톤 균일화
+          고르지 못한 피부결, 여드름 흔적,
+          <br /> 잡티 등을 개선하여 피부톤 균일화
         </>
       ),
     },
@@ -163,25 +169,25 @@ const skinTabs = [
 // synergey section data
 const synergyData = [
   {
-    url: "/ko/lifting/standard/titanium",
+    url: '/ko/lifting/standard/titanium',
     img: '/images/sub/img-synergy-titanium.jpg',
     tit: '광채 티타늄 리프팅드',
     txt: <>피부 고민별 맞춤시술로 통증없이 다운타임없이 즉각적인 효과</>,
   },
   {
-    url: "/ko/lifting/signature/scan-ulthera",
+    url: '/ko/lifting/signature/scan-ulthera',
     img: '/images/sub/img-synergy-ulthera.jpg',
     tit: '광채 수면 울쎄라 리프팅',
     txt: <>처진 지방은 태우고 콜라겐을 생성하여 무너진 얼굴라인 개선</>,
   },
   {
-    url: "/ko/skin/standard/custom-skinbooster",
+    url: '/ko/skin/standard/custom-skinbooster',
     img: '/images/sub/img-synergy-custom-skin-booster.jpg',
     tit: '커스텀 스킨부스터',
     txt: <>개인별 피부고민에 맞춰 디테일하고 안전하게 피부 볼륨을 만들어주는 시술</>,
   },
   {
-    url: "/ko/skin/standard/custom-skinbooster",
+    url: '/ko/skin/standard/custom-skinbooster',
     img: '/images/sub/img-synergy-custom-skin-booster2.jpg',
     tit: '프리미엄 광채 부스팅케어',
     txt: <>속건조, 속당김이 심하신 분들에게 안전하고 오래가는 피부 광채시술</>,
@@ -249,7 +255,7 @@ export default function GeneoXPage() {
     if (!section) return;
 
     const bgList = gsap.utils.toArray('.skin-pin-section .bg') as HTMLElement[];
-const itemList = gsap.utils.toArray('.skin-pin-section .item-list') as HTMLElement[];
+    const itemList = gsap.utils.toArray('.skin-pin-section .item-list') as HTMLElement[];
 
     ScrollTrigger.create({
       trigger: section,
@@ -341,11 +347,11 @@ const itemList = gsap.utils.toArray('.skin-pin-section .item-list') as HTMLEleme
                   보어 효과 <span>Bohr Effect</span>
                 </div>
                 <p className="txt">
-                  낮은 pH(산도) 또는 이산화탄소 농도 증가 시, 혈액 속 헤모글로빈이 산소에 대한
+                  낮은 pH(산도) 또는 이산화탄소 농도 증가 시, 혈액 속 헤모글로빈이 산소에 대한{' '}
                   <br className="only-pc" />
-                  결합력을 약화시켜 조직에 산소를 더 많이 방출하도록 하는 자연적인 인체 반응입니다.
+                  결합력을 약화시켜 조직에 산소를 더 많이 방출하도록 하는 자연적인 인체 반응입니다.{' '}
                   <br className="only-pc" />
-                  이러한 보어효과를 적용한 제네오엑스는 피부 스스로 산소로 가득 찬 최적의 환경을
+                  이러한 보어효과를 적용한 제네오엑스는 피부 스스로 산소로 가득 찬 최적의 환경을{' '}
                   <br className="only-pc" />
                   조성하여 유효 성분이 더 깊고 빠르게 흡수될 수 있는 이상적인 환경을 완성합니다.
                 </p>
@@ -460,19 +466,27 @@ const itemList = gsap.utils.toArray('.skin-pin-section .item-list') as HTMLEleme
             </dl>
             <dl className="info-list">
               <dt className="num">2</dt>
-              <dd className="txt">피부결 정돈, 피부톤 개선, 리프팅 및 보습효과를 한번에 보고 싶은 분</dd>
+              <dd className="txt">
+                피부결 정돈, 피부톤 개선, 리프팅 및 보습효과를 한번에 보고 싶은 분
+              </dd>
             </dl>
             <dl className="info-list">
               <dt className="num">3</dt>
-              <dd className="txt">멍, 붓기, 불꺼짐 등 열에너지로 인한 피부손상 없는 시술을 원하는 분</dd>
+              <dd className="txt">
+                멍, 붓기, 불꺼짐 등 열에너지로 인한 피부손상 없는 시술을 원하는 분
+              </dd>
             </dl>
             <dl className="info-list">
               <dt className="num">4</dt>
-              <dd className="txt">산소를 기반으로 작용하는 특허 기술로 피부 고민을 해결하고 싶은 분</dd>
+              <dd className="txt">
+                산소를 기반으로 작용하는 특허 기술로 피부 고민을 해결하고 싶은 분
+              </dd>
             </dl>
             <dl className="info-list">
               <dt className="num">5</dt>
-              <dd className="txt">피부 고민에 따라, 상황에 따라 다양한 옥시팟을 경험해보고 싶은 분</dd>
+              <dd className="txt">
+                피부 고민에 따라, 상황에 따라 다양한 옥시팟을 경험해보고 싶은 분
+              </dd>
             </dl>
           </div>
         </div>
@@ -491,7 +505,8 @@ const itemList = gsap.utils.toArray('.skin-pin-section .item-list') as HTMLEleme
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Signature Synergy</div>
           <div className="tit">
-            골드제이 제네오엑스과<br/> 
+            골드제이 제네오엑스과
+            <br />
             함께하면 좋은 시술
           </div>
         </div>
