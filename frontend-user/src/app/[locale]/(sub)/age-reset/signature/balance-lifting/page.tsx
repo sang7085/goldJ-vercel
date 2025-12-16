@@ -1062,9 +1062,9 @@ export default function BalanceLiftingPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

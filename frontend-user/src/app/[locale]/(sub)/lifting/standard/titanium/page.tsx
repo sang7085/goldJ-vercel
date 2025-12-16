@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
 import Image from 'next/image';
+import Link from 'next/link';
 
 // plugin
 import AOS from 'aos';
@@ -43,7 +44,7 @@ const cards = [
     img: '/images/sub/img-titanium-card01.jpg',
   },
   {
-    title: '피부 속 깊은 층까지 정확한 타깃',
+    title: '빠르고 간편한 시술',
     txt: (
       <>
         절개나 주입 없이 초음파 에너지로만 진행되기 때문에<br/>
@@ -54,7 +55,7 @@ const cards = [
     img: '/images/sub/img-titanium-card02.jpg',
   },
   {
-    title: '절개없는 비수술적 리프팅',
+    title: '통증 부담은 줄이고, 즉각적인 탄력 개선',
     txt: (
       <>
         티타늄 카트리지를 통한 일정한 열 분포로 자극이 <br/>
@@ -246,7 +247,7 @@ const recommendData = [
   {
     num: '3',
     tit: '피부 탄력이 전반적으로 저하된 분',
-    txt: <>바쁜 일상 속에서도 빠르게 받고, 꾸준히 효과를 유지하고 싶은 분께 알맞습니다.</>,
+    txt: <>SMAS층을 직접 당겨 탄력을 되살리고 싶은 분께 적합합니다.</>,
   },
   {
     num: '4',
@@ -258,25 +259,25 @@ const recommendData = [
 // synergey section data
 const synergyData = [
   {
-    url: "",
-    img: '/images/sub/img-synergy-ulthera01.jpg',
-    tit: '디자인 인모드',
-    txt: <>불필요한 지방을 제거하고 콜라겐을 리모델링하여 동안 피부를 만들어주는 고주파 시술</>,
+    url: "/ko/lifting/signature/scan-ulthera",
+    img: '/images/sub/img-synergy-ulthera.jpg',
+    tit: '스켄울쎄라',
+    txt: <>처진 지방은 태우고, 콜라겐은 생성하여 무너진 얼굴라인을 개선</>,
   },
   {
-    url: "",
+    url: "/ko/skin/standard/custom-skinbooster",
     img: '/images/sub/img-synergy-ulthera02.jpg',
     tit: '커스텀 스킨 부스터',
     txt: <>개인별 피부 고민을 맞춰 디테일하고 안전하게 피부 볼륨을 만들어주는 시술</>,
   },
   {
-    url: "",
+    url: "/ko/age-reset/signature/balance-lifting",
     img: '/images/sub/img-synergy-ulthera03.jpg',
     tit: '밸런스 리프팅',
     txt: <>개인의 노화 진행 단계와 얼굴 구조에 따른 고민을 복합적으로 개선하는 시술</>,
   },
   {
-    url: "",
+    url: "/ko/gold-cut/premium",
     img: '/images/sub/img-synergy-ulthera04.jpg',
     tit: '골드컷 지방분해솔루션',
     txt: <>NO 스테로이드, NO PCC로 우수한 안정성을 갖춘 반영구적인 지방세포 파괴효과 시술</>,
@@ -505,7 +506,7 @@ export default function TitaniumPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend03.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}
@@ -514,7 +515,7 @@ export default function TitaniumPage() {
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Signature Synergy</div>
           <div className="tit">
-            골드제이 스캔 울쎄라와 <br /> 함께하면 좋은 시술
+          골드제이 티타늄 리프팅과 <br /> 함께하면 좋은 시술
           </div>
         </div>
         <div className="content" data-aos="fade-up">
@@ -673,9 +674,9 @@ export default function TitaniumPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

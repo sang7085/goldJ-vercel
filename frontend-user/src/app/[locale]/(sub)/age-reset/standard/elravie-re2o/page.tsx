@@ -109,8 +109,8 @@ const maskData = [
     txt: <>처짐과 주름이 도드라지는 부위에 피부 밀도 강화 및 리프팅 효과를 제공합니다.</>,
     img: '/images/sub/img-mask-moutharea.png',
     pos: {
-      pc: { top: '37.1rem', left: '8rem' },
-      tablet: { top: '18.5rem', left: '4rem' },
+      pc: { top: '32.1rem', left: '14rem' },
+      tablet: { top: '16rem', left: '7rem' },
     },
   },
 ];
@@ -241,22 +241,22 @@ const recommendData = [
   {
     num: '1',
     tit: '피부 탄력 저하',
-    txt: <>시간이 지나며 얼굴선이 무너지고 탄력이 떨어진 분께 추천됩니다.</>,
+    txt: <>피부 속 진피층의 밀도와 구조를 근본적으로 강화하여 처짐을 개선하고 싶은 분께 추천됩니다.</>,
   },
   {
     num: '2',
-    tit: '잔 주름 고민',
-    txt: <>자연스럽게 피부결과 주름을 관리하고 싶은 분께 추천됩니다.</>,
+    tit: '넓어진 모공, 잔주름, 흉터',
+    txt: <>피부의 결과 밀도를 촘촘하게 개선하여 매끄럽고 건강한 피부를 원하는 분께 추천됩니다.</>,
   },
   {
     num: '3',
-    tit: '볼륨 부족',
-    txt: <>볼살이 꺼지거나 얼굴이 전반적으로 납작해 보이는 분께 추천됩니다.</>,
+    tit: '반복 시술에도 효과를 못 느낀 경우',
+    txt: <>실제 인체 유래 콜라겐 성분을 빠르고 확실한 재생 효과를 원하는 분께 추천됩니다.</>,
   },
   {
     num: '4',
-    tit: '자연스러운 동안 인상',
-    txt: <>인위적이지 않은 자연스러운 동안 효과를 원하시는 분께 추천됩니다.</>,
+    tit: '통증이 적고 빠른 회복을 원하는 경우',
+    txt: <>시술 후 엠보나 통증이 적어 즉시 일상생활 복귀가 필요한 분께 추천됩니다.</>,
   },
 ];
 
@@ -557,8 +557,8 @@ export default function ElravieRe2oPage() {
       <div className="tit-sec recommend-section">
         <div className="content" data-aos="fade-up">
           <div className="tit-wrap">
-            <div className="sub-tit">Gold J RADIESSE</div>
-            <div className="tit">레디어스 이런 분들께 권장합니다</div>
+            <div className="sub-tit">Gold J ELRAVIE RE2O</div>
+            <div className="tit">엘라비에 리투오 이런 분들께 권장합니다</div>
           </div>
           <div className="info-wrap">
             {recommendData.map((item, i) => (
@@ -608,10 +608,8 @@ export default function ElravieRe2oPage() {
                 <div className="info-wrap">
                   <div className="tit">스컬트라</div>
                   <p className="txt">
-                    레디어스의 즉각적인 탄력 · 윤곽 보강에
-                    스컬트라의 장기 콜라겐 재생이 더해져
-                    짧은 타임라인과 긴 타임라인을 모두 잡는 
-                    탄력 시너지가 완성됩니다.
+                    스컬트라가 장기 콜라겐 생성을 더해 지속력 
+                    높은 탄력·밀도 개선 효과를 극대화합니다.
                   </p>
                 </div>
               </Link>
@@ -629,10 +627,8 @@ export default function ElravieRe2oPage() {
                 <div className="info-wrap">
                   <div className="tit">쥬베룩</div>
                   <p className="txt">
-                    레디어스가 깊은 탄력 구조를 잡아주고,
-                    쥬베룩이 표층 결·윤기를 채워 탄력 + 피부결을 
-                    동시에 개선하는 복합 안티에이징 효과를 
-                    만듭니다.
+                    쥬베룩이 표층의 결·윤기를 정리해 속탄력과 
+                    겉광채를 동시에 완성하는 최적의 조합입니다.
                   </p>
                 </div>
               </Link>
@@ -792,9 +788,9 @@ export default function ElravieRe2oPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

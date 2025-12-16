@@ -33,8 +33,8 @@ import {
 // drag section data
 const dragData = [
   {
-    afterImg: "/images/sub/img-drag-after-tiverook.jpg",
-    beforeImg: "/images/sub/img-drag-before-tiverook.jpg",
+    afterImg: "/images/sub/img-drag-after-neck.jpg",
+    beforeImg: "/images/sub/img-drag-before-neck.jpg",
   }
 ]
 
@@ -525,6 +525,115 @@ export default function NeckFillerPage() {
         </div>
       </div>
       {/* recommend section end */}
+      {/* balance section start */}
+      <div className="tit-sec balance-section">
+        <div className="left-box" data-aos="fade-up">
+          <div className="img-box">
+            <Image src={'/images/sub/img-sub-balance01.jpg'} alt="" width={610} height={680} />
+          </div>
+        </div>
+        <div className="right-box" data-aos="fade-up">
+          <div className="tit-wrap">
+            <div className="sub-tit">More Balanced Beauty</div>
+            <div className="tit">
+              완성도를 더하는 시너지 조합
+              <br /> GJ 밸런스 시술 추천
+            </div>
+          </div>
+          <Swiper className="balance-swiper" slidesPerView={'auto'}>
+            <SwiperSlide className="balance-list">
+              <Link href="/ko/filler/standard/eye">
+                <div className="img-box">
+                  <Image
+                    src={'/images/sub/img-balance-eye.jpg'}
+                    alt=""
+                    width={300}
+                    height={352}
+                  />
+                </div>
+                <div className="info-wrap">
+                  <div className="tit">커스텀 눈 밑 필러</div>
+                  <p className="txt">
+                  목주름 필러와 함께하면 목·얼굴 라인이 동시에 정돈되고 눈밑 그늘이 밝아져 전체 인상이 더욱 매끄럽고 어려 보이게 완성됩니다.
+                  </p>
+                </div>
+              </Link>
+            </SwiperSlide>
+            <SwiperSlide className="balance-list">
+              <Link href="/ko/filler/standard/ear">
+                <div className="img-box">
+                  <Image
+                    src={'/images/sub/img-balance-ear.jpg'}
+                    alt=""
+                    width={300}
+                    height={352}
+                  />
+                </div>
+                <div className="info-wrap">
+                  <div className="tit">엘프 귀필러</div>
+                  <p className="txt">
+                    목주름 필러와 함께하면 목·측면 라인이 동시에 정돈되고 엘프귀 필러로 볼륨이 보완되어 전체 실루엣이 더욱 부드럽고 세련되게 완성됩니다. 
+                  </p>
+                </div>
+              </Link>
+            </SwiperSlide>
+          </Swiper>
+        </div>
+      </div>
+      {/* balance section end */}
+      {/* coreValue section start */}
+      <div className="tit-sec core-value-section" data-aos="fade-up">
+        <div className="tit-wrap only-mob">
+          <div className="sub-tit">Core Values of Gold J Clinic</div>
+          <div className="tit">골드제이의원의 핵심가치</div>
+        </div>
+        <div className="content">
+          <Swiper
+            modules={[EffectFade, Pagination, Navigation]}
+            className="coreval-swiper"
+            effect="fade"
+            fadeEffect={{ crossFade: true }}
+            slidesPerView={1}
+            navigation={{
+              nextEl: '.btn-next',
+              prevEl: '.btn-prev',
+            }}
+          >
+            {coreValueData.map((item, i) => (
+              <SwiperSlide className="coreval-list" key={i}>
+                <div className="left-box box-area">
+                  <div className="img-box">
+                    <Image
+                      src={`${isDevice === 'pc' ? item.img : item.imgMob}`}
+                      alt=""
+                      width={832}
+                      height={539}
+                    />
+                  </div>
+                </div>
+                <div className="right-box box-area">
+                  <div className="tit-wrap only-pc">
+                    <div className="sub-tit">Core Values of Gold J Clinic</div>
+                    <div className="tit">골드제이의원의 핵심가치</div>
+                  </div>
+                  <div className="img-box">
+                    <Image src={item.iconImg} alt="" fill />
+                  </div>
+                  <div className="txt-box">
+                    <div className="tit">{item.tit}</div>
+                    <p className="txt">{item.txt}</p>
+                  </div>
+                </div>
+              </SwiperSlide>
+            ))}
+            <div className="btn-wrap">
+              <button className="btn-prev"></button>
+              <button className="btn-next"></button>
+            </div>
+          </Swiper>
+        </div>
+      </div>
+      {/* coreValue section end */}
       {/* review section start */}
       <div className="tit-sec review-section">
         <div className="tit-wrap" data-aos="fade-up">
@@ -627,58 +736,6 @@ export default function NeckFillerPage() {
         </div>
       </div>
       {/* review section end */}
-      {/* balance section start */}
-      <div className="tit-sec balance-section">
-        <div className="left-box" data-aos="fade-up">
-          <div className="img-box">
-            <Image src={'/images/sub/img-balance-demo.jpg'} alt="" width={610} height={680} />
-          </div>
-        </div>
-        <div className="right-box" data-aos="fade-up">
-          <div className="tit-wrap">
-            <div className="sub-tit">More Balanced Beauty</div>
-            <div className="tit">
-              완성도를 더하는 시너지 조합
-              <br /> GJ 밸런스 시술 추천
-            </div>
-          </div>
-          <Swiper className="balance-swiper" slidesPerView={'auto'}>
-            <SwiperSlide className="balance-list">
-              <Link href="/ko/filler/standard/eye">
-                <div className="img-box">
-                  <Image
-                    src={'/images/sub/img-balance-demo2.jpg'}
-                    alt=""
-                    width={300}
-                    height={352}
-                  />
-                </div>
-								<div className="info-wrap">
-									<div className="tit">커스텀 눈 밑 필러</div>
-									<p className="txt">입술은 생기, 눈밑은 밝기. 둘을 같이 하면 인상이 훨씬 또렷하고 얼굴의 균형이 좋아집니다.</p>
-								</div>
-              </Link>
-            </SwiperSlide>
-            <SwiperSlide className="balance-list">
-              <Link href="/ko/filler/standard/ear">
-                <div className="img-box">
-                  <Image
-                    src={'/images/sub/img-balance-demo2.jpg'}
-                    alt=""
-                    width={300}
-                    height={352}
-                  />
-                </div>
-								<div className="info-wrap">
-									<div className="tit">엘프 귀필러</div>
-									<p className="txt">귀필러로 전체 윤곽 밸런스를 잡으면 얼굴이 더 깔끔하게 정리돼 보이며 앞·옆 라인 모두 자연스럽게 살아서 전체 인상이 더 고급스럽게 됩니다.</p>
-								</div>
-              </Link>
-            </SwiperSlide>
-          </Swiper>
-        </div>
-      </div>
-      {/* balance section end */}
     </>
   );
 }

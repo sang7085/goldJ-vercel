@@ -94,7 +94,7 @@ export default function SubAccordionSection({ data }: SubAccordionSectionProps) 
                 >
                   <AccordionTrigger className="acco-tit">
                     <span className="num">{item.num}</span>
-                    {item.title}
+                    <span>{item.title}</span>
                   </AccordionTrigger>
                   <AccordionContent className="acco-info">
                     {item.txt}

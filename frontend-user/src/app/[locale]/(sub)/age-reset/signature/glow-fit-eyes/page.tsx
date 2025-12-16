@@ -786,8 +786,7 @@ export default function GlowFitEyesPage() {
                 <div className="info-wrap">
                   <div className="tit">밸런스드 스마일</div>
                   <p className="txt">
-                    밸런스 리프팅과 함께하면 전체 리프팅 효과에 
-                    더해 입가 라인까지 자연스럽게 정돈되어한층 부드럽고 생기 있는 인상으로 완성됩니다.
+                  글로우핏 아이즈와 함께하면 입가 라인을 같이 정돈되어 전체 인상이 더욱 생기 있고 조화롭게 완성됩니다. 
                   </p>
                 </div>
               </Link>
@@ -947,9 +946,9 @@ export default function GlowFitEyesPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

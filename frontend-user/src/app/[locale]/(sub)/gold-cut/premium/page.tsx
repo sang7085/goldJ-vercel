@@ -194,14 +194,14 @@ export default function PremiumPage() {
         <div className="sticky-wrap">
           <div className="trans-wrap">
             <div className="trans-list active">
-              <div className="content">
+              <div className="content" data-aos="fade-up">
                 <div className="tit-wrap">
                   <div className="sub-tit">골드제이 금손 의료진, </div>
                   <div className="tit">세심하게 나의 몸을 디자인하다</div>
                   <p className="txt">
                     아무리 노력해도 빠지지 않는 정체된 체형과 무너진 라인으로 고민이신가요?
                     <br className="only-pc" />
-                    식단과 운동으로도 해결되지 않는 특정 부위의 군살(지방)과 떨어진 탄력은{' '}
+                    식단과 운동으로도 해결되지 않는 특정 부위의 군살(지방)과 떨어진 탄력은
                     <br className="only-pc" />
                     전문적인 솔루션이 필요합니다.
                   </p>
@@ -352,7 +352,7 @@ export default function PremiumPage() {
       </div>
       {/* gold cut intro section start */}
       <div className="gold-cut-process con-1440 tit-sec">
-        <div className="tit-wrap">
+        <div className="tit-wrap" data-aos="fade-up">
           <div className="tit">지방분해 주사의 원리</div>
           <div className="txt-box">
             <span>지방세포만 정확하게 타겟, 반영구적인 지속효과</span>
@@ -364,7 +364,7 @@ export default function PremiumPage() {
             요요 현상이 적습니다
           </p>
         </div>
-        <div className="content">
+        <div className="content" data-aos="fade-up">
           <div className="item-list">
             <div className="img-box">
               <Image
@@ -412,7 +412,7 @@ export default function PremiumPage() {
         </div>
       </div>
       <div className="gold-cut-syringe">
-        <div className="content">
+        <div className="content" data-aos="fade-up">
           <div className="left-box">
             <div className="tit-wrap">
               <div className="tit">스테로이드, PPC성분을 뺀</div>
@@ -475,14 +475,14 @@ export default function PremiumPage() {
       </div>
       {/* cert section end */}
       <div className="gold-cut-template-section tit-sec con-1440">
-        <div className="tit-wrap">
+        <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold Cut Treatment</div>
           <div className="tit">골드컷 주사 시술 부위</div>
           <p className="txt">
             부위별로 다른 지방층과 피부 탄력에 맞춰 다양한 지방분해주사 종류를 제공합니다.
           </p>
         </div>
-        <div className="content">
+        <div className="content" data-aos="fade-up">
           <div className="item">
             <div className="flex-wrap">
               <div className="tag">얼굴 지방분해주사</div>
@@ -621,7 +621,7 @@ export default function PremiumPage() {
       {/* sub here section end */}
       <div className="gold-card-info-section">
         <div className="content">
-        <div className="left-box">
+        <div className="left-box" data-aos="fade-up">
             <div className="tit-wrap">
               <div className="tit">
                 <span>지방흡입 수술 vs 지방흡입 주사</span><br/>
@@ -634,7 +634,7 @@ export default function PremiumPage() {
               </p>
             </div>
           </div>
-          <div className="right-box">
+          <div className="right-box" data-aos="fade-up">
             <div className="white-box">
               <div className="tit-box"> 
                 <div className="img-box">
@@ -914,9 +914,9 @@ export default function PremiumPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

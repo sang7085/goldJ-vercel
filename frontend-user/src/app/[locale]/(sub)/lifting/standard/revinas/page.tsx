@@ -12,6 +12,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
 import Image from 'next/image';
+import Link from 'next/link';
+
 
 // plugin
 import AOS from 'aos';
@@ -56,7 +58,7 @@ const cards = [
     title: '비침습 · 무열 리프팅으로 안전성 확보',
     txt: (
       <>
-        고주파나 초음파 대비 열 손상이 없으며,
+        고주파나 초음파 대비 열 손상이 없으며,<br/>
         민감성 피부도 안전하게 시술이 가능합니다.
       </>
     ),
@@ -254,31 +256,30 @@ const recommendData = [
 // synergey section data
 const synergyData = [
   {
-    url: "",
-    img: '/images/sub/img-synergy-thermage01.jpg',
-    tit: '스캔울쎄라',
-    txt: <>처진 지방은 태우고, 콜라겐은 생성하여 무너진 얼굴라인을 개선</>,
+    url: "/ko/lifting/signature/scan-ulthera",
+    img: "/images/sub/img-synergy-thermage01.jpg",
+    tit: "스캔울쎄라",
+    txt: <>처진 지방은 태우고, 콜라겐은 생성하여 무너진 얼굴라인을 개선</>
   },
   {
-    url: "",
-    img: '/images/sub/img-synergy-ulthera02.jpg',
-    tit: '커스텀 스킨 부스터',
-    txt: <>개인별 피부 고민을 맞춰 디테일하고 안전하게 피부 볼륨을 만들어주는 시술</>,
+    url: "/ko/skin/standard/custom-skinbooster",
+    img: "/images/sub/img-synergy-thermage02.jpg",
+    tit: "커스텀 스킨 부스터",
+    txt: <>개인별 피부 고민을 맞춰 디테일하고 안전하게 피부 볼륨을 만들어주는 시술</>
   },
   {
-    url: "",
-    img: '/images/sub/img-synergy-ulthera03.jpg',
-    tit: '밸런스 리프팅',
-    txt: <>개인의 노화 진행 단계와 얼굴 구조에 따른 고민을 복합적으로 개선하는 시술</>,
+    url: "/ko/age-reset/signature/balance-lifting",
+    img: "/images/sub/img-synergy-thermage03.jpg",
+    tit: "밸런스 리프팅",
+    txt: <>개인의 노화 진행 단계와 얼굴 구조에 따른 고민을 복합적으로 개선하는 시술</>
   },
   {
-    url: "",
-    img: '/images/sub/img-synergy-ulthera04.jpg',
-    tit: '골드컷 지방분해솔루션',
-    txt: <>NO 스테로이드, NO PCC로 우수한 안정성을 갖춘 반영구적인 지방세포 파괴효과 시술</>,
+    url: "/ko/gold-cut/premium",
+    img: "/images/sub/img-synergy-thermage04.jpg",
+    tit: "골드컷 지방분해솔루션",
+    txt: <>NO 스테로이드, NO PCC로 우수한 안정성을 갖춘 반영구적인 지방세포 파괴효과 시술</>
   },
-];
-
+]
 // core-value section data
 const coreValueData = [
   {
@@ -379,8 +380,8 @@ export default function TitaniumPage() {
       {/* mask section start */}
       <div className="tit-sec sub-mask-section">
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">Oligio Lifting Treatment</div>
-          <div className="tit">올리지오 리프팅의 시술 가능 부위</div>
+          <div className="sub-tit">REVINAS Treatment</div>
+          <div className="tit">레비나스 시술 가능 부위</div>
         </div>
         <div className="content" data-aos="fade-up">
           <SubMaskSection data={maskData} />
@@ -425,7 +426,7 @@ export default function TitaniumPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-tab-demo-bg.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process09.jpg'} alt="" width={1440} height={520} />
               </div>
             </div>
           </>
@@ -444,7 +445,7 @@ export default function TitaniumPage() {
               </div>
               <div className="img-box">
                 <Image
-                  src={'/images/sub/img-tab-demo-mob-bg.jpg'}
+                  src={'/images/sub/img-sub-process-mob09.jpg'}
                   alt=""
                   width={333}
                   height={220}
@@ -501,7 +502,7 @@ export default function TitaniumPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend03.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}
@@ -510,7 +511,7 @@ export default function TitaniumPage() {
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Signature Synergy</div>
           <div className="tit">
-            골드제이 스캔 울쎄라와 <br /> 함께하면 좋은 시술
+            골드제이 레비나스와 <br /> 함께하면 좋은 시술
           </div>
         </div>
         <div className="content" data-aos="fade-up">
@@ -669,9 +670,9 @@ export default function TitaniumPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

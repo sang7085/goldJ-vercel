@@ -290,7 +290,7 @@ export default function OmnivorePage() {
       {/* receipt section start */}
       <div className="receipt-section con-1440">
         <div className="receipt-list">
-          <div className="left-box">
+          <div className="left-box" data-aos="fade-up">
             <div className="tit-wrap">
               <div className="sub-tit">Acne Omnivore</div>
               <div className="tit">여드름 옴니보어 프로그램</div>
@@ -345,14 +345,14 @@ export default function OmnivorePage() {
               </div>
             </div>
           </div>
-          <div className="right-box">
+          <div className="right-box" data-aos="fade-up">
             <div className="img-box">
               <Image src={'/images/sub/img-receipt01.jpg'} alt="" width={588} height={656} />
             </div>
           </div>
         </div>
         <div className="receipt-list reverse">
-          <div className="left-box">
+          <div className="left-box" data-aos="fade-up">
             <div className="tit-wrap">
               <div className="sub-tit">Premium Omnivore</div>
               <div className="tit">프리미엄 옴니보어</div>
@@ -405,7 +405,7 @@ export default function OmnivorePage() {
               </div>
             </div>
           </div>
-          <div className="right-box">
+          <div className="right-box" data-aos="fade-up">
             <div className="img-box">
               <Image src={'/images/sub/img-receipt02.jpg'} alt="" width={588} height={656} />
             </div>
@@ -416,7 +416,7 @@ export default function OmnivorePage() {
       {/* skin mark view section start */}
       <div className="skin-mark-vu">
         <div className="content">
-          <div className="left-box">
+          <div className="left-box" data-aos="fade-up">
             <div className="tit-wrap">
               <div className="sub-tit">객관적 데이터 기반 진단</div>
               <div className="tit">마크뷰(Mark-Vu) 촬영 시스템</div>
@@ -432,7 +432,7 @@ export default function OmnivorePage() {
               <Image src={'/images/sub/img-mark-vu-process.png'} alt="" width={588} height={212} />
             </div>
           </div>
-          <div className="right-box">
+          <div className="right-box" data-aos="fade-up">
             <div className="img-box">
               <Image src={'/images/sub/img-mark-vu.png'} alt="" width={710} height={408} />
             </div>
@@ -639,9 +639,9 @@ export default function OmnivorePage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

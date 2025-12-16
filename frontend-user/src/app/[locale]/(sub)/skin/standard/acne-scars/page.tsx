@@ -236,7 +236,7 @@ const equipData = [
     desc: <>노세범 레이저로 피지분비 감소효과</>,
   },
   {
-    btn: '골드 PPT',
+    btn: '골드 PTT',
     img: '/images/sub/img-color-eqip18.png',
     desc: <>부작용은 적고 효과는 큰 골드 나노 입자를 침투시켜 레이저를 이용해 피지선을 억제</>,
   },
@@ -885,9 +885,9 @@ export default function AcneScarsPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

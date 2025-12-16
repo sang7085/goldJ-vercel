@@ -43,23 +43,18 @@ const dragData = [
 const tabProcessData = [
   {
     num: '1',
-    txt: <>얼굴 비율, 처짐 정도, 피부 두께를 분석하여 실, 필러, 보톡스의 조합을 계획합니다.</>,
-    tab: '맞춤 진단 및 디자인 설계',
+    txt: <>피부 타입과 현재 상태, 탄력·결 개선 목표를 상담을 통해 세밀하게 파악합니다. 개인의 피부 컨디션에 맞는 시술 방향을 설정합니다.</>,
+    tab: '피부 고민, 니즈 파악',
   },
   {
     num: '2',
-    txt: <>PDO 또는 PLLA 성분의 실을 피부층에 주입해 처진 조직을 당기고 탄력을 복원합니다.</>,
-    tab: '리프팅 실 삽입',
+    txt: <>고해상도 피부 진단 장비 ‘마크뷰(Mark View)’로 모공, 색소, 주름, 탄력 등을 정밀 분석합니다.</>,
+    tab: '마크뷰 진단',
   },
   {
     num: '3',
-    txt: <>꺼짐이 있는 부위에 필러를 주입하여 볼륨감을 되살립니다.</>,
-    tab: '필러 주입 및 볼륨 교정',
-  },
-  {
-    num: '4',
-    txt: <>표정 주름과 잔선을 정리하고 피부결을 정돈해 자연스럽고 탄력 있는 리프팅을 완성합니다.</>,
-    tab: '보톡스 시술로 마무리',
+    txt: <>진단 결과를 토대로 원장이 직접 피부 상태를 분석하고 필요한 시술 종류와 시술 전 피부 컨디션,스케줄에 맞춘 개인 맞춤 계획을 세웁니다.</>,
+    tab: '1:1 맞춤 원장님 상담',
   },
 ];
 
@@ -735,9 +730,9 @@ export default function GjCollagenCenterPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

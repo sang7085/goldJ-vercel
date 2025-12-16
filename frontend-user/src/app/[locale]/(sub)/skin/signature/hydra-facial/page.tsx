@@ -152,25 +152,25 @@ const handsData = [
 // synergey section data
 const synergyData = [
   {
-    url: "",
+    url: "/ko/lifting/standard/titanium",
     img: '/images/sub/img-synergy-titanium.jpg',
     tit: '광채 티타늄 리프팅드',
     txt: <>피부 고민별 맞춤시술로 통증없이 다운타임없이 즉각적인 효과</>,
   },
   {
-    url: "",
+    url: "/ko/lifting/signature/scan-ulthera",
     img: '/images/sub/img-synergy-ulthera.jpg',
     tit: '광채 수면 울쎄라 리프팅',
     txt: <>처진 지방은 태우고 콜라겐을 생성하여 무너진 얼굴라인 개선</>,
   },
   {
-    url: "",
+    url: "/ko/lifting/standard/revinas",
     img: '/images/sub/img-synergy-revinas.jpg',
     tit: '광채 레비나스 리프팅',
     txt: <>리프팅에 적합한 충격파강도를 사용하여 진피층의 콜라겐 생성을 도와 근막 리프팅 효과</>,
   },
   {
-    url: "",
+    url: "/ko/skin/standard/custom-skinbooster",
     img: '/images/sub/img-synergy-boosting-care.jpg',
     tit: '프리미엄 광채 부스팅케어',
     txt: <>개개인 피부 고민에 맞춰 디테일하고 안전하게 피부 볼륨을 채우는 효과</>,
@@ -729,9 +729,9 @@ export default function HydraFacialPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

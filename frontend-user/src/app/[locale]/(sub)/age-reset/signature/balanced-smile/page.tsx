@@ -609,8 +609,8 @@ export default function BalancedSmilePage() {
       {/* mask section start */}
       <div className="tit-sec sub-mask-section">
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">Glow Fit Eyes Treatment</div>
-          <div className="tit">글로우핏 아이즈 시술 가능 부위</div>
+          <div className="sub-tit">Balanced Smile Treatment</div>
+          <div className="tit">밸런스드 스마일 시술 가능 부위</div>
         </div>
         <div className="content" data-aos="fade-up">
           <SubMaskSection data={maskData} />
@@ -695,11 +695,11 @@ export default function BalancedSmilePage() {
         {/* hands section start */}
       <div className="tit-sec hands-section" ref={handsSec}>
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">Gold J Glow Fit Eyes Speciality</div>
+          <div className="sub-tit">Gold J Balanced Smile Speciality</div>
           <div className="tit">
             골드제이
             <br />
-            밸런스드 스마일의 <br />
+            글로우핏 아이즈의  <br />
             특별함
           </div>
           <div className="img-box">
@@ -767,7 +767,7 @@ export default function BalancedSmilePage() {
                 <div className="info-wrap">
                   <div className="tit">밸런스 리프팅</div>
                   <p className="txt">
-                    글로우핏 아이즈와 함께 하면 눈가 밝기·탄력이 
+                    밸런스드 스마일와 함께 하면 눈가 밝기·탄력이 
                     개선되면서 윤곽 정리 효과가 더해져 전체 인상이 
                     더욱 또렷하고 젊게 완성됩니다.
                   </p>
@@ -948,9 +948,9 @@ export default function BalancedSmilePage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

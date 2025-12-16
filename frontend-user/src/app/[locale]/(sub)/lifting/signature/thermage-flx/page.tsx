@@ -160,7 +160,7 @@ const tabProcessData = [
     tab: '콜라겐 재생 및 탄력 회복',
     txt: (
       <>
-        시시술 직후 피부의 당김과 탄력이 느껴지며, 이후 수주에 걸쳐 콜라겐 재생이 활성화됩니다.<br />
+        시술 직후 피부의 당김과 탄력이 느껴지며, 이후 수주에 걸쳐 콜라겐 재생이 활성화됩니다.<br />
         피부 속 구조가 점차 탄탄해지고 리프팅 효과가 오래 지속됩니다.
       </>
     ),
@@ -277,19 +277,19 @@ const synergyData = [
     txt: <>불필요한 지방을 제거하고 콜라겐을 리모델링하여 동안 피부를 만들어주는 고주파 시술</>
   },
   {
-    url: "",
+    url: "/ko/skin/standard/custom-skinbooster",
     img: "/images/sub/img-synergy-thermage02.jpg",
     tit: "커스텀 스킨 부스터",
     txt: <>개인별 피부 고민을 맞춰 디테일하고 안전하게 피부 볼륨을 만들어주는 시술</>
   },
   {
-    url: "",
+    url: "/ko/age-reset/signature/balance-lifting",
     img: "/images/sub/img-synergy-thermage03.jpg",
     tit: "밸런스 리프팅",
     txt: <>개인의 노화 진행 단계와 얼굴 구조에 따른 고민을 복합적으로 개선하는 시술</>
   },
   {
-    url: "",
+    url: "/ko/gold-cut/premium",
     img: "/images/sub/img-synergy-thermage04.jpg",
     tit: "골드컷 지방분해솔루션",
     txt: <>NO 스테로이드, NO PCC로 우수한 안정성을 갖춘 반영구적인 지방세포 파괴효과 시술</>
@@ -531,7 +531,7 @@ export default function ThermagePage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend03.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}

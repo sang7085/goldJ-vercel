@@ -246,8 +246,8 @@ export default function CustomSkinBoosterPage() {
       {/* card section start */}
       <div className="tit-sec sub-card-section">
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">About Skinbooster</div>
-          <div className="tit">스킨부스터란 무엇인가요?</div>
+          <div className="sub-tit">Advantages of Skinbooster</div>
+          <div className="tit">스킨부스터의 장점</div>
           <p className="txt">단순한 물광 표현을 넘어 피부 자체 환경을 개선합니다.</p>
         </div>
         <div className={`card-wrap col-${cards.length}`} data-aos="fade-up">
@@ -563,9 +563,9 @@ export default function CustomSkinBoosterPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

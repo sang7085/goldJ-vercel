@@ -275,19 +275,19 @@ const synergyData = [
     txt: <>처진 지방은 태우고, 콜라겐은 생성하여 무너진 얼굴라인을 개선</>
   },
   {
-    url: "",
+    url: "/ko/skin/standard/custom-skinbooster",
     img: "/images/sub/img-synergy-thermage02.jpg",
     tit: "커스텀 스킨 부스터",
     txt: <>개인별 피부 고민을 맞춰 디테일하고 안전하게 피부 볼륨을 만들어주는 시술</>
   },
   {
-    url: "",
+    url: "/ko/age-reset/signature/balance-lifting",
     img: "/images/sub/img-synergy-thermage03.jpg",
     tit: "밸런스 리프팅",
     txt: <>개인의 노화 진행 단계와 얼굴 구조에 따른 고민을 복합적으로 개선하는 시술</>
   },
   {
-    url: "",
+    url: "/ko/gold-cut/premium",
     img: "/images/sub/img-synergy-thermage04.jpg",
     tit: "골드컷 지방분해솔루션",
     txt: <>NO 스테로이드, NO PCC로 우수한 안정성을 갖춘 반영구적인 지방세포 파괴효과 시술</>
@@ -367,7 +367,7 @@ export default function TuneVerookPage() {
           <div className="sub-tit">About TUNEVEROOK</div>
           <div className="tit">튠베룩이란?</div>
           <p className="txt">
-            ‘튠페이스 리프팅’으로 피부를 탄력 있게 끌어올리고 ’쥬베룩’으로 꺼진 부위를 채워주는 복합 리프팅 & 볼륨 케어 시술입니다.
+            ‘튠페이스 리프팅’으로 피부를 탄력 있게 끌어올리고 ’쥬베룩’으로 꺼진 부위를 채워주는 복합 리프팅 & 볼륨 케어 시술입니다.<br className="only-pc"/>
             골드제이의원만의 시그니처 프로그램으로 즉각적인 리프팅 효과와 시간이 지날수록 채워지는 탄력을 함께 느낄 수 있습니다.
           </p>
         </div>
@@ -393,7 +393,7 @@ export default function TuneVerookPage() {
           </div>
           <div className="txt-box">
             <p className="txt">본 명칭은 골드제이의원의 등록상표로, 지적재산권의 보호를 받습니다.<br className="only-pc" />
-            무단 도용 복제 사용 시 상표법 및 부정경쟁방지법에 따라 민형사상 법적 책임이 부과됩니다.
+            무단 도용 복제 사용 시 상표법 및 부정경쟁방지법에 따라 민형사상 법적 책임이 부과됩니다. <br className="only-pc" />
             골드제이의원은 지적재산권 보호를 위해 모든 법적 조치를 취할 것입니다.</p>
           </div>
         </div>
@@ -415,8 +415,8 @@ export default function TuneVerookPage() {
       {/* mask section start */}
       <div className="tit-sec sub-mask-section">
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">TIVEROOK Treatment</div>
-          <div className="tit">티베룩 시술 가능 부위</div>
+          <div className="sub-tit">TUNEVEROOK Treatment</div>
+          <div className="tit">튠베룩 시술 가능 부위</div>
         </div>
         <div className="content" data-aos="fade-up">
           <SubMaskSection data={maskData} />
@@ -538,7 +538,7 @@ export default function TuneVerookPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend03.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}

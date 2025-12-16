@@ -201,7 +201,7 @@ const equipData = [
     desc: <>노세범 레이저로 피지분비 감소효과</>,
   },
   {
-    btn: '골드 PPT',
+    btn: '골드 PTT',
     img: '/images/sub/img-color-eqip18.png',
     desc: <>부작용은 적고 효과는 큰 골드 나노 입자를 침투시켜 레이저를 이용해 피지선을 억제</>,
   },
@@ -283,7 +283,7 @@ const colorTabs = [
 
   {
     btn: '진피형',
-    img: '/images/sub/img-color-tab01.png',
+    img: '/images/sub/img-color-tab02.png',
     bg: '/images/sub/img-color-bg2.png',
     info: <>'진피층 깊은 곳에 색소가 위치하여 치료 기간이 더 길고 난이도가 증가할 수 있습니다.'</>,
     items: [
@@ -300,7 +300,7 @@ const colorTabs = [
 
   {
     btn: '복합형',
-    img: '/images/sub/img-color-tab01.png',
+    img: '/images/sub/img-color-tab03.png',
     bg: '/images/sub/img-color-bg3.png',
     info: (
       <>
@@ -871,9 +871,9 @@ export default function CustomSkinClinicPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

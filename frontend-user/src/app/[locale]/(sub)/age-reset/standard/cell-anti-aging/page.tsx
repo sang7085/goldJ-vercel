@@ -103,61 +103,9 @@ const maskData = [
     txt: <>팔자주름, 입가 늘어짐 등으로 인한 피부 탄력 저하와 잔주름 완화에 효과적입니다.</>,
     img: '/images/sub/img-mask-moutharea.png',
     pos: {
-      pc: { top: '37.1rem', left: '8rem' },
-      tablet: { top: '18.5rem', left: '4rem' },
+      pc: { top: '32.1rem', left: '14rem' },
+      tablet: { top: '16rem', left: '7rem' },
     },
-  },
-];
-
-const lineupTabs = [
-  {
-    label: '아이 I',
-    img: '/images/sub/img-lineup01.png',
-    title: 'JUVELOOK - I',
-    desc: (
-      <>
-        민감한 눈가, 눈밑 전용 콜라겐 부스터로
-        <br />
-        얇고 민감한 피부에 맞춰 작아진 입자로
-        <br />더 효과적인 반응과 결절 가능성을 낮췄습니다.
-      </>
-    ),
-  },
-  {
-    label: '스킨 Skin',
-    img: '/images/sub/img-lineup02.png',
-    title: 'JUVELOOK - Skin',
-    desc: (
-      <>
-        피부 본연이 가지고 있는 콜라겐 생성을 도와<br />
-        건강하고 맑은 피부로 되돌리는 <br />
-        자가조직 재생 콜라겐 부스터입니다.
-      </>
-    ),
-  },
-  {
-    label: '볼륨 Volume',
-    img: '/images/sub/img-lineup03.png',
-    title: 'JUVELOOK - Volume',
-    desc: (
-      <>
-        고분자 PCLLA와 히알루론산을 결합시켜 <br />
-        부족한 부분을 채우고 피부 탄력을 증가시키는 <br />
-        콜라겐 부스터입니다.
-      </>
-    ),
-  },
-  {
-    label: '글램 Glam',
-    img: '/images/sub/img-lineup04.png',
-    title: 'JUVELOOK - Glam',
-    desc: (
-      <>
-        더 커진 입자크기로 진피층, 지방층에서 <br />
-        직접적인 볼륨 증가 효과를 기대할 수 있어 <br />
-        자연스러운 볼륨 개선에 도움을 줍니다.
-      </>
-    ),
   },
 ];
 
@@ -476,43 +424,6 @@ export default function CellAntiAginPage() {
         </div>
       </div>
       {/* anti process section end */}
-      {/* line up section start */}
-      <div className="line-up-section con-1440 tit-sec">
-        <div className="tit-wrap">
-          <div className="sub-tit">JUVELOOK Line-up</div>
-          <div className="tit">부위별 맞춤 입자 사이즈 가이드</div>
-        </div>
-        <div className="content">
-          {/* tab buttons */}
-          <div className="hide-tab">
-            {lineupTabs.map((tab, i) => (
-              <button
-                key={i}
-                className={`tab-btn ${activeTab === i ? 'active' : ''}`}
-                onClick={() => setActiveTab(i)}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-          {/* tab panels */}
-          <div className="tab-panel">
-            {lineupTabs.map((tab, i) => (
-              <div key={i} className={`tab-list ${activeTab === i ? 'active' : ''}`}>
-                <div className="img-box">
-                  <Image src={tab.img} alt="" width={160} height={345} />
-                </div>
-                <div className="info-box">
-                  <div className="tit">{tab.title}</div>
-                  <p className="txt">{tab.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      {/* line up section end */}
-
       {/* tab text section start */}
       <div className="tit-sec tab-process-section">
         <div className="tit-wrap" data-aos="fade-up">
@@ -728,10 +639,7 @@ export default function CellAntiAginPage() {
                 <div className="info-wrap">
                   <div className="tit">스컬트라</div>
                   <p className="txt">
-                    레디어스의 즉각적인 탄력 · 윤곽 보강에
-                    스컬트라의 장기 콜라겐 재생이 더해져
-                    짧은 타임라인과 긴 타임라인을 모두 잡는 
-                    탄력 시너지가 완성됩니다.
+                  셀 안티에이징이 피부 재생 환경을 조성하고스컬트라가 장기 콜라겐 생성을 유도해 노화 전반을 서서히 되돌리는 근본적 안티에이징이 됩니다.
                   </p>
                 </div>
               </Link>
@@ -748,11 +656,7 @@ export default function CellAntiAginPage() {
                 </div>
                 <div className="info-wrap">
                   <div className="tit">쥬베룩</div>
-                  <p className="txt">
-                    레디어스가 깊은 탄력 구조를 잡아주고,
-                    쥬베룩이 표층 결·윤기를 채워 탄력 + 피부결을 
-                    동시에 개선하는 복합 안티에이징 효과를 
-                    만듭니다.
+                  <p className="txt">재생 에너지 + 표층 콜라겐 생성이 결합되어 질감·잔주름·광채를 빠르게 개선하는 스킨 퀄리티 시너지가 완성됩니다.
                   </p>
                 </div>
               </Link>
@@ -912,9 +816,9 @@ export default function CellAntiAginPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

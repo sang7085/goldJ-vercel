@@ -40,12 +40,12 @@ const philImgs = [
     imgMob: '/images/sub/img-philsophy02-mob.jpg',
   },
   {
-    img: '/images/sub/img-philsophy01.jpg',
-    imgMob: '/images/sub/img-philsophy01-mob.jpg',
+    img: '/images/sub/img-philsophy03.jpg',
+    imgMob: '/images/sub/img-philsophy03-mob.jpg',
   },
   {
-    img: '/images/sub/img-philsophy02.jpg',
-    imgMob: '/images/sub/img-philsophy02-mob.jpg',
+    img: '/images/sub/img-philsophy04.jpg',
+    imgMob: '/images/sub/img-philsophy04-mob.jpg',
   },
 ];
 
@@ -96,94 +96,138 @@ const philTxt = [
 const historyData = [
   // 달마다 느는 구조
   {
-    year: 2023,
-    month: '03',
-    items: [
-      {
-        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
-        img: '/images/sub/img-history01.jpg',
-      },
-      {
-        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
-        img: '',
-      },
-    ],
-  },
-  {
-    year: 2023,
-    month: '01',
-    items: [
-      {
-        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
-        img: '',
-      },
-      {
-        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
-        img: '',
-      },
-    ],
-  },
-  {
     year: 2022,
-    month: '08',
+    // month: '03',
     items: [
       {
-        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
-        img: '/images/sub/img-history01.jpg',
-      },
-      {
-        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        txt: ['골드제이의원 개원'],
         img: '',
       },
     ],
   },
   {
-    year: 2021,
-    month: '08',
+    year: 2023,
+    // month: '01',
     items: [
+      {
+        txt: ['휴젤 프로토콜 개발센터 파트너 선정 & 바이리즌 심포지엄 SPEAKER'],
+        img: '',
+      },
       {
         txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
         img: '/images/sub/img-history01.jpg',
       },
       {
-        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        txt: ['가로확장입술필러 커스텀 입술필러 프로그램 개발'],
+        img: '',
+      },
+      {
+        txt: ['필러 시술 월 500cc 돌파'],
         img: '',
       },
     ],
   },
   {
-    year: 2021,
-    month: '07',
+    year: 2024,
+    // month: '08',
     items: [
       {
-        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
-        img: '/images/sub/img-history01.jpg',
+        txt: ['Atlas Aesthetics 저널 입술필러 집필'],
+        img: '',
       },
       {
-        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        txt: ['갈더마 레스틸렌입술 & 눈밑 Case Sharing 필러 대표 강연'],
+        img: '/images/sub/img-history02.jpg',
+      },
+      {
+        txt: ['갈더마 레스틸렌 아이라이트 런칭 심포지엄 런칭 멤버 아이라이트 SPEAKER'],
+        img: '/images/sub/img-history03.jpg',
+      },
+      {
+        txt: ['골드제이의원 이현주 대표원장, ‘탑어워즈 한국인물대상’ 수상'],
+        img: '',
+      },
+      {
+        txt: ['탑어워즈(Top Awards) 의료계·필러실리프팅부문 대상'],
+        img: '/images/sub/img-history04.jpg',
+      },
+      {
+        txt: ['브라이트아이즈 커스텀 눈밑시술 프로그램 개발'],
+        img: '',
+      },
+      {
+        txt: ['필러 시술 월 800cc 돌파'],
+        img: '',
+      },
+      {
+        txt: ['MBC 오늘N 입술노화편 자문 출연'],
+        img: '/images/sub/img-history05.jpg',
+      },
+      {
+        txt: ['콜라겐 센터 설립. 티베룩, 튠베룩 콜라겐 프로그램 개발 및 특허 상표권 등록'],
         img: '',
       },
     ],
   },
   {
-    year: 2021,
-    month: '05',
+    year: 2025,
+    // month: '08',
     items: [
       {
-        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
-        img: '/images/sub/img-history01.jpg',
-      },
-      {
-        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        txt: ['필러 시술 월 1000cc 돌파'],
         img: '',
       },
       {
-        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        txt: ['골드제이의원 확장개원'],
+        img: '/images/sub/img-history06.jpg',
+      },
+      {
+        txt: ['멀츠 벨로테로 BEC 선정 필러 가이드라인 시술법 공동 집필'],
         img: '',
       },
       {
-        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+        txt: ['멀츠 레디어스 트레이닝 센터 지정 및 MEX 라이브 세미나 진행'],
+        img: '/images/sub/img-history07.jpg',
+      },
+      {
+        txt: ['갈더마 "SKIN GALLERY“ 성수팝업 입술필러 대표 강연'],
+        img: '/images/sub/img-history08.jpg',
+      },
+      {
+        txt: ['갈더마 스킨부스터 런칭 멤버 참여 journey of glow SPEAKER'],
+        img: '/images/sub/img-history09.jpg',
+      },
+      {
+        txt: ['갈더마 스킨부스터 런칭 멤버 참여 journey of glow SPEAKER'],
+        img: '/images/sub/img-history09.jpg',
+      },
+      {
+        txt: ['커스텀 리프팅 프로그램 개발 (스캔 울쎄라 / 웜업 써마지)'],
         img: '',
+      },
+      {
+        txt: ['바임 글로벌 쥬베룩 주피터 심포지엄 쥬베룩 강연'],
+        img: '/images/sub/img-history10.jpg',
+      },
+      {
+        txt: ['가로확장입술필러 터치업키스 특허 상표권 등록'],
+        img: '',
+      },
+      {
+        txt: ['갈더마 HERO NIGHT 입술필러 대표 강연'],
+        img: '/images/sub/img-history11.jpg',
+      },
+      {
+        txt: ['Atlas Aesthetics 저널 레스틸렌 스킨부스터 비탈라이트 스페셜 에디터'],
+        img: '/images/sub/img-history12.jpg',
+      },
+      {
+        txt: ['브라이트아이즈 특허 상표권 등록'],
+        img: '',
+      },
+      {
+        txt: ['멀츠 벨로테로 엑스퍼트 심포지엄 필러 대표 강연'],
+        img: '/images/sub/img-history13.jpg',
       },
     ],
   },
@@ -410,7 +454,7 @@ export default function ClinicPage() {
       {/* sub ability section start */}
       <div className="tit-sec con-1440 ability-section">
         <div className="content">
-          <div className="left-box">
+          <div className="left-box" data-aos="fade-up">
             <div className="tit-wrap">
               <div className="tit">
                 Gold J, 기술을 [ <span>사용</span> ]하는 곳이 아닌
@@ -477,7 +521,7 @@ export default function ClinicPage() {
               </div>
             </div>
           </div>
-          <div className="right-box">
+          <div className="right-box" data-aos="fade-up">
             <div className="img-box">
               <Image
                 src={'/images/sub/img-ability-doctor.png'}
@@ -493,7 +537,7 @@ export default function ClinicPage() {
       {/* sub ability section end */}
       {/* sub heritage section start */}
       <div className="tit-sec con-1440 heritage-section">
-        <div className="left-box">
+        <div className="left-box" data-aos="fade-up">
           <div className="tit-wrap">
             <div className="sub-tit">The Heritage of Gold J Expertise</div>
             <div className="tit">Gold J 노하우의 원천</div>
@@ -504,7 +548,7 @@ export default function ClinicPage() {
             </p>
           </div>
         </div>
-        <div className="right-box">
+        <div className="right-box" data-aos="fade-up">
           <Image
             className="only-pc"
             src={'/images/sub/img-heritage.png'}
@@ -610,7 +654,7 @@ export default function ClinicPage() {
       {/* sub Philsophy section end */}
       {/* sub Specialty section start */}
       <div className="tit-sec con-1440 specialty-section">
-        <div className="tit-wrap">
+        <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Specialty</div>
           <div className="tit">
             황금비율 디자인,
@@ -621,7 +665,7 @@ export default function ClinicPage() {
             <br className="only-mob" /> 흐름과 균형을 디자인합니다.
           </p>
         </div>
-        <div className="content">
+        <div className="content" data-aos="fade-up">
           <div className="content-list">
             <div className="img-box">
               <Image
@@ -722,7 +766,7 @@ export default function ClinicPage() {
                 }}
                 key={i}
               >
-                <div className="month">{item.month}</div>
+                {/* <div className="month">{item.month}</div> */}
                 <div className="info-box">
                   {item.items.map((block, j) => (
                     <div className="info-list" key={j}>

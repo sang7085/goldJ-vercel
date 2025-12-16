@@ -279,7 +279,7 @@ export type SubTopData = {
     "age-reset/standard/radiesse": {
       title: "RADIESSE",
       subTitle: "레디어스",
-      desc: "피부 깊은 층부터 차오르는 탄력1형과 3형 콜라겐을 동시에 활성화하는 골드제이 레디어스",
+      desc: "피부 깊은 층부터 차오르는 탄력 \n 1형과 3형 콜라겐을 동시에 활성화하는 골드제이 레디어스",
       img: "/images/sub/subTop/sub-top-radiesse.jpg",
       imgMob: "/images/sub/subTop/sub-top-radiesse-mob.jpg",
       white: true,
@@ -289,7 +289,7 @@ export type SubTopData = {
     "age-reset/standard/sculptra": {
       title: "SCULPTRA",
       subTitle: "스컬트라",
-      desc: "스컬트라는 미국FDA승인 유럽 CE 인증 한국 식약처 허가를 동시에 받은 글로벌 브랜드 입니다",
+      desc: "스컬트라는 미국FDA승인 유럽 CE 인증 한국 식약처 허가를 \n 동시에 받은 글로벌 브랜드 입니다",
       img: "/images/sub/subTop/sub-top-sculptra.jpg",
       imgMob: "/images/sub/subTop/sub-top-sculptra-mob.jpg",
       white: true,
@@ -299,7 +299,7 @@ export type SubTopData = {
     "age-reset/standard/juvelook": {
       title: "JUVE LOOK",
       subTitle: "쥬베룩",
-      desc: "다공성 망상 구조 PDLLA 성분 피부 속부터 꽉 채우는 골드제이 쥬베룩 Technology",
+      desc: "다공성 망상 구조 PDLLA 성분 \n 피부 속부터 꽉 채우는 골드제이 쥬베룩 Technology",
       img: "/images/sub/subTop/sub-top-juvelook.jpg",
       imgMob: "/images/sub/subTop/sub-top-juvelook-mob.jpg",
       white: true,
@@ -309,7 +309,7 @@ export type SubTopData = {
     "age-reset/standard/cell-anti-aging": {
       title: "Cellular Anti-Aging",
       subTitle: "셀 안티에이징",
-      desc: "시간이 지나며 무너진 피부 균형을, 스스로 회복할 수 있도록 돕는 셀 안티에이징 프로그램",
+      desc: "시간이 지나며 무너진 피부 균형을, \n 스스로 회복할 수 있도록 돕는 셀 안티에이징 프로그램",
       img: "/images/sub/subTop/sub-top-cell-anti-aging.jpg",
       imgMob: "/images/sub/subTop/sub-top-cell-anti-aging-mob.jpg",
       white: true,
@@ -319,7 +319,7 @@ export type SubTopData = {
     "age-reset/standard/elravie-re2o": {
       title: "ELRAVIE RE2O",
       subTitle: "엘라비에 리투오",
-      desc: "시간이 지나며 무너진 피부 균형을, 스스로 회복할 수 있도록 돕는 셀 안티에이징 프로그램",
+      desc: "순수 콜라겐과 엘라스틴을 함유한 \n 올인원 스킨부스터",
       img: "/images/sub/subTop/sub-top-elravie-re2o.jpg",
       imgMob: "/images/sub/subTop/sub-top-elravie-re2o-mob.jpg",
       white: true,

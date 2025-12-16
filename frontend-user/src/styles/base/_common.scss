@@ -2026,6 +2026,8 @@ body {
       }
 
       .info-box {
+        flex-shrink: 0;
+        width: 71rem;
         .name {
           @include flex($align: center);
           font-family: $NanumMyeongjo;
@@ -2210,6 +2212,20 @@ body {
         }
       }
     }
+  }
+}
+
+.flow-txt-section {
+  padding: 12rem 0;
+  font-family: $fahkwang;
+  font-size: 11rem;
+  font-weight: 300;
+  .item {
+    opacity: 0.3;
+  }
+
+  @media (max-width: 1023px) {
+    padding: 3rem 0;
   }
 }
 
@@ -4284,7 +4300,7 @@ body {
   background: url('/images/sub/img-cert-tiverook.jpg') no-repeat 0 / cover;
 
   .content {
-    max-width: 55rem;
+    max-width: 61rem;
 
     .tit-wrap {
       text-align: left;
@@ -4492,9 +4508,6 @@ body {
 .balance-section {
   @include flex($align: center, $justify: space-between);
 
-  .left-box {
-  }
-
   .right-box {
     width: 64.4rem;
 
@@ -4533,6 +4546,7 @@ body {
             font-size: 1.8rem;
             font-weight: 400;
             line-height: 160%;
+            letter-spacing: -0.36px;
             color: $color-gray-700;
           }
         }
@@ -8952,6 +8966,7 @@ body {
         text-align: center;
 
         .tit {
+          margin-top: 4rem;
           font-family: $fahkwang;
           font-size: 2.8rem;
           font-weight: 300;
@@ -9004,6 +9019,7 @@ body {
 
         .tit-wrap {
           .tit {
+            margin-top: 1.2rem;
             font-size: 1.6rem;
           }
 
