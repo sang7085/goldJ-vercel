@@ -26,24 +26,28 @@ RectAreaLightUniformsLib.init();
 
 const liftingData = [
   {
+    url: "/ko/lifting/signature/thermage-flx",
     img: '/images/common/img-lifting-01.png',
     imgOn: '/images/common/img-lifting-01-on.png',
     mobImg: '/images/common/img-lifting-01-mob.png',
     mobTxt: '써마지FLX',
   },
   {
+    url: "/ko/lifting/signature/scan-ulthera",
     img: '/images/common/img-lifting-02.png',
     imgOn: '/images/common/img-lifting-02-on.png',
     mobImg: '/images/common/img-lifting-02-mob.png',
     mobTxt: '스캔울쎄라',
   },
   {
+    url: "/ko/lifting/standard/titanium",
     img: '/images/common/img-lifting-03.png',
     imgOn: '/images/common/img-lifting-03-on.png',
     mobImg: '/images/common/img-lifting-03-mob.png',
     mobTxt: '티타늄',
   },
   {
+    url: "/ko/lifting/standard/oligio",
     img: '/images/common/img-lifting-04.png',
     imgOn: '/images/common/img-lifting-04-on.png',
     mobImg: '/images/common/img-lifting-04-mob.png',
@@ -53,6 +57,7 @@ const liftingData = [
 
 const fillerData = [
   {
+    url: "/ko/filler/signature/touchup-kiss",
     img: '/images/common/img-filler-01.png',
     imgOn: '/images/common/img-filler-01-on.png',
     mobImg: '/images/common/img-filler-01-mob.png',
@@ -63,6 +68,7 @@ const fillerData = [
     ),
   },
   {
+    url: "/ko/filler/signature/bright-eyes",
     img: '/images/common/img-filler-02.png',
     imgOn: '/images/common/img-filler-02-on.png',
     mobImg: '/images/common/img-filler-02-mob.png',
@@ -73,6 +79,7 @@ const fillerData = [
     ),
   },
   {
+    url: "/ko/lifting/standard/custom-forehead",
     img: '/images/common/img-filler-03.png',
     imgOn: '/images/common/img-filler-03-on.png',
     mobImg: '/images/common/img-filler-03-mob.png',
@@ -353,7 +360,7 @@ export default function LiftingFillerSec() {
 
                 <div className="item-wrap">
                   {liftingData.map((item, i) => (
-                    <Link href="#" className="item" key={i}>
+                    <Link href={item.url} className="item" key={i}>
                       <Image className="only-pc" src={item.img} alt="" fill />
                       <Image className="only-pc on" src={item.imgOn} alt="" fill />
                       <div className="mob-item only-mob">
@@ -400,7 +407,7 @@ export default function LiftingFillerSec() {
 
                 <div className="item-wrap">
                   {fillerData.map((item, i) => (
-                    <Link href="#" className="item" key={i}>
+                    <Link href={item.url} className="item" key={i}>
                       <Image className="only-pc" src={item.img} alt="" fill />
                       <Image className="on only-pc" src={item.imgOn} alt="" fill />
                       <div className="mob-item only-mob">

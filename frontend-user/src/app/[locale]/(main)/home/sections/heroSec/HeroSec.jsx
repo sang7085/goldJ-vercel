@@ -193,7 +193,7 @@ export default function HeroSection() {
           골드제이의원은 내원하시는 모든 분들의 개성을 존중하며, <br className="only-pc" />
           섬세한 손길과 정직한 진료로 진정성 있는 아름다움을 완성합니다.
         </div>
-        <Link href="#" className="primary-btn big">
+        <Link href={"/ko/about/clinic"} className="primary-btn big">
           <span>About Gold J</span>
         </Link>
       </div>

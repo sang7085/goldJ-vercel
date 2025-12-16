@@ -172,7 +172,7 @@ export default function BeforeAfterSec() {
           </button>
         ))}
       </div>
-      <Link href="#" className="primary-btn big center">
+      <Link href={"/ko/promotion"} className="primary-btn big center">
         <span>비포 & 애프터 전체보기</span>
       </Link>
     </section>

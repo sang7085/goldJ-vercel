@@ -229,7 +229,7 @@ export default function Header() {
             <div className="login">LOGIN</div>
           </div>
           <div className="promo-box">
-            <Link href="#" className="primary-btn">
+            <Link href={"/ko/promotion"} className="primary-btn">
               <span>PROMOTION</span>
             </Link>
           </div>
@@ -260,7 +260,7 @@ export default function Header() {
           </div>
           <ul className="sns-box">
             <li>
-              <Link href="#">
+              <Link href={"/ko/promotion"}>
                 <div className="img-box">
                   <Image src="/images/icons/icon-sns01-mo.svg" alt="" fill />
                 </div>
@@ -284,7 +284,7 @@ export default function Header() {
               </Link>
             </li>
             <li>
-              <Link href="#">
+              <Link href={"/ko/review"}>
                 <div className="img-box">
                   <Image src="/images/icons/icon-sns04-mo.svg" alt="" fill />
                 </div>

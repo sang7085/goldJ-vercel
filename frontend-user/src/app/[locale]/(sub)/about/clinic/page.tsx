@@ -259,15 +259,20 @@ export default function ClinicPage() {
 
   // hands
   useEffect(() => {
-    gsap.to(pin.current, {
+    if (!sectionRef.current || !pin.current) return;
+
+    const maskTween = gsap.to(pin.current, {
       scrollTrigger: {
         trigger: sectionRef.current,
         start: 'top top',
         end: 'bottom bottom',
         scrub: 1,
         onUpdate: (self) => {
+          if (!pin.current) return;
+
           const progress = self.progress * 100;
           const current = 100 - progress;
+
           pin.current.style.maskPosition = `${current}% 0%`;
           pin.current.style.webkitMaskPosition = `${current}% 0%`;
         },
@@ -285,6 +290,7 @@ export default function ClinicPage() {
 
     liRefs.current.forEach((el: HTMLLIElement | null, i: number) => {
       if (!el) return;
+
       tl.to(
         el,
         {
@@ -294,6 +300,13 @@ export default function ClinicPage() {
         i
       );
     });
+
+    return () => {
+      maskTween.scrollTrigger && maskTween.scrollTrigger.kill();
+      maskTween.kill();
+      tl.scrollTrigger && tl.scrollTrigger.kill();
+      tl.kill();
+    };
   }, []);
 
   // philsophy
@@ -789,14 +802,31 @@ export default function ClinicPage() {
       {/* Brand Message section start */}
       <div className="brand-message-section con-1440">
         <div className="tit-wrap">
-          <div className="tit">당신의 가장 빛나는 순간,<br/> 지금 골드제이에서</div>
+          <div className="tit">
+            당신의 가장 빛나는 순간,
+            <br /> 지금 골드제이에서
+          </div>
           <p className="txt">
-            당신의 가장 빛나는 순간을 지금, Gold J에서 만나보세요. 한 사람의 얼굴을 넘어, 한 사람의 자신감을 디자인합니다. 오늘의 선택이 내일의 황금빛 변화를 만듭니다. 지금 바로 1:1 맞춤 상담을 예약하세요.
+            당신의 가장 빛나는 순간을 지금, Gold J에서 만나보세요. 한 사람의 얼굴을 넘어, 한 사람의
+            자신감을 디자인합니다. 오늘의 선택이 내일의 황금빛 변화를 만듭니다. 지금 바로 1:1 맞춤
+            상담을 예약하세요.
           </p>
         </div>
         <div className="img-box">
-          <Image className="only-pc" src={"/images/sub/img-brand-message.jpg"} alt="" width={1440} height={532} />
-          <Image className="only-mob" src={"/images/sub/img-brand-message-mob.jpg"} alt="" width={332} height={356} />
+          <Image
+            className="only-pc"
+            src={'/images/sub/img-brand-message.jpg'}
+            alt=""
+            width={1440}
+            height={532}
+          />
+          <Image
+            className="only-mob"
+            src={'/images/sub/img-brand-message-mob.jpg'}
+            alt=""
+            width={332}
+            height={356}
+          />
         </div>
       </div>
       {/* Brand Message section end */}
