@@ -128,6 +128,33 @@ const equipData = [
   },
 ];
 
+// hands section data
+const handsData = [
+  {
+    img: '/images/sub/img-hand-custom-skinbooster01.jpg',
+    tit: '1:1 맞춤 블렌딩 설계',
+    txt: (
+      <>
+        정형화된 시술이 아닌 피부 타입, 노화 정도, 라이프 스타일에 맞춘 '최적의 조합’을 설계합니다.
+      </>
+    ),
+  },
+  {
+    img: '/images/sub/img-hand-custom-skinbooster02.jpg',
+    tit: '통증 최소화 노하우',
+    txt: (
+      <>통증을 최소화하는 특화 장비와 숙련된 테크닉을 적용하여 편안한 시술 경험을 선사합니다.</>
+    ),
+  },
+  {
+    img: '/images/sub/img-hand-custom-skinbooster03.jpg',
+    tit: '정품 / 정량 사용 원칙',
+    txt: (
+      <>정품 인증 제품만을 정량 사용하여 안전하고 신뢰할 수 있는 결과를 약속합니다.</>
+    ),
+  }
+];
+
 // core-value section data
 const coreValueData = [
   {
@@ -168,35 +195,7 @@ const coreValueData = [
   },
 ];
 
-// hands section data
-const handsData = [
-  {
-    img: '/images/sub/img-hand-custom-skinbooster01.jpg',
-    tit: '1:1 맞춤 블렌딩 설계',
-    txt: (
-      <>
-        정형화된 시술이 아닌 피부 타입, 노화 정도, 라이프 스타일에 맞춘 '최적의 조합’을 설계합니다.
-      </>
-    ),
-  },
-  {
-    img: '/images/sub/img-hand-custom-skinbooster02.jpg',
-    tit: '통증 최소화 노하우',
-    txt: (
-      <>통증을 최소화하는 특화 장비와 숙련된 테크닉을 적용하여 편안한 시술 경험을 선사합니다.</>
-    ),
-  },
-  {
-    img: '/images/sub/img-hand-custom-skinbooster03.jpg',
-    tit: '정품 / 정량 사용 원칙',
-    txt: (
-      <>정품 인증 제품만을 정량 사용하여 안전하고 신뢰할 수 있는 결과를 약속합니다.</>
-    ),
-  }
-];
-
 export default function CustomSkinBoosterPage() {
-  const isDevice = useDevice();
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
   const [activeIndex, setActiveIndex] = useState(0);

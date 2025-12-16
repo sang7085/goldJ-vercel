@@ -418,8 +418,10 @@ export default function LipFillerPage() {
             <div className="tit">{certData[0]?.tit}</div>
             <p className="txt">{certData[0]?.txt}</p>
           </div>
-          <div className="img-box">
-            <p className="txt">{certData[0]?.certTxt}</p>
+          <div className="img-wrap">
+            <div className="img-box">
+              <p className="txt">{certData[0]?.certTxt}</p>
+            </div>
           </div>
           <div className="cert-box">
             <Image src={certData[0]!.certImg} alt="" width={212} height={300} />
