@@ -1,0 +1,14 @@
+# 개발 환경용 Dockerfile (Hot Reload 지원)
+FROM node:20-alpine
+
+WORKDIR /app
+
+# package.json 복사 및 의존성 설치
+COPY package*.json ./
+RUN npm install --legacy-peer-deps
+
+# 나머지 파일은 볼륨 마운트로 처리 (Hot Reload)
+
+EXPOSE 3000
+
+CMD ["npm", "run", "dev"]

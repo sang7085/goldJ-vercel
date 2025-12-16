@@ -1,3 +1,0 @@
--- AlterTable
-ALTER TABLE "Submission" ALTER COLUMN "reserveDate" SET DATA TYPE DATE,
-ALTER COLUMN "reserveTime" SET DATA TYPE TIME;
