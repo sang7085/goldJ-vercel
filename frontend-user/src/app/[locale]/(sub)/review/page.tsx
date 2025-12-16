@@ -36,6 +36,16 @@ export default function ReviewPage() {
             <Image src={'/images/sub/img-sub-logo.svg'} alt="" width={120} height={120} />
           </div>
         </div>
+        <div className="content">
+          <div className="tab-btn-wrap">
+            <button className="tab-btn active">전체</button>
+            <button className="tab-btn">시그니처 리프팅</button>
+            <button className="tab-btn">시그니처 필러</button>
+            <button className="tab-btn">에이지 리셋 솔루션</button>
+            <button className="tab-btn">피부교정</button>
+            <button className="tab-btn">골드컷</button>
+          </div>
+        </div>
       </div>
     </>
   );
