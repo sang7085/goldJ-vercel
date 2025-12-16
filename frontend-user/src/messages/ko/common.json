@@ -82,16 +82,14 @@
         "title": "골드컷",
         "premium": "프리미엄 지방분해 솔루션"
       },
-      "mens": {
-        "title": "맨즈",
-        "filler": "필러",
-        "lifting": "리프팅"
-      },
       "column": {
         "title": "칼럼"
       },
       "promotion": {
         "title": "프로모션"
+      },
+      "review": {
+        "title": "비포애프터"
       }
     },
     "login": "로그인 | 회원가입",

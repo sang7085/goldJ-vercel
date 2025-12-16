@@ -139,6 +139,14 @@ export default function Header() {
     }
   };
 
+  // toggleMenu 후 페이지 이동할 때 Lenis 복구
+  useEffect(() => {
+    lenis?.start();
+    setIsHeaderOpen(false);
+    setIsLenisPrevent(false);
+    setIsDown(null);
+  }, [pathname]);
+
   const downMenu = (index: any) => {
     setIsDown(isDown === index ? null : index);
   };
@@ -147,239 +155,27 @@ export default function Header() {
     setIsLangListOpen(isLangListOpen ? false : true);
   };
 
+  const handleDepth1Click = (i: number, path: string) => {
+    // 🔹 서브메뉴 없으면 → 바로 이동
+    if (!subMenus[i]?.length) {
+      lenis?.start();
+      setIsHeaderOpen(false);
+      setIsLenisPrevent(false);
+      setIsDown(null);
+  
+      window.location.href = path; // or router.push
+      return;
+    }
+  
+    // 🔹 서브메뉴 있으면 → 기존 동작
+    downMenu(i);
+  };
+
   return (
     <header
       onMouseLeave={mouseLeave}
       className={`${isHeaderOpen ? 'active' : ''} ${isScroll === false && isHeaderOpen !== true ? 'scroll-down' : ''}`}
     >
-      {/* {isDevice === 'tablet' || isDevice === 'mobile' ? (
-        <div className="header-mob">
-          <div className="header-wrap">
-            <h1 className="logo">
-              <Link href="/">
-                <Image src="/images/common/logo.svg" alt="골드제이 로고" fill />
-              </Link>
-            </h1>
-            <div className="utils">
-              <div
-                className={`lang-btn-wrap ${isLangListOpen ? 'active' : ''}`}
-                onClick={handleClickLangBtn}
-              >
-                <button className="lang-box">
-                  <div className="img-box">
-                    <Image src={`/images/icons/icon-lang-${currentLocale}.svg`} alt="" fill></Image>
-                  </div>
-                  <div className="lang-btn">{localeTextMatcher(currentLocale)}</div>
-                </button>
-                <ul className="lang-list-wrap">
-                  {locales
-                    .filter((locale: string) => locale !== currentLocale)
-                    .map((locale: string) => (
-                      <Link key={locale} href={pathname} locale={locale} className="lang-list">
-                        <div className="img-box">
-                          <Image
-                            src={`/images/icons/icon-lang-${locale}.svg`}
-                            alt={`language_icon_${locale}`}
-                            fill
-                          />
-                        </div>
-                        <div className="lang-btn">{localeTextMatcher(locale)}</div>
-                      </Link>
-                    ))}
-                </ul>
-              </div>
-              <Link className="my-page" href="#">
-                <div className="img-box">
-                  <Image src="/images/icons/icon-mypage.svg" alt="" fill></Image>
-                </div>
-              </Link>
-            </div>
-            <button role="button" className="hamberger-menu" onClick={toggleMenu}>
-              <Image src="/images/icons/icon-hamberger.svg" alt="햄버거 메뉴" fill />
-            </button>
-          </div>
-          <div className="dimd" onClick={toggleMenu}></div>
-          <div className="slide-menu" data-lenis-prevent={isLenisPrevent}>
-            <div className="profile">
-              <div className="profile-box"></div>
-              <div className="login">LOGIN</div>
-            </div>
-            <div className="promo-box">
-              <Link href="#" className="primary-btn">
-                <span>PROMOTION</span>
-              </Link>
-            </div>
-            <div className="menu-wrap">
-              {menus.map((menu, i) => (
-                <div
-                  className={`list depth1 ${isDown === i ? 'active' : ''}`}
-                  key={i}
-                  onClick={() => downMenu(i)}
-                >
-                  <button className={`list-tit ${!subMenus[i]?.length ? 'none' : ''}`}>
-                    <span>{menu.name}</span>
-                  </button>
-                  <div className="depth2">
-                    {subMenus[i]?.map((list: any, idx: number) => (
-                      <ul key={idx}>
-                        {list.title && <li className="title">{list.title}</li>}
-                        {list.items.map((item: any, itemIdx: number) => (
-                          <li key={itemIdx}>
-                            <Link href={item.path}>{item.name}</Link>
-                          </li>
-                        ))}
-                      </ul>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <ul className="sns-box">
-              <li>
-                <Link href="#">
-                  <div className="img-box">
-                    <Image src="/images/icons/icon-sns01-mo.svg" alt="" fill />
-                  </div>
-                  <span>프로모션</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="#">
-                  <div className="img-box">
-                    <Image src="/images/icons/icon-sns02-mo.svg" alt="" fill />
-                  </div>
-                  <span>카톡상담</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="#">
-                  <div className="img-box">
-                    <Image src="/images/icons/icon-sns03-mo.svg" alt="" fill />
-                  </div>
-                  <span>시술예약</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="#">
-                  <div className="img-box">
-                    <Image src="/images/icons/icon-sns04-mo.svg" alt="" fill />
-                  </div>
-                  <span>전후사진</span>
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-      ) : (
-        <div className={`header-pc`}>
-          <h1 className="logo">
-            <Link href="/">
-              <Image src="/images/common/logo.svg" alt="골드제이 로고" fill />
-            </Link>
-          </h1>
-
-          <ul className="gnb">
-            {menus.map((menu, i) => (
-              <li key={i} onMouseEnter={() => mouseEnter(i)}>
-                <Link href={menu.path}>{menu.name}</Link>
-              </li>
-            ))}
-          </ul>
-
-          <div className="utils">
-            <div
-              className={`lang-btn-wrap ${isLangListOpen ? 'active' : ''}`}
-              onClick={handleClickLangBtn}
-            >
-              <button className="lang-box">
-                <div className="img-box">
-                  <Image src={`/images/icons/icon-lang-${currentLocale}.svg`} alt="" fill></Image>
-                </div>
-                <div className="lang-btn">{localeTextMatcher(currentLocale)}</div>
-              </button>
-              <ul className="lang-list-wrap">
-                {locales
-                  .filter((locale: string) => locale !== currentLocale)
-                  .map((locale: string) => (
-                    <Link key={locale} href={pathname} locale={locale} className="lang-list">
-                      <div className="img-box">
-                        <Image
-                          src={`/images/icons/icon-lang-${locale}.svg`}
-                          alt={`language_icon_${locale}`}
-                          fill
-                        />
-                      </div>
-                      <div className="lang-btn">{localeTextMatcher(locale)}</div>
-                    </Link>
-                  ))}
-              </ul>
-            </div>
-            <Link className="my-page" href="#">
-              <div className="img-box">
-                <Image src="/images/icons/icon-mypage.svg" alt="" fill></Image>
-              </div>
-            </Link>
-          </div>
-
-          <div className={`sub-menu ${hoverIndex !== null && isScroll === true ? 'active' : ''}`}>
-            {subMenus.map((menuWrap: any, i: number) =>
-              menuWrap.length ? (
-                <div className={`sub-menu-list ${hoverIndex === i ? 'active' : ''}`} key={i}>
-                  {menuWrap.map((list: any, idx: number) => (
-                    <ul key={idx}>
-                      {list.title && <li className="title">{list.title}</li>}
-                      {list.items.map((item: any, itemIdx: number) => (
-                        <li key={itemIdx}>
-                          <Link href={item.path}>{item.name}</Link>
-                        </li>
-                      ))}
-                    </ul>
-                  ))}
-                </div>
-              ) : null
-            )}
-            <div className="head-promo">
-              <div className="promo-wrap">
-                <Swiper
-                  modules={[Navigation, Autoplay]}
-                  dir="ltr"
-                  spaceBetween={0}
-                  slidesPerView={1}
-                  navigation={{
-                    prevEl: '.swiper-next',
-                    nextEl: '.swiper-prev',
-                  }}
-                  autoplay={{ delay: 2500, disableOnInteraction: false }}
-                  loop={true}
-                >
-                  <SwiperSlide>
-                    <Link href="#">
-                      <Image src="/images/common/img-head-promo01.png" alt="배너1" fill />
-                    </Link>
-                  </SwiperSlide>
-                  <SwiperSlide>
-                    <Link href="#">
-                      <Image src="/images/common/img-head-promo01.png" alt="배너2" fill />
-                    </Link>
-                  </SwiperSlide>
-                  <SwiperSlide>
-                    <Link href="#">
-                      <Image src="/images/common/img-head-promo01.png" alt="배너3" fill />
-                    </Link>
-                  </SwiperSlide>
-                  <SwiperSlide>
-                    <Link href="#">
-                      <Image src="/images/common/img-head-promo01.png" alt="배너4" fill />
-                    </Link>
-                  </SwiperSlide>
-                </Swiper>
-                <button className="swiper-prev" aria-label="이전 슬라이드"></button>
-                <button className="swiper-next" aria-label="다음 슬라이드"></button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )} */}
       {/* header mob */}
       <div className="header-mob">
         <div className="header-wrap">
@@ -442,7 +238,7 @@ export default function Header() {
               <div
                 className={`list depth1 ${isDown === i ? 'active' : ''}`}
                 key={i}
-                onClick={() => downMenu(i)}
+                onClick={() => handleDepth1Click(i, menu.path)}
               >
                 <button className={`list-tit ${!subMenus[i]?.length ? 'none' : ''}`}>
                   <span>{menu.name}</span>
@@ -498,6 +294,7 @@ export default function Header() {
           </ul>
         </div>
       </div>
+
       {/* header pc */}
       <div className={`header-pc`}>
         <h1 className="logo">

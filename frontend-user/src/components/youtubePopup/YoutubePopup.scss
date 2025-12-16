@@ -2,9 +2,7 @@
 @use '../../styles/abstracts/variables' as *;
 
 .youtube-popup {
-    position: absolute;
-    top: 60rem;
-    left: 13rem;
+    @include pos($type: fixed, $bottom: 4rem, $left: 4rem);
     width: 46rem;
     border-radius: 3rem;
     overflow: hidden;
@@ -119,3 +117,8 @@
     }
   }
   
+  @media (max-width: 1023px) {
+    .youtube-popup {
+      display: none;
+    }
+  }

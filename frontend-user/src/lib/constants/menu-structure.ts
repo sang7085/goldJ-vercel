@@ -138,25 +138,25 @@ export const menuStructure: any[] = [
       },
     ],
   },
-  {
-    id: 'mens',
-    url: '/mens',
-    depth2: [
-      {
-        url: "/mens/filler",
-        depth3: [
-          {
-            id: 'filler',
-            url: '/mens/filler',
-          },
-          {
-            id: 'lifting',
-            url: '/mens/lifting',
-          },
-        ]
-      }
-    ],
-  },
+  // {
+  //   id: 'mens',
+  //   url: '/mens',
+  //   depth2: [
+  //     {
+  //       url: "/mens/filler",
+  //       depth3: [
+  //         {
+  //           id: 'filler',
+  //           url: '/mens/filler',
+  //         },
+  //         {
+  //           id: 'lifting',
+  //           url: '/mens/lifting',
+  //         },
+  //       ]
+  //     }
+  //   ],
+  // },
   {
     id: 'column',
     url: '/column',
@@ -164,5 +164,9 @@ export const menuStructure: any[] = [
   {
     id: 'promotion',
     url: '/promotion',
+  },
+  {
+    id: 'review',
+    url: '/review',
   },
 ];

@@ -123,9 +123,9 @@ export default function PromotionPage() {
             <Image src={"/images/sub/img-promo-detail-demo.jpg"} alt="" width={900} height={1080} />
           </div>
         </div>
-        <div className="primary-btn big center">
+        <button className="primary-btn big center">
           <span>목록보기</span>
-        </div>
+        </button>
       </div>
     </>
   );
