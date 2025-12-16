@@ -25,22 +25,22 @@ enum Role {
   ADMIN
 }
 
-enum BoardType {
-  EVENT // 이벤트
-  BOARD // 
-  NEWS // 소식/언론
-  REVIEW // 후기
-  YOUTUBE // 유튜브(첫눈애띠네)
-  POPUP
-}
+//enum BoardType {
+//  EVENT // 이벤트
+//  BOARD // 
+//  NEWS // 소식/언론
+//  REVIEW // 후기
+//  YOUTUBE // 유튜브(첫눈애띠네)
+//  POPUP
+//}
 
-enum SubmissionType {
-  RESERVE // 온라인 예약
-  COUNSEL // 온라인 상담
-  ADVERT // 제휴/광고 문의
-  EVENT // 이벤트 파생 상담 폼 
-  QUICK // main 빠른 상담 폼
-}
+//enum SubmissionType {
+//  RESERVE // 온라인 예약
+//  COUNSEL // 온라인 상담
+//  ADVERT // 제휴/광고 문의
+//  EVENT // 이벤트 파생 상담 폼 
+//  QUICK // main 빠른 상담 폼
+//}
 
 // ==============================================
 // 사용자 모델
@@ -63,7 +63,7 @@ model User {
 // ==============================================
 model Board {
   seq         Int       @id @default(autoincrement())
-  code        BoardType
+  code        String
   cate        String?
   title       String
   content     String?
@@ -85,7 +85,7 @@ model Board {
 // ==============================================
 model Submission {
   seq         Int            @id @default(autoincrement())
-  code        SubmissionType
+  code        String
   cate        String?
   name        String
   hp          String?
@@ -179,7 +179,7 @@ model SettingScheduleDefault {
 }
 
 // ==============================================
-// 예약/상담 특정일(스케줄) 설정 
+// 스케줄 설정 
 // ==============================================
 model SettingSchedule {
   seq       Int      @id @default(autoincrement())
@@ -222,3 +222,8 @@ model Visit {
   timestamp DateTime  @default(now()) @db.Timestamptz(3)
   uniqueId  String?
 }
+
+
+// ==============================================
+// 예약/상담 특정일(스케줄) 설정 
+// ==============================================
