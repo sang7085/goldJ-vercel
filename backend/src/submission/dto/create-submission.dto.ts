@@ -1,7 +1,6 @@
-import { SubmissionType } from '@prisma/client';
+// import { SubmissionType } from '@prisma/client';
 import {
   IsArray,
-  IsEnum,
   IsNotEmpty,
   IsOptional,
   IsString,
@@ -10,8 +9,8 @@ import {
 
 export class CreateSubmissionDto {
   @IsNotEmpty()
-  @IsEnum(SubmissionType)
-  code: SubmissionType;
+  // @IsEnum(SubmissionType)
+  code: string;
 
   @IsOptional()
   @IsString()
@@ -63,6 +62,14 @@ export class CreateSubmissionDto {
   @IsOptional()
   @IsString()
   etc3?: string;
+
+  @IsOptional()
+  @IsString()
+  etc4?: string;
+
+  @IsOptional()
+  @IsString()
+  etc5?: string;
 
   @IsOptional()
   @IsString()

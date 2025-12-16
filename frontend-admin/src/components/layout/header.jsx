@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import styles from '@/styles/components/layout/Header.module.css';
-import {useState, useEffect} from 'react';
-import {usePathname, useSearchParams} from 'next/navigation';
-import {useAuth} from '@/hooks/useAuth';
+import { useState, useEffect } from 'react';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { useAuth } from '@/hooks/useAuth';
 import { dashboardAPI } from '@/lib/api';
 import Image from 'next/image';
 
@@ -67,7 +67,7 @@ export default function Header() {
             <header className={styles.header}>
                 <h1 className={styles.theone_logo}>
                     <Link href={'/'} title='홈으로'>
-                        <Image src='/logo.svg' alt='로고' width={150} height={50} />
+                        <Image src='/logo.svg' alt='로고' width={220} height={50} />
                     </Link>
                 </h1>
 
@@ -120,7 +120,7 @@ export default function Header() {
                                                 <path d='M212.31-140q-29.83 0-51.07-21.24Q140-182.48 140-212.31v-535.38q0-29.83 21.24-51.07Q182.48-820 212.31-820h535.38q29.83 0 51.07 21.24Q820-777.52 820-747.69v535.38q0 29.83-21.24 51.07Q777.52-140 747.69-140H212.31Zm0-60h535.38q5.39 0 8.85-3.46t3.46-8.85V-680H200v467.69q0 5.39 3.46 8.85t8.85 3.46ZM310-490q-12.75 0-21.38-8.63-8.62-8.63-8.62-21.38 0-12.76 8.62-21.37Q297.25-550 310-550h340q12.75 0 21.38 8.63 8.62 8.63 8.62 21.38 0 12.76-8.62 21.37Q662.75-490 650-490H310Zm0 160q-12.75 0-21.38-8.63-8.62-8.63-8.62-21.38 0-12.76 8.62-21.37Q297.25-390 310-390h180q12.75 0 21.38 8.63 8.62 8.63 8.62 21.38 0 12.76-8.62 21.37Q502.75-330 490-330H310Z'></path>
                                             </svg>
                                         </span>
-                                        <p>커뮤니티</p>
+                                        <p>게시판</p>
                                     </div>
                                     <div>
                                         <span className={`${styles.right_arrow} ${openMenus.includes(1) || isCommunityActive ? styles.arrow_open : ''}`}>
@@ -139,7 +139,7 @@ export default function Header() {
                                                     <path d='M480-480Zm0 280q-116 0-198-82t-82-198q0-116 82-198t198-82q116 0 198 82t82 198q0 116-82 198t-198 82Zm0-80q83 0 141.5-58.5T680-480q0-83-58.5-141.5T480-680q-83 0-141.5 58.5T280-480q0 83 58.5 141.5T480-280Z'></path>
                                                 </svg>
                                             </span>
-                                            <p>이벤트</p>
+                                            <p>칼럼</p>
                                         </Link>
                                     </li>
 
@@ -150,7 +150,7 @@ export default function Header() {
                                                     <path d='M480-480Zm0 280q-116 0-198-82t-82-198q0-116 82-198t198-82q116 0 198 82t82 198q0 116-82 198t-198 82Zm0-80q83 0 141.5-58.5T680-480q0-83-58.5-141.5T480-680q-83 0-141.5 58.5T280-480q0 83 58.5 141.5T480-280Z'></path>
                                                 </svg>
                                             </span>
-                                            <p>첫눈애띠네(유튜브)</p>
+                                            <p>프로모션</p>
                                         </Link>
                                     </li>
 
@@ -161,10 +161,10 @@ export default function Header() {
                                                     <path d='M480-480Zm0 280q-116 0-198-82t-82-198q0-116 82-198t198-82q116 0 198 82t82 198q0 116-82 198t-198 82Zm0-80q83 0 141.5-58.5T680-480q0-83-58.5-141.5T480-680q-83 0-141.5 58.5T280-480q0 83 58.5 141.5T480-280Z'></path>
                                                 </svg>
                                             </span>
-                                            <p>소식/언론</p>
+                                            <p>비포에프터</p>
                                         </Link>
                                     </li>
-
+{/* 
                                     <li className={isBoardPage && boardCode === 'REVIEW' ? styles.on : ''}>
                                         <Link href={'/board?code=REVIEW'}>
                                             <span className={styles.home_icon}>
@@ -185,7 +185,7 @@ export default function Header() {
                                             </span>
                                             <p>유튜브 팝업</p>
                                         </Link>
-                                    </li>
+                                    </li> */}
                                 </ul>
                             </div>
                         </div>

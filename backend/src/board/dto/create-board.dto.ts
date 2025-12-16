@@ -1,4 +1,4 @@
-import { BoardType } from '@prisma/client';
+// import { BoardType } from '@prisma/client';
 import { Transform } from 'class-transformer';
 import {
   IsEnum,
@@ -10,8 +10,8 @@ import {
 
 export class CreateBoardDto {
   @IsNotEmpty()
-  @IsEnum(BoardType)
-  code: BoardType;
+  // @IsEnum(BoardType)
+  code: string;
 
   @IsOptional()
   @IsString()
@@ -47,6 +47,14 @@ export class CreateBoardDto {
   @IsOptional()
   @IsString()
   etc3?: string;
+
+  @IsOptional()
+  @IsString()
+  etc4?: string;
+
+  @IsOptional()
+  @IsString()
+  etc5?: string;
 
   @IsOptional()
   @IsNumber()

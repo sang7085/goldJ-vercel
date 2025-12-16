@@ -98,7 +98,7 @@ export default function LoginPage() {
             {!logoError ? (
               <Image
                 src="/logo.svg"
-                alt="The1Seoul"
+                alt="logo"
                 className="logo"
                 width={0}
                 height={0}

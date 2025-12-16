@@ -14,7 +14,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="ko">
       <head>
-        <title>첫눈애안과 관리자</title>
+        <title>골드제이의원 관리자</title>
         <meta name="description" content="관리자 페이지" />
         <link rel="icon" href="/favicon.ico" />
       </head>
