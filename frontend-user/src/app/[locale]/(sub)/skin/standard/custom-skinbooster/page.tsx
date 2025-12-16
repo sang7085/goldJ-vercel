@@ -201,6 +201,7 @@ export default function CustomSkinBoosterPage() {
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef<any>(null);
   const btnWrapRef = useRef<HTMLDivElement | null>(null);
+  const isDevice = useDevice();
 
   // Aos
   useEffect(() => {
