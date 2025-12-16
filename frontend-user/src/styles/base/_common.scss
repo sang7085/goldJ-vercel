@@ -445,16 +445,16 @@ input {
       font-weight: 400;
       line-height: 150%;
       letter-spacing: -1.2px;
-      color: $color-gray-800
+      color: $color-gray-800;
     }
     .date {
       margin-top: 2rem;
-      font-family: "Bricolage Grotesque";
+      font-family: 'Bricolage Grotesque';
       font-size: 2rem;
       font-weight: 300;
       line-height: 100%;
       letter-spacing: 0.8px;
-      color: $color-gray-700
+      color: $color-gray-700;
     }
   }
   .content {
@@ -577,13 +577,13 @@ input {
         .review-list {
           .img-box {
             @include flex();
-    
+
             .after {
               @include pos($type: relative);
               overflow: hidden;
               background: rgba(0, 0, 0, 0.2);
               border-left: 1px solid $color-white;
-    
+
               .filter-txt {
                 @include posAbsolCenter();
                 z-index: 1;
@@ -594,7 +594,7 @@ input {
                 line-height: 150%;
                 color: var(--Gray-00, #fff);
               }
-    
+
               img {
                 filter: blur(13px);
               }
@@ -602,7 +602,7 @@ input {
           }
           .info-box {
             margin-top: 0.8rem;
-    
+
             .tit {
               text-align: center;
               font-size: 1.8rem;
@@ -629,11 +629,11 @@ input {
     }
     .content {
       margin-top: 4.8rem;
-  
+
       .tab-btn-wrap {
         @include flex();
         padding-bottom: 1.8rem;
-  
+
         .tab-btn {
           padding-left: 1.4rem;
           font-size: 1.6rem;
@@ -641,7 +641,7 @@ input {
           & + .tab-btn {
             margin-left: 1rem;
           }
-  
+
           &::before {
             width: 0.8rem;
             height: 0.8rem;
@@ -655,17 +655,17 @@ input {
           .review-list {
             .img-box {
               @include flex();
-      
+
               .after {
                 @include pos($type: relative);
                 overflow: hidden;
                 background: rgba(0, 0, 0, 0.2);
                 border-left: 1px solid $color-white;
-      
+
                 .filter-txt {
                   font-size: 1.2rem;
                 }
-      
+
                 img {
                   filter: blur(13px);
                 }
@@ -673,7 +673,7 @@ input {
             }
             .info-box {
               margin-top: 0.8rem;
-      
+
               .tit {
                 text-align: center;
                 font-size: 1.5rem;
@@ -9925,16 +9925,16 @@ body {
       font-weight: 400;
       line-height: 150%;
       letter-spacing: -1.2px;
-      color: $color-gray-800
+      color: $color-gray-800;
     }
     .date {
       margin-top: 2rem;
-      font-family: "Bricolage Grotesque";
+      font-family: 'Bricolage Grotesque';
       font-size: 2rem;
       font-weight: 300;
       line-height: 100%;
       letter-spacing: 0.8px;
-      color: $color-gray-700
+      color: $color-gray-700;
     }
   }
   .content {
@@ -9942,13 +9942,13 @@ body {
     padding: 5rem 0;
     border-top: 1px solid $color-gray-300;
     border-bottom: 1px solid $color-gray-300;
-    
+
     .fixed-item {
       @include pos($type: absolute, $top: 5rem, $left: 0);
       padding: 2.8rem 2rem;
       width: 24.4rem;
       border: 1px solid $color-gray-300;
-      
+
       .tit {
         font-size: 1.8rem;
         font-weight: 500;
@@ -10031,13 +10031,13 @@ body {
     }
     .content {
       padding: 2rem 0;
-      
+
       .fixed-item {
         @include pos($type: relative, $top: 0, $left: 0);
         padding: 1.8rem 1.2rem;
         margin: 0 auto;
         width: 50%;
-        
+
         .tit {
           font-size: 1.5rem;
         }
@@ -10086,7 +10086,6 @@ body {
 @media (max-width: 767px) {
   .column-detail {
     .content {
-      
       .fixed-item {
         width: 100%;
       }
@@ -10114,13 +10113,13 @@ body {
 .gold-intro-section {
   @include pos($type: relative);
   height: 300vh;
-  
+
   .sticky-wrap {
-    @include pos($type: sticky, $top:0, $left: 0);
+    @include pos($type: sticky, $top: 0, $left: 0);
     width: 100%;
     height: calc(100% / 3);
     background: $color-gj-white;
-    transition: background-color .6s ease;
+    transition: background-color 0.6s ease;
 
     &.active {
       background: $color-ivory;
@@ -10145,7 +10144,7 @@ body {
   }
 
   .trans-list {
-    @include pos($type:relative);
+    @include pos($type: relative);
     grid-area: 1 / 1;
     opacity: 0;
     padding: 14rem 0;
@@ -10154,7 +10153,7 @@ body {
     height: 100%;
     max-width: 144rem;
     transition: opacity 1s ease;
-    
+
     &.active {
       z-index: 1;
       opacity: 1;
@@ -10226,14 +10225,14 @@ body {
   }
 
   .float-item {
-    @include pos($type: absolute, $top:50%, $right: 24rem);
+    @include pos($type: absolute, $top: 50%, $right: 24rem);
     transform: translateY(-50%);
     width: 46rem;
     height: 60rem;
     .img-box {
       @include pos($type: absolute, $top: 0, $left: 0);
-      box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.20);
-      
+      box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.2);
+
       &:nth-child(2) {
         transform: rotate(10deg);
         opacity: 1;
@@ -10248,11 +10247,11 @@ body {
     .trans-list {
       padding: 6rem 2rem;
       max-width: 100%;
-      
+
       .content {
         width: 100%;
       }
-  
+
       &.type2 {
         .info-box {
           margin-top: 4rem;
@@ -10261,7 +10260,7 @@ body {
           overflow-x: auto;
           .card-list {
             flex-shrink: 0;
-            min-width: 12rem;
+            width: 12rem;
             .img-box {
               margin: 0 auto;
               width: 4.3rem;
@@ -10273,8 +10272,9 @@ body {
           }
         }
       }
-  
+
       .tit-wrap {
+        text-align: center;
         .sub-tit {
           font-size: 1.8rem;
         }
@@ -10292,15 +10292,15 @@ body {
         }
       }
     }
-  
+
     .float-item {
-      @include pos($type: absolute, $top: unset, $bottom: 0, $left: 50%);
+      @include pos($type: absolute, $top: unset, $bottom: 6rem, $left: 50%);
       transform: translateY(0) translateX(-50%);
       width: 18rem;
       height: 24rem;
       .img-box {
         @include pos($type: absolute, $top: 0, $left: 0);
-        
+
         &:nth-child(2) {
           transform: rotate(10deg);
           opacity: 1;
@@ -10310,4 +10310,10 @@ body {
     }
   }
 }
-@media (max-width: 767px) {}
+@media (max-width: 767px) {
+  .gold-intro-section {
+    .trans-list {
+      max-width: 37.5rem;
+    }
+  }
+}
