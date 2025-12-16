@@ -73,7 +73,9 @@ model Board {
   etc1        String?
   etc2        String?
   etc3        String?
-  hit         Int       @default(0) // 조회수
+  etc4        String?
+  etc5        String?
+  hit         Int       @default(0)        // 조회수
   isActive    Int       @default(1)
   deletedAt   DateTime? @db.Timestamptz(3) // 소프트 삭제(null = 삭제 X, 날짜 = 삭제 O)
   createdAt   DateTime  @default(now()) @db.Timestamptz(3)
@@ -99,6 +101,8 @@ model Submission {
   etc1        String?
   etc2        String?
   etc3        String?
+  etc4        String?
+  etc5        String?
   ip          String?
   memo        String?
   status      String?
@@ -109,6 +113,7 @@ model Submission {
 
 model Popup {
   seq       Int       @id @default(autoincrement())
+  code      String?
   title     String
   content   String?
   url       String?
@@ -187,8 +192,8 @@ model SettingSchedule {
   isClosed  Int      @default(0) // 1: true(휴무), 0: false(운영)
   openTime  String?
   closeTime String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
   @@unique([date])
   @@index([date])
@@ -197,8 +202,8 @@ model SettingSchedule {
 model Views {
   seq       Int       @id @default(autoincrement())
   ip        String?
-  referrer  String?
-  homepage  String?
+  referrer  String?   @db.Text
+  homepage  String?   @db.Text
   device    String?
   browser   String?
   os        String?
@@ -212,8 +217,8 @@ model Views {
 model Visit {
   seq       Int       @id @default(autoincrement())
   ip        String?
-  referrer  String?
-  homepage  String?
+  referrer  String?   @db.Text
+  homepage  String?   @db.Text
   device    String?
   browser   String?
   os        String?
@@ -225,5 +230,113 @@ model Visit {
 
 
 // ==============================================
-// 예약/상담 특정일(스케줄) 설정 
+// 마케팅 예약 DB 
 // ==============================================
+model ICRM {
+  seq                 Int       @id @default(autoincrement())
+  inflow_dt           String?
+  manager1            String?   
+  manager2            String?   
+  call_type           String?
+  route_type          String?
+  funnel              String?
+  work_dt             String?
+  proc                String?
+  proc_interest       String?
+  name                String?
+  hp                  String?
+  ad_cd               String?
+  sex                 String?
+  addr                String?
+  memo                String?   @db.Text
+  memo2               String?   @db.Text
+  memo3               String?   @db.Text
+  status              String?
+  status2             String?
+  status3             String?
+  recall_dt           String?
+  recall_dt2          String?
+  recall_cnt          String?
+  reserv_dt           String?
+  reserv_ti           String?
+  reserv_result       String?
+  etc                 String?
+  id                  String?   @db.Text
+  ad_id               String?
+  adset_id            String?
+  adset_name          String?
+  campaign_id         String?
+  campaign_name       String?
+  form_id             String?
+  form_name           String?
+  is_organic          Int?
+  platform            String?
+  call_agree          Int?
+  createdAt           DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime @updatedAt @db.Timestamptz(3)
+}
+
+// ==============================================
+// ICRM 항목 관리 모델
+// ==============================================
+model ICRMItem {
+  seq         Int       @id @default(autoincrement())
+  type        String?
+  value       String?
+  status      Int?
+  sort        Int?
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  @@map("ICRM_ITEM")
+}
+
+// ==============================================
+// 랜딩 페이지 관리 모델
+// ==============================================
+model Landing {
+  seq         Int       @id @default(autoincrement())
+  cate        String?
+  title       String?
+  thumb       String?
+  kakao_thumb String?
+  main_img    String?
+  status      Int?
+  form        Int?
+  leftright   Int?
+  utm_source  String?
+  utm_medium  String?
+  utm_campaign String?
+  utm_content String?
+  utm_term    String?
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+}
+
+// ==============================================
+// 랜딩 DB
+// ==============================================
+model LandingDB {
+  seq         Int       @id @default(autoincrement())
+  code        String?
+  cate        String?
+  name        String?
+  hp          String?
+  hp1         String?
+  hp2         String?
+  hp3         String?
+  email       String?
+  pwd         String?
+  title       String?
+  content     String?   @db.Text
+  re_content  String?   @db.Text
+  hit         Int?
+  ip          String?
+  referrer    String?
+  referer_url String?
+  memo        String?   @db.Text
+  status_setting    String?  
+  view              Int?
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+}
