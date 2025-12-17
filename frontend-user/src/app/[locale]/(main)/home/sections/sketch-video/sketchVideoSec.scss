@@ -30,11 +30,23 @@ body {
     @include pos($type: sticky, $top: 0, $left: 0);
     width: 100%;
     height: 100vh;
+    border: 10px solid #EDE7DD;
   }
 
   .video-wrap {
+    @include pos($type: relative);
     width: 100%;
     height: 100%;
+
+    video {
+      @include pos($type: absolute, $top: 0, $left: 0);
+      opacity: 0;
+      transition: opacity .6s ease;
+      &.active {
+        opacity: 1;
+      }
+    }
+
     img {
       height: 100%;
     }
