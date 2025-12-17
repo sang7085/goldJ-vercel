@@ -5,8 +5,18 @@ import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useAtom } from 'jotai';
+import { modalAtom } from '@/stores/uiAtoms';
+
+// modal
+import ParkingModal from '@/components/modal/parkingModal/parkingModal';
+
+
 
 export default function LocationPage() {
+  const [activeTab, setActiveTab] = useState(0);
+  const [, setModal] = useAtom(modalAtom);
+
   return (
     <>
       <div className="location-section">
@@ -25,7 +35,7 @@ export default function LocationPage() {
               <div className="box-list">
                 <div className="tit">위치</div>
                 <p className="txt">선릉역 1번 출구, 대치빌딩 8층</p>
-                <Link href={""} className="primary-btn"><span>네이버 지도보기</span></Link>
+                <Link href={"https://map.naver.com/p/entry/place/1019997289?lng=127.0504171&lat=37.5044651&placePath=%2Fhome&searchType=place"} className="primary-btn" target="_blank" ><span>네이버 지도보기</span></Link>
               </div>
               <div className="hr"></div>
             </div>
@@ -77,7 +87,7 @@ export default function LocationPage() {
                 <dt className="tit">병원 내 주차타워</dt>
                 <div className="txt-wrap">
                   <div className="txt">시술 시 2시간, 상담 시 1시간 무료주차 가능하며  이후엔 10분당 1,200원의 요금이 발생합니다.</div>
-                  <div className="txt">기계식 주차로 입차가능 차량 제한이 있습니다.<button>제한 차량 확인하기</button></div>
+                  <div className="txt">기계식 주차로 입차가능 차량 제한이 있습니다.<button onClick={() => setModal('parking')}>제한 차량 확인하기</button></div>
                 </div>
               </dl>
               <dl className="item">
@@ -141,11 +151,23 @@ export default function LocationPage() {
           </div>
         </div>
         <div className="map-box">
-          <div className="img-box">
-            <Image src={"/images/sub/img-directions-demo.jpg"} alt="" width={710} height={582} />
+          <div className="img-wrap">
+            <div className={`img-box ${activeTab === 0 ? "active" : ""}`}>
+              <Image src={"/images/sub/img-directions01.png"} alt="" width={710} height={496} />
+            </div>
+            <div className={`img-box ${activeTab === 1 ? "active" : ""}`}>
+              <Image src={"/images/sub/img-directions02.png"} alt="" width={710} height={496} />
+            </div>
+          </div>
+          <div className="tab-btn-wrap">
+            <button className={`tab-btn ${activeTab === 0 ? "active" : ""}`} onClick={() => setActiveTab(0)}>병원내 주차타워 오시는 길</button>
+            <button className={`tab-btn ${activeTab === 1 ? "active" : ""}`} onClick={() => setActiveTab(1)}>인근 유료 주차장 오시는 길</button>
           </div>
         </div>
       </div>
+    
+      {/* parking modal */}
+      <ParkingModal />
     </>
   );
 }
