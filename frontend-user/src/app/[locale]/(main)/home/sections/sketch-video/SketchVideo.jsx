@@ -40,25 +40,26 @@ export default function SketchVideoSection() {
           <video
             ref={(el) => (videoRefs.current[0] = el)}
             className={activeIndex === 0 ? 'active' : ''}
-            src="/videos/video-interview.mp4"
-            poster="/videos/video-interview-thumb.jpg"
+            src="/videos/video-sketch.mp4"
+            poster="/videos/video-sketch-thumb.png"
             muted
             playsInline
             loop
-          />
+            />
 
           {/* video 2 */}
           <video
             ref={(el) => (videoRefs.current[1] = el)}
             className={activeIndex === 1 ? 'active' : ''}
-            src="/videos/video-sketch.mp4"
+            src="/videos/video-interview.mp4"
+            // poster="/videos/video-interview-thumb.jpg"
             muted
             playsInline
             loop
           />
         </div>
 
-        <div className="slogan" style={{ display: activeIndex === 1 ? 'none' : 'block' }}>
+        <div className="slogan">
           <div className="tit">Gold & Primium</div>
           <p className="txt">
             자연스럽고 오래가는 변화, 섬세한 손길에서 시작됩니다.

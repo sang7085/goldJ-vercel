@@ -37,9 +37,10 @@ body {
     @include pos($type: relative);
     width: 100%;
     height: 100%;
+    overflow: hidden;
 
     video {
-      @include pos($type: absolute, $top: 0, $left: 0);
+      @include pos($type: absolute, $bottom: 0, $left: 0);
       opacity: 0;
       transition: opacity .6s ease;
       &.active {
@@ -53,6 +54,10 @@ body {
   }
 
   .slogan {
+    display: none;
+
+
+
     @include pos($type: absolute, $left: 50%, $bottom: 6rem, $transX: -50%);
     text-align: center;
     .tit {
