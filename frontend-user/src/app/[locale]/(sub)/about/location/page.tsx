@@ -99,13 +99,35 @@ export default function LocationPage() {
               </dl>
             </div>
             <div className="item-list">
+              <div className="item-tit">자가용으로 오시는 길</div>
+              <div className="info-wrap">
+                <div className="info-tit">다음 단계에 따라 운전하시면 주차장 입구를 쉽게 찾으실 수 있습니다.</div>
+                <div className="info-box">
+                  <div className="list">1. 선릉역 1번 출구 방면으로 직진합니다.</div>
+                  <div className="list">2. 금강타워(신한은행) 건물을 끼고 우회전합니다.</div>
+                  <div className="list">3. 첫 번째 골목에서 다시 우회전합니다.</div>
+                  <div className="list">4. 누네안과병원 건물 주차장 입구(3층)로 진입하시면 됩니다.</div>
+                  <div className="list">5. 주차 후 엘리베이터 3,4호기를 이용해 8층으로 올라오시면 됩니다.</div>
+                </div>
+              </div>
+            </div>
+            <div className="item-list">
               <div className="item-tit">지하철로 오시는 길</div>
               <dl className="item">
                 <dt className="tit">2호선 선릉역</dt>
-                <div className="txt-wrap">
+                <dd className="txt">1번 출구 앞 카페 팀홀튼 건물(대치빌딩 8층)</dd>
+                {/* <div className="txt-wrap">
                   <div className="txt">1번 출구 앞 카페 팀홀튼 건물(대치빌딩 8층)</div>
                   <div className="txt">9번 출구 하나은행·유비알에프 방면으로 횡단보도 건넌 뒤 좌회전하면 골드제이의원(대치빌딩 8층)이 오른쪽에 있습니다.</div>
-                </div>
+                </div> */}
+              </dl>
+              <dl className="item">
+                <dt className="tit">분당선 선릉역</dt>
+                <dd className="txt">9번 출구 하나은행·유비알에프 방면으로 횡단보도 건넌 뒤 좌회전하면 골드제이의원(대치빌딩 8층)이 오른쪽에 있습니다.</dd>
+                {/* <div className="txt-wrap">
+                  <div className="txt">1번 출구 앞 카페 팀홀튼 건물(대치빌딩 8층)</div>
+                  <div className="txt">9번 출구 하나은행·유비알에프 방면으로 횡단보도 건넌 뒤 좌회전하면 골드제이의원(대치빌딩 8층)이 오른쪽에 있습니다.</div>
+                </div> */}
               </dl>
             </div>
             <div className="item-list">
@@ -119,7 +141,7 @@ export default function LocationPage() {
               <dl className="item">
                 <dt className="tit">간선</dt>
                 <div className="txt-wrap">
-                  <div className="txt">146, 333, 341, 360, 740, 8416</div>
+                  <div className="txt">146, 333, 341, 360, 740, 8416, N13, N61, N31 </div>
                 </div>
               </dl>
               <dl className="item">

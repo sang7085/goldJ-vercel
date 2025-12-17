@@ -149,7 +149,7 @@ export default function ColumnPage() {
             <ul className="board-body">
               <li className="board-row">
                 <span className="col-num">3</span>
-                <Link href="#" className="col-title">
+                <Link href="/column/1" className="col-title">
                   제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
                   들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
                   들어갑니다. 제목이 들어갑니다.
@@ -159,7 +159,7 @@ export default function ColumnPage() {
 
               <li className="board-row">
                 <span className="col-num">2</span>
-                <Link href="#" className="col-title">
+                <Link href="/column/2" className="col-title">
                   제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
                   들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
                   들어갑니다. 제목이 들어갑니다.
@@ -169,7 +169,7 @@ export default function ColumnPage() {
 
               <li className="board-row">
                 <span className="col-num">1</span>
-                <Link href="#" className="col-title">
+                <Link href="/column/3" className="col-title">
                   제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
                   들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
                   들어갑니다. 제목이 들어갑니다.
@@ -195,38 +195,6 @@ export default function ColumnPage() {
             </div>
           </div>
         </div>
-      </div>
-      <div className="column-detail con-1440">
-        <div className="tit-wrap">
-          <div className="tit">브라이트아이즈로 수술없이 다크서클 개선할 수 있을까?</div>
-          <p className="date">2025.11.10</p>
-        </div>
-        <div className="content" ref={wrapRef}>
-          <div className="fixed-item" ref={tocRef}>
-            <div className="tit">목차</div>
-            <ul className="list-wrap">
-              {columnData.map((item, i) => (
-                <li className={`list ${activeIndex === i ? 'active' : ''}`} key={i}>
-                  <button onClick={() => scrollToTab(i)}><span className="num">{item.id}</span>{item.title}</button>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flow-item">
-            {columnData.map((item, i) => (
-              <div className="flow-list" id={`tab-${i}`} key={i}>
-                <div className="tit">{item.title}</div>
-                <p className='txt'>{item.txt}</p>
-                <div className="img-box">
-                  <Image src={item.image} alt="" width={600} height={354} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <button className="primary-btn big center">
-          <span>목록보기</span>
-        </button>
       </div>
     </>
   );
