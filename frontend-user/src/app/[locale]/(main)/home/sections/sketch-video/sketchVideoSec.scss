@@ -79,6 +79,14 @@ body {
 // 2.태블릿용
 @media (max-width: 1023px) {
   .sketch-video-sec {
+    .video-wrap {
+      video {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        object-fit: cover;
+      }
+    }
     .slogan {
       width: 100%;
       .tit {
