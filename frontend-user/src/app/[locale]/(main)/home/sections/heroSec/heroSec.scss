@@ -218,6 +218,12 @@ body {
         @include pos($type: absolute, $bottom: 0, $left: 50%, $transX: -50%);
         width: 33rem;
         height: 42rem;
+        
+        &:hover {
+          .pc-effect {
+            opacity: 0 !important;
+          }
+        }
       }
     }
     .hero-sketch {
