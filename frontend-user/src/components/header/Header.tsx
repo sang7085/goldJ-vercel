@@ -379,22 +379,22 @@ export default function Header() {
               >
                 <SwiperSlide>
                   <Link href="#">
-                    <Image src="/images/common/img-head-promo01.png" alt="배너1" fill />
+                    <Image src="/images/common/img-head-promo01.png" alt="배너1" width={240} height={240} />
                   </Link>
                 </SwiperSlide>
                 <SwiperSlide>
                   <Link href="#">
-                    <Image src="/images/common/img-head-promo01.png" alt="배너2" fill />
+                    <Image src="/images/common/img-head-promo01.png" alt="배너2" width={240} height={240} />
                   </Link>
                 </SwiperSlide>
                 <SwiperSlide>
                   <Link href="#">
-                    <Image src="/images/common/img-head-promo01.png" alt="배너3" fill />
+                    <Image src="/images/common/img-head-promo01.png" alt="배너3" width={240} height={240} />
                   </Link>
                 </SwiperSlide>
                 <SwiperSlide>
                   <Link href="#">
-                    <Image src="/images/common/img-head-promo01.png" alt="배너4" fill />
+                    <Image src="/images/common/img-head-promo01.png" alt="배너4" width={240} height={240} />
                   </Link>
                 </SwiperSlide>
               </Swiper>

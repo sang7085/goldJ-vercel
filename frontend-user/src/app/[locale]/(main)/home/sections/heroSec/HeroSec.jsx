@@ -158,6 +158,7 @@ export default function HeroSection() {
         <div className="hero-item" ref={opacityRef03}>
           <Image className="only-pc" src="/images/common/img-intro-main.png" alt="" fill />
           <Image className="only-mob" src="/images/common/img-intro-main-mob.png" alt="" fill />
+          <Image className="pc-effect" src="/images/common/img-intro-main-effect.png" alt="" fill />
           {/* {isDevice === 'pc' ? (
             <Image src="/images/common/img-intro-main.png" alt="" fill />
           ) : (

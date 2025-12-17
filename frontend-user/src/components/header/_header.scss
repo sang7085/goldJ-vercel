@@ -224,12 +224,13 @@ header {
 
     .head-promo {
       @include pos($type: absolute, $top: 2rem, $right: 11rem);
-      width: 40rem;
+      width: 24rem;
       .promo-wrap {
         @include pos($type: relative);
         .swiper-slide {
           a {
-            width: 40rem;
+            display: block;
+            width: 24rem;
             height: 24rem;
           }
         }

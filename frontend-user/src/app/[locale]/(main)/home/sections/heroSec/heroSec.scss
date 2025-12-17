@@ -112,6 +112,19 @@ body {
       height: 80rem;
       opacity: 0;
       transform: translateY(10rem);
+      pointer-events: visible;
+      z-index: 1111; 
+      
+      .pc-effect {
+        opacity: 0 !important;
+        transition: opacity .6s ease;
+      }
+
+      &:hover {
+        .pc-effect {
+          opacity: 1 !important;
+        }
+      }
     }
   }
   .hero-sketch {
