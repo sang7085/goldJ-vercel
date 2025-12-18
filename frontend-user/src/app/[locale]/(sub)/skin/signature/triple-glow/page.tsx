@@ -200,7 +200,7 @@ const itemList = gsap.utils.toArray('.skin-pin-section .item-list') as HTMLEleme
               </p>
               <div className="sign-wrap">
                 <p className="sign">HyunJoo</p>
-                <p className="sign-enter">(임시 자필서명)</p>
+                {/* <p className="sign-enter">(임시 자필서명)</p> */}
               </div>
             </div>
           </div>
@@ -342,21 +342,21 @@ const itemList = gsap.utils.toArray('.skin-pin-section .item-list') as HTMLEleme
                     <div className="progress">
                       <div className="gauge gauge1"></div>
                     </div>
-                    <div className="per">35/30%</div>
+                    <div className="per">45/30%</div>
                   </div>
                   <div className="bar">
                     <div className="txt">T-Zone</div>
                     <div className="progress">
                       <div className="gauge gauge2"></div>
                     </div>
-                    <div className="per">41/30%</div>
+                    <div className="per">42/30%</div>
                   </div>
                   <div className="bar">
                     <div className="txt">U-Zone</div>
                     <div className="progress">
                       <div className="gauge gauge3"></div>
                     </div>
-                    <div className="per">29/30%</div>
+                    <div className="per">47/30%</div>
                   </div>
                 </div>
               </div>

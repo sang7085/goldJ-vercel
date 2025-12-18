@@ -57,7 +57,7 @@ const cards = [
       <>
         림프 마사지로 노폐물 배출을 도우며, 페이셜 컨투어링 <br />
         효과를 내는 동시에 홍조와 붓기를 즉각적으로 감소시키고 <br />
-        피부에 영양성분 흡수를 도와줍니다.
+        피부의 영양성분 흡수를 도와줍니다.
       </>
     ),
     img: '/images/sub/img-geneo-x-card03.jpg',
@@ -299,7 +299,7 @@ export default function GeneoXPage() {
       {/* sub hero section start */}
       <div className={`tit-sec sub-hero-section`}>
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">About Ulthera</div>
+          <div className="sub-tit">About Geneo X</div>
           <div className="tit">처음 만나는 피부 산소케어, 제네오엑스</div>
           <p className="txt">
             GeneoX는 산소를 기반으로 작용하는 새로운 3단계 스킨케어 트리트먼트 장비입니다.
@@ -473,7 +473,7 @@ export default function GeneoXPage() {
             <dl className="info-list">
               <dt className="num">3</dt>
               <dd className="txt">
-                멍, 붓기, 불꺼짐 등 열에너지로 인한 피부손상 없는 시술을 원하는 분
+                멍, 붓기, 볼꺼짐 등 열에너지로 인한 피부손상 없는 시술을 원하는 분
               </dd>
             </dl>
             <dl className="info-list">
