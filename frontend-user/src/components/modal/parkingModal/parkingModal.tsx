@@ -8,6 +8,43 @@ import { useDevice } from '@/hooks/useDevice';
 import './parkingModal.scss';
 import Image from 'next/image';
 
+const parkingSelectData = [
+  {
+    label: '주차 불가 승용차 종류',
+    list: [
+      '체어맨 리무진',
+      '체어맨 W 리무진',
+      '에쿠스 리무진',
+      '제네시스 EQ900',
+      'VERITAS',
+      '제네시스 G90',
+      '에쿠스 (2009년)',
+      'BMW 7 시리즈',
+      'BENZ S 클래스',
+      'NEW AUDI A8',
+      '볼보 S90',
+      '볼보 S90 플러그인',
+    ],
+  },
+  {
+    label: '주차 불가 SUV/RV 종류',
+    list: [
+      '그랜드 카니발',
+      '캐딜락 에스컬레이드',
+      '갤로퍼',
+      '스타렉스 왜건',
+      '스타렉스 밴',
+      '스타렉스 어반',
+      '더뉴모하비 (2016)',
+      '제네시스 GV80',
+      'BENZ M 클래스',
+      'AUDI Q7',
+      '재규어 F-페이스',
+      '캐딜락 XT6',
+    ],
+  },
+];
+
 export default function ParkingModal() {
   const [modal, setModal] = useAtom(modalAtom);
   const lenis = useLenis();
@@ -129,29 +166,18 @@ export default function ParkingModal() {
                 대부분의 대형 세단 및 SUV/RV 차량이 해당될 수 있습니다.
               </p>
               <div className="select-wrap">
-                {[0, 1].map((idx) => (
+                {parkingSelectData.map((item, idx) => (
                   <div key={idx} className={`select-box ${activeSelect === idx ? 'active' : ''}`}>
                     <button className="select-head" onClick={() => toggleSelect(idx)} type="button">
-                      <span className="label">
-                        {idx === 0 ? '주차 불가 승용차 종류' : '주차 불가 SUV/RV 종류'}
-                      </span>
+                      <span className="label">{item.label}</span>
                       <i className="icon-arrow" />
                     </button>
 
                     <div className="select-body">
                       <ul className="select-list">
-                        <li>체어맨 리무진</li>
-                        <li>체어맨 W 리무진</li>
-                        <li>에쿠스 리무진</li>
-                        <li>제네시스 EQ900</li>
-                        <li>VERITAS</li>
-                        <li>제네시스 G90</li>
-                        <li>에쿠스 (2009년)</li>
-                        <li>BMW 7 시리즈</li>
-                        <li>BENZ S 클래스</li>
-                        <li>NEW AUDI A8</li>
-                        <li>볼보 S90</li>
-                        <li>볼보 S90 플러그인</li>
+                        {item.list.map((car, i) => (
+                          <li key={i}>{car}</li>
+                        ))}
                       </ul>
                     </div>
                   </div>

@@ -115,8 +115,10 @@
       @include pos($type:relative);
       margin-top: 1.2rem;
       width: 50%;
+      z-index: 0;
 
       &.active {
+        z-index: 1;
         .select-head {
           &::after {
             transform: translateY(-50%) rotate(180deg);
@@ -167,6 +169,7 @@
           color: $color-gray-700;
           li {
             padding: 0.4rem 0;
+            background: $color-white;
           }
         }
       }
@@ -280,6 +283,9 @@
           .select-body {
             top: 3.5rem;
             font-size: 1.2rem;
+            .select-list {
+              font-size: 1.2rem;
+            }
           }
         }
 
@@ -316,10 +322,21 @@
 }
 
 @media (max-width: 767px) {
-  .modal-body {
-    .content {
-      .select-wrap {
-
+  .modal-dimd {
+    .modal-body {
+      .content {
+        .select-wrap {
+          @include flex($direction: column);
+          .select-box {
+            width: 100%;
+          }
+        }
+  
+        .left-box {
+          .img-box {
+            width: 100%;
+          }
+        }
       }
     }
   }
