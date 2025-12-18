@@ -17,8 +17,8 @@ const testData: YoutubePopupData[] = [
     header: '금손닥터 이현주',
     pageUrl: '/lifting/signature/scan-ulthera',
     youtubeUrl: '1jcte4vZ6WU',
-    title: '웜업 써마지',
-    description: "써마지 제대로 효과 보려면 '이걸' 먼저 하세요!",
+    title: '스캔 울쎄라',
+    description: "울쎄라 가격이 다른 이유, 효과까지 핵심정리",
   },
 ];
 
