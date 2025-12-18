@@ -153,14 +153,14 @@ export default function YoutubePopup({ header, title, description, youtubeUrl, p
         <h5 className="tit">{displayTitle}</h5>
         <p>{displayDescription}</p>
         <Link href="#" target="_blank">
-          <span>카톡 상담받기</span>
+          <span>카톡 상담하기</span>
         </Link>
         <ul className="btn-wrap">
         <li>
           <button onClick={handleHideForDay}>다음에 볼게요</button>
         </li>
         <li>
-          <button onClick={handleClose}>접어두기</button>
+          <button onClick={handleClose}>닫기</button>
         </li>
       </ul>
       </div>
