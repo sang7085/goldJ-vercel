@@ -19,7 +19,7 @@ export type SubTopData = {
       img: "/images/sub/subTop/sub-top-clinic.webp",
       imgMob: "/images/sub/subTop/sub-top-clinic-mob.webp",
       white: true,
-      size: "large",
+      size: "small",
       center: true,
     },
     "about/doctors": {
@@ -172,7 +172,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-touchup-kiss-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "filler/signature/bright-eyes": {
       title: "Bright Eyes",
@@ -182,7 +182,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-bright-eyes-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "filler/signature/custom-forehead": {
       title: "Custom Forehead Filler",
@@ -192,7 +192,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-custom-forehead-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "filler/standard/lip": {
       title: "Lip filler",
@@ -202,7 +202,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-lip-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "filler/standard/eye": {
       title: "Eye filler",
@@ -212,7 +212,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-eye-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "filler/standard/ear": {
       title: "Ear filler",
@@ -222,7 +222,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-ear-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "filler/standard/neck": {
       title: "Neck filler",
@@ -232,7 +232,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-neck-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
 
     // 밸런스 리프팅
@@ -254,7 +254,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-glow-fit-eyes-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "age-reset/signature/balanced-smile": {
       title: "Balanced Smile",
@@ -264,7 +264,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-balanced-smile-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "age-reset/standard/gj-collagen-center": {
       title: "GJ Collagen Center",
@@ -274,7 +274,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-gj-collagen-center-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "age-reset/standard/radiesse": {
       title: "RADIESSE",
@@ -284,7 +284,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-radiesse-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "age-reset/standard/sculptra": {
       title: "SCULPTRA",
@@ -294,7 +294,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-sculptra-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "age-reset/standard/juvelook": {
       title: "JUVE LOOK",
@@ -304,7 +304,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-juvelook-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "age-reset/standard/cell-anti-aging": {
       title: "Cellular Anti-Aging",
@@ -314,7 +314,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-cell-anti-aging-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "age-reset/standard/elravie-re2o": {
       title: "ELRAVIE RE2O",
@@ -324,7 +324,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-elravie-re2o-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
 
     // 피부교정
@@ -336,7 +336,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-triple-glow-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "skin/signature/hydra-facial": {
       title: "The Golden Formula",
@@ -346,7 +346,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-hydra-facial-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "skin/signature/geneo-x": {
       title: "The Golden Formula",
@@ -356,7 +356,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-geneo-x-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "skin/signature/omnivore": {
       title: "The Golden Formula",
@@ -366,7 +366,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-omnivore-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "skin/standard/custom-skin-clinic": {
       title: "The Golden Formula",
@@ -376,7 +376,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-custom-skin-clinic-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "skin/standard/acne-scars": {
       title: "The Golden Formula",
@@ -386,7 +386,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-acne-scars-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "skin/standard/custom-skinbooster": {
       title: "The Golden Formula",
@@ -396,7 +396,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-custom-skinbooster-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
 
     // 골드컷
@@ -408,7 +408,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-custom-skinbooster-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
 
     // 칼럼
@@ -420,7 +420,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-column-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
 
     // 프로모션
@@ -432,7 +432,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-promotion-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
 
     // 후기
@@ -444,7 +444,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-review-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
   };
   
