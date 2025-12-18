@@ -4,19 +4,20 @@ import React, { useEffect } from 'react';
 import { useAtom } from 'jotai';
 import { modalAtom } from '@/stores/uiAtoms';
 import { useLenis } from '@/provider/lenisProvider';
+import { useDevice } from '@/hooks/useDevice';
 import './parkingModal.scss';
 import Image from 'next/image';
 
 export default function ParkingModal() {
   const [modal, setModal] = useAtom(modalAtom);
   const lenis = useLenis();
+  const isDevice = useDevice();
 
   const isOpen = modal === 'parking';
   const close = () => setModal(null);
 
   const [activeSelect, setActiveSelect] = React.useState<number | null>(null);
 
-  // 모달 열릴 시 lenis stop start
   useEffect(() => {
     if (!lenis) return;
 
@@ -31,6 +32,24 @@ export default function ParkingModal() {
     };
   }, [isOpen, lenis]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    if (isDevice === 'pc') {
+      document.body.setAttribute('data-lenis-prevent', 'true');
+    } else {
+      const modal = document.querySelector('.modal-wrap');
+      modal?.setAttribute('data-lenis-prevent', 'true');
+    }
+
+    return () => {
+      document.body.removeAttribute('data-lenis-prevent');
+      const modal = document.querySelector('.modal-wrap');
+      modal?.removeAttribute('data-lenis-prevent');
+    };
+  }, [isOpen, isDevice]);
+
+  // ✅ return null은 무조건 Hook 아래
   if (!isOpen) return null;
 
   const toggleSelect = (index: number) => {

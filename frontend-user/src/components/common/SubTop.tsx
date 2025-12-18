@@ -16,9 +16,9 @@ export default function SubTop() {
 
   const data = getSubTopData(pathname);
   const list: SubTopItem[] = getSubTopButton(pathname);
-  const isDevice = useDevice();
+  // const isDevice = useDevice();
 
-  const bgImage = isDevice === 'mobile' ? data?.imgMob : data?.img;
+  // const bgImage = isDevice === 'mobile' ? data?.imgMob : data?.img;
 
   // locale 제거
   const cleanPath = pathname.replace(/^\/[a-z]{2}\//, '/');
@@ -34,10 +34,7 @@ export default function SubTop() {
   };
 
   return (
-    <div
-      className={`sub-top ${data?.size}`}
-      style={{ backgroundImage: `url(${bgImage})` }}
-    >
+    <div className={`sub-top ${data?.size} bg-${data?.bgKey}`}>
       <div className={`content ${data?.center ? 'center' : ''}`}>
         {/* title */}
         <div className={`tit-wrap ${data?.white ? 'white' : ''}`}>

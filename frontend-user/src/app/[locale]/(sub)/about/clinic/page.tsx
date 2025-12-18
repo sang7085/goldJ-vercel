@@ -407,11 +407,15 @@ export default function ClinicPage() {
             end: devicePointEnd,
             onEnter: () => {
               const year = el.getAttribute('data-year');
-              if (year) yearRef.current.textContent = year;
+              if (year && yearRef.current) {
+                yearRef.current.textContent = year;
+              }
             },
             onEnterBack: () => {
               const year = el.getAttribute('data-year');
-              if (year) yearRef.current.textContent = year;
+              if (year && yearRef.current) {
+                yearRef.current.textContent = year;
+              }
             },
           },
         }

@@ -69,7 +69,7 @@ const cards = [
 // mask section data
 const maskData = [
   {
-    id: '4',
+    id: '1',
     tit: '볼',
     subTit: 'Cheek',
     txt: <>충격파로 혈류를 촉진해 붓기 완화와 탄력 개선에 도움을 줍니다.</>,

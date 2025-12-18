@@ -8,7 +8,343 @@
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
+
+  &.bg-clinic {
+    background-image: url('/images/sub/subTop/sub-top-clinic.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-clinic-mob.webp');
+    }
+  }
+
+  &.bg-doctors {
+    background-image: url('/images/sub/subTop/sub-top-clinic.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-clinic-mob.webp');
+    }
+  }
+
+  &.bg-interior {
+    background-image: url('/images/sub/subTop/sub-top-clinic.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-clinic-mob.webp');
+    }
+  }
+
+  &.bg-location {
+    background-image: url('/images/sub/subTop/sub-top-clinic.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-clinic-mob.webp');
+    }
+  }
+
+  &.bg-equipment {
+    background-image: url('/images/sub/subTop/sub-top-clinic.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-clinic-mob.webp');
+    }
+  }
+
+  &.bg-scan-ulthera {
+    background-image: url('/images/sub/subTop/sub-top-scanulthera.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-scanulthera-mob.webp');
+    }
+  }
+
+  &.bg-thermage-flx {
+    background-image: url('/images/sub/subTop/sub-top-thermage.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-thermage-mob.webp');
+    }
+  }
+
+  &.bg-tiverook {
+    background-image: url('/images/sub/subTop/sub-top-tiverook.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-tiverook-mob.webp');
+    }
+  }
+
+  &.bg-tuneverook {
+    background-image: url('/images/sub/subTop/sub-top-tuneverook.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-tuneverook-mob.webp');
+    }
+  }
+
+  &.bg-touchup-kiss {
+    background-image: url('/images/sub/subTop/sub-top-touchup-kiss.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-touchup-kiss-mob.jpg');
+    }
+  }
+
+  &.bg-bright-eyes {
+    background-image: url('/images/sub/subTop/sub-top-bright-eyes.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-bright-eyes-mob.jpg');
+    }
+  }
+
+  &.bg-custom-forehead {
+    background-image: url('/images/sub/subTop/sub-top-custom-forehead.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-custom-forehead-mob.jpg');
+    }
+  }
+
+  &.bg-lip {
+    background-image: url('/images/sub/subTop/sub-top-lip.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-lip-mob.jpg');
+    }
+  }
+
+  &.bg-eye {
+    background-image: url('/images/sub/subTop/sub-top-eye.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-eye-mob.jpg');
+    }
+  }
+
+  &.bg-ear {
+    background-image: url('/images/sub/subTop/sub-top-ear.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-ear-mob.jpg');
+    }
+  }
+
+  &.bg-neck {
+    background-image: url('/images/sub/subTop/sub-top-neck.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-neck-mob.jpg');
+    }
+  }
+
+  &.bg-balance-lifting {
+    background-image: url('/images/sub/subTop/sub-top-balance-lifting.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-balance-lifting-mob.jpg');
+    }
+  }
+
+  &.bg-glow-fit-eyes {
+    background-image: url('/images/sub/subTop/sub-top-glow-fit-eyes.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-glow-fit-eyes-mob.jpg');
+    }
+  }
+
+  &.bg-balanced-smile {
+    background-image: url('/images/sub/subTop/sub-top-balanced-smile.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-balanced-smile-mob.jpg');
+    }
+  }
+
+  &.bg-gj-collagen-center {
+    background-image: url('/images/sub/subTop/sub-top-gj-collagen-center.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-gj-collagen-center-mob.jpg');
+    }
+  }
+
+  &.bg-radiesse {
+    background-image: url('/images/sub/subTop/sub-top-radiesse.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-radiesse-mob.jpg');
+    }
+  }
+
+  &.bg-sculptra {
+    background-image: url('/images/sub/subTop/sub-top-sculptra.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-sculptra-mob.jpg');
+    }
+  }
+
+  &.bg-juvelook {
+    background-image: url('/images/sub/subTop/sub-top-juvelook.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-juvelook-mob.jpg');
+    }
+  }
+
+  &.bg-cell-anti-aging {
+    background-image: url('/images/sub/subTop/sub-top-cell-anti-aging.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-cell-anti-aging-mob.jpg');
+    }
+  }
+
+  &.bg-elravie-re2o {
+    background-image: url('/images/sub/subTop/sub-top-elravie-re2o.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-elravie-re2o-mob.jpg');
+    }
+  }
+
+  &.bg-triple-glow {
+    background-image: url('/images/sub/subTop/sub-top-triple-glow.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-triple-glow-mob.jpg');
+    }
+  }
+
+  &.bg-hydra-facial {
+    background-image: url('/images/sub/subTop/sub-top-hydra-facial.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-hydra-facial-mob.jpg');
+    }
+  }
+
+  &.bg-geneo-x {
+    background-image: url('/images/sub/subTop/sub-top-geneo-x.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-geneo-x-mob.jpg');
+    }
+  }
+
+  &.bg-omnivore {
+    background-image: url('/images/sub/subTop/sub-top-omnivore.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-omnivore-mob.jpg');
+    }
+  }
+
+  &.bg-custom-skin-clinic {
+    background-image: url('/images/sub/subTop/sub-top-custom-skin-clinic.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-custom-skin-clinic-mob.jpg');
+    }
+  }
+
+  &.bg-acne-scars {
+    background-image: url('/images/sub/subTop/sub-top-acne-scars.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-acne-scars-mob.jpg');
+    }
+  }
+
+  &.bg-custom-skinbooster {
+    background-image: url('/images/sub/subTop/sub-top-custom-skinbooster.jpg');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-custom-skinbooster-mob.jpg');
+    }
+  }
+
+  &.bg-titanium {
+    background-image: url('/images/sub/subTop/sub-top-titanium.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-titanium-mob.webp');
+    }
+  }
+
+  &.bg-tuneface {
+    background-image: url('/images/sub/subTop/sub-top-tuneface.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-tuneface-mob.webp');
+    }
+  }
+
+  &.bg-inmode {
+    background-image: url('/images/sub/subTop/sub-top-inmode.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-inmode-mob.webp');
+    }
+  }
+
+  &.bg-linearz {
+    background-image: url('/images/sub/subTop/sub-top-linearz.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-linearz-mob.webp');
+    }
+  }
+
+  &.bg-oligio {
+    background-image: url('/images/sub/subTop/sub-top-oligio.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-oligio-mob.webp');
+    }
+  }
+
+  &.bg-revinas {
+    background-image: url('/images/sub/subTop/sub-top-revinas.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-revinas-mob.webp');
+    }
+  }
+
+  &.bg-premium {
+    background-image: url('/images/sub/subTop/sub-top-premium.jpg');
   
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-premium-mob.jpg');
+    }
+  }
+  
+  &.bg-column {
+    background-image: url('/images/sub/subTop/sub-top-column.jpg');
+  
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-column-mob.jpg');
+    }
+  }
+  
+  &.bg-promotion {
+    background-image: url('/images/sub/subTop/sub-top-promotion.jpg');
+  
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-promotion-mob.jpg');
+    }
+  }
+  
+  &.bg-review {
+    background-image: url('/images/sub/subTop/sub-top-review.jpg');
+  
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-review-mob.jpg');
+    }
+  }
+
   .content {
     @include flex($direction: column, $justify: center, $align: center);
     height: 100%;
@@ -68,7 +404,7 @@
       font-weight: 500;
       line-height: 160%;
       background: rgba(255, 255, 255, 0.7);
-      border: 1px solid $color-white;;
+      border: 1px solid $color-white;
 
       &.active {
         &::after {
@@ -77,12 +413,12 @@
       }
 
       &::after {
-        content: "";
+        content: '';
         @include pos($type: absolute, $top: 50%, $right: 2rem, $transY: -50%);
         width: 2.4rem;
         height: 2.4rem;
-        background: url("/images/icons/icon-drop-btn-arrow.svg") no-repeat 0;
-        transition: transform .3s ease;
+        background: url('/images/icons/icon-drop-btn-arrow.svg') no-repeat 0;
+        transition: transform 0.3s ease;
       }
     }
 
@@ -95,8 +431,10 @@
       background: $color-white;
       opacity: 0;
       visibility: hidden;
-      transition: opacity .3s ease, visibility .3s ease;
-      
+      transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+
       &.active {
         opacity: 1;
         visibility: visible;
@@ -122,7 +460,7 @@
     .tit-wrap {
       @include flex($direction: column, $justify: flex-start);
       padding: 0;
-  
+
       .tit {
         font-size: 2.8rem;
       }
@@ -162,7 +500,7 @@
 
     .content {
       justify-content: flex-start;
-      
+
       &.center {
         justify-content: center;
         .tit-wrap {
@@ -179,16 +517,16 @@
       .list-wrap {
         @include pos($type: absolute, $top: 4.5rem);
       }
-      
+
       .btn-item {
         font-size: 1.4rem;
       }
     }
-    
+
     .tit-wrap {
       @include flex($direction: column, $justify: flex-start);
       padding: 9.8rem 2.2rem 0;
-  
+
       .tit {
         font-size: 2.8rem;
       }

@@ -93,8 +93,8 @@ export default function LocationPage() {
               <dl className="item">
                 <dt className="tit">인근 유료 주차장</dt>
                 <div className="txt-wrap">
-                  <div className="txt">상제리제센터 B동 주차장<button>요금확인</button></div>
-                  <div className="txt">테헤란로 64길 노상공영 주차장<button>요금확인</button></div>
+                  <div className="txt">상제리제센터 B동 주차장<button onClick={() => setModal('parking')}>요금확인</button></div>
+                  <div className="txt">테헤란로 64길 노상공영 주차장<button onClick={() => setModal('parking')}>요금확인</button></div>
                 </div>
               </dl>
             </div>

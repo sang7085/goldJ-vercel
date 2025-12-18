@@ -166,7 +166,7 @@
           text-transform: capitalize;
           color: $color-gray-700;
           li {
-            margin-top: 0.8rem;
+            padding: 0.4rem 0;
           }
         }
       }
@@ -247,24 +247,80 @@
   }
 }
 
-/* ===============================
-     mobile 대응
-  ================================ */
+@media (max-width: 1023px) {
+  .modal-dimd {
+    .modal-wrap {
+      padding: 2rem;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+    }
+    .modal-head {
+      .modal-title {
+        font-size: 1.6rem;
+      }
+    }
+
+    .modal-body {
+      .content {
+        @include flex($direction: column);
+        gap: 3rem;
+
+        .tit {
+          font-size: 1.5rem;
+        }
+        .txt {
+          font-size: 1.5rem;
+        }
+        
+        .select-box {
+          .select-head {
+            font-size: 1.2rem;
+          }
+          .select-body {
+            top: 3.5rem;
+            font-size: 1.2rem;
+          }
+        }
+
+        .info-table {
+          thead {
+            th {
+              font-size: 1.2rem;
+            }
+          }
+          tbody {
+            th {
+              font-size: 1.2rem;
+            }
+            td {
+              font-size: 1.2rem;
+            }
+          }
+        }
+
+        .left-box {
+          margin-top: 0;
+          width: 100%;
+          .img-box {
+            margin: 0.8rem auto 0;
+            width: 50%;
+          }
+        }
+        .right-box {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
 @media (max-width: 767px) {
-  .modal-wrap {
-    max-width: none;
-    border-radius: 1.2rem;
-  }
-
-  .modal-head {
-    padding: 1.4rem 1.6rem;
-  }
-
   .modal-body {
-    padding: 1.6rem;
-  }
+    .content {
+      .select-wrap {
 
-  .modal-footer {
-    padding: 1.4rem 1.6rem;
+      }
+    }
   }
 }
