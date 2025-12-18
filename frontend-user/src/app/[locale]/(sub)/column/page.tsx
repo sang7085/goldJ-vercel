@@ -149,7 +149,7 @@ export default function ColumnPage() {
             <ul className="board-body">
               <li className="board-row">
                 <span className="col-num">3</span>
-                <Link href="/column/1" className="col-title">
+                <Link href="/column/3" className="col-title">
                   제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
                   들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
                   들어갑니다. 제목이 들어갑니다.
@@ -169,7 +169,7 @@ export default function ColumnPage() {
 
               <li className="board-row">
                 <span className="col-num">1</span>
-                <Link href="/column/3" className="col-title">
+                <Link href="/column/1" className="col-title">
                   제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
                   들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
                   들어갑니다. 제목이 들어갑니다.

@@ -44,7 +44,7 @@ export default function PromotionPage() {
           <div className="board-wrap">
             <ul className="board-body">
               <li className="board-row">
-                <Link href="#" className="col-list">
+                <Link href="/promotion/1" className="col-list">
                   <div className="img-box">
                     <Image src={"/images/sub/img-promo-demo01.jpg"} alt="" width={440} height={440} />
                   </div>
@@ -52,7 +52,7 @@ export default function PromotionPage() {
                 </Link>
               </li>
               <li className="board-row">
-                <Link href="#" className="col-list">
+                <Link href="/promotion/2" className="col-list">
                   <div className="img-box">
                     <Image src={"/images/sub/img-promo-demo02.jpg"} alt="" width={440} height={440} />
                   </div>
@@ -60,7 +60,7 @@ export default function PromotionPage() {
                 </Link>
               </li>
               <li className="board-row">
-                <Link href="#" className="col-list">
+                <Link href="/promotion/3" className="col-list">
                   <div className="img-box">
                     <Image src={"/images/sub/img-promo-demo03.jpg"} alt="" width={440} height={440} />
                   </div>
@@ -68,7 +68,7 @@ export default function PromotionPage() {
                 </Link>
               </li>
               <li className="board-row">
-                <Link href="#" className="col-list">
+                <Link href="/promotion/4" className="col-list">
                   <div className="img-box">
                     <Image src={"/images/sub/img-promo-demo01.jpg"} alt="" width={440} height={440} />
                   </div>
@@ -76,7 +76,7 @@ export default function PromotionPage() {
                 </Link>
               </li>
               <li className="board-row">
-                <Link href="#" className="col-list">
+                <Link href="/promotion/5" className="col-list">
                   <div className="img-box">
                     <Image src={"/images/sub/img-promo-demo02.jpg"} alt="" width={440} height={440} />
                   </div>
@@ -84,7 +84,7 @@ export default function PromotionPage() {
                 </Link>
               </li>
               <li className="board-row">
-                <Link href="#" className="col-list">
+                <Link href="/promotion/6" className="col-list">
                   <div className="img-box">
                     <Image src={"/images/sub/img-promo-demo03.jpg"} alt="" width={440} height={440} />
                   </div>
@@ -111,21 +111,6 @@ export default function PromotionPage() {
             </div>
           </div>
         </div>
-      </div>
-      {/* 상세 */}
-      <div className="promo-detail-section con-1440">
-        <div className="tit-wrap">
-          <div className="tit">11월 금손 어벤져스 리투오 런칭</div>
-          <p className="date">2025.11.10</p>
-        </div>
-        <div className="content">
-          <div className="img-box">
-            <Image src={"/images/sub/img-promo-detail-demo.jpg"} alt="" width={900} height={1080} />
-          </div>
-        </div>
-        <button className="primary-btn big center">
-          <span>목록보기</span>
-        </button>
       </div>
     </>
   );
