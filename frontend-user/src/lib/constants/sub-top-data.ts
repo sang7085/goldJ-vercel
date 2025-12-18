@@ -244,7 +244,7 @@ export type SubTopData = {
       imgMob: "/images/sub/subTop/sub-top-balance-lifting-mob.jpg",
       white: true,
       size: "small",
-      center: false,
+      center: true,
     },
     "age-reset/signature/glow-fit-eyes": {
       title: "Glow Fit Eyes",
