@@ -70,21 +70,22 @@ export default function ParkingModal() {
   }, [isOpen, lenis]);
 
   useEffect(() => {
-    if (!isOpen) return;
-
-    if (isDevice === 'pc') {
-      document.body.setAttribute('data-lenis-prevent', 'true');
+    if (!lenis) return;
+  
+    if (isOpen) {
+      lenis.stop();
+      document.body.style.overflow = 'hidden'; // ✅ 핵심
     } else {
-      const modal = document.querySelector('.modal-wrap');
-      modal?.setAttribute('data-lenis-prevent', 'true');
+      lenis.start();
+      document.body.style.overflow = '';
     }
-
+  
     return () => {
-      document.body.removeAttribute('data-lenis-prevent');
-      const modal = document.querySelector('.modal-wrap');
-      modal?.removeAttribute('data-lenis-prevent');
+      lenis.start();
+      document.body.style.overflow = '';
     };
-  }, [isOpen, isDevice]);
+  }, [isOpen, lenis]);
+  
 
   // ✅ return null은 무조건 Hook 아래
   if (!isOpen) return null;
@@ -167,7 +168,7 @@ export default function ParkingModal() {
               </p>
               <div className="select-wrap">
                 {parkingSelectData.map((item, idx) => (
-                  <div key={idx} className={`select-box ${activeSelect === idx ? 'active' : ''}`}>
+                  <div key={idx} className={`select-box lenis-ignore ${activeSelect === idx ? 'active' : ''}`}>
                     <button className="select-head" onClick={() => toggleSelect(idx)} type="button">
                       <span className="label">{item.label}</span>
                       <i className="icon-arrow" />

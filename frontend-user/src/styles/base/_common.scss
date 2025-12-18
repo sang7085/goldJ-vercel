@@ -9,6 +9,11 @@
   display: none;
 }
 
+.lenis-ignore {
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
 // ------------------- cursor -------------------
 
 .cursor-wrap {
