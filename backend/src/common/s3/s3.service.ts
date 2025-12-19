@@ -11,19 +11,45 @@ export class S3Service {
   constructor(private readonly configService: ConfigService) {
     this.bucketName = this.configService.get<string>('AWS_S3_BUCKET_NAME');
 
+    // S3 설정값 검증 (로컬 모드에서는 필수 아님)
+    const region = this.configService.get<string>('AWS_REGION');
+    const accessKeyId = this.configService.get<string>('AWS_ACCESS_KEY_ID');
+    const secretAccessKey = this.configService.get<string>(
+      'AWS_SECRET_ACCESS_KEY',
+    );
+
+    // S3 사용 시 필요한 환경변수 확인 (없어도 에러는 나지 않음 - 실제 사용 시 체크)
+    if (!this.bucketName || !region || !accessKeyId || !secretAccessKey) {
+      console.warn(
+        '⚠️  S3 환경변수가 설정되지 않았습니다. S3 사용 시 AWS_S3_BUCKET_NAME, AWS_REGION, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY가 필요합니다.',
+      );
+    }
+
     // Client 설정 방식 변경
     this.s3Client = new S3Client({
-      region: this.configService.get<string>('AWS_REGION'),
+      region: region || 'ap-northeast-2',
       credentials: {
-        accessKeyId: this.configService.get<string>('AWS_ACCESS_KEY_ID'),
-        secretAccessKey: this.configService.get<string>(
-          'AWS_SECRET_ACCESS_KEY',
-        ),
+        accessKeyId: accessKeyId || '',
+        secretAccessKey: secretAccessKey || '',
       },
     });
   }
 
   async uploadFile(file: Express.Multer.File, folder: string): Promise<string> {
+    // S3 설정값 검증
+    if (!this.bucketName) {
+      throw new Error(
+        'AWS_S3_BUCKET_NAME 환경변수가 설정되지 않았습니다. S3를 사용하려면 환경변수를 설정하거나 STORAGE_TYPE=local로 변경하세요.',
+      );
+    }
+
+    const region = this.configService.get<string>('AWS_REGION');
+    if (!region) {
+      throw new Error(
+        'AWS_REGION 환경변수가 설정되지 않았습니다. S3를 사용하려면 환경변수를 설정하거나 STORAGE_TYPE=local로 변경하세요.',
+      );
+    }
+
     const fileName = `${folder}/${Date.now()}_${file.originalname}`;
 
     // 업로드 로직 (lib-storage 사용)
@@ -39,10 +65,19 @@ export class S3Service {
       },
     });
 
-    await upload.done();
+    try {
+      await upload.done();
+    } catch (error: any) {
+      if (error.name === 'NoSuchBucket') {
+        throw new Error(
+          `S3 버킷 "${this.bucketName}"이 존재하지 않습니다. 버킷 이름을 확인하거나 STORAGE_TYPE=local로 변경하여 로컬 스토리지를 사용하세요.`,
+        );
+      }
+      throw error;
+    }
 
     // S3 URL 반환
-    return `https://${this.bucketName}.s3.${this.configService.get('AWS_REGION')}.amazonaws.com/${fileName}`;
+    return `https://${this.bucketName}.s3.${region}.amazonaws.com/${fileName}`;
   }
 
   async deleteFile(fileUrl: string): Promise<void> {

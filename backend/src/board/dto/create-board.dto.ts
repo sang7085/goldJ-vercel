@@ -57,6 +57,26 @@ export class CreateBoardDto {
   etc5?: string;
 
   @IsOptional()
+  @IsString()
+  etc6?: string;
+
+  @IsOptional()
+  @IsString()
+  etc7?: string;
+
+  @IsOptional()
+  @IsString()
+  etc8?: string;
+
+  @IsOptional()
+  @IsString()
+  etc9?: string;
+
+  @IsOptional()
+  @IsString()
+  etc10?: string;
+
+  @IsOptional()
   @IsNumber()
   @Transform(({ value }) => {
     if (value === '1' || value === 1) return 1;

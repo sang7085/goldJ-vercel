@@ -1,4 +1,5 @@
 import Image from "next/image";
+import dayjs from "dayjs";
 
 export default function CommonFields({
   code,
@@ -26,7 +27,6 @@ export default function CommonFields({
       </div>
 
       {/* 사용여부 */}
-      {code !== "EVENT" && (
       <div className="write_box">
         <div className="write_title">
           <span>
@@ -49,10 +49,9 @@ export default function CommonFields({
           </div>
         </div>
       </div>
-      )}
       
       {/* 썸네일 */}
-      {(code !== "YOUTUBE" && code !== "POPUP") && (
+      {(code === 'PROMO') && (
         <div className="write_box">
           <div className="write_title">
             <span>
@@ -128,7 +127,7 @@ export default function CommonFields({
             />
           </div>
         </div>
-        {/* <div className="write_box">
+        <div className="write_box">
           <div className="write_title">
             <span>
               <Image
@@ -144,13 +143,13 @@ export default function CommonFields({
             <input
               className="date"
               type="date"
-              name="createdAt"
-              id="createdAt"
-              value={formData.createdAt}
+              name="etc10"
+              id="etc10"
+              value={formData.etc10 || dayjs().format('YYYY-MM-DD')}
               onChange={handleInputChange}
             />
           </div>
-        </div> */}
+        </div>
     </>
   );
 }

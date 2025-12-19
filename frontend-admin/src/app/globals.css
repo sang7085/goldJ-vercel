@@ -981,6 +981,11 @@ button {
   min-width: 225px;
   max-width: 225px;
 }
+
+.detail_main_box .write_box .write_title._wide {
+  min-width: 280px;
+  max-width: 280px;
+}
 .detail_main_box .write_box .write_text {
 }
 .detail_main_box .write_box .write_text > select {
@@ -1593,7 +1598,8 @@ body.login-page .content {
 
 /* 로딩 중 스타일 깨짐 방지 */
 body.login-page {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important; */
+  background: linear-gradient(135deg, #f4f2cb 0%, #764ba2 100%) !important;
   min-height: 100vh !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -1606,7 +1612,7 @@ body.login-page {
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #f4f2cb 0%, #764ba2 100%);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { UploadController } from './upload.controller';
-import { S3Module } from '../common/s3/s3.module';
+import { StorageModule } from '../common/storage/storage.module';
 
 @Module({
-  imports: [S3Module],
+  imports: [StorageModule],
   controllers: [UploadController],
 })
 export class UploadModule {}

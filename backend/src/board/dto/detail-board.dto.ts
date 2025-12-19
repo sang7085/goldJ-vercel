@@ -20,6 +20,11 @@ export class DetailBoardDto {
   @ApiProperty() etc3: string;
   @ApiProperty() etc4: string;
   @ApiProperty() etc5: string;
+  @ApiProperty() etc6: string;
+  @ApiProperty() etc7: string;
+  @ApiProperty() etc8: string;
+  @ApiProperty() etc9: string;
+  @ApiProperty() etc10: string;
   @ApiProperty() isActive: number;
 
   @ApiProperty({ required: false }) thumbnail?: string;
