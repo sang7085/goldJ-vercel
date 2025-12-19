@@ -74,8 +74,10 @@ export class ScheduleService {
     const targetDate = new Date(dto.date);
 
     // 빈 문자열을 null로 변환
-    const openTime = dto.openTime && dto.openTime.trim() !== '' ? dto.openTime : null;
-    const closeTime = dto.closeTime && dto.closeTime.trim() !== '' ? dto.closeTime : null;
+    const openTime =
+      dto.openTime && dto.openTime.trim() !== '' ? dto.openTime : null;
+    const closeTime =
+      dto.closeTime && dto.closeTime.trim() !== '' ? dto.closeTime : null;
 
     return this.prisma.settingSchedule.upsert({
       where: { date: targetDate },
@@ -139,7 +141,7 @@ export class ScheduleService {
       this.formatDate(s.date),
     );
 
-    // openTime, closeTime이 설정된 날짜 조회 
+    // openTime, closeTime이 설정된 날짜 조회
     const scheduledDates = await this.prisma.settingSchedule.findMany({
       where: {
         date: {
@@ -147,10 +149,7 @@ export class ScheduleService {
           lte: toDate,
         },
         isClosed: 0,
-        AND: [
-          { openTime: { not: null } },
-          { closeTime: { not: null } },
-        ],
+        AND: [{ openTime: { not: null } }, { closeTime: { not: null } }],
       },
       select: {
         date: true,
@@ -194,7 +193,7 @@ export class ScheduleService {
     if (specialSchedule) {
       // override) 날짜별 특수 설정값이 있으면
       isClosed = specialSchedule.isClosed;
-      
+
       // openTime, closeTime이 모두 설정되어 있으면 특수 설정 사용
       if (specialSchedule.openTime && specialSchedule.closeTime) {
         openTime = specialSchedule.openTime;

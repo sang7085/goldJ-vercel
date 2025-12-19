@@ -11,6 +11,7 @@ import { popupAPI } from "@/lib/api";
 import PaginationWrapper from "@/components/common/PaginationWrapper";
 import { useUtils } from "@/hooks/useUtils";
 import dayjs from "dayjs";
+import { convertImageUrl } from "@/lib/image-utils";
 
 const POPUP_FILTERS = [
   { value: "active", label: "사용중" },
@@ -217,7 +218,7 @@ export default function PopupPage() {
                           {item.imgPc && (
                             <Image
                               className={style.thumbImg}
-                              src={item.imgPc}
+                              src={convertImageUrl(item.imgPc)}
                               onClick={() => {
                                 handleThumbnailClick(item);
                               }}

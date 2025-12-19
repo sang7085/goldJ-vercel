@@ -98,7 +98,7 @@ export default function LoginPage() {
             {!logoError ? (
               <Image
                 src="/logo.svg"
-                alt="The1Seoul"
+                alt="logo"
                 className="logo"
                 width={0}
                 height={0}
@@ -111,7 +111,7 @@ export default function LoginPage() {
               <div className="logo-text">1st-eye.com</div>
             )}
           </div>
-          {/* <h1 className="login-title">관리자 로그인</h1> */}
+          {/* <h1 className="login-title">ADMIN</h1> */}
           <p className="login-subtitle">관리자 계정으로 로그인하세요.</p>
         </div>
 
@@ -264,7 +264,7 @@ export default function LoginPage() {
           display: flex;
           align-items: center;
           justify-content: center;
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          background: linear-gradient(135deg, #f4f2cb 0%, #764ba2 100%);
           padding: 20px;
         }
 
@@ -374,7 +374,7 @@ export default function LoginPage() {
 
         .input-field:focus {
           outline: none;
-          border-color: #667eea;
+          border-color: #d6af60;
           background: white;
           box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
@@ -393,7 +393,7 @@ export default function LoginPage() {
         }
 
         .input-field:focus + .input-icon {
-          color: #667eea;
+          color: #d6af60;
         }
 
         .password-toggle {
@@ -414,17 +414,17 @@ export default function LoginPage() {
         }
 
         .password-toggle:hover {
-          color: #667eea;
+          color: #d6af60;
           background: rgba(102, 126, 234, 0.1);
         }
 
         .password-toggle:focus {
           outline: none;
-          color: #667eea;
+          color: #d6af60;
         }
 
         .login-button {
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          background: linear-gradient(135deg, #e2c068 0%, #e2c068 100%);
           color: white;
           border: none;
           padding: 16px;

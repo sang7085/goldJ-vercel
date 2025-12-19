@@ -52,6 +52,7 @@ export const useBoardForm = () => {
   const listUrl = `/board?code=${code}`;
 
   const fileInputRef = useRef(null);
+  const landingImageFileInputRef = useRef(null);
   const [content, setContent] = useState("");
   const [formData, setFormData] = useState(() => ({
     code: code,
@@ -60,10 +61,18 @@ export const useBoardForm = () => {
     content: "",
     writer: "",
     thumbnail: null,
+    landingImage: null,
     attachments: [],
     etc1: null,
     etc2: null,
     etc3: null,
+    etc4: null,
+    etc5: null,
+    etc6: null,
+    etc7: null,
+    etc8: null,
+    etc9: null,
+    etc10: null,
     isActive: "1",
     isAdmin: true,
   }));
@@ -81,6 +90,7 @@ export const useBoardForm = () => {
   // 수정 시 기존 이미지 경로 보관용
   const [existingFiles, setExistingFiles] = useState({
     thumbnail: null, // URL string
+    landingImage: null, // URL string (attachments에서 추출)
     attachments: [], // URL strings array
   });
   const [loading, setLoading] = useState(false);
@@ -104,17 +114,30 @@ export const useBoardForm = () => {
           etc1: data.etc1 || "",
           etc2: data.etc2 || "",
           etc3: data.etc3 || "",
+          etc4: data.etc4 || "",
+          etc5: data.etc5 || "",
+          etc6: data.etc6 || "",
+          etc7: data.etc7 || "",
+          etc8: data.etc8 || "",
+          etc9: data.etc9 || "",
+          etc10: data.etc10 || "",
           isActive: data.isActive ? "1" : "0",
           thumbnail: null,
+          landingImage: null,
           attachments: [],
           isAdmin: true,
         }));
 
         setContent(data.content || "");
 
+        const attachments = parseAttachments(data.attachments);
+        // 랜딩 이미지는 attachments의 첫 번째 이미지로 간주
+        const landingImageUrl = attachments.length > 0 ? attachments[0] : null;
+
         setExistingFiles({
           thumbnail: data.thumbnail,
-          attachments: parseAttachments(data.attachments),
+          landingImage: landingImageUrl,
+          attachments: attachments,
         });
       } catch (error) {
         console.error("게시물 로딩 실패:", error);
@@ -143,6 +166,18 @@ export const useBoardForm = () => {
     }
   };
 
+  const handleLandingImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setFormData((prev) => ({
+        ...prev,
+        landingImage: file,
+        // 랜딩 이미지를 attachments에도 추가 (첫 번째로)
+        attachments: [file, ...(prev.attachments || [])],
+      }));
+    }
+  };
+
   // 첨부파일 - 다중 선택
   const handleAttachmentChange = (e) => {
     const files = Array.from(e.target.files);
@@ -161,6 +196,28 @@ export const useBoardForm = () => {
     }
   };
 
+  const removeNewLandingImage = () => {
+    setFormData((prev) => {
+      // landingImage를 null로 설정하고 attachments에서도 제거
+      const newAttachments = prev.attachments || [];
+      const filteredAttachments = newAttachments.filter((file) => {
+        // File 객체인 경우 landingImage와 비교하여 제거
+        if (prev.landingImage && file === prev.landingImage) {
+          return false;
+        }
+        return true;
+      });
+      return {
+        ...prev,
+        landingImage: null,
+        attachments: filteredAttachments,
+      };
+    });
+    if (landingImageFileInputRef.current) {
+      landingImageFileInputRef.current.value = "";
+    }
+  };
+
   const removeNewAttachment = (index) => {
     setFormData((prev) => ({
       ...prev,
@@ -175,27 +232,37 @@ export const useBoardForm = () => {
         return;
       }
 
-      if (!content.trim()) {
-        alert("내용을 입력해주세요.");
-        return;
-      }
+      // if (!content.trim()) {
+      //   alert("내용을 입력해주세요.");
+      //   return;
+      // }
 
       const submitData = new FormData();
       submitData.append("code", formData.code);
       submitData.append("cate", formData.cate);
       submitData.append("title", formData.title);
       submitData.append("writer", formData.writer);
-      submitData.append("content", content);
+      // LANDING일 때는 content를 빈 문자열로 전송
+      const contentToSend = formData.code === "LANDING" ? "empty content" : content;
+      submitData.append("content", contentToSend);
       submitData.append("isActive", formData.isActive === "1" ? "1" : "0");
 
       if (formData.etc1) submitData.append("etc1", formData.etc1);
       if (formData.etc2) submitData.append("etc2", formData.etc2);
       if (formData.etc3) submitData.append("etc3", formData.etc3);
+      if (formData.etc4) submitData.append("etc4", formData.etc4);
+      if (formData.etc5) submitData.append("etc5", formData.etc5);
+      if (formData.etc6) submitData.append("etc6", formData.etc6);
+      if (formData.etc7) submitData.append("etc7", formData.etc7);
+      if (formData.etc8) submitData.append("etc8", formData.etc8);
+      if (formData.etc9) submitData.append("etc9", formData.etc9);
+      if (formData.etc10) submitData.append("etc10", formData.etc10);
 
       // 파일 추가
       if (formData.thumbnail) {
         submitData.append("thumbnail", formData.thumbnail);
       }
+      // 랜딩 이미지는 attachments로 전송 (이미 attachments 배열에 포함되어 있음)
       // 다중 파일은 같은 키 'attachments'로 여러 번 append
       (formData.attachments || []).forEach((file) => {
         submitData.append("attachments", file);
@@ -230,6 +297,7 @@ export const useBoardForm = () => {
     seq,
     listUrl,
     fileInputRef,
+    landingImageFileInputRef,
     content,
     setContent,
     formData,
@@ -238,8 +306,10 @@ export const useBoardForm = () => {
     loading,
     handleInputChange,
     handleThumbnailChange,
+    handleLandingImageChange,
     handleAttachmentChange,
     removeNewThumbnail,
+    removeNewLandingImage,
     removeNewAttachment,
     handleSubmit,
     goToList,

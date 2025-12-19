@@ -13,42 +13,50 @@ export class AnalyticsService {
 
   async createVisit(data: CreateVisitDto, ip: string) {
     const now = new Date();
-    
+
     // 한국 시간 (UTC+9)
     const kstOffset = 9 * 60 * 60 * 1000; // 9시간을 밀리초로
     const kstNow = new Date(now.getTime() + kstOffset);
-    
+
     // 날짜만 (시간은 00:00:00)
-    const dateOnly = new Date(kstNow.getFullYear(), kstNow.getMonth(), kstNow.getDate());
-    
+    const dateOnly = new Date(
+      kstNow.getFullYear(),
+      kstNow.getMonth(),
+      kstNow.getDate(),
+    );
+
     return this.prisma.visit.create({
       data: {
         ...data,
         ip: data.ip || ip,
-        date: dateOnly,  // 날짜만 (2025-12-15 00:00:00)
-        time: kstNow,    // 한국 시간 (2025-12-15 10:43:53)
-        timestamp: now,  // UTC 시간
+        date: dateOnly, // 날짜만 (2025-12-15 00:00:00)
+        time: kstNow, // 한국 시간 (2025-12-15 10:43:53)
+        timestamp: now, // UTC 시간
       },
     });
   }
 
   async createView(data: CreateViewDto, ip: string) {
     const now = new Date();
-    
+
     // 한국 시간 (UTC+9)
     const kstOffset = 9 * 60 * 60 * 1000;
     const kstNow = new Date(now.getTime() + kstOffset);
-    
+
     // 날짜만 (시간은 00:00:00)
-    const dateOnly = new Date(kstNow.getFullYear(), kstNow.getMonth(), kstNow.getDate());
-    
+    const dateOnly = new Date(
+      kstNow.getFullYear(),
+      kstNow.getMonth(),
+      kstNow.getDate(),
+    );
+
     return this.prisma.views.create({
       data: {
         ...data,
         ip: data.ip || ip,
-        date: dateOnly,  // 날짜만
-        time: kstNow,    // 한국 시간
-        timestamp: now,  // UTC 시간
+        date: dateOnly, // 날짜만
+        time: kstNow, // 한국 시간
+        timestamp: now, // UTC 시간
       },
     });
   }

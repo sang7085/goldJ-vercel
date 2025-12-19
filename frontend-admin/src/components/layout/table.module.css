@@ -69,7 +69,7 @@
 }
 
 .table th:nth-child(3) {
-    width: auto;
+    width: 10%;
 }
 
 .table th:nth-child(4) {

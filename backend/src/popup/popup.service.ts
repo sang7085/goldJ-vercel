@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { S3Service } from '../common/s3/s3.service';
+import { StorageService } from '../common/storage/storage.service';
 import { CreatePopupDto } from './dto/create-popup.dto';
 import { UpdatePopupDto } from './dto/update-popup.dto';
 import { FilterPopupDto } from './dto/filter-popup.dto';
@@ -15,7 +15,7 @@ import { PaginatedResponse } from '../common/dto/frontend-user-response.dto';
 export class PopupService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly s3Service: S3Service,
+    private readonly storageService: StorageService,
   ) {}
 
   async create(
@@ -30,13 +30,13 @@ export class PopupService {
 
       // PC 이미지 업로드
       if (files.imgPc && files.imgPc.length > 0) {
-        imgPcUrl = await this.s3Service.uploadFile(files.imgPc[0], 'popup/pc');
+        imgPcUrl = await this.storageService.uploadFile(files.imgPc[0], 'popup/pc');
         uploadedFiles.push(imgPcUrl);
       }
 
       // 모바일 이미지 업로드
       if (files.imgMo && files.imgMo.length > 0) {
-        imgMoUrl = await this.s3Service.uploadFile(files.imgMo[0], 'popup/mo');
+        imgMoUrl = await this.storageService.uploadFile(files.imgMo[0], 'popup/mo');
         uploadedFiles.push(imgMoUrl);
       }
 
@@ -58,7 +58,7 @@ export class PopupService {
       // 업로드된 파일 롤백
       if (uploadedFiles.length > 0) {
         await Promise.all(
-          uploadedFiles.map((url) => this.s3Service.deleteFile(url)),
+          uploadedFiles.map((url) => this.storageService.deleteFile(url)),
         );
       }
       throw new InternalServerErrorException(
@@ -152,11 +152,11 @@ export class PopupService {
       if (files.imgPc && files.imgPc.length > 0) {
         // 기존 이미지 삭제
         if (popup.imgPc) {
-          await this.s3Service
+          await this.storageService
             .deleteFile(popup.imgPc)
             .catch((err) => console.error('기존 PC 이미지 삭제 실패:', err));
         }
-        imgPcUrl = await this.s3Service.uploadFile(files.imgPc[0], 'popup/pc');
+        imgPcUrl = await this.storageService.uploadFile(files.imgPc[0], 'popup/pc');
         uploadedFiles.push(imgPcUrl);
       }
 
@@ -164,13 +164,13 @@ export class PopupService {
       if (files.imgMo && files.imgMo.length > 0) {
         // 기존 이미지 삭제
         if (popup.imgMo) {
-          await this.s3Service
+          await this.storageService
             .deleteFile(popup.imgMo)
             .catch((err) =>
               console.error('기존 모바일 이미지 삭제 실패:', err),
             );
         }
-        imgMoUrl = await this.s3Service.uploadFile(files.imgMo[0], 'popup/mo');
+        imgMoUrl = await this.storageService.uploadFile(files.imgMo[0], 'popup/mo');
         uploadedFiles.push(imgMoUrl);
       }
 
@@ -193,7 +193,7 @@ export class PopupService {
       // 업로드된 파일 롤백
       if (uploadedFiles.length > 0) {
         await Promise.all(
-          uploadedFiles.map((url) => this.s3Service.deleteFile(url)),
+          uploadedFiles.map((url) => this.storageService.deleteFile(url)),
         );
       }
       throw new InternalServerErrorException(

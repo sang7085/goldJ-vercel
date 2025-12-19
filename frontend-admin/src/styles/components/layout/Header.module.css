@@ -395,6 +395,10 @@
   gap: 6px;
 }
 
+.dep_2_popup {
+  margin-bottom: 8px;
+}
+
 .dep_2 > .dep_1 {
   cursor: pointer;
   user-select: none;

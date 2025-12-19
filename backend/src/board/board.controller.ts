@@ -18,7 +18,7 @@ import { BoardService } from './board.service';
 import { CreateBoardDto } from './dto/create-board.dto';
 import { UpdateBoardDto } from './dto/update-board.dto';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { Board, BoardType } from '@prisma/client';
+import { Board } from '@prisma/client';
 import { ResponseMessage } from '../common/decorators/response-message.decorator';
 import { FilterBoardDto } from './dto/filter-board.dto';
 import { PaginatedResponse } from '../common/dto/frontend-user-response.dto';

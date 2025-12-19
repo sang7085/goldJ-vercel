@@ -245,16 +245,24 @@ export const convertFileToBase64 = (file, abortSignal) => {
 export const convertImageUrl = (imageUrl) => {
   if (!imageUrl) return imageUrl;
 
-  // 이미 절대 URL인 경우 그대로 반환
-  if (imageUrl.startsWith("http")) {
+  // 이미 절대 URL인 경우 그대로 반환 (S3 등)
+  if (imageUrl.startsWith("http://") || imageUrl.startsWith("https://")) {
     return imageUrl;
   }
 
-  // 기존 /img/board/op_ex/ 경로를 /img/uploads/로 변환
-  if (imageUrl.startsWith("/img/board/op_ex/")) {
-    return imageUrl.replace("/img/board/op_ex/", "/img/uploads/");
+  // // 기존 /img/board/op_ex/ 경로를 /img/uploads/로 변환 (레거시)
+  // if (imageUrl.startsWith("/img/board/op_ex/")) {
+  //   return imageUrl.replace("/img/board/op_ex/", "/img/uploads/");
+  // }
+
+  // 백엔드 업로드 경로(/uploads/...)인 경우 백엔드 API URL과 결합
+  if (imageUrl.startsWith("/uploads/")) {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+    // API URL에서 /api 제거 (정적 파일은 /api 없이 서빙됨)
+    const baseUrl = apiUrl.replace(/\/api$/, "");
+    return `${baseUrl}${imageUrl}`;
   }
 
-  // 상대 경로인 경우 그대로 반환
+  // 다른 상대 경로인 경우 그대로 반환
   return imageUrl;
 };

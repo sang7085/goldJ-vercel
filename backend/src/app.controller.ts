@@ -14,15 +14,15 @@ export class AppController {
   getHealth(): string {
     return 'healthy';
   }
-  
+
   @Get('info')
   getAppInfo() {
     const now = new Date();
-    
+
     // 한국 시간 (UTC+9)
     const kstOffset = 9 * 60; // 9시간을 분으로
     const kstTime = new Date(now.getTime() + kstOffset * 60 * 1000);
-    
+
     return {
       data: {
         environment: process.env.ACTIVE_ENVIRONMENT || 'unknown',

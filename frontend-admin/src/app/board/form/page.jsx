@@ -1,18 +1,20 @@
 "use client";
 import styles from "@/components/layout/detail.module.css";
 import Link from "next/link";
+import Image from "next/image";
 import SubmitButton from "@/components/form/SubmitButton";
 import CancelButton from "@/components/form/CancelButton";
 import { SimpleEditor } from "@/components/editor/templates";
-import Image from "next/image";
 import { BOARD_TITLES } from "@/lib/constants/boardConstants";
-import CommonFields from "./_components/CommonFields";
-import EventFields from "./_components/EventFields";
-import YoutubeFields from "./_components/YoutubeFields";
-import NewsFields from "./_components/NewsFields";
-import ReviewFields from "./_components/ReviewFields";
 import { useBoardForm } from "@/hooks/useBoardForm";
-import PopupFields from "./_components/PopupFields";
+import CommonFields from "./_components/CommonFields";
+// import EventFields from "./_components/EventFields";
+// import YoutubeFields from "./_components/YoutubeFields";
+import NewsFields from "./_components/NewsFields";
+// import ReviewFields from "./_components/ReviewFields";
+import BnfFields from "./_components/BnfFields";
+import PopupFields from "./_components/PopupFields"; 
+import LandingFields from "./_components/LandingFields";
 
 export default function BoardFormPage() {
   const {
@@ -20,14 +22,17 @@ export default function BoardFormPage() {
     seq,
     listUrl,
     fileInputRef,
+    landingImageFileInputRef,
     content,
     setContent,
     formData,
     existingFiles,
     handleInputChange,
     handleThumbnailChange,
+    handleLandingImageChange,
     handleAttachmentChange,
     removeNewThumbnail,
+    removeNewLandingImage,
     handleSubmit,
     goToList,
   } = useBoardForm();
@@ -77,29 +82,8 @@ export default function BoardFormPage() {
                 existingThumbnail={existingFiles.thumbnail}
               />
 
-              {code === "EVENT" && (
-                <EventFields
-                  formData={formData}
-                  handleInputChange={handleInputChange}
-                />
-              )}
-
-              {code === "YOUTUBE" && (
-                <YoutubeFields
-                  formData={formData}
-                  handleInputChange={handleInputChange}
-                />
-              )}
-
-              {code === "NEWS" && (
-                <NewsFields
-                  formData={formData}
-                  handleInputChange={handleInputChange}
-                />
-              )}
-
-              {code === "REVIEW" && (
-                <ReviewFields
+              {code === "BNF" && (
+                <BnfFields
                   formData={formData}
                   handleInputChange={handleInputChange}
                 />
@@ -112,10 +96,34 @@ export default function BoardFormPage() {
                 />
               )}
 
+              {code === "LANDING" && (
+                <LandingFields
+                  formData={formData}
+                  handleInputChange={handleInputChange}
+                  handleThumbnailChange={handleThumbnailChange}
+                  removeNewThumbnail={removeNewThumbnail}
+                  fileInputRef={fileInputRef}
+                  existingThumbnail={existingFiles.thumbnail}
+                  landingImageFileInputRef={landingImageFileInputRef}
+                  handleLandingImageChange={handleLandingImageChange}
+                  removeNewLandingImage={removeNewLandingImage}
+                  existingLandingImage={existingFiles.landingImage}
+                />
+              )}
+
+              {code === "NEWS" && (
+                <NewsFields
+                  formData={formData}
+                  handleInputChange={handleInputChange}
+                />
+              )}
             </div>
-            <div className={styles.note_box}>
-              <SimpleEditor content={content} onChange={setContent} />
-            </div>
+
+            {code !== 'LANDING' && (
+              <div className={styles.note_box}>
+                <SimpleEditor content={content} onChange={setContent} />
+              </div>
+            )}
           </div>
         </div>
       </div>

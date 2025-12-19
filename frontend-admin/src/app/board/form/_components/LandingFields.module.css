@@ -1,0 +1,27 @@
+/* LandingFields 전용 스타일 - 각 줄을 분리해서 한 줄로 맞춤 */
+.landingFieldsRow {
+  display: flex;
+  gap: 20px;
+  align-items: stretch; /* 같은 줄의 필드들이 같은 높이로 맞춤 */
+  padding: 15px 20px;
+  box-sizing: border-box;
+  background-color: #f7f7f7;
+  border-bottom: 1px solid #e6e6e8;
+}
+
+/* 마지막 줄의 border 제거 */
+.landingFieldsRow:last-child {
+  border-bottom: 0;
+}
+
+/* 각 줄의 왼쪽/오른쪽 필드 - border, padding 제거 (부모가 처리) */
+.landingFieldsRow > div {
+  flex: 1;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: transparent;
+  border-bottom: none;
+  display: flex;
+  align-items: center; /* 수직 중앙 정렬 */
+}
+

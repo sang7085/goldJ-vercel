@@ -8,13 +8,12 @@ import {
   Min,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import { BoardType } from '@prisma/client';
-
+// import { BoardType } from '@prisma/clientstring
 // 게시물 목록 조회 시 사용되는 DTO
 export class FilterBoardDto {
   @IsNotEmpty()
-  @IsEnum(BoardType)
-  code: BoardType;
+  // @IsEnum(BoardType)
+  code: string;
 
   @IsOptional()
   @IsString()

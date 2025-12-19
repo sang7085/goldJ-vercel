@@ -2,10 +2,10 @@ import { Module } from '@nestjs/common';
 import { BoardController } from './board.controller';
 import { BoardService } from './board.service';
 import { PrismaModule } from '../prisma/prisma.module';
-import { S3Module } from '../common/s3/s3.module';
+import { StorageModule } from '../common/storage/storage.module';
 
 @Module({
-  imports: [PrismaModule, S3Module],
+  imports: [PrismaModule, StorageModule],
   controllers: [BoardController],
   providers: [BoardService],
 })

@@ -39,13 +39,14 @@ export default function SubmissionHeader({ code, selectAll, handleSelectAll }) {
         </>
       )}
 
-      {/* 제휴 */}
-      {code === "ADVERT" && (
+      {/* 랜딩DB */}
+      {code === "LANDING" && (
         <>
-          <th>회사명</th>
-          <th>담당자</th>
+          <th>이름</th>
           <th>연락처</th>
-          <th>이메일</th>
+          <th>랜딩</th>
+          <th>유입경로</th>
+          <th>UTM</th>
         </>
       )}
 
@@ -54,7 +55,6 @@ export default function SubmissionHeader({ code, selectAll, handleSelectAll }) {
         <>
           <th>이름</th>
           <th>연락처</th>
-          <th>진료과목</th>
         </>
     )}
 

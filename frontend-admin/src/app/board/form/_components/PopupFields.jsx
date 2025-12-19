@@ -84,8 +84,8 @@ export default function YoutubeFields({ formData, handleInputChange }) {
         <div className="write_title">
           <span>
             <Image
-              src="/right_arrow.svg"
-              alt="태그"
+              src="/board.png"
+              alt=""
               width={24}
               height={24}
             />

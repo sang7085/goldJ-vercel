@@ -187,6 +187,11 @@
     max-width: 225px;
 }
 
+.write_box .write_title._wide {
+    min-width: 280px;
+    max-width: 280px;
+}
+
 .write_box .write_text {}
 
 .write_box .write_text>select {
