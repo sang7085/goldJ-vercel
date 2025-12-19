@@ -406,7 +406,7 @@ export const subTopDataMap: Record<string, SubTopData> = {
   },
 
   // 칼럼
-  column: {
+  "column": {
     title: 'Column',
     subTitle: '칼럼',
     desc: '환자 한 분, 한 분에게 전하고 싶은 정확한 정보와 \n 진정성 있는 시술 이야기를 전합니다.',
@@ -427,7 +427,7 @@ export const subTopDataMap: Record<string, SubTopData> = {
   },
 
   // 프로모션
-  promotion: {
+  "promotion": {
     title: 'Promotion',
     subTitle: '프로모션',
     desc: '당신의 아름다움을 디자인하는 순간, \n 골드제이 프로모션을 만나보세요.',

@@ -54,8 +54,8 @@ export default function SubTop() {
             className={`active-list ${isOpen ? 'active' : ''}`}
             onClick={toggleBtn}
           >
-            {activeItem
-              ? activeItem.id === activeItem.menuId
+            {activeItem ? (
+              activeItem.id === activeItem.menuId
                 // ✅ column / promotion
                 ? t(`Header.menu.${activeItem.menuId}.title`)
                 : activeItem.depth2Id
@@ -67,7 +67,10 @@ export default function SubTop() {
                   : t(
                       `Header.menu.${activeItem.menuId}.${activeItem.id}`
                     )
-              : ''}
+            ) : (
+              // ✅ 🔥 최후의 보루 (menu 자체가 없는 페이지)
+              data?.subTitle ?? data?.title ?? ''
+            )}
           </button>
 
           {/* Dropdown */}

@@ -53,39 +53,6 @@ export default function ColumnPage() {
     });
   }, []);
 
-  useEffect(() => {
-    if (!wrapRef.current || !tocRef.current) return;
-  
-    gsap.registerPlugin(ScrollTrigger);
-  
-    ScrollTrigger.matchMedia({
-      // ✅ PC만 pin
-      '(min-width: 1024px)': () => {
-        const trigger = ScrollTrigger.create({
-          trigger: wrapRef.current!,
-          start: 'top 15rem',
-          end: 'bottom center',
-          pin: tocRef.current!,
-          pinSpacing: false,
-          pinType: 'transform',
-          anticipatePin: 1,
-        });
-  
-        return () => {
-          trigger.kill();
-        };
-      },
-  
-      '(max-width: 1023px)': () => {
-        gsap.set(tocRef.current!, {
-          clearProps: 'all',
-        });
-      },
-    });
-  
-  }, []);
-  
-
   const lenis = useLenis();
 
   const scrollToTab = (index: number) => {

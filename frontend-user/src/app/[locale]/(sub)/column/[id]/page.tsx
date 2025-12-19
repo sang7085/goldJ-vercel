@@ -80,6 +80,38 @@ export default function ColumnDetailPage() {
     });
   };
 
+  useEffect(() => {
+    if (!wrapRef.current || !tocRef.current) return;
+  
+    gsap.registerPlugin(ScrollTrigger);
+  
+    ScrollTrigger.matchMedia({
+      // ✅ PC만 pin
+      '(min-width: 1024px)': () => {
+        const trigger = ScrollTrigger.create({
+          trigger: wrapRef.current!,
+          start: 'top 15rem',
+          end: 'bottom center',
+          pin: tocRef.current!,
+          pinSpacing: false,
+          pinType: 'transform',
+          anticipatePin: 1,
+        });
+  
+        return () => {
+          trigger.kill();
+        };
+      },
+  
+      '(max-width: 1023px)': () => {
+        gsap.set(tocRef.current!, {
+          clearProps: 'all',
+        });
+      },
+    });
+  
+  }, []);
+
   return (
     <>
       <div className="column-detail con-1440">
@@ -113,9 +145,9 @@ export default function ColumnDetailPage() {
             ))}
           </div>
         </div>
-        <button className="primary-btn big center">
+        <Link href={"/ko/column"} className="primary-btn big center">
           <span>목록보기</span>
-        </button>
+        </Link>
       </div>
     </>
   );

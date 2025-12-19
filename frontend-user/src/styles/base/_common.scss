@@ -102,7 +102,6 @@ input {
   @include flex-center();
   padding: 1.6rem 0;
   width: 18.2rem;
-  width: 100%;
   color: $color-white;
   background: url('/images/common/bg-point-btn.svg') no-repeat 0 / 100%;
 
@@ -3267,6 +3266,14 @@ body {
 
     .content {
 
+      .btn-box {
+        .box-list {
+          .primary-btn {
+            width: 100%;
+          }
+        }
+      }
+      
       .info-box {
         .info-time {
           gap: 2.6rem;
