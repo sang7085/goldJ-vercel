@@ -19,11 +19,11 @@ export class S3Service {
     );
 
     // S3 사용 시 필요한 환경변수 확인 (없어도 에러는 나지 않음 - 실제 사용 시 체크)
-    if (!this.bucketName || !region || !accessKeyId || !secretAccessKey) {
-      console.warn(
-        '⚠️  S3 환경변수가 설정되지 않았습니다. S3 사용 시 AWS_S3_BUCKET_NAME, AWS_REGION, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY가 필요합니다.',
-      );
-    }
+    // if (!this.bucketName || !region || !accessKeyId || !secretAccessKey) {
+    //   console.warn(
+    //     '⚠️  S3 환경변수가 설정되지 않았습니다. S3 사용 시 AWS_S3_BUCKET_NAME, AWS_REGION, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY가 필요합니다.',
+    //   );
+    // }
 
     // Client 설정 방식 변경
     this.s3Client = new S3Client({

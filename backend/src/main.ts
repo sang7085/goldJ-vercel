@@ -130,8 +130,8 @@ async function bootstrap() {
 
   // Swagger 설정
   const config = new DocumentBuilder()
-    .setTitle('FirstEye API Docs')
-    .setDescription('첫눈애안과 백엔드 API 명세서')
+    .setTitle('GoldJ API Docs')
+    .setDescription('골드제이의원 백엔드 API 명세서')
     .setVersion('1.0')
     .addBearerAuth() // JWT 인증을 위한 Bearer Auth 설정
     .build();

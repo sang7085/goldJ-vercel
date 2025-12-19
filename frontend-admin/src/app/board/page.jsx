@@ -16,7 +16,7 @@ import {
   CATEGORY_LABELS,
 } from "@/lib/constants/boardConstants";
 import { convertImageUrl, convertImageUrls } from "@/lib/image-utils";
-import Modal from "@/components/layout/modal";
+import ImageGalleryModal from "@/components/common/ImageGalleryModal";
 
 // attachments 파싱 함수
 const parseAttachments = (value) => {
@@ -62,7 +62,6 @@ export default function BoardPage() {
   const [copiedStates, setCopiedStates] = useState({}); // 각 행의 복사 상태 관리
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalImages, setModalImages] = useState([]); // 모달에 표시할 이미지 목록
-  const [selectedImageIndex, setSelectedImageIndex] = useState(null); // 현재 선택된 이미지 인덱스
 
   // 게시판 제목 매핑
   const boardTitle = BOARD_TITLES[code] || BOARD_TITLES.DEFAULT;
@@ -186,7 +185,6 @@ export default function BoardPage() {
     // 이미지 파일만 필터링
     const imageUrls = attachments.filter(url => isImageFile(url));
     setModalImages(imageUrls);
-    setSelectedImageIndex(null);
     setIsModalOpen(true);
   };
 
@@ -194,17 +192,6 @@ export default function BoardPage() {
   const handleCloseModal = () => {
     setIsModalOpen(false);
     setModalImages([]);
-    setSelectedImageIndex(null);
-  };
-
-  // 이미지 클릭 시 크게 보기
-  const handleImageClick = (index) => {
-    setSelectedImageIndex(index);
-  };
-
-  // 큰 이미지 모달 닫기
-  const handleCloseImageModal = () => {
-    setSelectedImageIndex(null);
   };
 
   const writeLink = `/board/form?code=${code}`;
@@ -382,11 +369,11 @@ export default function BoardPage() {
                               loading="lazy"
                               style={{
                                 objectFit: 'cover',
-                                display: 'block'
+                                // display: 'block'
                               }}
-                              onError={(e) => {
-                                console.error('이미지 로드 실패:', convertImageUrl(item.thumbnailUrl));
-                              }}
+                              // onError={(e) => {
+                              //   console.error('이미지 로드 실패:', convertImageUrl(item.thumbnailUrl));
+                              // }}
                             />
                           ) : (
                             <p>-</p>
@@ -483,129 +470,14 @@ export default function BoardPage() {
         </div>
       </div>
       {/* 랜딩 이미지 모달 */}
-      <Modal
-        width={900}
-        height={700}
-        title="랜딩 이미지 미리보기"
+      <ImageGalleryModal
+        images={modalImages}
         isOpen={isModalOpen}
         onClose={handleCloseModal}
-      >
-        <div style={{ 
-          display: 'flex', 
-          flexDirection: 'column', 
-          gap: '16px',
-          maxHeight: '650px',
-          overflowY: 'auto'
-        }}>
-          {modalImages.length > 0 ? (
-            modalImages.map((imageUrl, index) => {
-              const convertedUrl = convertImageUrl(imageUrl);
-              return (
-                <div
-                  key={index}
-                  style={{
-                    cursor: 'pointer',
-                    border: '1px solid #e6e6e8',
-                    borderRadius: '8px',
-                    overflow: 'hidden',
-                    transition: 'transform 0.2s, box-shadow 0.2s',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = 'scale(1.02)';
-                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = 'scale(1)';
-                    e.currentTarget.style.boxShadow = 'none';
-                  }}
-                  onClick={() => handleImageClick(index)}
-                >
-                  <img
-                    src={convertedUrl}
-                    alt={`랜딩 이미지 ${index + 1}`}
-                    loading="lazy"
-                    style={{
-                      width: '100%',
-                      height: 'auto',
-                      display: 'block',
-                      objectFit: 'contain'
-                    }}
-                    onError={(e) => {
-                      console.error('이미지 로드 실패:', convertedUrl);
-                      e.target.style.display = 'none';
-                    }}
-                  />
-                </div>
-              );
-            })
-          ) : (
-            <div style={{ textAlign: 'center', padding: '40px', color: '#999' }}>
-              표시할 이미지가 없습니다.
-            </div>
-          )}
-        </div>
-      </Modal>
-      {/* 이미지 크게 보기 모달 */}
-      {selectedImageIndex !== null && modalImages[selectedImageIndex] && (
-        <div
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            backgroundColor: 'rgba(0, 0, 0, 0.9)',
-            zIndex: 10000,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer'
-          }}
-          onClick={handleCloseImageModal}
-        >
-          <div
-            style={{
-              position: 'relative',
-              maxWidth: '90%',
-              maxHeight: '90%',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={handleCloseImageModal}
-              style={{
-                position: 'absolute',
-                top: '-40px',
-                right: 0,
-                background: 'none',
-                border: 'none',
-                color: '#fff',
-                fontSize: '32px',
-                cursor: 'pointer',
-                padding: '8px 16px',
-                zIndex: 10001
-              }}
-            >
-              ×
-            </button>
-            <img
-              src={convertImageUrl(modalImages[selectedImageIndex])}
-              alt={`랜딩 이미지 ${selectedImageIndex + 1}`}
-              style={{
-                maxWidth: '100%',
-                maxHeight: '90vh',
-                height: 'auto',
-                display: 'block',
-                objectFit: 'contain'
-              }}
-              onError={(e) => {
-                console.error('이미지 로드 실패:', convertImageUrl(modalImages[selectedImageIndex]));
-                e.target.style.display = 'none';
-              }}
-            />
-          </div>
-        </div>
-      )}
+        title="랜딩 이미지 미리보기"
+        width={900}
+        height={700}
+      />
     </div>
   );
 }
