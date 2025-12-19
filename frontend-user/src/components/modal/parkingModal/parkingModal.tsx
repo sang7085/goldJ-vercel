@@ -96,7 +96,7 @@ export default function ParkingModal() {
 
   return (
     <div className="modal-dimd" onClick={close}>
-      <div className="modal-wrap" onClick={(e) => e.stopPropagation()}>
+      <div className="modal-wrap lenis-ignore" onClick={(e) => e.stopPropagation()}>
         {/* modal head */}
         <div className="modal-head">
           <h2 className="modal-title">병원 내 주차타워 제한 차량 안내</h2>
@@ -115,7 +115,7 @@ export default function ParkingModal() {
               </div>
               <table className="info-table">
                 <colgroup>
-                  <col style={{ width: '29.16%' }} />
+                  <col style={{ width: '35%' }} />
                   <col style={{ width: 'auto' }} />
                 </colgroup>
                 <thead>
