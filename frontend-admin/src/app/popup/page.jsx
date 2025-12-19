@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Searchbar from "@/components/form/Searchbar";
 import tableStyle from "@/components/layout/table.module.css";
-import Modal from "@/components/layout/modal";
+import ImageViewerModal from "@/components/common/ImageViewerModal";
 import { useState, useEffect, useCallback } from "react";
 import { popupAPI } from "@/lib/api";
 import PaginationWrapper from "@/components/common/PaginationWrapper";
@@ -29,8 +29,8 @@ export default function PopupPage() {
   const [totalPages, setTotalPages] = useState(0);
   const [itemsPerPage] = useState(8);
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedImageUrl, setSelectedImageUrl] = useState(null);
+  const [selectedImageTitle, setSelectedImageTitle] = useState("");
 
   const [data, setData] = useState([]);
   const fetchData = useCallback(async () => {
@@ -103,13 +103,17 @@ export default function PopupPage() {
   };
 
   const handleThumbnailClick = (item) => {
-    setSelectedImage({ title: item.title, img: item.imgPc });
-    setIsModalOpen(true);
+    // 이미지 URL 변환
+    const imageUrl = item.imgPc && item.imgPc.startsWith('http')
+      ? item.imgPc
+      : `${process.env.NEXT_PUBLIC_API_URL?.replace('/api', '') || "http://localhost:4000"}${item.imgPc}`;
+    setSelectedImageUrl(convertImageUrl(imageUrl));
+    setSelectedImageTitle(item.title || "");
   };
 
   const handleCloseModal = () => {
-    setIsModalOpen(false);
-    setSelectedImage(null);
+    setSelectedImageUrl(null);
+    setSelectedImageTitle("");
   };
 
   return (
@@ -291,31 +295,12 @@ export default function PopupPage() {
           </div>
         </div>
       </div>
-      <Modal
-        width={600}
-        height={500}
-        title={selectedImage ? selectedImage.title : ""}
-        isOpen={isModalOpen}
+      <ImageViewerModal
+        imageUrl={selectedImageUrl}
+        isOpen={!!selectedImageUrl}
         onClose={handleCloseModal}
-      >
-        <div className="con">
-          {selectedImage && (
-            <Image
-              src={
-                selectedImage.img && selectedImage.img.startsWith('http')
-                  ? selectedImage.img
-                  : `${
-                      process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:4000"
-                    }${selectedImage.img}`
-              }
-              alt={selectedImage.title}
-              style={{ maxWidth: "100%", height: "auto" }}
-              width={600}
-              height={500}
-            />
-          )}
-        </div>
-      </Modal>
+        alt={selectedImageTitle}
+      />
     </div>
   );
 }

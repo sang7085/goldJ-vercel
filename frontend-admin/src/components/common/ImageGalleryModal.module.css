@@ -1,0 +1,60 @@
+.galleryContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: calc(100% - 50px); /* 모달 헤더 높이 제외 */
+  overflow-y: auto;
+  overflow-x: hidden; /* 양옆 스크롤 방지 */
+  padding: 4px;
+  /* 스크롤바 스타일링 (선택사항) */
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 #f7fafc;
+}
+
+.galleryContainer::-webkit-scrollbar {
+  width: 8px;
+}
+
+.galleryContainer::-webkit-scrollbar-track {
+  background: #f7fafc;
+  border-radius: 4px;
+}
+
+.galleryContainer::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 4px;
+}
+
+.galleryContainer::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+.imageItem {
+  cursor: pointer;
+  border: 1px solid #e6e6e8;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.imageItem:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  max-width: 100%;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+}
+
