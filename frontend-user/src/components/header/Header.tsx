@@ -229,7 +229,7 @@ export default function Header() {
             <div className="login">LOGIN</div>
           </div>
           <div className="promo-box">
-            <Link href="#" className="primary-btn">
+            <Link href={"/ko/promotion"} className="primary-btn">
               <span>PROMOTION</span>
             </Link>
           </div>
@@ -260,7 +260,7 @@ export default function Header() {
           </div>
           <ul className="sns-box">
             <li>
-              <Link href="#">
+              <Link href={"/ko/promotion"}>
                 <div className="img-box">
                   <Image src="/images/icons/icon-sns01-mo.svg" alt="" fill />
                 </div>
@@ -284,7 +284,7 @@ export default function Header() {
               </Link>
             </li>
             <li>
-              <Link href="#">
+              <Link href={"/ko/review"}>
                 <div className="img-box">
                   <Image src="/images/icons/icon-sns04-mo.svg" alt="" fill />
                 </div>
@@ -379,22 +379,22 @@ export default function Header() {
               >
                 <SwiperSlide>
                   <Link href="#">
-                    <Image src="/images/common/img-head-promo01.png" alt="배너1" fill />
+                    <Image src="/images/common/img-head-promo01.png" alt="배너1" width={240} height={240} />
                   </Link>
                 </SwiperSlide>
                 <SwiperSlide>
                   <Link href="#">
-                    <Image src="/images/common/img-head-promo01.png" alt="배너2" fill />
+                    <Image src="/images/common/img-head-promo01.png" alt="배너2" width={240} height={240} />
                   </Link>
                 </SwiperSlide>
                 <SwiperSlide>
                   <Link href="#">
-                    <Image src="/images/common/img-head-promo01.png" alt="배너3" fill />
+                    <Image src="/images/common/img-head-promo01.png" alt="배너3" width={240} height={240} />
                   </Link>
                 </SwiperSlide>
                 <SwiperSlide>
                   <Link href="#">
-                    <Image src="/images/common/img-head-promo01.png" alt="배너4" fill />
+                    <Image src="/images/common/img-head-promo01.png" alt="배너4" width={240} height={240} />
                   </Link>
                 </SwiperSlide>
               </Swiper>

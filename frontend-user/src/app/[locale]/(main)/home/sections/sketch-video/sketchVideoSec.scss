@@ -30,17 +30,34 @@ body {
     @include pos($type: sticky, $top: 0, $left: 0);
     width: 100%;
     height: 100vh;
+    border: 10px solid #EDE7DD;
   }
 
   .video-wrap {
+    @include pos($type: relative);
     width: 100%;
     height: 100%;
+    overflow: hidden;
+
+    video {
+      @include pos($type: absolute, $bottom: 0, $left: 0);
+      opacity: 0;
+      transition: opacity .6s ease;
+      &.active {
+        opacity: 1;
+      }
+    }
+
     img {
       height: 100%;
     }
   }
 
   .slogan {
+    display: none;
+
+
+
     @include pos($type: absolute, $left: 50%, $bottom: 6rem, $transX: -50%);
     text-align: center;
     .tit {
@@ -62,6 +79,14 @@ body {
 // 2.태블릿용
 @media (max-width: 1023px) {
   .sketch-video-sec {
+    .video-wrap {
+      video {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        object-fit: cover;
+      }
+    }
     .slogan {
       width: 100%;
       .tit {

@@ -5,6 +5,7 @@ import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useLenis } from '@/provider/lenisProvider';
 
 // plugin
 import AOS from 'aos';
@@ -140,6 +141,7 @@ const doctorsData = [
 ];
 
 export default function DoctorsPage() {
+  const lenis = useLenis();
   const [activeTab, setActiveTab] = useState(0);
   // Aos
   useEffect(() => {
@@ -217,7 +219,8 @@ export default function DoctorsPage() {
                 </div>
                 <div className="tit">{item.title}</div>
                 <div className="txt">{item.desc}</div>
-                <div className="profile-box" data-lenis-prevent-wheel data-lenis-prevent-touch>
+                <div className="profile-box lenis-ignore" onMouseEnter={() => lenis?.stop()}
+                onMouseLeave={() => lenis?.start()}>
                   <div className="profile-tit">학력 / 경력</div>
                   <ul className="item-wrap">
                     {item.profile.map((text, idx) => (

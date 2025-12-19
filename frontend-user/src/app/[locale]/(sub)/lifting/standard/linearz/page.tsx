@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
 import Image from 'next/image';
+import Link from 'next/link';
 
 // plugin
 import AOS from 'aos';
@@ -265,25 +266,25 @@ const recommendData = [
 // synergey section data
 const synergyData = [
   {
-    url: "",
+    url: "/ko/lifting/standard/inmode",
     img: '/images/sub/img-synergy-ulthera01.jpg',
     tit: '디자인 인모드',
     txt: <>불필요한 지방을 제거하고 콜라겐을 리모델링하여 동안 피부를 만들어주는 고주파 시술</>,
   },
   {
-    url: "",
+    url: "/ko/skin/standard/custom-skinbooster",
     img: '/images/sub/img-synergy-ulthera02.jpg',
     tit: '커스텀 스킨 부스터',
     txt: <>개인별 피부 고민을 맞춰 디테일하고 안전하게 피부 볼륨을 만들어주는 시술</>,
   },
   {
-    url: "",
+    url: "/ko/age-reset/signature/balance-lifting",
     img: '/images/sub/img-synergy-ulthera03.jpg',
     tit: '밸런스 리프팅',
     txt: <>개인의 노화 진행 단계와 얼굴 구조에 따른 고민을 복합적으로 개선하는 시술</>,
   },
   {
-    url: "",
+    url: "/ko/gold-cut/premium",
     img: '/images/sub/img-synergy-ulthera04.jpg',
     tit: '골드컷 지방분해솔루션',
     txt: <>NO 스테로이드, NO PCC로 우수한 안정성을 갖춘 반영구적인 지방세포 파괴효과 시술</>,
@@ -407,8 +408,8 @@ export default function TitaniumPage() {
       {/* tab text section start */}
       <div className="tit-sec tab-process-section">
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">TuneFace Lifting Treatment Process</div>
-          <div className="tit">튠페이스 리프팅 시술 과정</div>
+          <div className="sub-tit">LINEARZ Treatment Process</div>
+          <div className="tit">리니어지 시술 과정</div>
         </div>
         {isDevice === 'pc' || isDevice === 'tablet' ? (
           <>
@@ -436,7 +437,7 @@ export default function TitaniumPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-tab-demo-bg.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process09.jpg'} alt="" width={1440} height={520} />
               </div>
             </div>
           </>
@@ -455,7 +456,7 @@ export default function TitaniumPage() {
               </div>
               <div className="img-box">
                 <Image
-                  src={'/images/sub/img-tab-demo-mob-bg.jpg'}
+                  src={'/images/sub/img-sub-process-mob09.jpg'}
                   alt=""
                   width={333}
                   height={220}
@@ -513,7 +514,7 @@ export default function TitaniumPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend03.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}
@@ -522,7 +523,7 @@ export default function TitaniumPage() {
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Signature Synergy</div>
           <div className="tit">
-            골드제이 스캔 울쎄라와 <br /> 함께하면 좋은 시술
+            골드제이 리니어지와 <br /> 함께하면 좋은 시술
           </div>
         </div>
         <div className="content" data-aos="fade-up">
@@ -681,9 +682,9 @@ export default function TitaniumPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

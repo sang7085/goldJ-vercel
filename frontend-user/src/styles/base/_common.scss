@@ -9,6 +9,11 @@
   display: none;
 }
 
+.lenis-ignore {
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
 // ------------------- cursor -------------------
 
 .cursor-wrap {
@@ -95,14 +100,13 @@ input {
 
 .primary-btn {
   @include flex-center();
+  padding: 1.6rem 0;
   width: 18.2rem;
-  height: 4.8rem;
   color: $color-white;
-  background: url('/images/common/bg-point-btn.svg') no-repeat 0 / cover;
+  background: url('/images/common/bg-point-btn.svg') no-repeat 0 / 100%;
 
   &.big {
     width: 24.3rem;
-    height: 6.4rem;
     font-size: 1.6rem;
     line-height: 160%;
   }
@@ -445,16 +449,16 @@ input {
       font-weight: 400;
       line-height: 150%;
       letter-spacing: -1.2px;
-      color: $color-gray-800
+      color: $color-gray-800;
     }
     .date {
       margin-top: 2rem;
-      font-family: "Bricolage Grotesque";
+      font-family: 'Bricolage Grotesque';
       font-size: 2rem;
       font-weight: 300;
       line-height: 100%;
       letter-spacing: 0.8px;
-      color: $color-gray-700
+      color: $color-gray-700;
     }
   }
   .content {
@@ -577,13 +581,13 @@ input {
         .review-list {
           .img-box {
             @include flex();
-    
+
             .after {
               @include pos($type: relative);
               overflow: hidden;
               background: rgba(0, 0, 0, 0.2);
               border-left: 1px solid $color-white;
-    
+
               .filter-txt {
                 @include posAbsolCenter();
                 z-index: 1;
@@ -594,7 +598,7 @@ input {
                 line-height: 150%;
                 color: var(--Gray-00, #fff);
               }
-    
+
               img {
                 filter: blur(13px);
               }
@@ -602,7 +606,7 @@ input {
           }
           .info-box {
             margin-top: 0.8rem;
-    
+
             .tit {
               text-align: center;
               font-size: 1.8rem;
@@ -629,11 +633,11 @@ input {
     }
     .content {
       margin-top: 4.8rem;
-  
+
       .tab-btn-wrap {
         @include flex();
         padding-bottom: 1.8rem;
-  
+
         .tab-btn {
           padding-left: 1.4rem;
           font-size: 1.6rem;
@@ -641,7 +645,7 @@ input {
           & + .tab-btn {
             margin-left: 1rem;
           }
-  
+
           &::before {
             width: 0.8rem;
             height: 0.8rem;
@@ -655,17 +659,17 @@ input {
           .review-list {
             .img-box {
               @include flex();
-      
+
               .after {
                 @include pos($type: relative);
                 overflow: hidden;
                 background: rgba(0, 0, 0, 0.2);
                 border-left: 1px solid $color-white;
-      
+
                 .filter-txt {
                   font-size: 1.2rem;
                 }
-      
+
                 img {
                   filter: blur(13px);
                 }
@@ -673,7 +677,7 @@ input {
             }
             .info-box {
               margin-top: 0.8rem;
-      
+
               .tit {
                 text-align: center;
                 font-size: 1.5rem;
@@ -850,7 +854,7 @@ input {
 
       .txt-box {
         span {
-          width: 100%;
+          // width: 100%;
           font-size: 1.5rem;
           font-weight: 400;
         }
@@ -1425,9 +1429,14 @@ body {
         .img-box {
           @include pos($type: absolute, $top: 0);
           clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
-
+          height: 100%;
+          
           &:first-child {
             clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+          }
+
+          img {
+            height: 100%;
           }
         }
       }
@@ -2026,6 +2035,8 @@ body {
       }
 
       .info-box {
+        flex-shrink: 0;
+        width: 71rem;
         .name {
           @include flex($align: center);
           font-family: $NanumMyeongjo;
@@ -2148,6 +2159,7 @@ body {
         }
 
         .info-box {
+          width: 100%;
           text-align: center;
 
           .name {
@@ -2205,11 +2217,25 @@ body {
 
     .tab-panel {
       .doctor-list {
-        .img-box {
+        .width {
           width: 100%;
         }
       }
     }
+  }
+}
+
+.flow-txt-section {
+  padding: 12rem 0;
+  font-family: $fahkwang;
+  font-size: 11rem;
+  font-weight: 300;
+  .item {
+    opacity: 0.3;
+  }
+
+  @media (max-width: 1023px) {
+    padding: 3rem 0;
   }
 }
 
@@ -3186,6 +3212,10 @@ body {
         margin: 2rem 0;
         width: 100%;
         height: 1px;
+
+        &.only-mob {
+          display: block;
+        }
       }
 
       .btn-box {
@@ -3196,24 +3226,10 @@ body {
         .hr {
           display: none;
         }
-      }
-
-      .info-box {
-        width: 100%;
-      }
-    }
-  }
-}
-
-@media (max-width: 767px) {
-  .location-section {
-    padding: 6rem 2rem;
-
-    .content {
-      .btn-box {
+        
         .box-list {
+          @include flex($direction: column, $align: flex-start);
           width: 50%;
-
           .tit {
             font-size: 1.6rem;
           }
@@ -3231,13 +3247,33 @@ body {
           }
 
           .primary-btn {
-            width: 100%;
-            height: 4rem;
             font-size: 1.2rem;
           }
         }
       }
 
+      .info-box {
+       
+        width: 100%;
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .location-section {
+    padding: 6rem 2rem;
+
+    .content {
+
+      .btn-box {
+        .box-list {
+          .primary-btn {
+            width: 100%;
+          }
+        }
+      }
+      
       .info-box {
         .info-time {
           gap: 2.6rem;
@@ -3345,6 +3381,18 @@ body {
           color: $color-gray-800;
         }
 
+        .info-wrap {
+          margin-top: 2rem;
+          font-size: 1.8rem;
+          font-weight: 400;
+          line-height: 160%;
+          letter-spacing: -0.36px;
+          color: $color-gray-800;
+          .info-box {
+            margin-top: 1rem;
+          }
+        }
+
         .item {
           @include flex();
           gap: 2rem;
@@ -3383,6 +3431,48 @@ body {
               color: $color-shadow;
             }
           }
+        }
+      }
+    }
+  }
+
+  .map-box {
+    .img-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+
+      .img-box {
+        @include pos($type: relative);
+        z-index: 0;
+        grid-area: 1 / 1;
+        opacity: 0;
+        transition: opcity .6s ease;
+
+        &.active {
+          z-index: 1;
+          opacity: 1;
+        }
+      }
+    }
+    .tab-btn-wrap {
+      @include flex($justify: center);
+      gap: 1rem;
+      margin-top: 2.4rem;
+
+      .tab-btn {
+        padding: 1rem 3rem;
+        border: 1px solid $color-shadow;
+        border-radius: 9999px;
+        font-size: 1.8rem;
+        font-weight: 500;
+        line-height: 160%;
+        letter-spacing: -0.36px;
+        color: $color-gray-800;
+        transition: color .3s ease, background-color .3s ease;
+
+        &.active {
+          background: $color-shadow;
+          color: $color-white;
         }
       }
     }
@@ -3452,6 +3542,13 @@ body {
             font-size: 1.6rem;
           }
 
+          .info-wrap {
+            font-size: 1.5rem;
+            .info-box {
+              margin-top: 1.6rem;
+            }
+          }
+
           .item {
             gap: 0;
 
@@ -3472,6 +3569,18 @@ body {
               }
             }
           }
+        }
+      }
+    }
+  
+    .map-box {
+      .tab-btn-wrap {
+        gap: 0.8rem;
+        margin-top: 3rem;
+  
+        .tab-btn {
+          padding: 1rem 2rem;
+          font-size: 1.2rem;
         }
       }
     }
@@ -4284,7 +4393,7 @@ body {
   background: url('/images/sub/img-cert-tiverook.jpg') no-repeat 0 / cover;
 
   .content {
-    max-width: 55rem;
+    max-width: 61rem;
 
     .tit-wrap {
       text-align: left;
@@ -4329,6 +4438,11 @@ body {
       }
     }
 
+    .img-wrap {
+      @include flex();
+      gap: 2rem;
+    }
+
     .img-box {
       @include flex($justify: center, $align: center);
       @include pos($type: relative);
@@ -4358,6 +4472,7 @@ body {
         font-size: 1.6rem;
         font-weight: 500;
         line-height: 160%;
+        letter-spacing: -0.82px;
         color: $color-white;
       }
     }
@@ -4380,6 +4495,16 @@ body {
       margin: 0 auto;
       max-width: 100%;
       width: 70%;
+
+      .img-wrap {
+        @include flex($direction: column, $align: center);
+        gap: 2rem;
+        .img-box {
+          & + .img-box {
+            margin-top: 0;
+          }
+        }
+      }
 
       .tit-wrap {
         @include flex($direction: column, $align: center);
@@ -4476,9 +4601,6 @@ body {
 .balance-section {
   @include flex($align: center, $justify: space-between);
 
-  .left-box {
-  }
-
   .right-box {
     width: 64.4rem;
 
@@ -4517,6 +4639,7 @@ body {
             font-size: 1.8rem;
             font-weight: 400;
             line-height: 160%;
+            letter-spacing: -0.36px;
             color: $color-gray-700;
           }
         }
@@ -8936,6 +9059,7 @@ body {
         text-align: center;
 
         .tit {
+          margin-top: 4rem;
           font-family: $fahkwang;
           font-size: 2.8rem;
           font-weight: 300;
@@ -8988,6 +9112,7 @@ body {
 
         .tit-wrap {
           .tit {
+            margin-top: 1.2rem;
             font-size: 1.6rem;
           }
 
@@ -9925,16 +10050,16 @@ body {
       font-weight: 400;
       line-height: 150%;
       letter-spacing: -1.2px;
-      color: $color-gray-800
+      color: $color-gray-800;
     }
     .date {
       margin-top: 2rem;
-      font-family: "Bricolage Grotesque";
+      font-family: 'Bricolage Grotesque';
       font-size: 2rem;
       font-weight: 300;
       line-height: 100%;
       letter-spacing: 0.8px;
-      color: $color-gray-700
+      color: $color-gray-700;
     }
   }
   .content {
@@ -9942,13 +10067,13 @@ body {
     padding: 5rem 0;
     border-top: 1px solid $color-gray-300;
     border-bottom: 1px solid $color-gray-300;
-    
+
     .fixed-item {
       @include pos($type: absolute, $top: 5rem, $left: 0);
       padding: 2.8rem 2rem;
       width: 24.4rem;
       border: 1px solid $color-gray-300;
-      
+
       .tit {
         font-size: 1.8rem;
         font-weight: 500;
@@ -10031,13 +10156,13 @@ body {
     }
     .content {
       padding: 2rem 0;
-      
+
       .fixed-item {
         @include pos($type: relative, $top: 0, $left: 0);
         padding: 1.8rem 1.2rem;
         margin: 0 auto;
         width: 50%;
-        
+
         .tit {
           font-size: 1.5rem;
         }
@@ -10086,7 +10211,6 @@ body {
 @media (max-width: 767px) {
   .column-detail {
     .content {
-      
       .fixed-item {
         width: 100%;
       }
@@ -10095,6 +10219,719 @@ body {
           .img-box {
             width: 100%;
           }
+        }
+      }
+    }
+  }
+}
+
+// 골드컷
+
+body {
+  &.kakao-webview {
+    .gold-intro-section {
+      height: calc(var(--vh) * 300) !important;
+    }
+  }
+}
+
+.gold-intro-section {
+  @include pos($type: relative);
+  height: 300vh;
+
+  .sticky-wrap {
+    @include pos($type: sticky, $top: 0, $left: 0);
+    width: 100%;
+    height: calc(100% / 3);
+    background: $color-gj-white;
+    transition: background-color 0.6s ease;
+
+    &.active {
+      background: $color-ivory;
+
+      .float-item {
+        .img-box {
+          &:last-child {
+            transform: translateY(-200%) rotate(10deg);
+            opacity: 0;
+          }
+        }
+      }
+    }
+  }
+
+  .trans-wrap {
+    display: grid;
+    grid-template-columns: 1;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+  }
+
+  .trans-list {
+    @include pos($type: relative);
+    grid-area: 1 / 1;
+    opacity: 0;
+    padding: 14rem 0;
+    margin: 0 auto;
+    width: 100%;
+    height: 100%;
+    max-width: 144rem;
+    transition: opacity 1s ease;
+
+    &.active {
+      z-index: 1;
+      opacity: 1;
+      transition: opacity 1s ease;
+    }
+
+    .content {
+      width: 67rem;
+    }
+
+    &.type2 {
+      .info-box {
+        margin-top: 5rem;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        .card-list {
+          padding: 2.8rem 1.6rem;
+          background: $color-white;
+          .img-box {
+            margin: 0 auto;
+            width: 6rem;
+          }
+          .txt {
+            margin-top: 1.6rem;
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 500;
+            line-height: 160%;
+            letter-spacing: -0.32px;
+            color: $color-gray-700;
+          }
+        }
+      }
+    }
+
+    .tit-wrap {
+      .sub-tit {
+        font-family: $NanumMyeongjo;
+        font-size: 3rem;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -1.2px;
+        color: $color-shadow;
+      }
+      .tit {
+        font-family: $NanumMyeongjo;
+        font-size: 3.8rem;
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: -1.52px;
+        color: $color-gray-900;
+      }
+      .txt {
+        margin-top: 2rem;
+        font-size: 1.8rem;
+        font-weight: 400;
+        line-height: 160%;
+        letter-spacing: -0.36px;
+        color: $color-gray-700;
+      }
+    }
+    .info-box {
+      margin-top: 4rem;
+      .img-box {
+        width: 48.8rem;
+      }
+    }
+  }
+
+  .float-item {
+    @include pos($type: absolute, $top: 50%, $right: 24rem);
+    transform: translateY(-50%);
+    width: 46rem;
+    height: 60rem;
+    .img-box {
+      @include pos($type: absolute, $top: 0, $left: 0);
+      box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.2);
+
+      &:nth-child(2) {
+        transform: rotate(10deg);
+        opacity: 1;
+        transition: all 1s ease;
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .gold-intro-section {
+    .trans-list {
+      padding: 6rem 2rem;
+      max-width: 100%;
+
+      .content {
+        width: 100%;
+      }
+
+      &.type2 {
+        .info-box {
+          margin-top: 4rem;
+          display: flex;
+          width: 100%;
+          overflow-x: auto;
+          .card-list {
+            flex-shrink: 0;
+            width: 12rem;
+            .img-box {
+              margin: 0 auto;
+              width: 4.3rem;
+            }
+            .txt {
+              margin-top: 1.6rem;
+              font-size: 1.2rem;
+            }
+          }
+        }
+      }
+
+      .tit-wrap {
+        text-align: center;
+        .sub-tit {
+          font-size: 1.8rem;
+        }
+        .tit {
+          font-size: 2rem;
+        }
+        .txt {
+          margin-top: 1.2rem;
+          font-size: 1.5rem;
+        }
+      }
+      .info-box {
+        .img-box {
+          width: 24rem;
+        }
+      }
+    }
+
+    .float-item {
+      @include pos($type: absolute, $top: unset, $bottom: 6rem, $left: 50%);
+      transform: translateY(0) translateX(-50%);
+      width: 18rem;
+      height: 24rem;
+      .img-box {
+        @include pos($type: absolute, $top: 0, $left: 0);
+
+        &:nth-child(2) {
+          transform: rotate(10deg);
+          opacity: 1;
+          transition: all 1s ease;
+        }
+      }
+    }
+  }
+}
+@media (max-width: 767px) {
+  .gold-intro-section {
+    .trans-list {
+      max-width: 37.5rem;
+    }
+  }
+}
+
+.gold-cut-process {
+  .content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+    margin-top: 9.2rem;
+    .item-list {
+      text-align: center;
+      .img-box {
+        width: 30rem;
+      }
+      .txt {
+        margin-top: 2.8rem;
+        font-size: 2rem;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: -0.8px;
+        color: $color-gray-800;
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .gold-cut-process {
+    .content {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+      .item-list {
+        .img-box {
+          width: 15rem;
+        }
+        .txt {
+          margin-top: 0.8rem;
+          font-size: 1.5rem;
+        }
+      }
+    }
+  }
+}
+
+.gold-cut-syringe {
+  padding: 14rem 0;
+  background: linear-gradient(180deg, var(--Brand-GJ-White, #fdfcf9) 24.65%, #e9dcc0 100%);
+  .content {
+    @include flex();
+    gap: 10rem;
+    margin: 0 auto;
+    max-width: 124rem;
+    width: 100%;
+
+    .img-box {
+      flex-shrink: 0;
+      width: 23.6rem;
+      height: 48rem;
+      img {
+        height: 100%;
+      }
+    }
+    .tit-wrap {
+      .tit {
+        font-family: $NanumMyeongjo;
+        font-size: 3.8rem;
+        font-weight: 400;
+        line-height: 150%;
+        color: $color-gray-900;
+        white-space: nowrap;
+      }
+      .txt {
+        margin-top: 0.8rem;
+        font-size: 1.8rem;
+        font-weight: 400;
+        line-height: 160%;
+        letter-spacing: -0.36px;
+        color: $color-gray-700;
+        &.strong {
+          margin-top: 2rem;
+          font-size: 2rem;
+          color: $color-gray-800;
+        }
+      }
+    }
+
+    .left-box {
+      margin-top: 13rem;
+    }
+    .right-box {
+      margin-top: 13rem;
+      .tit-wrap {
+        .tit {
+          color: $color-shadow;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .gold-cut-syringe {
+    padding: 10rem 2rem;
+    .content {
+      @include flex($direction: column);
+      gap: 2rem;
+      max-width: 100%;
+
+      .img-box {
+        margin: 0 auto;
+        width: 50%;
+      }
+      .tit-wrap {
+        text-align: center;
+        .tit {
+          font-size: 2rem;
+        }
+        .txt {
+          margin-top: 0.4rem;
+          font-size: 1.5rem;
+          &.strong {
+            margin-top: 1.6rem;
+            font-size: 1.6rem;
+          }
+        }
+      }
+
+      .left-box {
+        margin-top: 0;
+        width: 100%;
+      }
+      .right-box {
+        margin-top: 2rem;
+        width: 100%;
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .gold-cut-syringe {
+    padding: 6rem 2rem;
+    .content {
+      @include flex($direction: column);
+      .img-box {
+        width: 13.8rem;
+        height: 24rem;
+      }
+    }
+  }
+}
+
+.gold-cut-template-section {
+  .content {
+    @include flex();
+    gap: 0.2rem;
+    .item {
+      @include flex-center();
+      margin-top: 7rem;
+      padding: 10rem 0;
+      width: 71.9rem;
+      background: url('/images/sub/img-gold-cut-template01.jpg') no-repeat 0 / cover;
+
+      &:nth-child(2) {
+        background: url('/images/sub/img-gold-cut-template02.jpg') no-repeat 0 / cover;
+      }
+
+      .flex-wrap {
+        text-align: center;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 1rem 2.4rem;
+        border-radius: 9999px;
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: 500;
+        line-height: 160%;
+        letter-spacing: -0.36px;
+        color: $color-shadow;
+        background: $color-white;
+      }
+
+      .icon-box {
+        margin-top: 3rem;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 40rem;
+
+        &:first-child {
+          padding-bottom: 2.8rem;
+        }
+
+        &:last-child {
+          padding-top: 2.8rem;
+          border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .icon-list {
+          text-align: center;
+
+          &:first-child {
+            @include pos($type: relative);
+
+            &::after {
+              @include pos($type: absolute, $right: 0, $top: 50%, $transY: -50%);
+              content: '';
+              width: 1px;
+              height: 8rem;
+              background: rgba(255, 255, 255, 0.3);
+            }
+          }
+
+          .img-box {
+            margin: 0 auto;
+            width: 8rem;
+          }
+          .txt {
+            margin-top: 2rem;
+            font-size: 1.8rem;
+            font-weight: 400;
+            line-height: 160%;
+            letter-spacing: -0.36px;
+            color: var(--Gray-00, #fff);
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .gold-cut-template-section {
+    .content {
+      @include flex();
+      gap: 0.2rem;
+      .item {
+        @include flex-center();
+        margin-top: 4rem;
+        padding: 2.4rem 1.6rem;
+        width: 50%;
+
+        .tag {
+          padding: 0.7rem 1.8rem;
+          font-size: 1.5rem;
+        }
+
+        .icon-box {
+          margin-top: 1.6rem;
+          width: 30rem;
+
+          &:first-child {
+            padding-bottom: 1.6rem;
+          }
+
+          &:last-child {
+            padding-top: 1.6rem;
+          }
+
+          .icon-list {
+            &:first-child {
+              &::after {
+                height: 6rem;
+              }
+            }
+
+            .img-box {
+              width: 6rem;
+            }
+            .txt {
+              margin-top: 0.8rem;
+              font-size: 1.5rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .gold-cut-template-section {
+    .content {
+      @include flex($direction: column);
+      gap: 0.2rem;
+      .item {
+        @include flex-center();
+        margin-top: 4rem;
+        width: 100%;
+
+        & + .item {
+          margin-top: 1rem;
+        }
+      }
+    }
+  }
+}
+
+.gold-card-info-section {
+  padding: 14rem 0;
+  background: linear-gradient(180deg, var(--Brand-GJ-White, #fdfcf9) 24.65%, #e9dcc0 100%);
+  .content {
+    @include flex($align: center, $justify: space-between);
+    margin: 0 auto;
+    width: 100%;
+    max-width: 144rem;
+    .left-box {
+      .tit-wrap {
+        .tit {
+          font-family: $NanumMyeongjo;
+          font-size: 3.8rem;
+          font-weight: 400;
+          line-height: 150%;
+          letter-spacing: -1.52px;
+          color: $color-gray-900;
+          span {
+            color: $color-shadow;
+          }
+        }
+        .txt {
+          margin-top: 4rem;
+          font-size: 1.8rem;
+          font-weight: 400;
+          line-height: 160%;
+          letter-spacing: -0.36px;
+          color: $color-gray-700;
+        }
+      }
+    }
+    .right-box {
+      @include flex($align: center);
+      .white-box {
+        padding: 3.6rem 2.7rem;
+        width: 35.5rem;
+        background: $color-white;
+        box-shadow: 0 4px 30px 0 rgba(152, 118, 84, 0.2);
+      }
+      .bg-box {
+        flex-shrink: 0;
+        padding: 3.9rem 5rem;
+        width: 37.7rem;
+        background: url('/images/sub/img-gold-card-info-bg.jpg') no-repeat 0 / cover;
+        box-shadow: 0 4px 30px 0 rgba(152, 118, 84, 0.2);
+
+        .item-box {
+          .item-list {
+            .tit {
+              color: $color-white;
+              font-size: 2rem;
+            }
+          }
+        }
+      }
+      .tit-box {
+        text-align: center;
+        .img-box {
+          margin: 0 auto;
+          width: 6rem;
+        }
+        .tit {
+          margin-top: 0.4rem;
+          font-size: 2rem;
+          font-weight: 500;
+          line-height: 150%;
+          letter-spacing: -0.8px;
+          color: $color-sand;
+        }
+      }
+      .item-box {
+        margin-top: 3rem;
+        .item-list {
+          text-align: center;
+
+          & + .item-list {
+            margin-top: 2rem;
+          }
+
+          .txt {
+            font-size: 1.6rem;
+            font-weight: 500;
+            line-height: 160%;
+            letter-spacing: -0.32px;
+            color: $color-sand;
+          }
+          .tit {
+            font-size: 1.8rem;
+            font-weight: 400;
+            line-height: 160%;
+            letter-spacing: -0.36px;
+            color: $color-gray-800;
+          }
+        }
+        
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .gold-card-info-section {
+    padding: 10rem 2rem;
+    .content {
+      @include flex($direction: column);
+      max-width: 100%;
+      .left-box {
+        .tit-wrap {
+          text-align: center;
+          .tit {
+            font-size: 2rem;
+          }
+          .txt {
+            margin-top: 2rem;
+            font-size: 1.5rem;
+          }
+        }
+      }
+      .right-box {
+        margin-top: 3rem;
+        .white-box {
+          padding: 2rem 2.5rem 3rem;
+          width: 50%;
+        }
+        .bg-box {
+          padding: 2rem 5rem 3rem;
+          width: 50%;
+  
+          .item-box {
+            .item-list {
+              .tit {
+                color: $color-white;
+                font-size: 1.5rem;
+              }
+            }
+          }
+        }
+        .tit-box {
+          text-align: center;
+          .img-box {
+            margin: 0 auto;
+            width: 6rem;
+          }
+          .tit {
+            margin-top: 0.4rem;
+            font-size: 1.6rem;
+          }
+        }
+        .item-box {
+          margin-top: 3rem;
+          .item-list {
+            & + .item-list {
+              margin-top: 1.2rem;
+            }
+  
+            .txt {
+              font-size: 1.2rem;
+            }
+            .tit {
+              font-size: 1.5rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+@media (max-width: 767px) {
+  .gold-card-info-section {
+    padding: 6rem 2rem;
+    .content {
+      @include flex($direction: column);
+      .left-box {
+        .tit-wrap {
+          text-align: center;
+          .tit {
+            font-size: 2rem;
+          }
+          .txt {
+            margin-top: 2rem;
+            font-size: 1.5rem;
+          }
+        }
+      }
+      .right-box {
+        @include flex($direction: column);
+        .white-box {
+          margin: 0 auto;
+          width: calc(100% - 5rem);
+        }
+        .bg-box {
+          width: 100%;
         }
       }
     }

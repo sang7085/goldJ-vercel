@@ -5,8 +5,18 @@ import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useAtom } from 'jotai';
+import { modalAtom } from '@/stores/uiAtoms';
+
+// modal
+import ParkingModal from '@/components/modal/parkingModal/parkingModal';
+
+
 
 export default function LocationPage() {
+  const [activeTab, setActiveTab] = useState(0);
+  const [, setModal] = useAtom(modalAtom);
+
   return (
     <>
       <div className="location-section">
@@ -25,7 +35,7 @@ export default function LocationPage() {
               <div className="box-list">
                 <div className="tit">위치</div>
                 <p className="txt">선릉역 1번 출구, 대치빌딩 8층</p>
-                <Link href={""} className="primary-btn"><span>네이버 지도보기</span></Link>
+                <Link href={"https://map.naver.com/p/entry/place/1019997289?lng=127.0504171&lat=37.5044651&placePath=%2Fhome&searchType=place"} className="primary-btn" target="_blank" ><span>네이버 지도보기</span></Link>
               </div>
               <div className="hr"></div>
             </div>
@@ -77,25 +87,47 @@ export default function LocationPage() {
                 <dt className="tit">병원 내 주차타워</dt>
                 <div className="txt-wrap">
                   <div className="txt">시술 시 2시간, 상담 시 1시간 무료주차 가능하며  이후엔 10분당 1,200원의 요금이 발생합니다.</div>
-                  <div className="txt">기계식 주차로 입차가능 차량 제한이 있습니다.<button>제한 차량 확인하기</button></div>
+                  <div className="txt">기계식 주차로 입차가능 차량 제한이 있습니다.<button onClick={() => setModal('parking')}>제한 차량 확인하기</button></div>
                 </div>
               </dl>
               <dl className="item">
                 <dt className="tit">인근 유료 주차장</dt>
                 <div className="txt-wrap">
-                  <div className="txt">상제리제센터 B동 주차장<button>요금확인</button></div>
-                  <div className="txt">테헤란로 64길 노상공영 주차장<button>요금확인</button></div>
+                  <div className="txt">상제리제센터 B동 주차장<button onClick={() => setModal('parking')}>요금확인</button></div>
+                  <div className="txt">테헤란로 64길 노상공영 주차장<button onClick={() => setModal('parking')}>요금확인</button></div>
                 </div>
               </dl>
+            </div>
+            <div className="item-list">
+              <div className="item-tit">자가용으로 오시는 길</div>
+              <div className="info-wrap">
+                <div className="info-tit">다음 단계에 따라 운전하시면 주차장 입구를 쉽게 찾으실 수 있습니다.</div>
+                <div className="info-box">
+                  <div className="list">1. 선릉역 1번 출구 방면으로 직진합니다.</div>
+                  <div className="list">2. 금강타워(신한은행) 건물을 끼고 우회전합니다.</div>
+                  <div className="list">3. 첫 번째 골목에서 다시 우회전합니다.</div>
+                  <div className="list">4. 누네안과병원 건물 주차장 입구(3층)로 진입하시면 됩니다.</div>
+                  <div className="list">5. 주차 후 엘리베이터 3,4호기를 이용해 8층으로 올라오시면 됩니다.</div>
+                </div>
+              </div>
             </div>
             <div className="item-list">
               <div className="item-tit">지하철로 오시는 길</div>
               <dl className="item">
                 <dt className="tit">2호선 선릉역</dt>
-                <div className="txt-wrap">
+                <dd className="txt">1번 출구 앞 카페 팀홀튼 건물(대치빌딩 8층)</dd>
+                {/* <div className="txt-wrap">
                   <div className="txt">1번 출구 앞 카페 팀홀튼 건물(대치빌딩 8층)</div>
                   <div className="txt">9번 출구 하나은행·유비알에프 방면으로 횡단보도 건넌 뒤 좌회전하면 골드제이의원(대치빌딩 8층)이 오른쪽에 있습니다.</div>
-                </div>
+                </div> */}
+              </dl>
+              <dl className="item">
+                <dt className="tit">분당선 선릉역</dt>
+                <dd className="txt">9번 출구 하나은행·유비알에프 방면으로 횡단보도 건넌 뒤 좌회전하면 골드제이의원(대치빌딩 8층)이 오른쪽에 있습니다.</dd>
+                {/* <div className="txt-wrap">
+                  <div className="txt">1번 출구 앞 카페 팀홀튼 건물(대치빌딩 8층)</div>
+                  <div className="txt">9번 출구 하나은행·유비알에프 방면으로 횡단보도 건넌 뒤 좌회전하면 골드제이의원(대치빌딩 8층)이 오른쪽에 있습니다.</div>
+                </div> */}
               </dl>
             </div>
             <div className="item-list">
@@ -109,7 +141,7 @@ export default function LocationPage() {
               <dl className="item">
                 <dt className="tit">간선</dt>
                 <div className="txt-wrap">
-                  <div className="txt">146, 333, 341, 360, 740, 8416</div>
+                  <div className="txt">146, 333, 341, 360, 740, 8416, N13, N61, N31 </div>
                 </div>
               </dl>
               <dl className="item">
@@ -141,11 +173,23 @@ export default function LocationPage() {
           </div>
         </div>
         <div className="map-box">
-          <div className="img-box">
-            <Image src={"/images/sub/img-directions-demo.jpg"} alt="" width={710} height={582} />
+          <div className="img-wrap">
+            <div className={`img-box ${activeTab === 0 ? "active" : ""}`}>
+              <Image src={"/images/sub/img-directions01.png"} alt="" width={710} height={496} />
+            </div>
+            <div className={`img-box ${activeTab === 1 ? "active" : ""}`}>
+              <Image src={"/images/sub/img-directions02.png"} alt="" width={710} height={496} />
+            </div>
+          </div>
+          <div className="tab-btn-wrap">
+            <button className={`tab-btn ${activeTab === 0 ? "active" : ""}`} onClick={() => setActiveTab(0)}>병원내 주차타워 오시는 길</button>
+            <button className={`tab-btn ${activeTab === 1 ? "active" : ""}`} onClick={() => setActiveTab(1)}>인근 유료 주차장 오시는 길</button>
           </div>
         </div>
       </div>
+    
+      {/* parking modal */}
+      <ParkingModal />
     </>
   );
 }

@@ -59,8 +59,8 @@ const cards = [
     title: '한층 더 세련된 입술 디자인',
     txt: (
       <>
-        얼굴형과 이목구비 비율에 맞춰 <br />
-        입술 폭과 곡선 비율을 미세 조정함으로써, “디자인이 있는 입술”로 완성되는 것이
+        얼굴형과 이목구비 비율에 맞춰 입술 폭과 곡선 비율을
+        <br /> 미세 조정함으로써, “디자인이 있는 입술”로 완성되는 것이
         <br /> 가장 큰 차별점입니다.
       </>
     ),
@@ -109,11 +109,12 @@ const maskData = [
 const certData = [
   {
     bgImage: '/images/sub/img-cert-touchup-kiss.jpg',
-    tit: '터치업키스 프로그램',
+    tit: '터치업키스',
     txt: (
       <>
-        골드제이의원은 피부 과학의 새로운 패러다임을 열기 위해 끊임없는 연구와 노하우를 바탕으로,
-        티타늄 리프팅과 쥬베룩을 결합한 '티베룩' 시그니처 프로그램을 개발·운영하고 있습니다.
+        단순 볼륨을 넘어, 입술 중앙 볼륨과 섬세한 라인 디테일까지 놓치지 않습니다. 골드제이의
+        독자적인 노하우가 집약된 이중 설계 시술로, 얼굴 전체와 조화로운 가장 이상적인 입술 모양을
+        완성하세요.
       </>
     ),
     certTxt: (
@@ -235,44 +236,38 @@ const accordionData = {
 const handsData = [
   {
     img: '/images/sub/img-hand-touchup-kiss01.jpg',
-    tit: '당겨주는 리프팅',
+    tit: '가로확장 입술필러의 업그레이드 버전',
     txt: (
       <>
-        노화로 인해 처진 얼굴의 SMAS(근막)층을 3단계로 나누어 리프팅함으로써 피부 속 깊은 곳까지
-        탄력을 되살려줍니다. 단순한 겉 피부 개선이 아닌 근본적인 리프팅 효과를 기대할 수 있습니다.
+        입꼬리, 윗입술 산, 입술 폭 등 개인별 입술 구조를 정밀하게 분석하여 볼륨과 윤곽의 균형을
+        맞추는 디자인 설계를 진행합니다.
       </>
     ),
   },
   {
     img: '/images/sub/img-hand-touchup-kiss02.jpg',
-    tit: '불필요한 자극 없는 정밀 시술',
+    tit: '부위별 필러 레이어링',
     txt: (
       <>
-        초음파 스캔으로 피부 두께와 상태를 정확히 확인한 뒤, 꼭 필요한 부위에만 에너지를 조사합니다.
-        1.5mm~4.5mm 깊이의 피부층을 정밀하게 타깃팅하기 때문에 불필요한 자극을 줄이고 효과는
-        극대화할 수 있습니다.
+        레스틸렌 키스 · 비탈 필러를 부위별로 정교하게 나누어 사용해 입술 중앙 볼륨부터 테두리
+        윤곽까지 입체적이고 매끄러운 라인을 완성합니다
       </>
     ),
   },
   {
     img: '/images/sub/img-hand-touchup-kiss03.jpg',
-    tit: '빠르고 간편한 시술',
+    tit: '미세 주입으로 자연스러운 질감 표현',
     txt: (
       <>
-        강력한 초음파 에너지를 활용해 짧은 시간 안에 시술이 가능하며, 통증과 불편감이 적습니다. 시술
-        직후에도 일상생활이 가능할 정도로 회복이 빠른 것이 큰 장점입니다.
+        필러 주입량과 깊이를 세밀하게 조절해 움직일 때에도 자연스럽고 부드러운 입술 표면 질감을
+        구현합니다.
       </>
     ),
   },
   {
     img: '/images/sub/img-hand-touchup-kiss04.jpg',
-    tit: '다양한 카트리지 적용',
-    txt: (
-      <>
-        피부 두께, 피부 타입, 노화 정도에 따라 맞춤 선택이 가능한 다양한 카트리지를 보유하고
-        있습니다. 개인별 특성을 고려한 세밀한 설계로 보다 안전하고 효과적인 시술이 가능합니다.
-      </>
-    ),
+    tit: '공식 갈더마 레스틸렌 키닥터 시술',
+    txt: <>레스틸렌 공식 멤버 의료진이 직접 시술하여 안전성과 디자인 완성도를 동시에 보장합니다.</>,
   },
 ];
 
@@ -300,7 +295,47 @@ const recommendData = [
   },
 ];
 
-export default function BrightEyesPage() {
+// core-value section data
+const coreValueData = [
+  {
+    iconImg: '/images/sub/icon-core-value01.svg',
+    img: '/images/sub/img-core-value01.jpg',
+    imgMob: '/images/sub/img-core-value01-mob.jpg',
+    tit: '1. 황금비율을 향한 원장님의 진심 어린 1:1 디자인',
+    txt: (
+      <>
+        골드제이 원장님은 고객님의 이야기를 경청하고, 얼굴 윤곽, 표정 습관, 노화 패턴 등을 손수
+        파악하여 황금비율에 가까운 맞춤 디자인을 직접 설계합니다.
+      </>
+    ),
+  },
+  {
+    iconImg: '/images/sub/icon-core-value02.svg',
+    img: '/images/sub/img-core-value02.jpg',
+    imgMob: '/images/sub/img-core-value02-mob.jpg',
+    tit: '2. 눈에 보이는 과학적 정밀 시스템',
+    txt: (
+      <>
+        골드제이는 감(感)에 의존하지 않습니다. 초음파를 비롯한 전문 진단 장비를 활용하여 피부 속
+        상태를 정확하게 측정합니다.
+      </>
+    ),
+  },
+  {
+    iconImg: '/images/sub/icon-core-value03.svg',
+    img: '/images/sub/img-core-value03.jpg',
+    imgMob: '/images/sub/img-core-value03-mob.jpg',
+    tit: '3. 안전하고 섬세한 시술로 완성하는 자연스러운 결과',
+    txt: (
+      <>
+        진단과 디자인이 아무리 좋아도 시술이 섬세하지 못하면 부자연스럽습니다. 골드제이 원장님은
+        정밀 진단 데이터를 바탕으로 오차 없는 정교한 테크닉을 적용합니다.
+      </>
+    ),
+  },
+];
+
+export default function TouchUpKissPage() {
   const isDevice = useDevice();
   const swiperRef = useRef<any>(null);
   const hands = useRef<any>(null);
@@ -361,7 +396,7 @@ export default function BrightEyesPage() {
       },
     });
   }, []);
-  
+
   return (
     <>
       {/* sub hero section start */}
@@ -441,8 +476,8 @@ export default function BrightEyesPage() {
       {/* mask section start */}
       <div className="tit-sec sub-mask-section">
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">Ulthera Treatment</div>
-          <div className="tit">울쎄라 리프팅 시술 가능 부위</div>
+          <div className="sub-tit">Touchup Kiss Treatment</div>
+          <div className="tit">터치업 키스 시술 가능 부위</div>
         </div>
         <div className="content" data-aos="fade-up">
           <SubMaskSection data={maskData} />
@@ -453,8 +488,8 @@ export default function BrightEyesPage() {
         </div>
         <div className="floating-txt">
           <div className="track">
-            <div className="item">Lip Filler Lip Filler Lip Filler Lip Filler</div>
-            <div className="item">Lip Filler Lip Filler Lip Filler Lip Filler</div>
+            <div className="item">Touchup Kiss Touchup Kiss</div>
+            <div className="item">Touchup Kiss Touchup Kiss</div>
           </div>
         </div>
       </div>
@@ -471,8 +506,10 @@ export default function BrightEyesPage() {
             <div className="tit">{certData[0]?.tit}</div>
             <p className="txt">{certData[0]?.txt}</p>
           </div>
-          <div className="img-box">
-            <p className="txt">{certData[0]?.certTxt}</p>
+          <div className="img-wrap">
+            <div className="img-box">
+              <p className="txt">{certData[0]?.certTxt}</p>
+            </div>
           </div>
           <div className="cert-box">
             <Image src={certData[0]!.certImg} alt="" width={212} height={300} />
@@ -491,8 +528,8 @@ export default function BrightEyesPage() {
       {/* tab text section start */}
       <div className="tit-sec tab-process-section">
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">Ulthera Treatment Process</div>
-          <div className="tit">울쎄라 시술 과정</div>
+          <div className="sub-tit">Touchup Kiss Treatment Process</div>
+          <div className="tit">터치업 키스 시술 과정</div>
         </div>
         {isDevice === 'pc' || isDevice === 'tablet' ? (
           <>
@@ -520,7 +557,7 @@ export default function BrightEyesPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-tab-demo-bg.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process02.jpg'} alt="" width={1440} height={520} />
               </div>
             </div>
           </>
@@ -539,7 +576,7 @@ export default function BrightEyesPage() {
               </div>
               <div className="img-box">
                 <Image
-                  src={'/images/sub/img-tab-demo-mob-bg.jpg'}
+                  src={'/images/sub/img-sub-process-mob02.jpg'}
                   alt=""
                   width={333}
                   height={220}
@@ -598,10 +635,121 @@ export default function BrightEyesPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}
+      {/* balance section start */}
+      <div className="tit-sec balance-section">
+        <div className="left-box" data-aos="fade-up">
+          <div className="img-box">
+            <Image src={'/images/sub/img-sub-balance01.jpg'} alt="" width={610} height={680} />
+          </div>
+        </div>
+        <div className="right-box" data-aos="fade-up">
+          <div className="tit-wrap">
+            <div className="sub-tit">More Balanced Beauty</div>
+            <div className="tit">
+              완성도를 더하는 시너지 조합
+              <br /> GJ 밸런스 시술 추천
+            </div>
+          </div>
+          <Swiper className="balance-swiper" slidesPerView={'auto'}>
+            <SwiperSlide className="balance-list">
+              <Link href="/ko/filler/signature/bright-eyes">
+                <div className="img-box">
+                  <Image
+                    src={'/images/sub/img-balance-bright-eyes.jpg'}
+                    alt=""
+                    width={300}
+                    height={352}
+                  />
+                </div>
+                <div className="info-wrap">
+                  <div className="tit">브라이트 아이즈</div>
+                  <p className="txt">
+                    터치업키스에 브라이트아이즈를 더하면 눈가의 밝기까지 개선되어 얼굴의 균형과
+                    인상이 한층 더 자연스럽게 정돈됩니다.
+                  </p>
+                </div>
+              </Link>
+            </SwiperSlide>
+            <SwiperSlide className="balance-list">
+              <Link href="/ko/filler/signature/custom-forehead">
+                <div className="img-box">
+                  <Image
+                    src={'/images/sub/img-balance-custom-forehead-filler.jpg'}
+                    alt=""
+                    width={300}
+                    height={352}
+                  />
+                </div>
+                <div className="info-wrap">
+                  <div className="tit">커스텀 이마 필러</div>
+                  <p className="txt">
+                    터치업키스에 커스텀 이마 필러를 더한 조합은 입술 중앙의 입체감과 이마 볼륨을
+                    동시에 보완해 상·하안면의 비율과 윤곽이 더 부드럽게 맞춰지는 시너지를 줍니다.
+                  </p>
+                </div>
+              </Link>
+            </SwiperSlide>
+          </Swiper>
+        </div>
+      </div>
+      {/* balance section end */}
+      {/* coreValue section start */}
+      <div className="tit-sec core-value-section" data-aos="fade-up">
+        <div className="tit-wrap only-mob">
+          <div className="sub-tit">Core Values of Gold J Clinic</div>
+          <div className="tit">골드제이의원의 핵심가치</div>
+        </div>
+        <div className="content">
+          <Swiper
+            modules={[EffectFade, Pagination, Navigation]}
+            className="coreval-swiper"
+            effect="fade"
+            fadeEffect={{ crossFade: true }}
+            slidesPerView={1}
+            navigation={{
+              nextEl: '.btn-next',
+              prevEl: '.btn-prev',
+            }}
+          >
+            {coreValueData.map((item, i) => (
+              <SwiperSlide className="coreval-list" key={i}>
+                <div className="left-box box-area">
+                  <div className="img-box">
+                    <Image
+                      src={`${isDevice === 'pc' ? item.img : item.imgMob}`}
+                      alt=""
+                      width={832}
+                      height={539}
+                    />
+                  </div>
+                </div>
+                <div className="right-box box-area">
+                  <div className="tit-wrap only-pc">
+                    <div className="sub-tit">Core Values of Gold J Clinic</div>
+                    <div className="tit">골드제이의원의 핵심가치</div>
+                  </div>
+                  <div className="img-box">
+                    <Image src={item.iconImg} alt="" fill />
+                  </div>
+                  <div className="txt-box">
+                    <div className="tit">{item.tit}</div>
+                    <p className="txt">{item.txt}</p>
+                  </div>
+                </div>
+              </SwiperSlide>
+            ))}
+            <div className="btn-wrap">
+              <button className="btn-prev"></button>
+              <button className="btn-next"></button>
+            </div>
+          </Swiper>
+        </div>
+      </div>
+      {/* coreValue section end */}
       {/* review section start */}
       <div className="tit-sec review-section">
         <div className="tit-wrap" data-aos="fade-up">
@@ -700,64 +848,12 @@ export default function BrightEyesPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={'/ko/review'} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}
-      {/* balance section start */}
-      <div className="tit-sec balance-section">
-        <div className="left-box" data-aos="fade-up">
-          <div className="img-box">
-            <Image src={'/images/sub/img-balance-demo.jpg'} alt="" width={610} height={680} />
-          </div>
-        </div>
-        <div className="right-box" data-aos="fade-up">
-          <div className="tit-wrap">
-            <div className="sub-tit">More Balanced Beauty</div>
-            <div className="tit">
-              완성도를 더하는 시너지 조합
-              <br /> GJ 밸런스 시술 추천
-            </div>
-          </div>
-          <Swiper className="balance-swiper" slidesPerView={'auto'}>
-            <SwiperSlide className="balance-list">
-              <Link href="/ko/filler/signature/bright-eyes">
-                <div className="img-box">
-                  <Image
-                    src={'/images/sub/img-balance-bright-eyes.jpg'}
-                    alt=""
-                    width={300}
-                    height={352}
-                  />
-                </div>
-								<div className="info-wrap">
-									<div className="tit">브라이트 아이즈</div>
-									<p className="txt">터치업키스에 브라이트아이즈를 더하면 눈가의 밝기까지 개선되어 얼굴의 균형과 인상이 한층 더 자연스럽게 정돈됩니다.</p>
-								</div>
-              </Link>
-            </SwiperSlide>
-            <SwiperSlide className="balance-list">
-              <Link href="/ko/filler/signature/custom-forehead">
-                <div className="img-box">
-                  <Image
-                    src={'/images/sub/img-balance-custom-forehead-filler.jpg'}
-                    alt=""
-                    width={300}
-                    height={352}
-                  />
-                </div>
-								<div className="info-wrap">
-									<div className="tit">커스텀 이마 필러</div>
-									<p className="txt">터치업키스에 커스텀 이마 필러를 더한 조합은 입술 중앙의 입체감과 이마 볼륨을 동시에 보완해 상·하안면의 비율과 윤곽이 더 부드럽게 맞춰지는 시너지를 줍니다.</p>
-								</div>
-              </Link>
-            </SwiperSlide>
-          </Swiper>
-        </div>
-      </div>
-      {/* balance section end */}
     </>
   );
 }

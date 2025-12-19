@@ -17,8 +17,8 @@ const testData: YoutubePopupData[] = [
     header: '금손닥터 이현주',
     pageUrl: '/lifting/signature/scan-ulthera',
     youtubeUrl: '1jcte4vZ6WU',
-    title: '웜업 써마지',
-    description: "써마지 제대로 효과 보려면 '이걸' 먼저 하세요!",
+    title: '스캔 울쎄라',
+    description: "울쎄라 가격이 다른 이유, 효과까지 핵심정리",
   },
 ];
 
@@ -153,14 +153,14 @@ export default function YoutubePopup({ header, title, description, youtubeUrl, p
         <h5 className="tit">{displayTitle}</h5>
         <p>{displayDescription}</p>
         <Link href="#" target="_blank">
-          <span>카톡 상담받기</span>
+          <span>카톡 상담하기</span>
         </Link>
         <ul className="btn-wrap">
         <li>
           <button onClick={handleHideForDay}>다음에 볼게요</button>
         </li>
         <li>
-          <button onClick={handleClose}>접어두기</button>
+          <button onClick={handleClose}>닫기</button>
         </li>
       </ul>
       </div>

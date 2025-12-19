@@ -33,8 +33,8 @@ import {
 // drag section data
 const dragData = [
   {
-    afterImg: "/images/sub/img-drag-after-tiverook.jpg",
-    beforeImg: "/images/sub/img-drag-before-tiverook.jpg",
+    afterImg: "/images/sub/img-drag-after-lip.jpg",
+    beforeImg: "/images/sub/img-drag-before-lip.jpg",
   }
 ]
 
@@ -113,7 +113,7 @@ const maskData = [
 const certData = [
   {
     bgImage: "/images/sub/img-cert-lip.jpg",
-    tit: "가로확장 입술필러 프로그램",
+    tit: "가로확장 입술필러",
     txt: <>골드제이의원은 입술 미학의 새로운 패러다임을 열기 위해 끊임없는 연구와 노하우를 바탕으로 가로확장 입술필러 시그니처 프로그램을 개발·운영하고 있습니다.</>,
     certTxt: <>가로확장 입술필러<br /> 특허 상표권 등록</>,
     certImg: "/images/sub/img-cert-tiverook-mob.jpg",
@@ -158,8 +158,8 @@ const accordionData = {
   // 영문일때 subTitEn, 한글일 때 subTitKo
   subTitEn: 'Types of Lip Fillers',
   // tab 있을 때 start
-  tabs: ['더채움', '레스틸렌','벨로테로'],
-  images: ['/images/sub/img-acco-chaeum.png', '/images/sub/img-acco-restulane.png', '/images/sub/img-acco-belotero.png'],
+  tabs: ['더 채움', '벨로테로','레스틸렌 키스'],
+  images: ['/images/sub/img-acco-chaeum.png', '/images/sub/img-acco-belotero.png', '/images/sub/img-acco-touchup-kiss01.png'],
   // tab 있을 때 end
   tabList: [
     {
@@ -191,31 +191,6 @@ const accordionData = {
       items: [
         {
           num: '1.',
-          title: '미국 FDA 승인 및 국내 식약처 허가 완료',
-          txt: (
-            <>글로벌 기준의 안전성과 품질을 인정받은 프리미엄 히알루론산 필러로, 오랜 임상 데이터를 통해 신뢰성을 확보했습니다.</>
-          ),
-        },
-        {
-          num: '2.',
-          title: '부드러운 입자감으로 눈밑·입가 등 얇은 피부에 적합',
-          txt: (
-            <>입자 크기가 세밀하고 균일하여 얇은 피부층에도 자연스럽게 스며들며, 경계감 없이 매끄러운 결과를 제공합니다.</>
-          ),
-        },
-        {
-          num: '3.',
-          title: '리도카인(국소마취제) 함유로 통증을 줄이고 시술 중 불편감 최소화',
-          txt: (
-            <>시술 시 통증과 자극을 최소화해 민감한 부위에서도 편안하게 시술받을 수 있습니다.</>
-          ),
-        },
-      ],
-    },
-    {
-      items: [
-        {
-          num: '1.',
           title: '피부밀착력이 우수해 자연스럽고 매끄러운 볼륨 유지',
           txt: (
             <>피부층에 균일하게 퍼져 이물감 없이 자연스러운 볼륨을 형성하며, 표면이 매끄럽게 정돈됩니다.</>
@@ -233,6 +208,36 @@ const accordionData = {
           title: '미국 FDA 승인, 전 세계 85개국에서 사용 중인 프리미엄 필러',
           txt: (
             <>안전성과 품질이 국제적으로 입증된 글로벌 브랜드 제품으로, 지속력과 안정성이 우수합니다.</>
+          ),
+        },
+      ],
+    },
+    {
+      items: [
+        {
+          num: '1.',
+          title: '입술 전용으로 개발된 필러, 미국 FDA 및 국내 식약처 허가 완료',
+          txt: (
+            <>
+              입술의 움직임과 피부 두께에 맞춰 설계되어, 자연스럽고 볼륨감 있는 입술을 연출합니다.
+            </>
+          ),
+        },
+        {
+          num: '2.',
+          title: '피부조직과의 결합력이 뛰어나 입술 탄력과 윤곽선 개선',
+          txt: (
+            <>히알루론산 입자가 조직과 부드럽게 결합해 입술의 탄력과 라인을 또렷하게 정돈합니다.</>
+          ),
+        },
+        {
+          num: '3.',
+          title: '둥근 캐뉼라 사용으로 조직 손상 최소화',
+          txt: (
+            <>
+              예민한 입술 부위에도 멍과 통증을 최소화하여 시술 후 회복이 빠르고 자연스러운 결과를
+              유지합니다.
+            </>
           ),
         },
       ],
@@ -308,33 +313,45 @@ const recommendData = [
   },
 ];
 
-// synergey section data
-const synergyData = [
+// core-value section data
+const coreValueData = [
   {
-    url: "/ko/lifting/signature/scan-ulthera",
-    img: "/images/sub/img-synergy-thermage01.jpg",
-    tit: "스캔울쎄라",
-    txt: <>처진 지방은 태우고, 콜라겐은 생성하여 무너진 얼굴라인을 개선</>
+    iconImg: '/images/sub/icon-core-value01.svg',
+    img: '/images/sub/img-core-value01.jpg',
+    imgMob: '/images/sub/img-core-value01-mob.jpg',
+    tit: '1. 황금비율을 향한 원장님의 진심 어린 1:1 디자인',
+    txt: (
+      <>
+        골드제이 원장님은 고객님의 이야기를 경청하고, 얼굴 윤곽, 표정 습관, 노화 패턴 등을 손수
+        파악하여 황금비율에 가까운 맞춤 디자인을 직접 설계합니다.
+      </>
+    ),
   },
   {
-    url: "",
-    img: "/images/sub/img-synergy-thermage02.jpg",
-    tit: "커스텀 스킨 부스터",
-    txt: <>개인별 피부 고민을 맞춰 디테일하고 안전하게 피부 볼륨을 만들어주는 시술</>
+    iconImg: '/images/sub/icon-core-value02.svg',
+    img: '/images/sub/img-core-value02.jpg',
+    imgMob: '/images/sub/img-core-value02-mob.jpg',
+    tit: '2. 눈에 보이는 과학적 정밀 시스템',
+    txt: (
+      <>
+        골드제이는 감(感)에 의존하지 않습니다. 초음파를 비롯한 전문 진단 장비를 활용하여 피부 속
+        상태를 정확하게 측정합니다.
+      </>
+    ),
   },
   {
-    url: "",
-    img: "/images/sub/img-synergy-thermage03.jpg",
-    tit: "밸런스 리프팅",
-    txt: <>개인의 노화 진행 단계와 얼굴 구조에 따른 고민을 복합적으로 개선하는 시술</>
+    iconImg: '/images/sub/icon-core-value03.svg',
+    img: '/images/sub/img-core-value03.jpg',
+    imgMob: '/images/sub/img-core-value03-mob.jpg',
+    tit: '3. 안전하고 섬세한 시술로 완성하는 자연스러운 결과',
+    txt: (
+      <>
+        진단과 디자인이 아무리 좋아도 시술이 섬세하지 못하면 부자연스럽습니다. 골드제이 원장님은
+        정밀 진단 데이터를 바탕으로 오차 없는 정교한 테크닉을 적용합니다.
+      </>
+    ),
   },
-  {
-    url: "",
-    img: "/images/sub/img-synergy-thermage04.jpg",
-    tit: "골드컷 지방분해솔루션",
-    txt: <>NO 스테로이드, NO PCC로 우수한 안정성을 갖춘 반영구적인 지방세포 파괴효과 시술</>
-  },
-]
+];
 
 export default function LipFillerPage() {
   const isDevice = useDevice();
@@ -418,15 +435,17 @@ export default function LipFillerPage() {
             <div className="tit">{certData[0]?.tit}</div>
             <p className="txt">{certData[0]?.txt}</p>
           </div>
-          <div className="img-box">
-            <p className="txt">{certData[0]?.certTxt}</p>
+          <div className="img-wrap">
+            <div className="img-box">
+              <p className="txt">{certData[0]?.certTxt}</p>
+            </div>
           </div>
           <div className="cert-box">
             <Image src={certData[0]!.certImg} alt="" width={212} height={300} />
           </div>
           <div className="txt-box">
             <p className="txt">본 명칭은 골드제이의원의 등록상표로, 지적재산권의 보호를 받습니다.<br className="only-pc" />
-            무단 도용 복제 사용 시 상표법 및 부정경쟁방지법에 따라 민형사상 법적 책임이 부과됩니다.
+            무단 도용 복제 사용 시 상표법 및 부정경쟁방지법에 따라 민형사상 법적 책임이 부과됩니다. <br className="only-pc" />
             골드제이의원은 지적재산권 보호를 위해 모든 법적 조치를 취할 것입니다.</p>
           </div>
         </div>
@@ -435,8 +454,8 @@ export default function LipFillerPage() {
       {/* tab text section start */}
       <div className="tit-sec tab-process-section">
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">Ulthera Treatment Process</div>
-          <div className="tit">울쎄라 시술 과정</div>
+          <div className="sub-tit">Lip filler Treatment Process</div>
+          <div className="tit">가로확장 입술필러 시술 과정</div>
         </div>
         {isDevice === 'pc' || isDevice === 'tablet' ? (
           <>
@@ -464,7 +483,7 @@ export default function LipFillerPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-tab-demo-bg.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process02.jpg'} alt="" width={1440} height={520} />
               </div>
             </div>
           </>
@@ -483,7 +502,7 @@ export default function LipFillerPage() {
               </div>
               <div className="img-box">
                 <Image
-                  src={'/images/sub/img-tab-demo-mob-bg.jpg'}
+                  src={'/images/sub/img-sub-process-mob02.jpg'}
                   alt=""
                   width={333}
                   height={220}
@@ -542,10 +561,119 @@ export default function LipFillerPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}
+      {/* balance section start */}
+      <div className="tit-sec balance-section">
+        <div className="left-box" data-aos="fade-up">
+          <div className="img-box">
+            <Image src={'/images/sub/img-sub-balance01.jpg'} alt="" width={610} height={680} />
+          </div>
+        </div>
+        <div className="right-box" data-aos="fade-up">
+          <div className="tit-wrap">
+            <div className="sub-tit">More Balanced Beauty</div>
+            <div className="tit">
+              완성도를 더하는 시너지 조합
+              <br /> GJ 밸런스 시술 추천
+            </div>
+          </div>
+          <Swiper className="balance-swiper" slidesPerView={'auto'}>
+            <SwiperSlide className="balance-list">
+              <Link href="/ko/filler/standard/eye">
+                <div className="img-box">
+                  <Image
+                    src={'/images/sub/img-balance-eye.jpg'}
+                    alt=""
+                    width={300}
+                    height={352}
+                  />
+                </div>
+                <div className="info-wrap">
+                  <div className="tit">커스텀 눈 밑 필러</div>
+                  <p className="txt">
+                  입술은 생기, 눈밑은 밝기.둘을 같이 하면 인상이 훨씬 또렷하고 얼굴의 균형이 좋아집니다.
+                  </p>
+                </div>
+              </Link>
+            </SwiperSlide>
+            <SwiperSlide className="balance-list">
+              <Link href="/ko/filler/standard/ear">
+                <div className="img-box">
+                  <Image
+                    src={'/images/sub/img-balance-ear.jpg'}
+                    alt=""
+                    width={300}
+                    height={352}
+                  />
+                </div>
+                <div className="info-wrap">
+                  <div className="tit">엘프 귀필러</div>
+                  <p className="txt">
+                  귀필러로 전체 윤곽 밸런스를 잡으면 얼굴이 더 깔끔하게 정리돼 보이며 앞·옆 라인 모두 자연스럽게 살아서 전체 인상이 더 고급스럽게 됩니다.
+                  </p>
+                </div>
+              </Link>
+            </SwiperSlide>
+          </Swiper>
+        </div>
+      </div>
+      {/* balance section end */}
+      {/* coreValue section start */}
+      <div className="tit-sec core-value-section" data-aos="fade-up">
+        <div className="tit-wrap only-mob">
+          <div className="sub-tit">Core Values of Gold J Clinic</div>
+          <div className="tit">골드제이의원의 핵심가치</div>
+        </div>
+        <div className="content">
+          <Swiper
+            modules={[EffectFade, Pagination, Navigation]}
+            className="coreval-swiper"
+            effect="fade"
+            fadeEffect={{ crossFade: true }}
+            slidesPerView={1}
+            navigation={{
+              nextEl: '.btn-next',
+              prevEl: '.btn-prev',
+            }}
+          >
+            {coreValueData.map((item, i) => (
+              <SwiperSlide className="coreval-list" key={i}>
+                <div className="left-box box-area">
+                  <div className="img-box">
+                    <Image
+                      src={`${isDevice === 'pc' ? item.img : item.imgMob}`}
+                      alt=""
+                      width={832}
+                      height={539}
+                    />
+                  </div>
+                </div>
+                <div className="right-box box-area">
+                  <div className="tit-wrap only-pc">
+                    <div className="sub-tit">Core Values of Gold J Clinic</div>
+                    <div className="tit">골드제이의원의 핵심가치</div>
+                  </div>
+                  <div className="img-box">
+                    <Image src={item.iconImg} alt="" fill />
+                  </div>
+                  <div className="txt-box">
+                    <div className="tit">{item.tit}</div>
+                    <p className="txt">{item.txt}</p>
+                  </div>
+                </div>
+              </SwiperSlide>
+            ))}
+            <div className="btn-wrap">
+              <button className="btn-prev"></button>
+              <button className="btn-next"></button>
+            </div>
+          </Swiper>
+        </div>
+      </div>
+      {/* coreValue section end */}
       {/* review section start */}
       <div className="tit-sec review-section">
         <div className="tit-wrap" data-aos="fade-up">
@@ -648,58 +776,6 @@ export default function LipFillerPage() {
         </div>
       </div>
       {/* review section end */}
-      {/* balance section start */}
-      <div className="tit-sec balance-section">
-        <div className="left-box" data-aos="fade-up">
-          <div className="img-box">
-            <Image src={'/images/sub/img-balance-demo.jpg'} alt="" width={610} height={680} />
-          </div>
-        </div>
-        <div className="right-box" data-aos="fade-up">
-          <div className="tit-wrap">
-            <div className="sub-tit">More Balanced Beauty</div>
-            <div className="tit">
-              완성도를 더하는 시너지 조합
-              <br /> GJ 밸런스 시술 추천
-            </div>
-          </div>
-          <Swiper className="balance-swiper" slidesPerView={'auto'}>
-            <SwiperSlide className="balance-list">
-              <Link href="/ko/filler/standard/eye">
-                <div className="img-box">
-                  <Image
-                    src={'/images/sub/img-balance-demo2.jpg'}
-                    alt=""
-                    width={300}
-                    height={352}
-                  />
-                </div>
-								<div className="info-wrap">
-									<div className="tit">커스텀 눈 밑 필러</div>
-									<p className="txt">입술은 생기, 눈밑은 밝기. 둘을 같이 하면 인상이 훨씬 또렷하고 얼굴의 균형이 좋아집니다.</p>
-								</div>
-              </Link>
-            </SwiperSlide>
-            <SwiperSlide className="balance-list">
-              <Link href="/ko/filler/standard/ear">
-                <div className="img-box">
-                  <Image
-                    src={'/images/sub/img-balance-demo2.jpg'}
-                    alt=""
-                    width={300}
-                    height={352}
-                  />
-                </div>
-								<div className="info-wrap">
-									<div className="tit">엘프 귀필러</div>
-									<p className="txt">귀필러로 전체 윤곽 밸런스를 잡으면 얼굴이 더 깔끔하게 정리돼 보이며 앞·옆 라인 모두 자연스럽게 살아서 전체 인상이 더 고급스럽게 됩니다.</p>
-								</div>
-              </Link>
-            </SwiperSlide>
-          </Swiper>
-        </div>
-      </div>
-      {/* balance section end */}
     </>
   );
 }

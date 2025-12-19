@@ -33,8 +33,8 @@ import {
 // drag section data
 const dragData = [
   {
-    afterImg: "/images/sub/img-drag-after-tiverook.jpg",
-    beforeImg: "/images/sub/img-drag-before-tiverook.jpg",
+    afterImg: "/images/sub/img-drag-after-ear.jpg",
+    beforeImg: "/images/sub/img-drag-before-ear.jpg",
   }
 ]
 
@@ -92,19 +92,19 @@ const maskData = [
     txt: <>귀 끝을 살짝 세워 얼굴형이 더 작고 또렷해 보이도록 디자인합니다.</>,
     img: '/images/sub/img-mask-forehead.png',
     pos: {
-      pc: { top: '25.2rem', left: '14.5rem' },
-      tablet: { top: '12.6rem', left: '7rem' },
+      pc: { top: '28.2rem', left: '21.5rem' },
+      tablet: { top: '14.1rem', left: '10.8rem' },
     },
   },
   {
     id: '3',
-    tit: '귀 끝 부분',
-    subTit: 'Upper Tip',
-    txt: <>귀 끝을 살짝 세워 얼굴형이 더 작고 또렷해 보이도록 디자인합니다.</>,
+    tit: '귀 앞 연결부',
+    subTit: 'Scapha or Root',
+    txt: <>얼굴 방향으로 이어지는 라인을 보완해 자연스럽고 부드러운 귀의 흐름을 완성합니다.</>,
     img: '/images/sub/img-mask-forehead.png',
     pos: {
-      pc: { top: '25.2rem', left: '14.5rem' },
-      tablet: { top: '12.6rem', left: '7rem' },
+      pc: { top: '24.2rem', left: '19.5rem' },
+      tablet: { top: '12.1rem', left: '9.7rem' },
     },
   },
 ];
@@ -147,7 +147,7 @@ const accordionData = {
   // 영문일때 subTitEn, 한글일 때 subTitKo
   subTitEn: 'Types of Lip Fillers',
   // tab 있을 때 start
-  tabs: ['더채움', '레스틸렌'],
+  tabs: ['더 채움', '레스틸렌'],
   images: ['/images/sub/img-acco-chaeum.png', '/images/sub/img-acco-restulane.png'],
   // tab 있을 때 end
   tabList: [
@@ -252,23 +252,63 @@ const handsData = [
 const recommendData = [
   {
     num: '1',
-    tit: '눈 밑이 꺼져 피로하고 나이 들어 보이는 분',
-    txt: <>자연스러운 볼륨 보정으로 생기 있는 인상을 되찾고 싶은 분께 적합합니다.</>,
+    tit: '귀가 작거나 평평해 얼굴형이 밋밋해 보이는 분',
+    txt: <>귀의 상단 라인을 세워 입체감을 더하고 얼굴 윤곽을 정돈하고 싶은 분께 적합합니다.</>,
   },
   {
     num: '2',
-    tit: '다크서클로 인한 그늘진 인상을 완화하고 싶은 분',
-    txt: <>눈 밑 함몰을 채워 눈가 주변이 밝아지길 원하는 분께 권장됩니다.</>,
+    tit: '얼굴 옆선을 정리해 작고 입체적인 인상을 원하는 분',
+    txt: <>측면에서 보이는 윤곽선을 부드럽고 세련되게 바꾸고 싶은 분께 권장됩니다.</>,
   },
   {
     num: '3',
-    tit: '수술 없이 간단히 눈 밑 라인을 개선하고 싶은 분',
-    txt: <>절개 없이도 매끄럽고 자연스러운 결과를 원하시는 분께 추천됩니다.</>,
+    tit: '절개 없이 간단한 윤곽 보정을 원하는 분',
+    txt: <>비수술 방식으로 부담 없이 인상 변화를 원하는 분께 알맞습니다.</>,
   },
   {
     num: '4',
-    tit: '필러의 이물감이나 부작용이 걱정되는 분',
-    txt: <>검증된 레스틸렌 제품으로 안전하게 시술받고 싶은 분께 적합합니다.</>,
+    tit: '과하지 않은 자연스러운 변화와 유지력을 원하는 분',
+    txt: <>히알루론산 필러의 부드러운 질감으로 자연스러운 결과를 기대하는 분께 적합합니다.</>,
+  },
+];
+
+// core-value section data
+const coreValueData = [
+  {
+    iconImg: '/images/sub/icon-core-value01.svg',
+    img: '/images/sub/img-core-value01.jpg',
+    imgMob: '/images/sub/img-core-value01-mob.jpg',
+    tit: '1. 황금비율을 향한 원장님의 진심 어린 1:1 디자인',
+    txt: (
+      <>
+        골드제이 원장님은 고객님의 이야기를 경청하고, 얼굴 윤곽, 표정 습관, 노화 패턴 등을 손수
+        파악하여 황금비율에 가까운 맞춤 디자인을 직접 설계합니다.
+      </>
+    ),
+  },
+  {
+    iconImg: '/images/sub/icon-core-value02.svg',
+    img: '/images/sub/img-core-value02.jpg',
+    imgMob: '/images/sub/img-core-value02-mob.jpg',
+    tit: '2. 눈에 보이는 과학적 정밀 시스템',
+    txt: (
+      <>
+        골드제이는 감(感)에 의존하지 않습니다. 초음파를 비롯한 전문 진단 장비를 활용하여 피부 속
+        상태를 정확하게 측정합니다.
+      </>
+    ),
+  },
+  {
+    iconImg: '/images/sub/icon-core-value03.svg',
+    img: '/images/sub/img-core-value03.jpg',
+    imgMob: '/images/sub/img-core-value03-mob.jpg',
+    tit: '3. 안전하고 섬세한 시술로 완성하는 자연스러운 결과',
+    txt: (
+      <>
+        진단과 디자인이 아무리 좋아도 시술이 섬세하지 못하면 부자연스럽습니다. 골드제이 원장님은
+        정밀 진단 데이터를 바탕으로 오차 없는 정교한 테크닉을 적용합니다.
+      </>
+    ),
   },
 ];
 
@@ -378,7 +418,7 @@ export default function EarFillerPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-tab-demo-bg.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process01.jpg'} alt="" width={1440} height={520} />
               </div>
             </div>
           </>
@@ -397,7 +437,7 @@ export default function EarFillerPage() {
               </div>
               <div className="img-box">
                 <Image
-                  src={'/images/sub/img-tab-demo-mob-bg.jpg'}
+                  src={'/images/sub/img-sub-process-mob01.jpg'}
                   alt=""
                   width={333}
                   height={220}
@@ -438,8 +478,8 @@ export default function EarFillerPage() {
       <div className="tit-sec recommend-section">
         <div className="content" data-aos="fade-up">
           <div className="tit-wrap">
-            <div className="sub-tit">Gold J Eye filler</div>
-            <div className="tit">커스텀 눈밑필러 이런 분들께 권장합니다.</div>
+            <div className="sub-tit">Gold J Ear filler</div>
+            <div className="tit">엘프 귀 필러 이런 분들께 권장합니다.</div>
           </div>
           <div className="info-wrap">
             {recommendData.map((item, i) => (
@@ -460,6 +500,115 @@ export default function EarFillerPage() {
         </div>
       </div>
       {/* recommend section end */}
+      {/* balance section start */}
+      <div className="tit-sec balance-section">
+        <div className="left-box" data-aos="fade-up">
+          <div className="img-box">
+            <Image src={'/images/sub/img-sub-balance01.jpg'} alt="" width={610} height={680} />
+          </div>
+        </div>
+        <div className="right-box" data-aos="fade-up">
+          <div className="tit-wrap">
+            <div className="sub-tit">More Balanced Beauty</div>
+            <div className="tit">
+              완성도를 더하는 시너지 조합
+              <br /> GJ 밸런스 시술 추천
+            </div>
+          </div>
+          <Swiper className="balance-swiper" slidesPerView={'auto'}>
+          <SwiperSlide className="balance-list">
+              <Link href="/ko/filler/standard/lip">
+                <div className="img-box">
+                  <Image
+                    src={'/images/sub/img-balance-lip.jpg'}
+                    alt=""
+                    width={300}
+                    height={352}
+                  />
+                </div>
+                <div className="info-wrap">
+                  <div className="tit">가로 확장 입술 필러</div>
+                  <p className="txt">
+                  엘프 귀 필러와 함께하면 측면·정면 라인이 자연스럽게 연결되며 전체 인상이 한층 더 균형 있고 세련되게 완성됩니다.
+                  </p>
+                </div>
+              </Link>
+            </SwiperSlide>
+            <SwiperSlide className="balance-list">
+              <Link href="/ko/filler/standard/eye">
+                <div className="img-box">
+                  <Image
+                    src={'/images/sub/img-balance-eye.jpg'}
+                    alt=""
+                    width={300}
+                    height={352}
+                  />
+                </div>
+                <div className="info-wrap">
+                  <div className="tit">커스텀 눈 밑 필러</div>
+                  <p className="txt">
+                    엘프귀필러와 함께하면 측면 라인이 정리되고 커스텀 눈 밑 필러로 얼굴 중심이 밝아져 전체 인상이 더욱 입체적으로 완성됩니다.
+                  </p>
+                </div>
+              </Link>
+            </SwiperSlide>
+          </Swiper>
+        </div>
+      </div>
+      {/* balance section end */}
+      {/* coreValue section start */}
+      <div className="tit-sec core-value-section" data-aos="fade-up">
+        <div className="tit-wrap only-mob">
+          <div className="sub-tit">Core Values of Gold J Clinic</div>
+          <div className="tit">골드제이의원의 핵심가치</div>
+        </div>
+        <div className="content">
+          <Swiper
+            modules={[EffectFade, Pagination, Navigation]}
+            className="coreval-swiper"
+            effect="fade"
+            fadeEffect={{ crossFade: true }}
+            slidesPerView={1}
+            navigation={{
+              nextEl: '.btn-next',
+              prevEl: '.btn-prev',
+            }}
+          >
+            {coreValueData.map((item, i) => (
+              <SwiperSlide className="coreval-list" key={i}>
+                <div className="left-box box-area">
+                  <div className="img-box">
+                    <Image
+                      src={`${isDevice === 'pc' ? item.img : item.imgMob}`}
+                      alt=""
+                      width={832}
+                      height={539}
+                    />
+                  </div>
+                </div>
+                <div className="right-box box-area">
+                  <div className="tit-wrap only-pc">
+                    <div className="sub-tit">Core Values of Gold J Clinic</div>
+                    <div className="tit">골드제이의원의 핵심가치</div>
+                  </div>
+                  <div className="img-box">
+                    <Image src={item.iconImg} alt="" fill />
+                  </div>
+                  <div className="txt-box">
+                    <div className="tit">{item.tit}</div>
+                    <p className="txt">{item.txt}</p>
+                  </div>
+                </div>
+              </SwiperSlide>
+            ))}
+            <div className="btn-wrap">
+              <button className="btn-prev"></button>
+              <button className="btn-next"></button>
+            </div>
+          </Swiper>
+        </div>
+      </div>
+      {/* coreValue section end */}
       {/* review section start */}
       <div className="tit-sec review-section">
         <div className="tit-wrap" data-aos="fade-up">
@@ -562,58 +711,6 @@ export default function EarFillerPage() {
         </div>
       </div>
       {/* review section end */}
-      {/* balance section start */}
-      <div className="tit-sec balance-section">
-        <div className="left-box" data-aos="fade-up">
-          <div className="img-box">
-            <Image src={'/images/sub/img-balance-demo.jpg'} alt="" width={610} height={680} />
-          </div>
-        </div>
-        <div className="right-box" data-aos="fade-up">
-          <div className="tit-wrap">
-            <div className="sub-tit">More Balanced Beauty</div>
-            <div className="tit">
-              완성도를 더하는 시너지 조합
-              <br /> GJ 밸런스 시술 추천
-            </div>
-          </div>
-          <Swiper className="balance-swiper" slidesPerView={'auto'}>
-            <SwiperSlide className="balance-list">
-              <Link href="/ko/filler/standard/lip">
-                <div className="img-box">
-                  <Image
-                    src={'/images/sub/img-balance-demo2.jpg'}
-                    alt=""
-                    width={300}
-                    height={352}
-                  />
-                </div>
-								<div className="info-wrap">
-									<div className="tit">가로 확장 입술 필러</div>
-									<p className="txt">눈밑 필러와 함께하면 얼굴 상·하부의 균형이 맞춰져 보다 또렷하고 자연스러운 동안 효과를 기대할 수 있습니다.</p>
-								</div>
-              </Link>
-            </SwiperSlide>
-            <SwiperSlide className="balance-list">
-              <Link href="/ko/filler/standard/eye">
-                <div className="img-box">
-                  <Image
-                    src={'/images/sub/img-balance-demo2.jpg'}
-                    alt=""
-                    width={300}
-                    height={352}
-                  />
-                </div>
-								<div className="info-wrap">
-									<div className="tit">커스텀 눈 밑 필러</div>
-									<p className="txt">엘프귀필러와 함께하면 측면 라인이 정리되고 커스텀 눈 밑 필러로 얼굴 중심이 밝아져 전체 인상이 더욱 입체적으로 완성됩니다.</p>
-								</div>
-              </Link>
-            </SwiperSlide>
-          </Swiper>
-        </div>
-      </div>
-      {/* balance section end */}
     </>
   );
 }

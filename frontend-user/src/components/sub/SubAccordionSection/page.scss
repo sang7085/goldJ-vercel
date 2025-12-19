@@ -121,7 +121,8 @@
           font-size: 2rem;
           font-weight: 500;
           line-height: 150%;
-          color: var(--Gray-800, #262626);
+          letter-spacing: -0.8px;
+          color: $color-gray-800;
           background: $color-white;
           text-decoration: none;
           .num {
@@ -163,6 +164,7 @@
             margin-top: 4rem;
             .tab-list {
               font-size: 1.2rem;
+              white-space: nowrap;
             }
           }
         }

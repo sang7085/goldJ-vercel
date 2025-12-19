@@ -196,10 +196,10 @@ const tabProcessData = [
     num: '2',
     txt: (
       <>
-        피부 노화로 인해 모공이 늘어나고 주름이 깊어지며진피층의 수분과 콜라겐이 부족해 지친 피부 상태가 됩니다.
+        쥬베룩 성분이 진피층에 작용해 피부 스스로 콜라겐을 생성하도록 재생 반응을 유도합니다.
       </>
     ),
-    tab: '탄력 저하와 콜라겐 감소',
+    tab: '쥬베룩 주입으로 피부 재생 자극',
   },
   {
     num: '3',
@@ -311,24 +311,24 @@ const accordionData = {
 // hands section data
 const handsData = [
   {
-    img: '/images/sub/img-hand-sculptra01.jpg',
+    img: '/images/sub/img-hand-juvelook01.jpg',
     tit: '1 : 1 원장님 맞춤 상담',
     txt: (
       <>피부 탄력 저하 원인을 정확히 진단하고, 개인별 상태에 맞는 시술 부위와 용량을 설계합니다</>
     ),
   },
   {
-    img: '/images/sub/img-hand-sculptra02.jpg',
+    img: '/images/sub/img-hand-juvelook02.jpg',
     tit: '정품 · 정량 쥬베룩 사용',
     txt: <>모든 쥬베룩 제품은 정품 인증 제품만 사용하며 투명하게 관리하여 안전하고 믿을 수 있는 시술을 진행합니다.</>,
   },
   {
-    img: '/images/sub/img-hand-sculptra03.jpg',
+    img: '/images/sub/img-hand-juvelook03.jpg',
     tit: '자연스럽고 섬세한 볼륨 디자인',
     txt: <>골드제이의 감각적인 볼륨 설계로 인위적이지 않은 입체감과 탄력 개선을 구현합니다.</>,
   },
   {
-    img: '/images/sub/img-hand-sculptra04.jpg',
+    img: '/images/sub/img-hand-juvelook04.jpg',
     tit: '안전 중심의 프리미엄 시스템',
     txt: <>무균 환경 관리와 1회용 소모품 사용으로 감염 걱정 없이 안전한 시술 환경을 제공합니다.</>,
   },
@@ -702,8 +702,8 @@ export default function JuvelookPage() {
       <div className="tit-sec recommend-section">
         <div className="content" data-aos="fade-up">
           <div className="tit-wrap">
-            <div className="sub-tit">Gold J SCULPTRA</div>
-            <div className="tit">스컬트라 이런 분들께 권장합니다</div>
+            <div className="sub-tit">Gold J JUVE LOOK</div>
+            <div className="tit">쥬베룩 이런 분들께 권장합니다</div>
           </div>
           <div className="info-wrap">
             {recommendData.map((item, i) => (
@@ -753,8 +753,7 @@ export default function JuvelookPage() {
                 <div className="info-wrap">
                   <div className="tit">레디어스</div>
                   <p className="txt">
-                    레디어스의 즉각적인 탄력 · 윤곽 보강에 스컬트라의 장기 콜라겐 재생이 더해져 짧은
-                    타임라인과 긴 타임라인을 모두 잡는 탄력 시너지가 완성됩니다.
+                  쥬베룩이 표층 결·광채를 정리하고 레디어스가 깊은 층의 탄력을 잡아 피부 결 + 윤곽을 동시에 개선하는 조합입니다.
                   </p>
                 </div>
               </Link>
@@ -772,8 +771,7 @@ export default function JuvelookPage() {
                 <div className="info-wrap">
                   <div className="tit">엘라비에 리투오</div>
                   <p className="txt">
-                    스컬트라가 전체 볼륨 재생을 돕고, 엘라비에 리투오가 부족한 부분을 자연스럽게
-                    채워 볼륨· 탄력을 균형 있게 잡는 맞춤형 리프팅이 됩니다.
+                    쥬베룩의 미세 콜라겐 자극에 엘라비에 리투오의 재생이 더해져 노화 피부의 질감·탄력·미세주름을 전반적으로 바로잡는 치료가 가능합니다.
                   </p>
                 </div>
               </Link>
@@ -933,9 +931,9 @@ export default function JuvelookPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

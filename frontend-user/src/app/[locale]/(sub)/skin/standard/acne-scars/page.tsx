@@ -122,7 +122,7 @@ const equipData = [
     img: '/images/sub/img-color-eqip03.png',
     desc: (
       <>
-        다양한 팁 깊이를 조절하여 바늘로 1번, 고주파로 2번 피부를 재생시키고 활성성 기미를 호전시킴
+        다양한 팁 깊이를 조절하여 바늘로 1번, 고주파로 2번 피부를 재생시키고 혈관성 기미를 호전시킴
       </>
     ),
   },
@@ -136,8 +136,7 @@ const equipData = [
     img: '/images/sub/img-color-eqip05.png',
     desc: (
       <>
-        더 진화된 산소 돔 마스크로 집중영양을 공급하고 피부를 더 맑게 관리해주는 아스트로폼 꾸준한
-        토닝
+        더 진화된 산소 돔 마스크로 집중영양을 공급하고 피부를 더 맑게 관리해주는 아스트로폼 우주인 토닝
       </>
     ),
   },
@@ -236,7 +235,7 @@ const equipData = [
     desc: <>노세범 레이저로 피지분비 감소효과</>,
   },
   {
-    btn: '골드 PPT',
+    btn: '골드 PTT',
     img: '/images/sub/img-color-eqip18.png',
     desc: <>부작용은 적고 효과는 큰 골드 나노 입자를 침투시켜 레이저를 이용해 피지선을 억제</>,
   },
@@ -885,9 +884,9 @@ export default function AcneScarsPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

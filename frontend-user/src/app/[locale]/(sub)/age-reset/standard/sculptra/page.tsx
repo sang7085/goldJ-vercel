@@ -386,8 +386,8 @@ export default function SculptraPage() {
       {/* mask section start */}
       <div className="tit-sec sub-mask-section">
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">RADIESSE Treatment</div>
-          <div className="tit">레디어스 시술 가능 부위</div>
+          <div className="sub-tit">SCULPTRA Treatment</div>
+          <div className="tit">스컬트라 시술 가능 부위</div>
         </div>
         <div className="content" data-aos="fade-up">
           <SubMaskSection data={maskData} />
@@ -615,10 +615,7 @@ export default function SculptraPage() {
                 <div className="info-wrap">
                   <div className="tit">레디어스</div>
                   <p className="txt">
-                    레디어스의 즉각적인 탄력 · 윤곽 보강에
-                    스컬트라의 장기 콜라겐 재생이 더해져
-                    짧은 타임라인과 긴 타임라인을 모두 잡는 
-                    탄력 시너지가 완성됩니다.
+                    스컬트라의 천천히 차오르는 콜라겐 생성에 레디어스의 즉각적인 탄력 보완이 더해져 시간을 두고 자연스럽게 완성되는 탄력 개선이 가능합니다.
                   </p>
                 </div>
               </Link>
@@ -636,9 +633,7 @@ export default function SculptraPage() {
                 <div className="info-wrap">
                   <div className="tit">엘라비에 리투오</div>
                   <p className="txt">
-                    스컬트라가 전체 볼륨 재생을 돕고, 엘라비에 
-                    리투오가 부족한 부분을 자연스럽게 채워 볼륨·
-                    탄력을 균형 있게 잡는 맞춤형 리프팅이 됩니다.
+                    스컬트라가 전체 볼륨 재생을 돕고, 엘라비에 리투오가 부족한 부분을 자연스럽게 채워 볼륨·탄력을 균형 있게 잡는 맞춤형 리프팅이 됩니다.
                   </p>
                 </div>
               </Link>
@@ -798,9 +793,9 @@ export default function SculptraPage() {
               </button>
             </SwiperSlide>
           </Swiper>
-          <button className="primary-btn big center">
+          <Link href={"/ko/review"} className="primary-btn big center">
             <span>비포 & 애프터 전체보기</span>
-          </button>
+          </Link>
         </div>
       </div>
       {/* review section end */}

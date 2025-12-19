@@ -154,6 +154,8 @@ body {
       @include pos($type: absolute, $bottom: 7rem, $left: 50%, $transX: -50%);
       z-index: 1;
       min-width: 8.9rem;
+      width: 100%;
+      text-align: center;
       height: 3.6rem;
       .tit {
         @include pos($type: absolute, $bottom: 0, $left: 0);
@@ -205,19 +207,16 @@ body {
           @include pos($type: absolute, $top: 12.6rem, $left: 12rem);
         }
         &:nth-child(2) {
-          @include pos($type: absolute, $top: 12.6rem, $right: 15.7rem);
+          @include pos($type: absolute, $top: 7.9rem, $left: 5rem);
         }
         &:nth-child(3) {
-          @include pos($type: absolute, $bottom: 8.9rem, $right: 6.6rem);
+          @include pos($type: absolute, $top: 7.6rem, $left: 18.4rem);
         }
         &:nth-child(4) {
-          @include pos($type: absolute, $top: 2.9rem, $right: 6.6rem);
+          @include pos($type: absolute, $top: 7.6rem, $right: 6.6rem);
         }
         &:nth-child(5) {
-          @include pos($type: absolute, $top: 2.9rem, $left: 12rem);
-        }
-        &:nth-child(6) {
-          @include pos($type: absolute, $top: 4.9rem, $left: 5rem);
+          @include pos($type: absolute, $top: 2.7rem, $left: 5rem);
         }
       }
     }
@@ -361,6 +360,7 @@ body {
         scrollbar-width: none;
         .tab-list {
           @include pos($type: unset !important);
+          flex-shrink: 0;
           &.active {
             button {
               background: none;

@@ -127,7 +127,6 @@ export default function Header() {
                                         <div className={styles.icon_title_box}>
                                             <span className={styles.home_icon}>
                                             <Image src="/popup.png" alt="" width={24} height={24} />
-
                                             </span>
                                             <p>팝업 설정</p>
                                         </div>

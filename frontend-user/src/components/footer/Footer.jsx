@@ -148,7 +148,7 @@ export default function Footer() {
       <div className="quick-menu">
             <ul>
               <li className="quick-list">
-                <Link href="#">
+                <Link href={"/ko/promotion"}>
                   <div className="img-box">
                     <Image src="/images/icons/icon-sns01-quick.svg" alt="" fill />
                   </div>
@@ -175,7 +175,7 @@ export default function Footer() {
                 <div className="quick-hr"></div>
               </li>
               <li className="quick-list">
-                <Link href="#">
+                <Link href={"/ko/review"}>
                   <div className="img-box">
                     <Image src="/images/icons/icon-sns04-quick.svg" alt="" fill />
                   </div>

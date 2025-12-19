@@ -1,13 +1,14 @@
 'use client';
-import "./handsSec.scss"
+import './handsSec.scss';
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Image from "next/image";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function HandsSec() {
   const sectionRef = useRef(null);
-  const pin = useRef();
+  const pin = useRef(null);
   const liRefs = useRef([]);
 
   const pencilTxt = [
@@ -19,15 +20,20 @@ export default function HandsSec() {
   ];
 
   useEffect(() => {
-    gsap.to(pin.current, {
+    if (!sectionRef.current || !pin.current) return;
+
+    const maskTween = gsap.to(pin.current, {
       scrollTrigger: {
         trigger: sectionRef.current,
         start: 'top top',
         end: 'bottom bottom',
         scrub: 1,
         onUpdate: (self) => {
+          if (!pin.current) return;
+
           const progress = self.progress * 100;
           const current = 100 - progress;
+
           pin.current.style.maskPosition = `${current}% 0%`;
           pin.current.style.webkitMaskPosition = `${current}% 0%`;
         },
@@ -44,6 +50,8 @@ export default function HandsSec() {
     });
 
     liRefs.current.forEach((el, i) => {
+      if (!el) return;
+
       tl.to(
         el,
         {
@@ -53,6 +61,13 @@ export default function HandsSec() {
         i
       );
     });
+
+    return () => {
+      maskTween.scrollTrigger && maskTween.scrollTrigger.kill();
+      maskTween.kill();
+      tl.scrollTrigger && tl.scrollTrigger.kill();
+      tl.kill();
+    };
   }, []);
 
   return (
@@ -63,13 +78,25 @@ export default function HandsSec() {
           <div className="sub-tit">
             <span>숙련된 금손</span> 원장들이 모인 골드제이의원
           </div>
+
           <div className="img-box">
-            <img src="/images/common/img-hands-on.png" alt="" className="path-out" ref={pin} />
+            <img
+              src="/images/common/img-hands-on.png"
+              alt=""
+              className="path-out"
+              ref={pin}
+            />
             <img src="/images/common/img-hands-off.png" alt="" />
           </div>
+
           <ul className="path-txt">
             {pencilTxt.map((txt, i) => (
-              <li key={i} ref={(el) => (liRefs.current[i] = el)}>
+              <li
+                key={i}
+                ref={(el) => {
+                  liRefs.current[i] = el;
+                }}
+              >
                 {txt}
               </li>
             ))}

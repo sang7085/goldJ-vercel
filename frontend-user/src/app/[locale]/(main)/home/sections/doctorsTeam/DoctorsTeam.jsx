@@ -23,7 +23,7 @@ export default function DoctorsTeam({}) {
       txt: '아무리 마케팅을 잘해도 재진율이 낮다면 오래가기 어렵다고 생각합니다. 골드제이의원을 찾아주신 모든 고객님들께 한 분 한 분 정성을 다해 진료하며, 다녀가신 분들이 만족하시고 다시 내원하실 수 있도록 언제나 최선을 다해 노력하겠습니다.',
       img: '/images/common/img-doctors01.jpg',
       imgTablet: '/images/common/img-doctors-tablet01.jpg',
-      path: '#',
+      path: '/ko/about/doctors',
     },
     {
       id: 2,
@@ -33,7 +33,7 @@ export default function DoctorsTeam({}) {
       txt: '고객 한 분 한 분이 가진 진정한 아름다움을 찾아드리기 위해 높은 완성도의 시술을 지향합니다. 각자의 개성과 조화를 이루는 ‘나만의 아름다움’을 위해, 진심 어린 공감과 맞춤 시술로 함께하겠습니다.',
       img: '/images/common/img-doctors02.jpg',
       imgTablet: '/images/common/img-doctors-tablet02.jpg',
-      path: '#',
+      path: '/ko/about/doctors',
     },
     {
       id: 3,
@@ -43,7 +43,7 @@ export default function DoctorsTeam({}) {
       txt: '섬세한 디테일과 진정성 있는 시술로 고객 한 분, 한 분께 다가갑니다. 진심이 담긴 시술만이 최고의 결과를 만든다는 믿음으로, 시술 시간이 오래 걸리더라도 정성과 책임을 다해 최상의 결과를 추구합니다.',
       img: '/images/common/img-doctors03.jpg',
       imgTablet: '/images/common/img-doctors-tablet03.jpg',
-      path: '#',
+      path: '/ko/about/doctors',
     },
     {
       id: 4,
@@ -53,7 +53,7 @@ export default function DoctorsTeam({}) {
       txt: '섬세한 기술과 정교한 감각으로 가장 조화로운 변화를 경험해보세요. 균형 잡힌 디자인과 섬세한 손길로, 자연스럽지만 확실한 아름다움을 완성해 드리겠습니다.',
       img: '/images/common/img-doctors04.jpg',
       imgTablet: '/images/common/img-doctors-tablet04.jpg',
-      path: '#',
+      path: '/ko/about/doctors',
     },
   ];
 
