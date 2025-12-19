@@ -226,7 +226,7 @@ export default function Header() {
         <div className="slide-menu" data-lenis-prevent={isLenisPrevent}>
           <div className="profile">
             <div className="profile-box"></div>
-            <div className="login">LOGIN</div>
+            <button className="login">LOGIN</button>
           </div>
           <div className="promo-box">
             <Link href={"/ko/promotion"} className="primary-btn">
