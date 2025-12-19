@@ -4,7 +4,12 @@ import {
   InternalServerErrorException,
   NotFoundException,
 } from '@nestjs/common';
-import { S3Service } from 'src/common/s3/s3.service';
+import { StorageService } from 'src/common/storage/storage.service';
+import {
+  getStorageType,
+  isLocalStorage,
+} from 'src/common/storage/storage.util';
+import { ConfigService } from '@nestjs/config';
 import { CreateSubmissionDto } from './dto/create-submission.dto';
 import { Submission } from '@prisma/client';
 import { FilterSubmissionDto } from './dto/filter-submission.dto';
@@ -15,7 +20,8 @@ import { UpdateSubmissionDto } from './dto/update-submission.dto';
 export class SubmissionService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly s3Service: S3Service,
+    private readonly storageService: StorageService,
+    private readonly configService: ConfigService,
   ) {}
 
   async create(
@@ -33,7 +39,10 @@ export class SubmissionService {
       if (files?.attachments && files.attachments.length > 0) {
         const uploaded = await Promise.all(
           files.attachments.map(async (file) => {
-            const url = await this.s3Service.uploadFile(file, 'attachments');
+            const url = await this.storageService.uploadFile(
+              file,
+              'attachments',
+            );
             uploadedFiles.push(url);
             return url;
           }),
@@ -64,7 +73,7 @@ export class SubmissionService {
       // DB 저장 실패 시 S3에 올라간 파일들 삭제 (고아 파일 방지)
       if (uploadedFiles.length > 0) {
         await Promise.all(
-          uploadedFiles.map((url) => this.s3Service.deleteFile(url)),
+          uploadedFiles.map((url) => this.storageService.deleteFile(url)),
         );
       }
       throw new InternalServerErrorException('사용자 폼 저장 실패');
@@ -96,7 +105,10 @@ export class SubmissionService {
       if (files?.attachments && files.attachments.length > 0) {
         const uploaded = await Promise.all(
           files.attachments.map(async (file) => {
-            const url = await this.s3Service.uploadFile(file, 'attachments');
+            const url = await this.storageService.uploadFile(
+              file,
+              'attachments',
+            );
             uploadedFiles.push(url);
             return url;
           }),
@@ -130,7 +142,7 @@ export class SubmissionService {
 
       if (uploadedFiles.length > 0) {
         await Promise.all(
-          uploadedFiles.map((url) => this.s3Service.deleteFile(url)),
+          uploadedFiles.map((url) => this.storageService.deleteFile(url)),
         );
       }
       throw new InternalServerErrorException('사용자 폼 수정 실패');

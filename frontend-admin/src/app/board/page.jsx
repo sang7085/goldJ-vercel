@@ -1,5 +1,4 @@
 "use client";
-
 import style from "./board.module.css";
 import Link from "next/link";
 import Searchbar from "@/components/form/Searchbar";
@@ -16,6 +15,33 @@ import {
   BOARD_TITLES,
   CATEGORY_LABELS,
 } from "@/lib/constants/boardConstants";
+import { convertImageUrl, convertImageUrls } from "@/lib/image-utils";
+import Modal from "@/components/layout/modal";
+
+// attachments 파싱 함수
+const parseAttachments = (value) => {
+  if (!value) return [];
+  if (Array.isArray(value)) return value;
+  if (typeof value === "string") {
+    if (!value.trim()) return [];
+    try {
+      const parsed = JSON.parse(value);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      console.error("첨부파일 파싱 실패:", e, value);
+      return [];
+    }
+  }
+  return [];
+};
+
+// 이미지 파일인지 확인
+const isImageFile = (url) => {
+  if (!url) return false;
+  const imageExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.svg'];
+  const lowerUrl = url.toLowerCase();
+  return imageExtensions.some(ext => lowerUrl.includes(ext));
+};
 
 export default function BoardPage() {
   const searchParams = useSearchParams();
@@ -33,6 +59,10 @@ export default function BoardPage() {
   const [itemsPerPage] = useState(8);
 
   const [data, setData] = useState([]);
+  const [copiedStates, setCopiedStates] = useState({}); // 각 행의 복사 상태 관리
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalImages, setModalImages] = useState([]); // 모달에 표시할 이미지 목록
+  const [selectedImageIndex, setSelectedImageIndex] = useState(null); // 현재 선택된 이미지 인덱스
 
   // 게시판 제목 매핑
   const boardTitle = BOARD_TITLES[code] || BOARD_TITLES.DEFAULT;
@@ -136,6 +166,47 @@ export default function BoardPage() {
     setCurrentPage(1);
   };
 
+  // 랜딩 이미지 모달 열기
+  const handleOpenLandingImageModal = (item) => {
+    // attachments는 이미 배열일 수도 있고, JSON 문자열일 수도 있음
+    // 안전하게 파싱 (배열이면 그대로, JSON 문자열이면 파싱)
+    let attachments = [];
+    if (item.attachments) {
+      if (Array.isArray(item.attachments)) {
+        attachments = item.attachments;
+      } else if (typeof item.attachments === 'string') {
+        try {
+          attachments = JSON.parse(item.attachments);
+        } catch (e) {
+          console.error('attachments 파싱 실패:', e);
+          attachments = [];
+        }
+      }
+    }
+    // 이미지 파일만 필터링
+    const imageUrls = attachments.filter(url => isImageFile(url));
+    setModalImages(imageUrls);
+    setSelectedImageIndex(null);
+    setIsModalOpen(true);
+  };
+
+  // 모달 닫기
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setModalImages([]);
+    setSelectedImageIndex(null);
+  };
+
+  // 이미지 클릭 시 크게 보기
+  const handleImageClick = (index) => {
+    setSelectedImageIndex(index);
+  };
+
+  // 큰 이미지 모달 닫기
+  const handleCloseImageModal = () => {
+    setSelectedImageIndex(null);
+  };
+
   const writeLink = `/board/form?code=${code}`;
 
   return (
@@ -195,15 +266,21 @@ export default function BoardPage() {
                       <label htmlFor="all"></label>
                     </div>
                   </th>
-                  {(code === 'YOUTUBE' || code === 'NEWS' || code === 'REVIEW') && <th>카테고리</th>}
-                  {code === 'EVENT' && <th>상태</th>}
+                  <th>상태</th>
+                  {(code === 'BNF') && <th>카테고리</th>}
+                  {(code === 'LANDING') && 
+                    <>
+                      <th>분류</th>
+                      <th style={{ width: '300px', maxWidth: '300px' }}>URL 복사</th>
+                    </>
+                  }
                   <th>제목</th>
-                  {code === 'EVENT' && <>
+                  {/* {code === 'EVENT' && <>
                     <th>이벤트 기간 (시작일 ~ 종료일)</th>
-                  </>}
-                  {code === 'REVIEW' && <th>이름 / 나이</th>}
-                  {code !== 'POPUP' && <th>썸네일</th>}
+                  </>} */}
+                  {code !== 'COLUMN' && <th>썸네일</th>}
                   {code === 'POPUP' && <th>페이지</th>}
+                  {code === 'LANDING' && <th>랜딩 이미지</th>}
                   <th>작성자</th>
                   <th>작성일</th>
                   {/* <th>조회수</th> */}
@@ -239,15 +316,54 @@ export default function BoardPage() {
                             <label htmlFor={`item-${item.seq}`}></label>
                           </div>
                         </td>
-                        {(code === 'REVIEW' || code === 'YOUTUBE' || code === 'NEWS') && 
+                        <td><span className={`state ${item.isActive === 1 ? '_3' : '_4'}`}>
+                          {item.isActive === 1 ? "사용중" : "미사용"}</span></td>
+                        {(code === 'BNF') && 
                         <td><span className="state _2">{getCategoryLabel(item.cate)}</span></td>} 
-                        {code === 'EVENT' && item.etc1 <= dayjs().format('YYYY-MM-DD') && item.etc2 >= dayjs().format('YYYY-MM-DD') && 
-                        <td>
-                          <span className="state _3">진행중</span>
-                        </td>}
-                        {code === 'EVENT' && item.etc1 <= dayjs().format('YYYY-MM-DD') && item.etc2 <= dayjs().format('YYYY-MM-DD') && <td>
-                          <span className="state _4">진행마감</span>
-                        </td>}
+                        {code === 'LANDING' && 
+                          <>
+                            <td>{item.cate}</td>
+                            <td style={{ width: '300px', maxWidth: '300px', padding: '0 20px' }}>
+                              {(() => {
+                                const secret = `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+                                const utmParams = new URLSearchParams({
+                                  seq: item.seq.toString(),
+                                  code: code,
+                                  secret: secret,
+                                  ...(item.utm_source || item.etc3) && { utm_source: item.utm_source || item.etc3 },
+                                  ...(item.utm_medium || item.etc4) && { utm_medium: item.utm_medium || item.etc4 },
+                                  ...(item.utm_campaign || item.etc5) && { utm_campaign: item.utm_campaign || item.etc5 },
+                                  ...(item.utm_content || item.etc6) && { utm_content: item.utm_content || item.etc6 },
+                                  ...(item.utm_term || item.etc7) && { utm_term: item.utm_term || item.etc7 },
+                                });
+                                const url = `https://yebbeun.com/landing/index.php?${utmParams.toString()}`;
+                                const isCopied = copiedStates[item.seq];
+                                const maxLength = 50;
+                                const displayUrl = url.length > maxLength ? url.substring(0, maxLength) + '...' : url;
+                                
+                                return (
+                                  <div style={{ cursor: 'pointer', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} onClick={async () => {
+                                    try {
+                                      await navigator.clipboard.writeText(url);
+                                      setCopiedStates(prev => ({ ...prev, [item.seq]: true }));
+                                      setTimeout(() => {
+                                        const shouldNavigate = window.confirm('복사되었습니다.\n해당 url로 이동하시겠습니까?');
+                                        if (shouldNavigate) {
+                                          window.open(url, '_blank');
+                                        }
+                                        setCopiedStates(prev => ({ ...prev, [item.seq]: false }));
+                                      }, 100);
+                                    } catch (err) {
+                                      console.error('복사 실패:', err);
+                                    }
+                                  }}>
+                                    <span style={{ textDecoration: 'underline' }}>{displayUrl}</span>
+                                  </div>
+                                );
+                              })()}
+                            </td>
+                          </>
+                        }
                         <td>
                           <Link
                             href={`/board/form?code=${code}&seq=${item.seq}`}
@@ -256,20 +372,64 @@ export default function BoardPage() {
                             <p className="">{item.title}</p>
                           </Link>
                         </td>
-                        {code === 'EVENT' && <>
-                          <td>{item.etc1 || '-'} ~ {item.etc2 || '-'}</td>
-                        </>}
-                        {code === 'REVIEW' && <td>{item.etc1 || '-'} / {item.etc2 || '-'}</td>}
-                        {code !== 'POPUP' && <td>
+                        {code !== 'COLUMN' && <td>
                           {item.thumbnailUrl ? (
-                            <Image src={item.thumbnailUrl} alt={item.title} width={50} height={50} />
+                            <img 
+                              src={convertImageUrl(item.thumbnailUrl)} 
+                              alt={item.title} 
+                              width={50} 
+                              height={50}
+                              loading="lazy"
+                              style={{
+                                objectFit: 'cover',
+                                display: 'block'
+                              }}
+                              onError={(e) => {
+                                console.error('이미지 로드 실패:', convertImageUrl(item.thumbnailUrl));
+                              }}
+                            />
                           ) : (
                             <p>-</p>
                           )}
                         </td>}
                         {code === 'POPUP' && <td>{item.cate ? getCategoryLabel(item.cate) : '-'}</td>}
+                        {code === 'LANDING' && (
+                          <td>
+                            {(() => {
+                              // attachments는 이미 배열일 수도 있고, JSON 문자열일 수도 있음
+                              let attachments = [];
+                              if (item.attachments) {
+                                if (Array.isArray(item.attachments)) {
+                                  attachments = item.attachments;
+                                } else if (typeof item.attachments === 'string') {
+                                  try {
+                                    attachments = JSON.parse(item.attachments);
+                                  } catch (e) {
+                                    attachments = [];
+                                  }
+                                }
+                              }
+                              const imageUrls = attachments.filter(url => isImageFile(url));
+                              if (imageUrls.length > 0) {
+                                return (
+                                  <span
+                                    style={{
+                                      textDecoration: 'underline',
+                                      cursor: 'pointer',
+                                      color: '#569ddd'
+                                    }}
+                                    onClick={() => handleOpenLandingImageModal(item)}
+                                  >
+                                    미리보기
+                                  </span>
+                                );
+                              }
+                              return <span>-</span>;
+                            })()}
+                          </td>
+                        )}
                         <td>{item.writer || '-'}</td>
-                        <td>{item.credate}</td>
+                        <td>{item.etc10 || item.credate}</td>
                         {/* <td>{item.hit || 0}</td> */}
                       </tr>
                     );
@@ -322,6 +482,130 @@ export default function BoardPage() {
           </div>
         </div>
       </div>
+      {/* 랜딩 이미지 모달 */}
+      <Modal
+        width={900}
+        height={700}
+        title="랜딩 이미지 미리보기"
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+      >
+        <div style={{ 
+          display: 'flex', 
+          flexDirection: 'column', 
+          gap: '16px',
+          maxHeight: '650px',
+          overflowY: 'auto'
+        }}>
+          {modalImages.length > 0 ? (
+            modalImages.map((imageUrl, index) => {
+              const convertedUrl = convertImageUrl(imageUrl);
+              return (
+                <div
+                  key={index}
+                  style={{
+                    cursor: 'pointer',
+                    border: '1px solid #e6e6e8',
+                    borderRadius: '8px',
+                    overflow: 'hidden',
+                    transition: 'transform 0.2s, box-shadow 0.2s',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'scale(1.02)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'scale(1)';
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
+                  onClick={() => handleImageClick(index)}
+                >
+                  <img
+                    src={convertedUrl}
+                    alt={`랜딩 이미지 ${index + 1}`}
+                    loading="lazy"
+                    style={{
+                      width: '100%',
+                      height: 'auto',
+                      display: 'block',
+                      objectFit: 'contain'
+                    }}
+                    onError={(e) => {
+                      console.error('이미지 로드 실패:', convertedUrl);
+                      e.target.style.display = 'none';
+                    }}
+                  />
+                </div>
+              );
+            })
+          ) : (
+            <div style={{ textAlign: 'center', padding: '40px', color: '#999' }}>
+              표시할 이미지가 없습니다.
+            </div>
+          )}
+        </div>
+      </Modal>
+      {/* 이미지 크게 보기 모달 */}
+      {selectedImageIndex !== null && modalImages[selectedImageIndex] && (
+        <div
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            backgroundColor: 'rgba(0, 0, 0, 0.9)',
+            zIndex: 10000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: 'pointer'
+          }}
+          onClick={handleCloseImageModal}
+        >
+          <div
+            style={{
+              position: 'relative',
+              maxWidth: '90%',
+              maxHeight: '90%',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={handleCloseImageModal}
+              style={{
+                position: 'absolute',
+                top: '-40px',
+                right: 0,
+                background: 'none',
+                border: 'none',
+                color: '#fff',
+                fontSize: '32px',
+                cursor: 'pointer',
+                padding: '8px 16px',
+                zIndex: 10001
+              }}
+            >
+              ×
+            </button>
+            <img
+              src={convertImageUrl(modalImages[selectedImageIndex])}
+              alt={`랜딩 이미지 ${selectedImageIndex + 1}`}
+              style={{
+                maxWidth: '100%',
+                maxHeight: '90vh',
+                height: 'auto',
+                display: 'block',
+                objectFit: 'contain'
+              }}
+              onError={(e) => {
+                console.error('이미지 로드 실패:', convertImageUrl(modalImages[selectedImageIndex]));
+                e.target.style.display = 'none';
+              }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

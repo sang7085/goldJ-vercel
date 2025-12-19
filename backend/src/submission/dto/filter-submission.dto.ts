@@ -1,6 +1,5 @@
 import {
   IsBoolean,
-  IsEnum,
   IsInt,
   IsNotEmpty,
   IsOptional,
@@ -8,12 +7,12 @@ import {
   Min,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import { SubmissionType } from '@prisma/client';
+// import { SubmissionType } from '@prisma/client';
 
 export class FilterSubmissionDto {
   @IsNotEmpty()
-  @IsEnum(SubmissionType)
-  code: SubmissionType;
+  // @IsEnum(SubmissionType)
+  code: string;
 
   @IsOptional()
   @IsString()

@@ -75,6 +75,11 @@ model Board {
   etc3        String?
   etc4        String?
   etc5        String?
+  etc6        String?
+  etc7        String?
+  etc8        String?
+  etc9        String?
+  etc10        String?
   hit         Int       @default(0)        // 조회수
   isActive    Int       @default(1)
   deletedAt   DateTime? @db.Timestamptz(3) // 소프트 삭제(null = 삭제 X, 날짜 = 삭제 O)
@@ -289,54 +294,4 @@ model ICRMItem {
   updatedAt   DateTime @updatedAt @db.Timestamptz(3)
 
   @@map("ICRM_ITEM")
-}
-
-// ==============================================
-// 랜딩 페이지 관리 모델
-// ==============================================
-model Landing {
-  seq         Int       @id @default(autoincrement())
-  cate        String?
-  title       String?
-  thumb       String?
-  kakao_thumb String?
-  main_img    String?
-  status      Int?
-  form        Int?
-  leftright   Int?
-  utm_source  String?
-  utm_medium  String?
-  utm_campaign String?
-  utm_content String?
-  utm_term    String?
-  createdAt   DateTime @default(now()) @db.Timestamptz(3)
-  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
-}
-
-// ==============================================
-// 랜딩 DB
-// ==============================================
-model LandingDB {
-  seq         Int       @id @default(autoincrement())
-  code        String?
-  cate        String?
-  name        String?
-  hp          String?
-  hp1         String?
-  hp2         String?
-  hp3         String?
-  email       String?
-  pwd         String?
-  title       String?
-  content     String?   @db.Text
-  re_content  String?   @db.Text
-  hit         Int?
-  ip          String?
-  referrer    String?
-  referer_url String?
-  memo        String?   @db.Text
-  status_setting    String?  
-  view              Int?
-  createdAt   DateTime @default(now()) @db.Timestamptz(3)
-  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
 }

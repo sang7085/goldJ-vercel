@@ -17,6 +17,7 @@ import { Extension } from "@tiptap/core";
 import { Subscript } from "@tiptap/extension-subscript";
 import { Superscript } from "@tiptap/extension-superscript";
 import { Underline } from "@tiptap/extension-underline";
+import { Placeholder } from "@tiptap/extension-placeholder";
 
 // --- Custom Extensions ---
 import { Link } from "@/components/editor/tiptap-extension/link-extension";
@@ -343,7 +344,7 @@ const MobileToolbarContent = ({ type, onBack }) => (
   </>
 );
 
-export function SimpleEditor({ initialContent, content, onChange }) {
+export function SimpleEditor({ initialContent, content, onChange, placeholder = "내용을 입력하세요." }) {
   const isMobile = useMobile();
   const windowSize = useWindowSize();
   const [mobileView, setMobileView] = React.useState("main");
@@ -406,6 +407,9 @@ export function SimpleEditor({ initialContent, content, onChange }) {
       }),
       TrailingNode,
       Link.configure({ openOnClick: false }),
+      Placeholder.configure({
+        placeholder: placeholder,
+      }),
     ],
     onUpdate: ({ editor }) => {
       if (onChange) {

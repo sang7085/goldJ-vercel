@@ -11,6 +11,7 @@ import { TransformInterceptor } from './common/interceptors/transform.intercepto
 import { Reflector } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import * as bcrypt from 'bcrypt';
+import * as path from 'path';
 
 async function bootstrap() {
   // 앱 생성
@@ -33,12 +34,12 @@ async function bootstrap() {
       'https://kyoroho.com',
       'https://www.kyoroho.com',
       'https://admin.kyoroho.com',
-      'http://1st-eye.com',
-      'http://www.1st-eye.com',
-      'http://admin.1st-eye.com',
-      'https://1st-eye.com',
-      'https://www.1st-eye.com',
-      'https://admin.1st-eye.com',
+      'http://goldjclinic.com',
+      'http://www.goldjclinic.com',
+      'http://admin.goldjclinic.com',
+      'https://goldjclinic.com',
+      'https://www.goldjclinic.com',
+      'https://admin.goldjclinic.com',
     ],
     credentials: true,
   });
@@ -51,7 +52,59 @@ async function bootstrap() {
   app.setGlobalPrefix('api');
 
   // 보안 헤더
-  app.use(helmet());
+  // app.use(helmet());
+
+  // 압축
+  // app.use(compression());
+
+  // Cookie Parser
+  // app.use(cookieParser());
+
+  // 정적 파일 서빙 설정 (로컬 스토리지 모드일 때)
+  // helmet보다 먼저 설정하여 정적 파일이 제대로 서빙되도록 함
+  const storageType = configService.get<string>('STORAGE_TYPE')?.toLowerCase();
+  // s3가 아니면 모두 로컬 스토리지 사용 (기본값이 local)
+  if (storageType !== 's3') {
+    const uploadDir = configService.get<string>('UPLOAD_DIR') || './uploads';
+    const uploadPath = path.isAbsolute(uploadDir)
+      ? uploadDir
+      : path.join(process.cwd(), uploadDir);
+    app.useStaticAssets(uploadPath, {
+      prefix: '/uploads/',
+    });
+  }
+
+  // 보안 헤더 (정적 파일 서빙 이후에 설정)
+  // 정적 파일 경로는 CORP 헤더를 제거하도록 미들웨어 추가
+  app.use((req, res, next) => {
+    if (req.path.startsWith('/uploads/')) {
+      // 정적 파일은 CORP 헤더를 제거하고 CORS 허용
+      res.removeHeader('Cross-Origin-Resource-Policy');
+      res.setHeader('Access-Control-Allow-Origin', '*');
+    }
+    next();
+  });
+
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: false, // 정적 파일은 위에서 처리하므로 비활성화
+      crossOriginEmbedderPolicy: false,
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          imgSrc: [
+            "'self'",
+            'data:',
+            'http://localhost:4000',
+            'https:',
+            'http:',
+          ],
+          scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+          styleSrc: ["'self'", "'unsafe-inline'"],
+        },
+      },
+    }),
+  );
 
   // 압축
   app.use(compression());

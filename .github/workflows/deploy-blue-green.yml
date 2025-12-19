@@ -142,16 +142,16 @@ jobs:
             SSL_EMAIL=\${SSL_EMAIL}
             CORS_ORIGIN=http://\${DOMAIN},http://www.\${DOMAIN},http://admin.\${DOMAIN},https://\${DOMAIN},https://www.\${DOMAIN},https://admin.\${DOMAIN}
             NEXT_PUBLIC_API_URL=https://api.\${DOMAIN}/api
-            NEXTAUTH_URL=https://\${DOMAIN}
-            AUTH_TRUST_HOST=true
-            NEXTAUTH_SECRET=${{ secrets.NEXTAUTH_SECRET }}
             INTERNAL_API_URL=http://nginx/api
 
-            AWS_S3_BUCKET_NAME=firsteye-s3-bucket-251113114922
-            AWS_ACCESS_KEY_ID=${{ secrets.AWS_ACCESS_KEY_ID }}
-            AWS_SECRET_ACCESS_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }}
-            AWS_REGION=ap-northeast-2
-            S3_BACKUP_BUCKET=firsteye-s3-backup-bucket
+            STORAGE_TYPE=local
+            UPLOAD_DIR=./uploads
+
+            # AWS_S3_BUCKET_NAME=
+            # AWS_ACCESS_KEY_ID=${{ secrets.AWS_ACCESS_KEY_ID }}
+            # AWS_SECRET_ACCESS_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }}
+            # AWS_REGION=ap-northeast-2
+            # S3_BACKUP_BUCKET=
 
             REDIS_HOST=redis
             REDIS_PORT=6379
@@ -163,7 +163,7 @@ jobs:
             SMTP_USER="dbwowls12345@naver.com"
             SMTP_PASSWORD=${{ secrets.SMTP_PASSWORD }}
             SMTP_FROM=dbwowls12345@naver.com
-            MAIL_FROM="첫눈애안과 <dbwowls12345@naver.com>"
+            MAIL_FROM="골드제이의원 <dbwowls12345@naver.com>"
 
             SWAGGER_ENABLED=false
             SWAGGER_PATH=api/docs
