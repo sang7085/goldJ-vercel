@@ -24,6 +24,10 @@ export default function ClinicMap({}) {
   const [isBgStatus, setIsBgStatus] = useState(false);
   const isDevice = useDevice();
 
+  const slideDelay = 2500; // 클리닉 맵 스와이퍼 다음 슬라이드로 넘어가는 모션 안보이게
+  const tabRefs = useRef([]); // 모바일 탭 Ref
+  const tabWrapRef = useRef(null);   // 가로 스크롤 컨테이너
+
   const pathTxtData = [
     {
       img: '/images/icons/icon-diamond-num1.svg',
@@ -79,20 +83,20 @@ export default function ClinicMap({}) {
       tabTit: 'Lobby',
       items: [
         {
-          img: '/images/common/img-clinic-map1-01.jpg',
-          mobImg: '/images/common/img-clinic-map-mob1-01.jpg',
+          img: '/images/common/img-clinic-map1-01.webp',
+          mobImg: '/images/common/img-clinic-map-mob1-01.webp',
         },
         {
-          img: '/images/common/img-clinic-map1-02.jpg',
-          mobImg: '/images/common/img-clinic-map-mob1-02.jpg',
+          img: '/images/common/img-clinic-map1-02.webp',
+          mobImg: '/images/common/img-clinic-map-mob1-02.webp',
         },
         {
-          img: '/images/common/img-clinic-map1-03.jpg',
-          mobImg: '/images/common/img-clinic-map-mob1-03.jpg',
+          img: '/images/common/img-clinic-map1-03.webp',
+          mobImg: '/images/common/img-clinic-map-mob1-03.webp',
         },
         {
-          img: '/images/common/img-clinic-map1-04.jpg',
-          mobImg: '/images/common/img-clinic-map-mob1-04.jpg',
+          img: '/images/common/img-clinic-map1-04.webp',
+          mobImg: '/images/common/img-clinic-map-mob1-04.webp',
         },
       ],
     },
@@ -101,16 +105,16 @@ export default function ClinicMap({}) {
       tabTit: 'Private Lounge',
       items: [
         {
-          img: '/images/common/img-clinic-map2-01.jpg',
-          mobImg: '/images/common/img-clinic-map-mob2-01.jpg',
+          img: '/images/common/img-clinic-map2-01.webp',
+          mobImg: '/images/common/img-clinic-map-mob2-01.webp',
         },
         {
-          img: '/images/common/img-clinic-map2-02.jpg',
-          mobImg: '/images/common/img-clinic-map-mob2-02.jpg',
+          img: '/images/common/img-clinic-map2-02.webp',
+          mobImg: '/images/common/img-clinic-map-mob2-02.webp',
         },
         {
-          img: '/images/common/img-clinic-map2-03.jpg',
-          mobImg: '/images/common/img-clinic-map-mob2-03.jpg',
+          img: '/images/common/img-clinic-map2-03.webp',
+          mobImg: '/images/common/img-clinic-map-mob2-03.webp',
         },
       ],
     },
@@ -119,8 +123,8 @@ export default function ClinicMap({}) {
       tabTit: 'Photo Room',
       items: [
         {
-          img: '/images/common/img-clinic-map3-01.jpg',
-          mobImg: '/images/common/img-clinic-map-mob3-01.jpg',
+          img: '/images/common/img-clinic-map3-01.webp',
+          mobImg: '/images/common/img-clinic-map-mob3-01.webp',
         },
       ],
     },
@@ -129,12 +133,12 @@ export default function ClinicMap({}) {
       tabTit: 'VIP Room',
       items: [
         {
-          img: '/images/common/img-clinic-map4-01.jpg',
-          mobImg: '/images/common/img-clinic-map-mob4-01.jpg',
+          img: '/images/common/img-clinic-map4-01.webp',
+          mobImg: '/images/common/img-clinic-map-mob4-01.webp',
         },
         {
-          img: '/images/common/img-clinic-map4-02.jpg',
-          mobImg: '/images/common/img-clinic-map-mob4-02.jpg',
+          img: '/images/common/img-clinic-map4-02.webp',
+          mobImg: '/images/common/img-clinic-map-mob4-02.webp',
         },
       ],
     },
@@ -143,17 +147,18 @@ export default function ClinicMap({}) {
       tabTit: 'Treatment Room',
       items: [
         {
-          img: '/images/common/img-clinic-map5-01.jpg',
-          mobImg: '/images/common/img-clinic-map-mob5-01.jpg',
+          img: '/images/common/img-clinic-map5-01.webp',
+          mobImg: '/images/common/img-clinic-map-mob5-01.webp',
         },
         {
-          img: '/images/common/img-clinic-map5-02.jpg',
-          mobImg: '/images/common/img-clinic-map-mob5-02.jpg',
+          img: '/images/common/img-clinic-map5-02.webp',
+          mobImg: '/images/common/img-clinic-map-mob5-02.webp',
         },
       ],
     },
   ];
 
+  // clinic map 진입 시 로직
   useEffect(() => {
     gsap.to(pathRefs.current, {
       scrollTrigger: {
@@ -161,21 +166,77 @@ export default function ClinicMap({}) {
         start: 'top top',
         end: 'bottom bottom',
         scrub: 1,
-        // markers: true,
         onUpdate(self) {
           if (self.progress >= 0.3) {
             setIsBlur(true);
             setIsBgStatus(true);
-            swiperRef.current.forEach((swiper) => swiper?.autoplay?.start());
+
+            const first = swiperRef.current[0];
+            first?.slideTo(0, 0);
+            first?.autoplay?.start();
           } else {
             setIsBlur(false);
             setIsBgStatus(false);
+
             swiperRef.current.forEach((swiper) => swiper?.autoplay?.stop());
           }
         },
       },
     });
   }, []);
+
+  // slide 1개짜리 예외 처리 로직
+  useEffect(() => {
+    const swiper = swiperRef.current[isActive];
+    if (!swiper) return;
+  
+    const slideCount = swiper.slides?.length || 0;
+  
+    if (slideCount === 1) {
+      const timer = setTimeout(() => {
+        const nextIndex =
+          isActive === mapData.length - 1 ? 0 : isActive + 1;
+  
+        setIsActive(nextIndex);
+      }, slideDelay);
+  
+      return () => clearTimeout(timer);
+    }
+  }, [isActive]);
+  
+  // swiper 제어 로직
+  useEffect(() => {
+    swiperRef.current.forEach((swiper, idx) => {
+      if (!swiper) return;
+  
+      if (idx === isActive) {
+        swiper.slideTo(0, 0);
+        swiper.autoplay?.start();
+      } else {
+        swiper.autoplay?.stop();
+      }
+    });
+  }, [isActive]);
+  
+  useEffect(() => {
+    const container = tabWrapRef.current;
+    const activeTab = tabRefs.current[isActive];
+    if (!container || !activeTab) return;
+  
+    const containerRect = container.getBoundingClientRect();
+    const tabRect = activeTab.getBoundingClientRect();
+  
+    // active tab이 중앙에 오도록 이동 거리 계산
+    const offset =
+      tabRect.left -
+      containerRect.left -
+      (containerRect.width / 2 - tabRect.width / 2);
+  
+    container.scrollTo({
+      left: container.scrollLeft + offset,
+      behavior: 'smooth',
+    });
+  }, [isActive]);
 
   return (
     <>
@@ -201,9 +262,9 @@ export default function ClinicMap({}) {
           <div className={`clinic-view-con ${isBlur ? 'active' : ''}`}>
             <div className="clinic-view-wrap">
               <ul className="view-tabs">
-                <div className="tab-wrap">
+                <div className="tab-wrap" ref={tabWrapRef}>
                   {mapData.map((tabs, i) => (
-                    <li className={`tab-list ${isActive === i ? 'active' : ''}`} key={i}>
+                    <li className={`tab-list ${isActive === i ? 'active' : ''}`} key={i} ref={(el) => (tabRefs.current[i] = el)}>
                       <button className="tab-pc" onClick={() => setIsActive(i)}>
                         {tabs.id}
                       </button>
@@ -225,28 +286,23 @@ export default function ClinicMap({}) {
                 {mapData.map((maps, i) => (
                   <div className={`view-list ${isActive === i ? 'active' : ''}`} key={i}>
                     <Swiper
-                      // ref={swiperRef.current}
                       key={i}
-                      modules={[Navigation, Autoplay, Pagination]}
+                      modules={[Autoplay, Pagination]}
                       slidesPerView="auto"
                       allowTouchMove={true}
+                      loop={false}
+                      autoplay={false}
                       pagination={{ el: paginationRef.current[i], clickable: true }}
-                      autoplay={{
-                        delay: 3000,
-                        disableOnInteraction: false,
-                      }}
-                      loop={true}
                       onSwiper={(swiper) => {
                         swiperRef.current[i] = swiper;
-
+                        swiper.autoplay?.stop();
+                      
                         requestAnimationFrame(() => {
                           if (isDevice !== 'pc') return;
-                          if (!swiper) return;
-                          if (!swiper.params) return;
-                          if (!swiper.params.pagination) return;
-
+                      
                           const pag = paginationRef.current[i];
                           if (!pag) return;
+                      
                           swiper.params.pagination.el = pag;
                           swiper.pagination.destroy();
                           swiper.pagination.init();
@@ -254,10 +310,18 @@ export default function ClinicMap({}) {
                           swiper.pagination.update();
                         });
                       }}
-                      // navigation={{
-                      //   prevEl: swiperPrevRef.current[i],
-                      //   nextEl: swiperNextRef.current[i],
-                      // }}
+
+                      onSlideChange={(swiper) => {
+                        if (i !== isActive) return;
+                        if (!swiper.isEnd) return;
+                      
+                        setTimeout(() => {
+                          const nextIndex =
+                            isActive === mapData.length - 1 ? 0 : isActive + 1;
+                      
+                          setIsActive(nextIndex);
+                        }, slideDelay);
+                      }}
                     >
                       {maps.items.map((items, i) => (
                         <SwiperSlide key={i}>

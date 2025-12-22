@@ -475,7 +475,7 @@ body {
       }
 
       .info-wrap {
-        @include pos($type: absolute, $top: 38rem, $left: 0, $right: unset);
+        @include pos($type: absolute, $top: unset, $bottom: 10rem,  $left: 0, $right: unset);
         padding: 0 2rem;
       }
       .bg{
@@ -522,7 +522,7 @@ body {
       }
 
       .info-wrap {
-        @include pos($type: absolute, $top: 38rem, $left: 0, $right: unset);
+        @include pos($type: absolute, $top: unset, $bottom: 10rem,  $left: 0, $right: unset);
         padding: 0 2rem;
         opacity: 1;
       }

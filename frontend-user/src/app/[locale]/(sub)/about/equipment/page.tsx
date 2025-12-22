@@ -16,12 +16,6 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 import { EffectFade, Pagination, Navigation } from 'swiper/modules';
-import {
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
-} from '@/components/ui/accordion';
 
 const tabs = [
   {
@@ -212,6 +206,7 @@ export default function EquipmentPage() {
             {tabs.map((tab, i) => (
               <div
                 key={i}
+                id={`tab-${i}`}
                 className={`tab-list ${activeTab === i ? 'active' : ''}`}
               >
                 <div className="tit">{tab.tit}</div>
