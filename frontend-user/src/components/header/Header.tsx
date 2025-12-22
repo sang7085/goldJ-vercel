@@ -7,7 +7,6 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Image from 'next/image';
-import { useAtom } from 'jotai';
 import { isHeaderOpenAtom } from '@/stores/uiAtoms';
 import { useLenis } from '@/provider/lenisProvider';
 import { useDevice } from '@/hooks/useDevice';
@@ -15,6 +14,9 @@ import { menuStructure } from '@/lib/constants/menu-structure';
 import { locales } from '@/lib/i18n/settings';
 import { Link, usePathname } from '@/lib/i18n/navigation';
 import { detectScrollDirection } from '@/lib/utils/scrollDetector';
+
+import { useAtom, useSetAtom } from 'jotai';
+import { modalAtom } from '@/stores/uiAtoms';
 
 export default function Header() {
   const [hoverIndex, setHoverIndex] = useState(null);
@@ -25,6 +27,9 @@ export default function Header() {
 
   const currentLocale = useLocale(); // 현재 언어
   const pathname = usePathname(); // 현재 경로
+
+  // 모달
+  const setModal = useSetAtom(modalAtom);
 
   // 헤더 열림 상태
   const [isHeaderOpen, setIsHeaderOpen] = useAtom(isHeaderOpenAtom);
@@ -162,11 +167,11 @@ export default function Header() {
       setIsHeaderOpen(false);
       setIsLenisPrevent(false);
       setIsDown(null);
-  
+
       window.location.href = path; // or router.push
       return;
     }
-  
+
     // 🔹 서브메뉴 있으면 → 기존 동작
     downMenu(i);
   };
@@ -212,11 +217,11 @@ export default function Header() {
                   ))}
               </ul>
             </div>
-            <Link className="my-page" href="#">
+            <button className="my-page">
               <div className="img-box">
                 <Image src="/images/icons/icon-mypage.svg" alt="" fill></Image>
               </div>
-            </Link>
+            </button>
           </div>
           <button role="button" className="hamberger-menu" onClick={toggleMenu}>
             <Image src="/images/icons/icon-hamberger.svg" alt="햄버거 메뉴" fill />
@@ -229,7 +234,7 @@ export default function Header() {
             <button className="login">LOGIN</button>
           </div>
           <div className="promo-box">
-            <Link href={"/ko/promotion"} className="primary-btn">
+            <Link href={'/ko/promotion'} className="primary-btn">
               <span>PROMOTION</span>
             </Link>
           </div>
@@ -260,7 +265,7 @@ export default function Header() {
           </div>
           <ul className="sns-box">
             <li>
-              <Link href={"/ko/promotion"}>
+              <Link href={'/ko/promotion'}>
                 <div className="img-box">
                   <Image src="/images/icons/icon-sns01-mo.svg" alt="" fill />
                 </div>
@@ -284,7 +289,7 @@ export default function Header() {
               </Link>
             </li>
             <li>
-              <Link href={"/ko/review"}>
+              <Link href={'/ko/review'}>
                 <div className="img-box">
                   <Image src="/images/icons/icon-sns04-mo.svg" alt="" fill />
                 </div>
@@ -339,11 +344,18 @@ export default function Header() {
                 ))}
             </ul>
           </div>
-          <Link className="my-page" href="#">
+          <button
+            className="my-page"
+            onClick={() => {
+              console.log('Login button clicked!');
+              setModal('auth');
+              console.log('setModal called');
+            }}
+          >
             <div className="img-box">
               <Image src="/images/icons/icon-mypage.svg" alt="" fill></Image>
             </div>
-          </Link>
+          </button>
         </div>
 
         <div className={`sub-menu ${hoverIndex !== null && isScroll === true ? 'active' : ''}`}>
@@ -379,22 +391,42 @@ export default function Header() {
               >
                 <SwiperSlide>
                   <Link href="#">
-                    <Image src="/images/common/img-head-promo01.png" alt="배너1" width={240} height={240} />
+                    <Image
+                      src="/images/common/img-head-promo01.png"
+                      alt="배너1"
+                      width={240}
+                      height={240}
+                    />
                   </Link>
                 </SwiperSlide>
                 <SwiperSlide>
                   <Link href="#">
-                    <Image src="/images/common/img-head-promo01.png" alt="배너2" width={240} height={240} />
+                    <Image
+                      src="/images/common/img-head-promo01.png"
+                      alt="배너2"
+                      width={240}
+                      height={240}
+                    />
                   </Link>
                 </SwiperSlide>
                 <SwiperSlide>
                   <Link href="#">
-                    <Image src="/images/common/img-head-promo01.png" alt="배너3" width={240} height={240} />
+                    <Image
+                      src="/images/common/img-head-promo01.png"
+                      alt="배너3"
+                      width={240}
+                      height={240}
+                    />
                   </Link>
                 </SwiperSlide>
                 <SwiperSlide>
                   <Link href="#">
-                    <Image src="/images/common/img-head-promo01.png" alt="배너4" width={240} height={240} />
+                    <Image
+                      src="/images/common/img-head-promo01.png"
+                      alt="배너4"
+                      width={240}
+                      height={240}
+                    />
                   </Link>
                 </SwiperSlide>
               </Swiper>

@@ -5,6 +5,7 @@ import Header from '@/components/header/Header';
 import Footer from '@/components/footer/Footer';
 import CustomMousePointer from '@/components/cursor/CustomMousePointer';
 import dynamic from "next/dynamic";
+import AuthModal from '@/components/authModal/authModal';
 
 export const metadata = {
   title: '골드제이의원',
@@ -36,6 +37,7 @@ export default async function LocaleLayout({
           <Header />
           <main>{children}</main>
           <Footer />
+          <AuthModal />
         </AppProviders>
       </IntlErrorHandlingProvider>
       <CustomMousePointer />

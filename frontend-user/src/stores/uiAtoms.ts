@@ -18,6 +18,7 @@ export const toastAtom = atom<{ message: string; type: 'success' | 'error' } | n
 export type ModalType =
   | 'parking'
   | 'confirm'
+  | 'auth'
   | null;
 
 export const modalAtom = atom<ModalType>(null);
