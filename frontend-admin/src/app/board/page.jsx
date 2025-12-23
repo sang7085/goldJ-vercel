@@ -16,7 +16,7 @@ import {
   CATEGORY_LABELS,
 } from "@/lib/constants/boardConstants";
 import { convertImageUrl, convertImageUrls } from "@/lib/image-utils";
-import ImageGalleryModal from "@/components/common/ImageGalleryModal";
+import ImageModal from "@/components/common/ImageModal";
 
 // attachments 파싱 함수
 const parseAttachments = (value) => {
@@ -62,6 +62,8 @@ export default function BoardPage() {
   const [copiedStates, setCopiedStates] = useState({}); // 각 행의 복사 상태 관리
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalImages, setModalImages] = useState([]); // 모달에 표시할 이미지 목록
+  const [isThumbnailModalOpen, setIsThumbnailModalOpen] = useState(false);
+  const [thumbnailImages, setThumbnailImages] = useState([]); // 썸네일 이미지 배열
 
   // 게시판 제목 매핑
   const boardTitle = BOARD_TITLES[code] || BOARD_TITLES.DEFAULT;
@@ -194,6 +196,20 @@ export default function BoardPage() {
     setModalImages([]);
   };
 
+  // 썸네일 모달 열기
+  const handleOpenThumbnailModal = (thumbnailUrl) => {
+    if (thumbnailUrl) {
+      setThumbnailImages([thumbnailUrl]);
+      setIsThumbnailModalOpen(true);
+    }
+  };
+
+  // 썸네일 모달 닫기
+  const handleCloseThumbnailModal = () => {
+    setIsThumbnailModalOpen(false);
+    setThumbnailImages([]);
+  };
+
   const writeLink = `/board/form?code=${code}`;
 
   return (
@@ -315,15 +331,16 @@ export default function BoardPage() {
                                 const secret = `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
                                 const utmParams = new URLSearchParams({
                                   seq: item.seq.toString(),
-                                  code: code,
+                                  // code: code,
                                   secret: secret,
-                                  ...(item.utm_source || item.etc3) && { utm_source: item.utm_source || item.etc3 },
-                                  ...(item.utm_medium || item.etc4) && { utm_medium: item.utm_medium || item.etc4 },
-                                  ...(item.utm_campaign || item.etc5) && { utm_campaign: item.utm_campaign || item.etc5 },
-                                  ...(item.utm_content || item.etc6) && { utm_content: item.utm_content || item.etc6 },
-                                  ...(item.utm_term || item.etc7) && { utm_term: item.utm_term || item.etc7 },
+                                  utm_source: item.utm_source || item.etc3 || '',
+                                  utm_medium: item.utm_medium || item.etc4 || '',
+                                  utm_campaign: item.utm_campaign || item.etc5 || '',
+                                  utm_content: item.utm_content || item.etc6 || '',
+                                  utm_term: item.utm_term || item.etc7 || '',
                                 });
-                                const url = `https://yebbeun.com/landing/index.php?${utmParams.toString()}`;
+                                // const url = `https://yebbeun.com/landing?${utmParams.toString()}`;
+                                const url = `http://localhost:3000/landing?${utmParams.toString()}`;
                                 const isCopied = copiedStates[item.seq];
                                 const maxLength = 50;
                                 const displayUrl = url.length > maxLength ? url.substring(0, maxLength) + '...' : url;
@@ -369,8 +386,9 @@ export default function BoardPage() {
                               loading="lazy"
                               style={{
                                 objectFit: 'cover',
-                                // display: 'block'
+                                cursor: 'pointer'
                               }}
+                              onClick={() => handleOpenThumbnailModal(item.thumbnailUrl)}
                               // onError={(e) => {
                               //   console.error('이미지 로드 실패:', convertImageUrl(item.thumbnailUrl));
                               // }}
@@ -470,11 +488,20 @@ export default function BoardPage() {
         </div>
       </div>
       {/* 랜딩 이미지 모달 */}
-      <ImageGalleryModal
+      <ImageModal
         images={modalImages}
         isOpen={isModalOpen}
         onClose={handleCloseModal}
         title="랜딩 이미지 미리보기"
+        width={900}
+        height={700}
+      />
+      {/* 썸네일 모달 */}
+      <ImageModal
+        images={thumbnailImages}
+        isOpen={isThumbnailModalOpen}
+        onClose={handleCloseThumbnailModal}
+        title="썸네일 미리보기"
         width={900}
         height={700}
       />

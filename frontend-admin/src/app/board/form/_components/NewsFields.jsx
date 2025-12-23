@@ -32,7 +32,7 @@ export default function NewsFields({ formData, handleInputChange }) {
         </div>
       </div>
 
-      {formData.cate === "media" && (
+      {/* {formData.cate === "media" && (
         <>
           <div className="write_box">
             <div className="write_title">
@@ -81,7 +81,7 @@ export default function NewsFields({ formData, handleInputChange }) {
             </div>
           </div>
         </>
-      )}
+      )} */}
     </>
   );
 }

@@ -35,6 +35,11 @@ export default auth((req: any) => {
 
   const callbackUrl = encodeURIComponent(req.nextUrl.pathname + req.nextUrl.search);
 
+  // /landing 경로는 i18n 라우팅에서 제외
+  if (pathname.startsWith('/landing')) {
+    return NextResponse.next();
+  }
+
   // 로그인 필요한 페이지 + 비로그인
   if (isProtectedRoute(pathname) && !isLoggedIn) {
     return NextResponse.redirect(

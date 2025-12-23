@@ -16,6 +16,9 @@ export default function SubmissionPage() {
     setSearchType,
     searchTerm,
     setSearchTerm,
+    selectedLanding,
+    setSelectedLanding,
+    landingPages,
     isLoading,
     currentPage,
     totalItems,
@@ -45,7 +48,30 @@ export default function SubmissionPage() {
                 {totalItems}개 | {currentPage}/{totalPages}페이지
               </span>
             </h4>
-            <div className="search_box">
+            <div className="search_box" style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+              {code === "LANDING" && landingPages.length > 0 && (
+                <select
+                  value={selectedLanding}
+                  onChange={(e) => {
+                    setSelectedLanding(e.target.value);
+                    handlePageChange(1);
+                  }}
+                  style={{
+                    padding: "8px 12px",
+                    border: "1px solid #e6e6e8",
+                    borderRadius: "4px",
+                    fontSize: "15px",
+                    minWidth: "200px",
+                  }}
+                >
+                  <option value="">랜딩페이지</option>
+                  {landingPages.map((page) => (
+                    <option key={page.seq} value={page.title}>
+                      {page.title}
+                    </option>
+                  ))}
+                </select>
+              )}
               <Searchbar
                 searchType={searchType}
                 searchValue={searchTerm}
@@ -57,6 +83,7 @@ export default function SubmissionPage() {
                   { value: "name", label: "이름" },
                   { value: "hp", label: "연락처" },
                   { value: "content", label: "내용" },
+                  ...(code === "LANDING" ? [{ value: "title", label: "제목" }] : []),
                 ]}
               />
             </div>

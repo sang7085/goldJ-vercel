@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Searchbar from "@/components/form/Searchbar";
 import tableStyle from "@/components/layout/table.module.css";
-import ImageViewerModal from "@/components/common/ImageViewerModal";
+import ImageModal from "@/components/common/ImageModal";
 import { useState, useEffect, useCallback } from "react";
 import { popupAPI } from "@/lib/api";
 import PaginationWrapper from "@/components/common/PaginationWrapper";
@@ -295,11 +295,13 @@ export default function PopupPage() {
           </div>
         </div>
       </div>
-      <ImageViewerModal
-        imageUrl={selectedImageUrl}
+      <ImageModal
+        images={selectedImageUrl ? [selectedImageUrl] : []}
         isOpen={!!selectedImageUrl}
         onClose={handleCloseModal}
-        alt={selectedImageTitle}
+        title={selectedImageTitle || "이미지 미리보기"}
+        width={900}
+        height={700}
       />
     </div>
   );

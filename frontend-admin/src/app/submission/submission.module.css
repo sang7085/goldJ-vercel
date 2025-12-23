@@ -155,3 +155,18 @@
     transform: translateY(-10px);
   }
 }
+
+.urlCell {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  color: #569ddd;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.urlCell:hover {
+  color: #3a7bc8;
+}

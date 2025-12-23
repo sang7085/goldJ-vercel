@@ -10,6 +10,8 @@ import '@/styles/global.scss';
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const headersList = await headers();
   const locale = headersList.get('x-locale') || defaultLocale;
+  const pathname = headersList.get('x-pathname') || '';
+  const isLandingPage = pathname.startsWith('/landing');
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -19,10 +21,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body
         className={`${pretendard.variable} ${yleeMHIM.variable} ${nanumMyeongjo.variable} ${fahkwang.variable} `}
       >
-        <ConsoleLogo />
+        {!isLandingPage && (
+          <>
+            <ConsoleLogo />
+          </>
+        )}
         <AnalyticsTracker />
         {children}
       </body>
     </html>
-);
+  );
 }

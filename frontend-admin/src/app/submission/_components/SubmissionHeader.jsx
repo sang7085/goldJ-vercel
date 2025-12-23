@@ -44,9 +44,9 @@ export default function SubmissionHeader({ code, selectAll, handleSelectAll }) {
         <>
           <th>이름</th>
           <th>연락처</th>
-          <th>랜딩</th>
+          <th>랜딩페이지</th>
           <th>유입경로</th>
-          <th>UTM</th>
+          <th>UTM 캠페인</th>
         </>
       )}
 
@@ -58,9 +58,9 @@ export default function SubmissionHeader({ code, selectAll, handleSelectAll }) {
         </>
     )}
 
-    {code !== "QUICK" && (
+    {/* {code !== "QUICK" && (
       <th>내용</th>
-    )}
+    )} */}
     
       <th>작성일</th>
       <th>상태</th>

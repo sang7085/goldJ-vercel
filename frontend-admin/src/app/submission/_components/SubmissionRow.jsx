@@ -60,7 +60,11 @@ export default function SubmissionRow({
       default:
         return [
           { value: "", label: "접수" },
-          { value: "완료", label: "완료" },
+          { value: "완료", label: "상담완료" },
+          { value: "부재", label: "부재" },
+          { value: "불량", label: "불량" },
+          { value: "정상", label: "정상" },
+          { value: "중복", label: "중복" },
           { value: "취소", label: "취소" },
         ];
     }
@@ -165,11 +169,40 @@ export default function SubmissionRow({
         <>
           <td>{item.name}</td>
           <td>{item.hp}</td>
-          <td>{getCateLabel(item.cate)}</td>
         </>
       )}
 
-      {code !== "QUICK" && (
+      {/* 랜딩페이지 */}
+      {code === "LANDING" && (
+        <>
+          <td>{item.name}</td>
+          <td>{item.hp}</td>
+          <td>{item.title}</td>
+          <td>
+            {(item.etc2 || item.etc1) && (
+              <div 
+                className={style.urlCell}
+                title={item.etc2 || item.etc1}
+                onClick={() => {
+                  const url = item.etc2 || item.etc1;
+                  if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+                    window.open(url, '_blank', 'noopener,noreferrer');
+                  }
+                }}
+              >
+                {item.etc2 || item.etc1}
+              </div>
+            )}
+          </td>
+          <td>
+            {item.etc2 && item.etc1 
+              ? new URL(item.etc2 || item.etc1).searchParams.get('utm_content') || ''
+              : ''}
+          </td>
+        </>
+      )}
+
+      {/* {code !== "QUICK" && (
         <td>
           <div className={style.content_box}>
             <textarea
@@ -179,7 +212,7 @@ export default function SubmissionRow({
             />
           </div>
         </td>
-      )}
+      )} */}
       
       <td>{dayjs(item.createdAt).format("YYYY-MM-DD")}</td>
       <td>

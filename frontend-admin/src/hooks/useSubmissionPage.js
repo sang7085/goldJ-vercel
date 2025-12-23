@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { submissionAPI } from "@/lib/api";
+import { submissionAPI, boardAPI } from "@/lib/api";
 import { useUtils } from "@/hooks/useUtils";
 import dayjs from "dayjs";
 import { useSearchParams } from "next/navigation";
@@ -12,6 +12,8 @@ export function useSubmissionPage() {
 
   const [searchType, setSearchType] = useState("name");
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedLanding, setSelectedLanding] = useState(""); // 선택된 랜딩페이지
+  const [landingPages, setLandingPages] = useState([]); // 랜딩페이지 목록
   const [isLoading, setIsLoading] = useState(false);
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -34,21 +36,61 @@ export function useSubmissionPage() {
         return "이벤트 신청";
       case "QUICK":
         return "빠른 상담";
+      case "LANDING":
+        return "랜딩 DB";
       default:
         return "문의 관리";
     }
   };
 
+  // 랜딩페이지 목록 조회 (LANDING 코드일 때만)
+  const fetchLandingPages = useCallback(async () => {
+    if (code !== "LANDING") {
+      setLandingPages([]);
+      return;
+    }
+    try {
+      const response = await boardAPI.getBoards({
+        code: "LANDING",
+        page: 1,
+        itemsPerPage: 100, // 모든 랜딩페이지 가져오기
+        isAdmin: true,
+      });
+      const items = response?.data?.data?.items || response?.data?.items || [];
+      setLandingPages(items);
+    } catch (err) {
+      console.error("Error loading landing pages:", err);
+      setLandingPages([]);
+    }
+  }, [code]);
+
   // 데이터 조회
   const fetchData = useCallback(async () => {
     setIsLoading(true);
     try {
-      const response = await submissionAPI.getSubmissions({
-        code,
+      const params = {
+        code: code,
         page: currentPage,
         itemsPerPage,
-        search: searchTerm,
-      });
+      };
+      
+      // 검색 타입에 따라 다른 파라미터 전달
+      if (searchTerm) {
+        if (searchType === "title") {
+          // 제목으로 검색
+          params.title = searchTerm;
+        } else {
+          // 기본 검색 (이름, 연락처, 내용)
+          params.search = searchTerm;
+        }
+      }
+      
+      // LANDING 코드이고 랜딩페이지가 선택된 경우, 제목으로 필터링
+      if (code === "LANDING" && selectedLanding) {
+        params.title = selectedLanding;
+      }
+      
+      const response = await submissionAPI.getSubmissions(params);
 
       const responseData = response?.data?.data || {};
       const { items = [], pagination = {} } = responseData;
@@ -76,7 +118,12 @@ export function useSubmissionPage() {
     } finally {
       setIsLoading(false);
     }
-  }, [code, currentPage, itemsPerPage, searchTerm]);
+  }, [code, currentPage, itemsPerPage, searchTerm, searchType, selectedLanding]);
+
+  // 랜딩페이지 목록 조회
+  useEffect(() => {
+    fetchLandingPages();
+  }, [fetchLandingPages]);
 
   const {
     utilBox,
@@ -93,6 +140,7 @@ export function useSubmissionPage() {
     setCurrentPage(1);
     setSearchTerm("");
     setSearchType("name");
+    setSelectedLanding("");
   }, [code]);
 
   // 페이지/코드 변경 시 데이터 조회
@@ -116,6 +164,9 @@ export function useSubmissionPage() {
     setSearchType,
     searchTerm,
     setSearchTerm,
+    selectedLanding,
+    setSelectedLanding,
+    landingPages,
     isLoading,
     currentPage,
     totalItems,
