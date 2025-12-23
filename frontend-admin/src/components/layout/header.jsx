@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import styles from '@/styles/components/layout/Header.module.css';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/hooks/useAuth';
 import { dashboardAPI } from '@/lib/api';
@@ -15,23 +15,105 @@ export default function Header() {
     const [openMenus, setOpenMenus] = useState([]);
     const [waitingCount, setWaitingCount] = useState(0);
     const {user} = useAuth();
+    const fetchTimeoutRef = useRef(null);
 
     const handleMenuClick = (index) => {
         setOpenMenus((prev) => (prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]));
     };
 
     // 사용자 폼 요청 대기 수 가져오기
+    const fetchWaitingCount = async () => {
+        try {
+            const waitingCnt = await dashboardAPI.getCountDashboard();
+            setWaitingCount(waitingCnt);
+        } catch (error) {
+            console.error(error);
+            setWaitingCount(0);
+        }
+    };
+
+    // 중복 호출 방지를 위한 debounce
+    const debouncedFetchWaitingCount = () => {
+        if (fetchTimeoutRef.current) {
+            clearTimeout(fetchTimeoutRef.current);
+        }
+        fetchTimeoutRef.current = setTimeout(() => {
+            fetchWaitingCount();
+        }, 500); // 500ms debounce
+    };
+
+    // 초기 로드 및 주기적 업데이트 (30초마다, 탭이 활성화되어 있을 때만)
     useEffect(() => {
-        const fetchWaitingCount = async () => {
-            try {
-                const waitingCnt = await dashboardAPI.getCountDashboard();
-                setWaitingCount(waitingCnt);
-            } catch (error) {
-                console.error(error);
-                setWaitingCount(0);
+        fetchWaitingCount();
+        
+        let interval = null;
+        
+        const handleVisibilityChange = () => {
+            if (document.hidden) {
+                // 탭이 비활성화되면 폴링 중지
+                if (interval) {
+                    clearInterval(interval);
+                    interval = null;
+                }
+            } else {
+                // 탭이 활성화되면 즉시 업데이트하고 폴링 재시작
+                fetchWaitingCount();
+                if (!interval) {
+                    interval = setInterval(() => {
+                        fetchWaitingCount();
+                    }, 30000); // 30초마다 업데이트
+                }
             }
         };
-        fetchWaitingCount();
+
+        // 탭이 활성화되어 있을 때만 폴링 시작
+        if (!document.hidden) {
+            interval = setInterval(() => {
+                fetchWaitingCount();
+            }, 30000);
+        }
+
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+
+        return () => {
+            if (interval) {
+                clearInterval(interval);
+            }
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
+            if (fetchTimeoutRef.current) {
+                clearTimeout(fetchTimeoutRef.current);
+            }
+        };
+    }, []);
+
+    // 페이지 포커스 시 업데이트 (debounce 적용)
+    useEffect(() => {
+        const handleFocus = () => {
+            debouncedFetchWaitingCount();
+        };
+
+        window.addEventListener('focus', handleFocus);
+        return () => {
+            window.removeEventListener('focus', handleFocus);
+            if (fetchTimeoutRef.current) {
+                clearTimeout(fetchTimeoutRef.current);
+            }
+        };
+    }, []);
+
+    // submission 상태 변경 이벤트 리스너 (debounce 적용)
+    useEffect(() => {
+        const handleSubmissionUpdate = () => {
+            debouncedFetchWaitingCount();
+        };
+
+        window.addEventListener('submissionStatusChanged', handleSubmissionUpdate);
+        return () => {
+            window.removeEventListener('submissionStatusChanged', handleSubmissionUpdate);
+            if (fetchTimeoutRef.current) {
+                clearTimeout(fetchTimeoutRef.current);
+            }
+        };
     }, []);
 
     // 커뮤니티 메뉴 활성화 상태 체크0
@@ -208,7 +290,7 @@ export default function Header() {
                                         </Link>
                                     </li> 
 
-                                    <li className={isBoardPage && boardCode === 'BNF' ? styles.on : ''}>
+                                    {/* <li className={isBoardPage && boardCode === 'NEWS' ? styles.on : ''}>
                                         <Link href={'/board?code=NEWS'}>
                                             <span className={styles.home_icon}>
                                                 <svg xmlns='http://www.w3.org/2000/svg' height='24px' viewBox='0 -960 960 960' width='24px' fill='#5f6368'>
@@ -217,7 +299,7 @@ export default function Header() {
                                             </span>
                                             <p>언론보도/학술활동</p>
                                         </Link>
-                                    </li>
+                                    </li> */}
                                 </ul>
                             </div>
 

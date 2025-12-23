@@ -216,7 +216,7 @@ export default function SubmissionRow({
       
       <td>{dayjs(item.createdAt).format("YYYY-MM-DD")}</td>
       <td>
-        {(() => {
+        {/* {(() => {
           const baseClass = style.status_select;
           const statusClass =
             status.includes("완료")
@@ -242,7 +242,20 @@ export default function SubmissionRow({
               ))}
             </select>
           );
-        })()}
+        })()} */}
+        <select
+          name="status"
+          id="status"
+          className={style.status_select}
+          value={status || ""}
+          onChange={handleStatusChange}
+        >
+          {statusOptions.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
+            </option>
+          ))}
+        </select>
       </td>
       <td>
         <div className={style.memo_box}>
