@@ -6,7 +6,7 @@ import { gsap } from 'gsap';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useAtom } from 'jotai';
-import { modalAtom } from '@/stores/uiAtoms';
+import { parkingModalAtom } from '@/stores/uiAtoms';
 
 // modal
 import ParkingModal from '@/components/modal/parkingModal/parkingModal';
@@ -15,7 +15,7 @@ import ParkingModal from '@/components/modal/parkingModal/parkingModal';
 
 export default function LocationPage() {
   const [activeTab, setActiveTab] = useState(0);
-  const [, setModal] = useAtom(modalAtom);
+  const [, setParkingOpen] = useAtom(parkingModalAtom);
 
   return (
     <>
@@ -87,14 +87,14 @@ export default function LocationPage() {
                 <dt className="tit">병원 내 주차타워</dt>
                 <div className="txt-wrap">
                   <div className="txt">시술 시 2시간, 상담 시 1시간 무료주차 가능하며  이후엔 10분당 1,200원의 요금이 발생합니다.</div>
-                  <div className="txt">기계식 주차로 입차가능 차량 제한이 있습니다.<button onClick={() => setModal('parking')}>제한 차량 확인하기</button></div>
+                  <div className="txt">기계식 주차로 입차가능 차량 제한이 있습니다.<button onClick={() => setParkingOpen(true)}>제한 차량 확인하기</button></div>
                 </div>
               </dl>
               <dl className="item">
                 <dt className="tit">인근 유료 주차장</dt>
                 <div className="txt-wrap">
-                  <div className="txt">상제리제센터 B동 주차장<button onClick={() => setModal('parking')}>요금확인</button></div>
-                  <div className="txt">테헤란로 64길 노상공영 주차장<button onClick={() => setModal('parking')}>요금확인</button></div>
+                  <div className="txt">상제리제센터 B동 주차장<button onClick={() => setParkingOpen(true)}>요금확인</button></div>
+                  <div className="txt">테헤란로 64길 노상공영 주차장<button onClick={() => setParkingOpen(true)}>요금확인</button></div>
                 </div>
               </dl>
             </div>

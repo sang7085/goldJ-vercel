@@ -8,6 +8,11 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 
+// 모달 닫기
+import { atom } from 'jotai';
+import { useAtomValue } from 'jotai';
+import { isAnyModalOpenAtom } from '@/stores/uiAtoms';
+
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 }
@@ -141,6 +146,21 @@ export default function LenisProvider({ children, options }: LenisProviderProps)
 
     return () => clearTimeout(timeoutId);
   }, [pathname, lenis]);
+
+    // 모달 열림 여부에 따른 Lenis 제어
+    const isAnyModalOpen = useAtomValue(isAnyModalOpenAtom);
+
+    useEffect(() => {
+      if (!lenis) return;
+  
+      if (isAnyModalOpen) {
+        lenis.stop();
+        document.body.style.overflow = 'hidden';
+      } else {
+        lenis.start();
+        document.body.style.overflow = '';
+      }
+    }, [isAnyModalOpen, lenis]);
 
   // 부드러운 스크롤 헬퍼 함수
   const smoothScrollTo = (target: ScrollTarget, opts?: Partial<LenisConstructorOptions>) => {

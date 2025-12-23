@@ -5,7 +5,10 @@ import Header from '@/components/header/Header';
 import Footer from '@/components/footer/Footer';
 import CustomMousePointer from '@/components/cursor/CustomMousePointer';
 import dynamic from "next/dynamic";
-import AuthModal from '@/components/authModal/authModal';
+import AuthModal from '@/app/[locale]/(auth)/components/authModal/authModal';
+import ParkingModal from '@/components/modal/parkingModal/parkingModal';
+import PrivacyModal from '@/components/modal/privacyModal/privacyModal';
+import TermsModal from '@/components/modal/termsModal/TermsModal';
 
 export const metadata = {
   title: '골드제이의원',
@@ -38,6 +41,9 @@ export default async function LocaleLayout({
           <main>{children}</main>
           <Footer />
           <AuthModal />
+          <ParkingModal />
+          <PrivacyModal />
+          <TermsModal />
         </AppProviders>
       </IntlErrorHandlingProvider>
       <CustomMousePointer />

@@ -2,10 +2,9 @@
 
 import React, { useEffect } from 'react';
 import { useAtom } from 'jotai';
-import { modalAtom } from '@/stores/uiAtoms';
-import { useLenis } from '@/provider/lenisProvider';
+import { parkingModalAtom } from '@/stores/uiAtoms';
 import { useDevice } from '@/hooks/useDevice';
-import './parkingModal.scss';
+import '../modal.scss';
 import Image from 'next/image';
 
 const parkingSelectData = [
@@ -46,48 +45,14 @@ const parkingSelectData = [
 ];
 
 export default function ParkingModal() {
-  const [modal, setModal] = useAtom(modalAtom);
-  const lenis = useLenis();
+  const [isParkingOpen, setParkingOpen] = useAtom(parkingModalAtom);
   const isDevice = useDevice();
 
-  const isOpen = modal === 'parking';
-  const close = () => setModal(null);
+  const isOpen = isParkingOpen;
+  const close = () => setParkingOpen(false);
 
-  const [activeSelect, setActiveSelect] = React.useState<number | null>(null);
+  const [activeSelect, setActiveSelect] = React.useState<number | null>(null); 
 
-  useEffect(() => {
-    if (!lenis) return;
-
-    if (isOpen) {
-      lenis.stop();
-    } else {
-      lenis.start();
-    }
-
-    return () => {
-      lenis.start();
-    };
-  }, [isOpen, lenis]);
-
-  useEffect(() => {
-    if (!lenis) return;
-  
-    if (isOpen) {
-      lenis.stop();
-      document.body.style.overflow = 'hidden'; // ✅ 핵심
-    } else {
-      lenis.start();
-      document.body.style.overflow = '';
-    }
-  
-    return () => {
-      lenis.start();
-      document.body.style.overflow = '';
-    };
-  }, [isOpen, lenis]);
-  
-
-  // ✅ return null은 무조건 Hook 아래
   if (!isOpen) return null;
 
   const toggleSelect = (index: number) => {
@@ -95,13 +60,13 @@ export default function ParkingModal() {
   };
 
   return (
-    <div className="modal-dimd" onClick={close}>
+    <div className="modal-dimd modal-parking" onClick={close}>
       <div className="modal-wrap lenis-ignore" onClick={(e) => e.stopPropagation()}>
         {/* modal head */}
         <div className="modal-head">
-          <h2 className="modal-title">병원 내 주차타워 제한 차량 안내</h2>
+          <h2 className="modal-title">개인정보취급방침</h2>
           <button type="button" className="modal-close" onClick={close}>
-            ✕
+            <Image src="/images/icons/icon-modal-close.svg" alt="" width={24} height={24} />
           </button>
         </div>
 

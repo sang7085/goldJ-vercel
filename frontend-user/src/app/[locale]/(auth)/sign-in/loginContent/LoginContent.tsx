@@ -5,25 +5,28 @@ import './LoginContent.scss';
 import Image from 'next/image';
 
 export default function LoginContent({ setStep }: { setStep: (s: any) => void }) {
-  const [hasError, setHasError] = useState(false);
+  const [errors, setErrors] = useState({
+    id: false,
+    password: false,
+  });
 
   return (
     <div className="login-content">
       {/* error 클래스 달리면 css 적용됩니다! */}
-      <div className={`inp-wrap id-inp ${hasError ? 'error' : ''}`}>
+      <div className={`inp-con id-inp ${errors.id ? 'error' : ''}`}>
         <input id="login-id" placeholder="아이디" />
       </div>
-      {hasError && <p className="error-txt">아이디가 올바르지 않습니다.</p>}
-      <div className={`inp-wrap password-inp ${hasError ? 'error' : ''}`}>
+      {errors.id && <p className="error-txt">아이디가 올바르지 않습니다.</p>}
+      <div className={`inp-con password-inp ${errors.password ? 'error' : ''}`}>
         <input id="login-password" type="password" placeholder="비밀번호" />
       </div>
-      {hasError && <p className="error-txt">비밀번호가 올바르지 않습니다.</p>}
+      {errors.password && <p className="error-txt">비밀번호가 올바르지 않습니다.</p>}
       <div className="btn-wrap">
         <button className="auth-primary">로그인</button>
       </div>
 
       <div className="auth-links">
-        <button onClick={() => setStep('sign-up')}>회원가입</button>
+        <button onClick={() => setStep('sign-up-step1')}>회원가입</button>
         <div className="line">|</div>
         <button onClick={() => setStep('find-id')}>아이디 · 비밀번호 찾기</button>
       </div>
