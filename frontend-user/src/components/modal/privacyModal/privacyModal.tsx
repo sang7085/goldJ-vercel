@@ -7,7 +7,7 @@ import { useDevice } from '@/hooks/useDevice';
 import Image from 'next/image';
 import '../modal.scss';
 
-export default function privacyModal() {
+export default function PrivacyModal() {
   const [isprivacyOpen, setPrivacyOpen] = useAtom(privacyModalAtom);
 
   const isOpen = isprivacyOpen;
