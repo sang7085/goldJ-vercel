@@ -73,11 +73,10 @@ export async function apiFetch<T>(url: string, options?: FetchOptions): Promise<
 
       return {
         success: false,
-        // 백엔드 메시지가 있으면 그걸 리턴 메시지로 사용 (없으면 기본값)
-        // message: Array.isArray(errorData.message)
-        //   ? errorData.message.join(', ')
-        //   : errorData.message || 'HTTP_ERROR',
-        message: 'HTTP_ERROR',
+        // 백엔드 메시지가 있으면 리턴 메시지로 사용 (없으면 기본값)
+        message: Array.isArray(errorData.message)
+          ? errorData.message.join(', ')
+          : (errorData.message as string) || '요청 처리 중 오류가 발생했습니다.',
         data: null,
       };
     }

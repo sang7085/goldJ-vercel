@@ -242,9 +242,7 @@ export const useBoardForm = () => {
       submitData.append("cate", formData.cate);
       submitData.append("title", formData.title);
       submitData.append("writer", formData.writer);
-      // LANDING일 때는 content를 빈 문자열로 전송
-      const contentToSend = formData.code === "LANDING" ? "empty content" : content;
-      submitData.append("content", contentToSend);
+      submitData.append("content", content && content.trim() ? content : " ");
       submitData.append("isActive", formData.isActive === "1" ? "1" : "0");
 
       if (formData.etc1) submitData.append("etc1", formData.etc1);
