@@ -9,6 +9,8 @@ import AuthModal from '@/app/[locale]/(auth)/components/authModal/authModal';
 import ParkingModal from '@/components/modal/parkingModal/parkingModal';
 import PrivacyModal from '@/components/modal/privacyModal/privacyModal';
 import TermsModal from '@/components/modal/termsModal/TermsModal';
+import PatientModal from '@/components/modal/patientModal/PatientModal';
+import PaymentModal from '@/components/modal/paymentModal/PaymentModal';
 
 export const metadata = {
   title: '골드제이의원',
@@ -44,6 +46,8 @@ export default async function LocaleLayout({
           <ParkingModal />
           <PrivacyModal />
           <TermsModal />
+          <PatientModal />
+          <PaymentModal />
         </AppProviders>
       </IntlErrorHandlingProvider>
       <CustomMousePointer />

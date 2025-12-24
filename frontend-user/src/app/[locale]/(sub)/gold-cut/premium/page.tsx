@@ -224,9 +224,9 @@ export default function PremiumPage() {
                   <div className="sub-tit">골드제이만의 독자적인 기술력</div>
                   <div className="tit">골드컷 주사를 선택하는 이유</div>
                   <p className="txt">
-                    스테로이드 성분 없이 안전하게 완성된 골드제이의 골드컷 주사는 단순한 체중 감소가{' '}
+                    스테로이드 성분 없이 안전하게 완성된 골드제이의 골드컷 주사는 단순한 체중 감소가
                     <br className="only-pc" />
-                    아닌 고객이 가장 원하는 특정 부위의 지방 세포만을 정교하게 타겟하여 매끄러운{' '}
+                    아닌 고객이 가장 원하는 특정 부위의 지방 세포만을 정교하게 타겟하여 매끄러운
                     <br className="only-pc" />
                     바디 라인을 디자인하는 프리미엄 지방분해 솔루션입니다.
                   </p>

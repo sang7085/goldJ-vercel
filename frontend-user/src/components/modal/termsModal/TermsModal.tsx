@@ -29,317 +29,116 @@ export default function TermsModal() {
         {/* modal body */}
         <div className="modal-body lenis-ignore ">
           <div className="modal-content">
+            <div className="tit">제 1장 (총칙)</div>
             <p className="txt">
-              골드제이의원은(이하 “본원”이라 합니다)은 이용자의 개인정보 보호를 매우 중요하게
-              생각하며, 「개인정보보호법」, 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」 등
-              관련 법령을 준수하고 있습니다. 이에 따라 본원은 개인정보처리방침을 제정하고 이를
-              홈페이지를 통해 공개하여, 이용자가 제공한 개인정보가 어떠한 용도와 방식으로 이용되고
-              있으며 어떻게 안전하게 보호되고 있는지 알려드립니다. 본 방침은 법령·지침·내부방침
-              변경에 따라 수시로 수정될 수 있으며, 변경 시 홈페이지 공지사항을 통해 공지합니다.
+              제1조 목 적<br />
+              이 약관은 골드제이의원(이하 "본원")이 제공하는 모든 서비스 이용조건 및 절차에 관한
+              사항과 기타 필요한 사항을 규정함을 목적으로 합니다.
+              <br />
+              <br />
+              제 2조 용어의 정의
+              <br />
+              (1) 본 약관에서 말하는 ‘서비스’란 본원이 운영하는 홈페이지를 통해 제공하는
+              <br />
+              상담 신청, 병원 정보 제공 등 비의료적 온라인 서비스를 의미합니다.
+              <br />
+              <br />
+              제3조 약관의 효력과 변경
+              <br />
+              (1) 본 약관의 내용은 회원 가입시 화면에 게시 등 이용자에게 공지함으로서 효력이
+              발생합니다. <br />
+              (2) 본원은 정책상 중요 사유가 있을 경우 약관을 변경할 수 있으며, 변경된 약관은 전항과
+              같은 방법으로 효력을 발생합니다.
+              <br />
+              <br />
+              제4조 약관 외 준칙 이 약관에 명시되지 않은 사항은 전기통신기본법, 전기통신사업법 및
+              기타 관계법령에 규정되어 있을 경우에는 그 규정에 따릅니다.
             </p>
-            <div className="tit">개인정보수집과 이용에 대한 안내는 아래와 같습니다.</div>
-            <div className="terms">
-              <p className="txt">
-                1. 수집하는 개인정보의 항목 및 수집방법 <br />
-                2. 개인정보의 수집 및 이용목적 <br />
-                3. 개인정보의 제3자 제공 <br />
-                4. 개인정보의 보유 및 이용기간 <br />
-                5. 개인정보의 파기 절차 및 방법 <br />
-                6. 이용자 및 법정대리인의 권리와 행사 방법 <br />
-                7. 동의 철회 및 회원 탈퇴 <br />
-                8. 개인정보 자동 수집 장치(쿠키)의 설치 및 거부 <br />
-                9. 영상정보처리기기 운영·관리에 관한 사항 <br />
-                10. 개인정보의 안전성 확보 조치 <br />
-                11. 개인정보 처리의 위탁 <br />
-                12. 개인정보 보호책임자 <br />
-                13. 정책 변경에 따른 고지의 의무
-              </p>
-            </div>
-            <div className="tit">1. 수집하는 개인정보의 항목 및 수집방법</div>
+            <div className="tit">제 2 장 (회원 가입과 서비스 이용)</div>
             <p className="txt">
-              본원은 진료 및 홈페이지 서비스를 제공하기 위해 필요한 최소한의 개인정보만을
-              수집합니다.
-              <br />만 14세 미만 아동의 경우 법정대리인의 동의를 통해 개인정보를 수집합니다.
+              제1조 이용 계약의 성립
+              <br />
+              (1) 이용 계약은 이용자의 이용 신청에 대한 본원의 이용 승낙과 이용자의 약관 내용에 대한
+              동의로 성립됩니다. <br />
+              (2) 회원에 가입하고자 하는 이용자는 본원에서 요청하는 개인신상정보를 제공해야 합니다.
+              <br />
+              (3) 이용계약은 회원 1인당 1개의 ID로 체결하는 것을 원칙으로 합니다.
+              <br />
+              <br />
+              제2조 서비스 이용
+              <br />
+              (1) 서비스 이용은 본원의 업무상 또는 기술상 특별한 지장이 없는 한 연중무휴, 1일
+              24시간을 원칙으로 합니다. <br />
+              (2) 제1항의 이용시간은 정기점검 등의 필요로 인하여 본원이 정한 날 또는 시간은 그러하지
+              아니합니다.
             </p>
-            <table className="table">
-              <colgroup>
-                <col style={{ width: '26.7%' }} />
-                <col style={{ width: 'auto' }} />
-              </colgroup>
-              <tbody>
-                <tr>
-                  <th scope="row">수집 항목</th>
-                  <td>
-                    <div className="bullet-list-wrap">
-                      <div className="bullet-list">
-                        회원가입 : 이름, 아이디, 비밀번호, 휴대폰 번호, 이메일
-                      </div>
-                      <div className="bullet-list">빠른 상담 : 이름, 연락처</div>
-                      <div className="bullet-list">
-                        자동 수집 항목 : IP 주소, 쿠키, 접속 로그, 브라우저 정보, 서비스 이용기록 등
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <th>수집 방법</th>
-                  <td>
-                    <div className="bullet-list-wrap">
-                      <div className="bullet-list">
-                        홈페이지를 통한 입력, 자동 수집 장치(쿠키 등), 상담 접수 시 수집
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-            <div className="tit">2. 개인정보의 수집 및 이용목적</div>
-            <p className="txt">본원은 수집한 개인정보를 다음의 목적을 위해 활용합니다.</p>
-            <div className="bullet-list-wrap">
-              <div className="bullet-list">진료예약 및 조회, 진료를 위한 본인 확인</div>
-              <div className="bullet-list">서비스 이용에 따른 본인 식별 및 불만 처리</div>
-              <div className="bullet-list">고지사항 전달 및 민원 응대</div>
-              <div className="bullet-list">진료비 청구, 수납, 환불, 제증명서 발급</div>
-              <div className="bullet-list">신규 서비스 및 이벤트 안내</div>
-              <div className="bullet-list">접속 빈도, 서비스 이용 통계 분석</div>
-              <div className="bullet-list">진료 및 안내, 결과 통보</div>
-              <div className="bullet-list important">
-                ※ 단, 본원은 이벤트·프로모션 등 광고성 정보 발송시 「정보통신망법」 제50조에 따라
-                이용자의 사전 동의를 받은 경우에만 발송합니다.
-              </div>
-              <div className="bullet-list important">
-                ※ 정보주체는 개인정보의 수집 및 이용에 대한 동의를 거부할 권리가 있습니다. 다만,
-                필수 항목에 대한 동의를 거부할 경우 서비스 이용(상담, 예약 등)이 제한될 수 있습니다.
-                선택 항목에 대한 동의를 거부하더라도 기본 서비스 이용에는 제한이 없습니다.
-              </div>
-            </div>
-            <div className="tit">3. 개인정보의 제3자 제공</div>
+            <div className="tit">제 3 장 (책임)</div>
             <p className="txt">
-              본원은 원칙적으로 이용자의 개인정보를 외부에 제공하지 않습니다. 다만, 다음의 경우에는
-              예외로 합니다.
+              제1조 본원의 책임
+              <br />
+              본원은 본 약관에서 정한 온라인 서비스와 관련하여
+              <br />
+              고의 또는 중과실이 없는 경우, 관련 법령이 허용하는 범위 내에서
+              <br />
+              이용자에게 발생한 손해에 대하여 책임을 부담하지 않습니다.
+              <br />
+              <br />
+              제2조 이용자의 책임
+              <br />
+              이용자는 회원 계정의 아이디 및 비밀번호에 대한 관리 책임을 부담하며,
+              <br />
+              이를 소홀히 하여 발생한 불이익에 대해서는 본원의 고의 또는 중과실이 없는 한<br />
+              본원이 책임을 부담하지 않습니다.
             </p>
-            <div className="bullet-list-wrap">
-              <div className="bullet-list">이용자의 사전 동의를 받은 경우</div>
-              <div className="bullet-list">법령에 의거하여 수사기관이나 공공기관이 요청한 경우</div>
-              <div className="bullet-list">
-                국민건강보험법 등 관계 법률에 따른 진료비 청구 목적의 제출
-              </div>
-              <div className="bullet-list">
-                통계·학술연구 목적으로 특정 개인을 식별할 수 없는 형태로 제공하는 경우
-              </div>
-            </div>
-            <div className="tit">4. 개인정보의 보유 및 이용기간</div>
+            <div className="tit">제 4 장 (계약 해지 및 서비스 이용제한)</div>
             <p className="txt">
-              본원은 수집 목적이 달성되거나 보유기간이 종료된 경우 지체 없이 파기합니다.
+              제 1조 계약 해지 및 이용제한 <br />
+              이용자가 이용 계약을 해지 하고자 하는 때에는 이용자 본인이 직접 온라인을 통해 본원에
+              해지 신청을 하여야 합니다. <br />
+              본원은 이용자가 다음 사항에 해당하는 행위를 하였을 경우 사전 통지 없이 이용 계약을
+              해지 하거나 또는 기간을 정하여 서비스 이용을 중지할 수 있습니다.
+              <br />
+              <br />
+              (1) 공공 질서 및 미풍 양속에 반하는 경우 <br />
+              (2) 범죄적 행위에 관련되는 경우 <br />
+              (3) 이용자가 국익 또는 사회적 공익을 저해할 목적으로 서비스 이용을 계획 또는 실행 할
+              경우 <br />
+              (4) 타인의 서비스 아이디 및 비밀 번호를 도용한 경우 <br />
+              (5) 타인의 명예를 손상시키거나 불이익을 주는 경우 <br />
+              (6) 같은 사용자가 다른 아이디로 이중 등록을 한 경우 <br />
+              (7) 서비스에 위해를 가하는 등 서비스의 건전한 이용을 저해하는 경우 <br />
+              (8) 기타 관련법령이나 본원이 정한 이용조건에 위배되는 경우
+              <br />
+              <br />
+              제 2조 이용자의 게시물 <br />
+              본원은 이용자가 게시하거나 등록하는 내용물이 다음 각 사항에 해당된다고 판단되는 경우에
+              사전 통지 없이 삭제할 수 있습니다.
+              <br />
+              <br />
+              (1) 타인 또는 본원을 비방하거나 중상모략으로 명예를 손상시키는 내용인 경우 <br />
+              (2) 공공질서 및 미풍 양속에 위반되는 내용인 경우 <br />
+              (3) 범죄적 행위에 결부된다고 인정되는 내용일 경우 <br />
+              (4) 제 3자의 저작권 등 기타 권리를 침해하는 내용인 경우 <br />
+              (5) 기타 관계 법령이나 병원에서 정한 규정에 위배되는 경우
             </p>
-            <div className="bullet-list-wrap">
-              <div className="bullet-list">회원 정보 : 회원 탈퇴 후 30일 이내 파기</div>
-              <div className="bullet-list">
-                진료정보 : 의료법 시행규칙 제15조에 따라 진료기록 10년 보존
-              </div>
-              <div className="bullet-list">소비자 불만 및 분쟁 처리 기록 : 3년</div>
-              <div className="bullet-list">신용정보 이용 기록 : 3년</div>
-              <div className="bullet-list">본인확인 기록 : 6개월</div>
-              <div className="bullet-list">방문(접속) 기록 : 3개월</div>
-              <div className="bullet-list">
-                단, 전자상거래법 등 관련 법령에 따라 일정 기간 보존이 필요한 경우는 해당 기간 동안
-                보관{' '}
-              </div>
-            </div>
-            <div className="tit">5. 개인정보의 파기 절차 및 방법</div>
-            <div className="bullet-list-wrap">
-              <div className="bullet-list">보유기간 경과 또는 처리 목적 달성 시 지체 없이 파기</div>
-              <div className="bullet-list">전자적 파일: 복구 불가능한 기술적 방법으로 삭제</div>
-              <div className="bullet-list">출력물: 분쇄기 또는 소각을 통해 파기</div>
-            </div>
-            <div className="tit">6. 이용자 및 법정대리인의 권리와 행사 방법</div>
-            <div className="bullet-list-wrap">
-              <div className="bullet-list">개인정보 열람, 정정, 삭제, 처리정지 요청 가능</div>
-              <div className="bullet-list">권리 행사는 서면, 전화, 이메일 등으로 가능</div>
-              <div className="bullet-list">
-                만 14세 미만 아동의 경우 법정대리인이 개인정보에 대한 권리 행사
-              </div>
-            </div>
-            <div className="tit">7. 동의 철회 및 회원 탈퇴</div>
-            <div className="bullet-list-wrap">
-              <div className="bullet-list">
-                이용자는 언제든 개인정보 제공에 대한 동의를 철회할 수 있습니다.
-              </div>
-              <div className="bullet-list">회원 탈퇴 시 모든 개인정보는 즉시 삭제됩니다.</div>
-              <div className="bullet-list">
-                이용자는 개인정보 수집 및 이용에 동의하지 않을 권리가 있습니다.
-              </div>
-              <div className="bullet-list">
-                다만, 동의 거부 시 서비스 이용(예약, 상담 등)에 제한이 있을 수 있습니다.
-              </div>
-            </div>
-            <div className="tit">8. 개인정보 자동 수집 장치(쿠키)의 설치 및 거부</div>
+            <div className="tit">제 5 장 (정보의 제공)</div>
             <p className="txt">
-              본원은 귀하의 정보를 수시로 저장하고 찾아내는 ‘쿠키(cookie)’ 등을 운용합니다. 쿠키란
-              의원의 웹사이트를 운영하는데 이용되는 서버가 귀하의 브라우저에 보내는 아주 작은 텍스트
-              파일로서 귀하의 컴퓨터 하드디스크에 저장됩니다. 본원은(는) 다음과 같은 목적을 위해
-              쿠키를 사용합니다.
+              제1조 정보의 제공<br />
+              (1) 본원은 이용자가 서비스 이용 중 필요가 있다고 인정되는 다양한 정보에 대해서는 전자우편이나 서신우편 등의 방법으로 이용자에게 제공할 수 있습니다.
             </p>
-            <table className="table">
-              <colgroup>
-                <col style={{ width: '26.7%' }} />
-                <col style={{ width: 'auto' }} />
-              </colgroup>
-              <tbody>
-                <tr>
-                  <th scope="row">쿠키 등 사용 목적</th>
-                  <td>
-                    <div className="bullet-list-wrap">
-                      <div className="bullet-list">로그인 유지 및 보안</div>
-                      <div className="bullet-list">예약 및 이용기록 저장</div>
-                      <div className="bullet-list">웹사이트 방문 통계 분석</div>
-                      <div className="bullet-list">사용자 맞춤형 정보 제공</div>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <th>쿠키 설정 거부 방법</th>
-                  <td>
-                    <div className="bullet-list-wrap">
-                      <div className="bullet-list">
-                        이용자는 웹 브라우저 설정을 통해 쿠키 저장을 거부하거나 삭제할 수 있습니다.
-                      </div>
-                    </div>
-                    <div className="bullet-list-wrap">
-                      <div className="bullet-list normal">[설정방법]</div>
-                      <div className="bullet-list">
-                        Chrome : 설정&gt;개인정보 및 보안&gt;쿠키 및 기타 사이트 데이터
-                      </div>
-                      <div className="bullet-list">Safari : 환경설정&gt;개인정보 보호</div>
-                      <div className="bullet-list">
-                        인터넷 익스플로러 : 도구&gt;인터넷옵션&gt;개인정보 탭&gt;고급 설정
-                      </div>
-                      <div className="bullet-list">
-                        단, 귀하께서 쿠키 설치를 거부하였을 경우 서비스 제공에 어려움이 있을 수
-                        있습니다.
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-            <div className="tit">9. 영상정보처리기기 운영·관리에 관한 사항</div>
-            <p className="txt">본원은 다음과 같이 영상정보처리기기를 설치·운영하고 있습니다.</p>
-            <table className="table">
-              <colgroup>
-                <col style={{ width: '26.7%' }} />
-                <col style={{ width: 'auto' }} />
-              </colgroup>
-              <tbody>
-                <tr>
-                  <th scope="row">설치 근거</th>
-                  <td>개인정보보호법 제25조 제1항</td>
-                </tr>
-                <tr>
-                  <th>설치 목적</th>
-                  <td>
-                    <div className="bullet-list-wrap">
-                      <div className="bullet-list">시설 안전 및 화재 예방</div>
-                      <div className="bullet-list">고객·직원의 안전 확보</div>
-                      <div className="bullet-list">범죄 예방 및 증거 확보</div>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <th>설치 위치</th>
-                  <td>출입구, 복도, 진료실 전방, 대기실, 시술실 등</td>
-                </tr>
-                <tr>
-                  <th>촬영 시간</th>
-                  <td>24시간 연속 촬영</td>
-                </tr>
-                <tr>
-                  <th>보관 기간 및 보관 장소</th>
-                  <td>
-                    보관 기간 : 24시간 또는 운영시간 내<br />
-                    보관 장소 : 서버실
-                  </td>
-                </tr>
-                <tr>
-                  <th>관리책임자 및 접근 권한자</th>
-                  <td>
-                    영상정보 관리책임자 : 총괄이사(성함)
-                    <br />
-                    연락처 : <a href="tel: 010-9521-7715">010-9521-7715</a>
-                  </td>
-                </tr>
-                <tr>
-                  <th>영상 정보 처리 방법</th>
-                  <td>
-                    처리 방식 : 녹화·보관 / 접근 통제
-                    <br />
-                    (주)에스원
-                  </td>
-                </tr>
-                <tr>
-                  <th>영상정보 확인 방법</th>
-                  <td>개인정보 보호책임자에게 요청 후 열람 가능 (합당한 사유 필요)</td>
-                </tr>
-              </tbody>
-            </table>
-            <div className="tit">10. 개인정보의 안전성 확보 조치</div>
-            <div className="bullet-list-wrap">
-              <div className="bullet-list">개인정보 암호화 저장 및 전송</div>
-              <div className="bullet-list">접근 제한 및 권한 관리</div>
-              <div className="bullet-list">보안프로그램 설치 및 주기적 점검</div>
-              <div className="bullet-list">내부 개인정보 보호 교육 시행</div>
+            <div className="tit">제 6 장 (손해배상)</div>
+            <p className="txt">
+              본원은 온라인 서비스의 안정적인 제공을 위해 최선을 다합니다.<br />
+              다만, 천재지변, 시스템 장애, 통신 장애 등 본원의 귀책사유가 없는 사유로 발생한 손해에 대해서는 책임을 지지 않습니다.<br />
+              본 약관은 병원의 온라인 서비스 이용에 한하여 적용되며, 의료행위 및 진료와 관련된 사항은 의료법 등 관련 법령에 따릅니다.
+            </p>
+            <div className="tit">제 7 장 (관할법원) 
             </div>
-            <div className="tit">11. 개인정보 처리의 위탁</div>
-            <p className="txt">본원은 안정적인 서비스 제공을 위해 다음과 같이 개인정보 처리 업무를 외부 전문업체에 위탁하고 있습니다.</p>
-            <table className="table">
-              <colgroup>
-                <col style={{ width: '20.5%' }} />
-                <col style={{ width: 'auto' }} />
-                <col style={{ width: 'auto' }} />
-              </colgroup>
-              <thead>
-                <tr>
-                  <th>위탁 업체</th>
-                  <th>위탁 업무</th>
-                  <th>개인정보 보유기간</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>(주)와커스</td>
-                  <td>홈페이지 운영·유지보수, DB계정/권한 관리(최소권한 원칙), 보안패치/장애 대응</td>
-                  <td>위탁계약 종료 시 즉시 파기<br/>(단, 법령상 보존이 필요하거나 백업본은 별도 보존기간 후 안전하게 파기)</td>
-                </tr>
-                <tr>
-                  <td>카페24 주식회사</td>
-                  <td>서버 호스팅 제공</td>
-                  <td>위탁계약 종료 시 즉시 파기 (백업은 내부 정책상 보존기간 경과 후 파기)</td>
-                </tr>
-                <tr>
-                  <td>(주)TNH</td>
-                  <td>전자의무기록(EMR) 시스템 및 진료차트 프로그램 운영·유지보수, 진료기록 관리/예약 및 접수/수납 등 진료 관련 정보 처리를 위해 필요한 개인정보 관리</td>
-                  <td>위탁계약 종료 시 즉시 파기</td>
-                </tr>
-                <tr>
-                  <td>(주)에스원</td>
-                  <td>보안 시스템 및 CCTV 관리 업무 담당, 영상정보 및 접근 관련 정보 관리</td>
-                  <td>위탁계약 종료 시 즉시 파기</td>
-                </tr>
-              </tbody>
-            </table>
-            <div className="tit">12. 개인정보 보호책임자</div>
-            <div className="bullet-list-wrap">
-              <div className="bullet-list">개인정보 보호 책임자 : 총괄이사(성함)</div>
-              <div className="bullet-list">소속 : 골드제이의원</div>
-              <div className="bullet-list">연락처 : <a href="tel: 010-9521-7715">010-9521-7715</a></div>
-              <div className="bullet-list">이메일 : <a href="mailto:goldjclinic123@naver.com">goldjclinic123@naver.com</a></div>
-            </div>
-            <div className="tit">13. 정책 변경에 따른 고지의 의무</div>
-            <p className="txt">현 개인정보처리방침의 추가·삭제·수정이 있을 경우, 홈페이지 공지사항을 통해 개정 최소 7일 전에 안내합니다.</p>
-            <div className="bullet-list-wrap">
-              <div className="bullet-list">공고일자: 2025년 0월 0일</div>
-              <div className="bullet-list">시행일자: 2025년 0월 0일</div>
-            </div>
+            <p className="txt">
+              서비스 이용에 관해 발생한 분쟁에 대해서는 골드제이의원의 소재지를 관할하는 법원으로 합니다.  <br />
+              부칙(시행일) <br /><br />
+              이 약관은 2025년 0월 0일부터 시행합니다.
+            </p>
           </div>
         </div>
         {/* modal footer */}

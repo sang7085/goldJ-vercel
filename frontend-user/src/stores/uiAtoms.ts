@@ -5,7 +5,7 @@ export const isHeaderOpenAtom = atom(false);
 export const isIntroFinishedAtom = atom(false);
 
 export const isAnyModalOpenAtom = atom((get) => {
-  return get(authModalAtom) || get(parkingModalAtom) || get(privacyModalAtom) || get(termsModalAtom);
+  return get(authModalAtom) || get(parkingModalAtom) || get(privacyModalAtom) || get(termsModalAtom) || get(patientModalAtom) || get(paymentModalAtom);
 });
 
 export const deviceAtom = atom<'pc' | 'tablet' | 'mobile'>(getDeviceType());
@@ -27,10 +27,18 @@ export const privacyModalAtom = atom(false);
 // 이용약관
 export const termsModalAtom = atom(false);
 
+// 환자의권리와의무
+export const patientModalAtom = atom(false);
+
+// 환자의권리와의무
+export const paymentModalAtom = atom(false);
+
 export const closeAllUiAtoms = atom(null, (get, set) => {
   set(isHeaderOpenAtom, false);
   set(authModalAtom, false);
   set(parkingModalAtom, false);
   set(privacyModalAtom, false);
   set(termsModalAtom, false);
+  set(patientModalAtom, false);
+  set(paymentModalAtom, false);
 });

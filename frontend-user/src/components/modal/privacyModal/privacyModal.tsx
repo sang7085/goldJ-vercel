@@ -9,7 +9,7 @@ import '../modal.scss';
 
 export default function PrivacyModal() {
   const [isprivacyOpen, setPrivacyOpen] = useAtom(privacyModalAtom);
-
+  
   const isOpen = isprivacyOpen;
   const close = () => setPrivacyOpen(false);
 
@@ -143,7 +143,7 @@ export default function PrivacyModal() {
               <div className="bullet-list">방문(접속) 기록 : 3개월</div>
               <div className="bullet-list">
                 단, 전자상거래법 등 관련 법령에 따라 일정 기간 보존이 필요한 경우는 해당 기간 동안
-                보관{' '}
+                보관
               </div>
             </div>
             <div className="tit">5. 개인정보의 파기 절차 및 방법</div>
