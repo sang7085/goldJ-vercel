@@ -138,11 +138,35 @@ const doctorsData = [
       '알마 티타늄리프팅 마스터',
     ],
   },
+  {
+    button: '박성영 원장',
+    name: '박성영',
+    position: '원장',
+    title: '레이저, 스킨부스터 집중 진료',
+    img: '/images/sub/img-doctors05.jpg',
+    imgMob: '/images/sub/img-doctors05-mob.jpg',
+    desc: (
+      <>
+        진료는 상담을 거쳐 완성도를 쌓는 과정입니다. 빠른 변화를 권하지 않습니다.{' '}
+        <br className="only-pc" />
+        대신, 충분한 상담을 통해 오래 만족할 선택을 함께 고민합니다.
+      </>
+    ),
+    profile: [
+      '경북대학교 의과대학 졸업',
+      '연세대학교 졸업',
+      '닥터에버스의원 부원장',
+      '스노우의원 부원장',
+      '파머리서치 리쥬란 엑스퍼트',
+      '알마 티타늄리프팅 마스터',
+    ],
+  },
 ];
 
 export default function DoctorsPage() {
   const lenis = useLenis();
   const [activeTab, setActiveTab] = useState(0);
+
   // Aos
   useEffect(() => {
     AOS.init({
@@ -150,6 +174,30 @@ export default function DoctorsPage() {
       once: true,
     });
   }, []);
+
+  // 탭 이동 관련
+  const tabWrapRef = useRef<HTMLDivElement | null>(null);
+  const tabBtnRefs = useRef<HTMLButtonElement[]>([]);
+
+  useEffect(() => {
+    const container = tabWrapRef.current;
+    const activeBtn = tabBtnRefs.current[activeTab];
+  
+    if (!container || !activeBtn) return;
+  
+    const containerRect = container.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+  
+    const offset =
+      btnRect.left -
+      containerRect.left -
+      (containerRect.width / 2 - btnRect.width / 2);
+  
+    container.scrollTo({
+      left: container.scrollLeft + offset,
+      behavior: 'smooth',
+    });
+  }, [activeTab]);
 
   return (
     <>
@@ -195,10 +243,13 @@ export default function DoctorsPage() {
       {/* sub flow-txt-section end */}
       {/* sub doctors-section start */}
       <div className="doctors-section con-1440 pdt-0">
-        <div className="tab-btn-wrap">
+        <div className="tab-btn-wrap" ref={tabWrapRef}>
           {doctorsData.map((item, i) => (
             <button
               key={i}
+              ref={(el) => {
+                if (el) tabBtnRefs.current[i] = el;
+              }}
               className={`tab-btn ${activeTab === i ? 'active' : ''}`}
               onClick={() => setActiveTab(i)}
             >
@@ -219,8 +270,11 @@ export default function DoctorsPage() {
                 </div>
                 <div className="tit">{item.title}</div>
                 <div className="txt">{item.desc}</div>
-                <div className="profile-box lenis-ignore" onMouseEnter={() => lenis?.stop()}
-                onMouseLeave={() => lenis?.start()}>
+                <div
+                  className="profile-box lenis-ignore"
+                  onMouseEnter={() => lenis?.stop()}
+                  onMouseLeave={() => lenis?.start()}
+                >
                   <div className="profile-tit">학력 / 경력</div>
                   <ul className="item-wrap">
                     {item.profile.map((text, idx) => (
@@ -237,12 +291,11 @@ export default function DoctorsPage() {
       </div>
       {/* sub doctors-section end */}
       {/* sub news section start */}
-      <div className="news-section">
+      {/* <div className="news-section">
         <div className="tit-wrap">
           <div className="sub-tit">Gold J News & Press</div>
           <div className="tit">언론보도</div>
         </div>
-        {/* 최대 10개 */}
         <Swiper className="news-swiper"
           slidesPerView={"auto"}
           modules={[Navigation]}
@@ -292,10 +345,10 @@ export default function DoctorsPage() {
           <button className="news-arrow prev"></button>
           <button className="news-arrow next"></button>
         </div>
-      </div>
+      </div> */}
       {/* sub news section end */}
       {/* sub academic section start */}
-      <div className="academic-section con-1440">
+      {/* <div className="academic-section con-1440">
         <div className="tit-wrap">
           <div className="sub-tit">Gold J Academics</div>
           <div className="tit">학술활동</div>
@@ -364,7 +417,6 @@ export default function DoctorsPage() {
         </div>
         <div className="pagination-wrap">
           <div className="prev-wrap">
-            {/* 더이상 페이지 없을 때 disabled 클래스 */}
             <button className="prev more disabled"></button>
             <button className="prev"></button>
           </div>
@@ -378,7 +430,7 @@ export default function DoctorsPage() {
             <button className="prev"></button>
           </div>
         </div>
-      </div>
+      </div> */}
       {/* sub academic section end */}
     </>
   );

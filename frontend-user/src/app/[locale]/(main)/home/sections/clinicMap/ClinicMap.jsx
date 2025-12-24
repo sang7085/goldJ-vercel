@@ -218,6 +218,7 @@ export default function ClinicMap({}) {
     });
   }, [isActive]);
   
+  // 탭 누를 때 active 요소 중앙에 오도록 거리계산
   useEffect(() => {
     const container = tabWrapRef.current;
     const activeTab = tabRefs.current[isActive];
@@ -226,7 +227,6 @@ export default function ClinicMap({}) {
     const containerRect = container.getBoundingClientRect();
     const tabRect = activeTab.getBoundingClientRect();
   
-    // active tab이 중앙에 오도록 이동 거리 계산
     const offset =
       tabRect.left -
       containerRect.left -

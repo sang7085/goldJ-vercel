@@ -14,6 +14,7 @@ export const menuStructure: any[] = [
           { id: 'interior', url: '/about/interior' },
           { id: 'equipment', url: '/about/equipment' },
           { id: 'location', url: '/about/location' },
+          { id: 'academicPress', url: '/about/academic-press' },
         ]
       }
     ],

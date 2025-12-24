@@ -49,6 +49,14 @@
     }
   }
 
+  &.bg-academic-press {
+    background-image: url('/images/sub/subTop/sub-top-clinic.webp');
+
+    @media (max-width: 767px) {
+      background-image: url('/images/sub/subTop/sub-top-clinic-mob.webp');
+    }
+  }
+
   &.bg-scan-ulthera {
     background-image: url('/images/sub/subTop/sub-top-scanulthera.webp');
 

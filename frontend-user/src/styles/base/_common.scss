@@ -743,12 +743,6 @@ input {
   background: $color-gj-white;
 
   .tit-wrap {
-    // max-width: 108rem;
-
-    // &.wide {
-    //   max-width: 144rem;
-    // }
-
     .sub-tit {
       text-align: center;
       font-family: $fahkwang;
@@ -778,6 +772,10 @@ input {
       font-weight: 400;
       line-height: 150%;
       color: $color-gray-900;
+
+      &.small-tit {
+        font-size: 3.2rem;
+      }
 
       span {
         color: $color-shadow;
@@ -846,6 +844,10 @@ input {
       .tit {
         margin-top: 0.8rem;
         font-size: 2rem;
+      
+        &.small-tit {
+          font-size: 2rem;
+        }
       }
 
       .txt {
@@ -1430,7 +1432,7 @@ body {
           @include pos($type: absolute, $top: 0);
           clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
           height: 100%;
-          
+
           &:first-child {
             clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
           }
@@ -3096,6 +3098,227 @@ body {
   }
 }
 
+.academic-press-section {
+  .content {
+    @include flex($justify: space-between);
+    // gap: 7rem;
+    margin-top: 10rem;
+    width: 100%;
+    .left-box {
+      @include flex();
+      align-self: flex-start;
+      gap: 2.1rem;
+
+      .btn-date {
+        height: 8rem;
+        overflow: hidden;
+        font-family: $fahkwang;
+        font-size: 8rem;
+        font-weight: 300;
+        line-height: 100%;
+        color: $color-gray-900;
+        span {
+          color: $color-shadow;
+        }
+
+        .year {
+          @include flex();
+          height: 8rem;
+        }
+
+        .rolling-wrap {
+          transition: transform 0.3s ease;
+
+          span {
+            display: block;
+          }
+        }
+      }
+      .remote-btn-wrap {
+        .remote-btn {
+          display: block;
+          width: 3.6rem;
+          height: 3.6rem;
+          background: url('/images/sub/icon-academic-press-arrow.svg') no-repeat 0 / cover;
+          &.next {
+            transform: rotate(180deg);
+          }
+        }
+      }
+    }
+    .right-box {
+      .year-item-list {
+        display: none;
+
+        &.active {
+          display: block;
+        }
+      }
+
+      .list {
+        @include pos($type: relative);
+        padding: 0 0 6rem 6.3rem;
+
+        .line {
+          @include pos($type: absolute, $top: 0.9rem, $left: 0);
+          width: 1px;
+          height: calc(100% - 0.9rem);
+          background: $color-cotton;
+        }
+
+        &::after {
+          @include pos($type: absolute, $left: -0.5rem, $top: 0.4rem);
+          content: '';
+          width: 1rem;
+          height: 1rem;
+          border-radius: 9999px;
+          background: $color-shadow;
+        }
+
+        &::before {
+          @include pos($type: absolute, $left: -0.9rem);
+          content: '';
+          width: 1.8rem;
+          height: 1.8rem;
+          border-radius: 9999px;
+          background: rgba(152, 118, 84, 0.2);
+        }
+
+        .item-wrap {
+          @include flex();
+          gap: 4rem;
+        }
+
+        .swiper-box {
+          @include pos($type: relative);
+          flex-shrink: 0;
+          width: 64rem;
+
+          .img-box {
+            width: 100%;
+          }
+
+          .slide-btn-wrap {
+            .slide-btn {
+              @include pos($type: absolute, $top: 50%);
+              z-index: 1;
+              transform: translateY(-50%);
+              width: 2.4rem;
+              height: 2.4rem;
+              background: url('/images/sub/icon-academic-swiper-arrow.svg') no-repeat 0 / cover;
+
+              &.prev {
+                left: 1.2rem;
+              }
+              &.next {
+                right: 1.2rem;
+                transform: translateY(-50%) rotate(180deg);
+              }
+            }
+          }
+        }
+
+        .info-box {
+          margin-top: 0.8rem;
+          width: 36rem;
+          .tit {
+            font-size: 2rem;
+            font-weight: 500;
+            line-height: 150%;
+            letter-spacing: -0.8px;
+            color: $color-gray-800;
+          }
+          .date {
+            margin-top: 1.2rem;
+            font-family: 'Bricolage Grotesque';
+            font-size: 1.8rem;
+            font-weight: 300;
+            line-height: 100%;
+            letter-spacing: 0.72px;
+            color: $color-gray-700;
+          }
+          .txt {
+            margin-top: 1.2rem;
+            font-size: 1.8rem;
+            font-weight: 400;
+            line-height: 160%;
+            letter-spacing: -0.36px;
+            color: var(--Gray-700, #404040);
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .academic-press-section {
+    .content {
+      @include flex($direction: column);
+      margin-top: 3rem;
+      
+      .left-box {
+        @include pos($type: relative);
+        @include flex($justify: center);
+        gap: 0;
+        padding: 3.6rem;
+        margin: 0 auto 4rem;
+        .btn-date {
+          font-size: 5rem;
+          height: 5rem;
+          .year {
+            height: 5rem;
+          }
+        }
+        .remote-btn-wrap {
+          .remote-btn {
+            @include pos($type: absolute);
+            &.prev {
+              top: 0;
+              left: 50%;
+              transform: translateX(-50%);
+            }
+            &.next {
+              bottom: 0;
+              left: 50%;
+              transform: translateX(-50%) rotate(180deg);
+            }
+          }
+        }
+      }
+      .right-box {
+        .list {
+          padding: 0 0 3rem 6.3rem;
+          .swiper-box {
+            width: 100%;
+          }
+          .info-box {
+            width: 100%;
+            .tit {
+              font-size: 1.6rem;
+            }
+            .date {
+              margin-top: 0.8rem;
+              font-size: 1.4rem;
+            }
+            .txt {
+              margin-top: 1.2rem;
+              font-size: 1.5rem;
+            }
+          }
+          .item-wrap {
+            @include flex($direction: column);
+            gap: 0;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+}
+
 .location-section {
   margin: 0 auto;
   padding: 14rem 0;
@@ -3235,7 +3458,7 @@ body {
         .hr {
           display: none;
         }
-        
+
         .box-list {
           @include flex($direction: column, $align: flex-start);
           width: 50%;
@@ -3262,7 +3485,6 @@ body {
       }
 
       .info-box {
-       
         width: 100%;
       }
     }
@@ -3274,7 +3496,6 @@ body {
     padding: 6rem 2rem;
 
     .content {
-
       .btn-box {
         .box-list {
           .primary-btn {
@@ -3282,7 +3503,7 @@ body {
           }
         }
       }
-      
+
       .info-box {
         .info-time {
           gap: 2.6rem;
@@ -3455,7 +3676,7 @@ body {
         z-index: 0;
         grid-area: 1 / 1;
         opacity: 0;
-        transition: opcity .6s ease;
+        transition: opcity 0.6s ease;
 
         &.active {
           z-index: 1;
@@ -3477,7 +3698,9 @@ body {
         line-height: 160%;
         letter-spacing: -0.36px;
         color: $color-gray-800;
-        transition: color .3s ease, background-color .3s ease;
+        transition:
+          color 0.3s ease,
+          background-color 0.3s ease;
 
         &.active {
           background: $color-shadow;
@@ -3581,12 +3804,12 @@ body {
         }
       }
     }
-  
+
     .map-box {
       .tab-btn-wrap {
         gap: 0.8rem;
         margin-top: 3rem;
-  
+
         .tab-btn {
           padding: 1rem 2rem;
           font-size: 1.2rem;
@@ -10843,7 +11066,6 @@ body {
             color: $color-gray-800;
           }
         }
-        
       }
     }
   }
@@ -10876,7 +11098,7 @@ body {
         .bg-box {
           padding: 2rem 5rem 3rem;
           width: 50%;
-  
+
           .item-box {
             .item-list {
               .tit {
@@ -10903,7 +11125,7 @@ body {
             & + .item-list {
               margin-top: 1.2rem;
             }
-  
+
             .txt {
               font-size: 1.2rem;
             }
