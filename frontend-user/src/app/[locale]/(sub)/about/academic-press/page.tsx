@@ -18,7 +18,7 @@ import 'swiper/css/effect-fade';
 import { EffectFade, Pagination, Navigation } from 'swiper/modules';
 
 // academicsData.ts
-export const academicsByYear = [
+const academicsByYear = [
   {
     year: 25,
     items: [
