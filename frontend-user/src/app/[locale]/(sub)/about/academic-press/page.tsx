@@ -121,7 +121,7 @@ export const academicsByYear = [
   },
 ];
 
-export default function academicPressPage() {
+export default function AcademicPressPage() {
   const lenis = useLenis();
   const isDevice = useDevice();
 
