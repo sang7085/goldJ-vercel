@@ -1721,6 +1721,135 @@ body {
 .history-section {
   @include pos($type: relative);
 
+  &.type2 {
+    .content {
+      display: block;
+      .roll-con {
+        @include pos($type: relative);
+        @include flex($justify: center);
+        margin-top: 8rem;
+      }
+      .btn-date {
+        height: 8rem;
+        overflow: hidden;
+        font-family: $fahkwang;
+        font-size: 8rem;
+        font-weight: 300;
+        line-height: 100%;
+        color: $color-gray-900;
+        span {
+          color: $color-shadow;
+        }
+
+        .year {
+          @include flex();
+          height: 8rem;
+        }
+
+        .rolling-wrap {
+          transition: transform 0.3s ease;
+
+          span {
+            display: block;
+          }
+        }
+      }
+      .remote-btn-wrap {
+        .remote-btn {
+          display: block;
+          width: 2.2rem;
+          height: 2.2rem;
+          background: url('/images/sub/icon-academic-press-arrow.svg') no-repeat 0 / cover;
+          &.next {
+            transform: rotate(180deg);
+          }
+        }
+      }
+
+      .history-con {
+        @include flex();
+        margin-top: 6rem;
+        
+        .history-box {
+          padding-top: 2rem;
+          overflow-x: auto;
+          width: 100%;
+          .item-list {
+            @include pos($type: relative);
+            // @include flex();
+            display: inline-flex;
+            // display: grid;
+            // grid-template-columns: repeat(4, 1fr);
+            gap: 9.7rem;
+            padding: 0 1.4rem;
+            // width: 100%;
+
+            & + .item-list {
+              margin-top: 8.3rem;
+            }
+
+            &::before {
+              @include pos($type: absolute, $left: 0);
+              content: "";
+              width: calc(100%);
+              height: 1px;
+              background: $color-shadow;
+            }
+
+            .item {
+              @include pos($type: relative);
+              width: 28rem;
+
+              &::after {
+                @include pos($type: absolute, $top: -5px, $left: 50%, $transX: -50%);
+                content: "";
+                display: block;
+                width: 1rem;
+                height: 1rem;
+                background: $color-shadow;
+                border-radius: 9999px;
+              }
+              &::before {
+                @include pos($type: absolute, $top: -9px, $left: 50%, $transX: -50%);
+                content: "";
+                display: block;
+                width: 1.8rem;
+                height: 1.8rem;
+                background: rgba(152, 118, 84, 0.20);
+                border-radius: 9999px;
+              }
+
+              .item-info {
+                margin-top: 3.6rem;
+                .tit {
+                  margin-top: 3rem;
+                  text-align: center;
+                  font-family: $fahkwang;
+                  font-size: 2.8rem;
+                  font-weight: 300;
+                  line-height: 120%;
+                  color: $color-gray-800;
+                }
+                .img-box {
+                  margin-top: 1.2rem;
+                  width: 28rem;
+                }
+                .txt {
+                  margin-top: 1.2rem;
+                  font-size: 1.8rem;
+                  font-weight: 400;
+                  line-height: 160%;
+                  letter-spacing: -0.36px;
+                  color: $color-gray-700;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
   .content {
     @include flex($justify: space-between);
     gap: 10rem;
@@ -1804,6 +1933,78 @@ body {
   .history-section {
     padding: 10rem 2rem;
 
+    &.type2 {
+      padding: 10rem 0 10rem 2rem;
+      width: 100%;
+      .content {
+        .roll-con {
+          padding: 3.8rem 0;
+          margin-top: 3rem;
+
+          .btn-date {
+            font-size: 5rem;
+            height: 5rem;
+            .year {
+              height: 5rem;
+            }
+          }
+          .remote-btn-wrap {
+            .remote-btn {
+              @include pos($type: absolute);
+              &.prev {
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+              }
+              &.next {
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%) rotate(180deg);
+              }
+            }
+          }
+        }
+        .history-con {
+          margin-top: 1rem;
+          .history-box {
+            @include flex();
+            padding-right: 2rem;
+
+            .item-list {
+              gap: 5rem;
+              border-top: 1px solid $color-shadow;
+
+              &::before {
+                display: none;
+              }
+
+              & + .item-list {
+                padding-left: 3.6rem;
+                margin-top: 0;
+              }
+              
+              .item {
+                width: 21rem;
+                .item-info {
+                  .tit {
+                    font-size: 1.8rem;
+                  }
+                  .img-box {
+                    margin-top: 0.8rem;
+                    width: 21rem;
+                  }
+                  .txt{
+                    margin-top: 0.8rem;
+                    font-size: 1.5rem;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
     .content {
       display: block;
 
@@ -1838,6 +2039,10 @@ body {
 @media (max-width: 767px) {
   .history-section {
     padding: 0 2rem 6rem;
+
+    &.type2 {
+      padding: 6rem 0 6rem 2rem;
+    }
 
     .content {
       .year-wrap {
@@ -3273,6 +3478,8 @@ body {
         .remote-btn-wrap {
           .remote-btn {
             @include pos($type: absolute);
+            width: 2.2rem;
+            height: 2.2rem;
             &.prev {
               top: 0;
               left: 50%;
@@ -4401,218 +4608,6 @@ body {
 
       .primary-btn {
         margin-top: 3rem;
-      }
-    }
-  }
-}
-
-.core-value-section {
-  max-width: 100%;
-  background: $color-ivory;
-
-  .content {
-    @include pos($type: relative);
-    max-width: 144rem;
-    width: 100%;
-
-    .coreval-swiper {
-      .btn-wrap {
-        @include pos($type: absolute, $bottom: 4.2rem, $right: 40.2rem);
-        @include flex();
-        z-index: 1;
-        gap: 0.8rem;
-
-        .btn-prev {
-          width: 2.8rem;
-          height: 2.8rem;
-          background: url('/images/sub/icon-core-value-arrow.svg') no-repeat 0 / cover;
-        }
-
-        .btn-next {
-          transform: rotate(180deg);
-          width: 2.8rem;
-          height: 2.8rem;
-          background: url('/images/sub/icon-core-value-arrow.svg') no-repeat 0 / cover;
-        }
-
-        .swiper-button-disabled {
-          opacity: 0.3;
-          pointer-events: none;
-        }
-      }
-    }
-
-    .coreval-list {
-      @include flex();
-      gap: 14.4rem;
-      width: 100%;
-    }
-
-    .left-box {
-      .img-box {
-        width: 100%;
-      }
-    }
-
-    .right-box {
-      margin-top: 4.2rem;
-      flex-shrink: 0;
-      width: 46.6rem;
-
-      .tit-wrap {
-        .sub-tit {
-          text-align: left;
-        }
-
-        .tit {
-          text-align: left;
-        }
-      }
-
-      .img-box {
-        @include pos($type: relative);
-        margin-top: 5rem;
-        width: 8rem;
-        height: 8rem;
-      }
-
-      .txt-box {
-        margin-top: 3rem;
-
-        .tit {
-          font-size: 2rem;
-          font-weight: 500;
-          line-height: 150%;
-          color: $color-gray-800;
-        }
-
-        .txt {
-          margin-top: 0.8rem;
-          font-size: 1.8rem;
-          font-weight: 400;
-          line-height: 160%;
-          color: $color-gray-700;
-        }
-      }
-    }
-  }
-}
-
-@media (max-width: 1023px) {
-  .core-value-section {
-    padding: 10rem 2rem;
-    width: 100%;
-
-    .content {
-      .coreval-swiper {
-        .btn-wrap {
-          @include pos($type: absolute, $bottom: 4.2rem, $right: 55.2rem);
-        }
-      }
-
-      .coreval-list {
-        gap: 4rem;
-        width: 100%;
-      }
-
-      .right-box {
-        margin-top: 0;
-        width: 50%;
-
-        .tit-wrap {
-          .sub-tit {
-            font-size: 1.4rem;
-          }
-
-          .tit {
-            font-size: 2rem;
-          }
-        }
-
-        .img-box {
-          margin-top: 3rem;
-          width: 6rem;
-          height: 6rem;
-        }
-
-        .txt-box {
-          margin-top: 3rem;
-
-          .tit {
-            font-size: 1.6rem;
-          }
-
-          .txt {
-            font-size: 1.5rem;
-          }
-        }
-      }
-    }
-  }
-}
-
-@media (max-width: 767px) {
-  .core-value-section {
-    padding: 6rem 2rem;
-
-    .content {
-      margin-top: 3rem;
-
-      .coreval-swiper {
-        padding-bottom: 5.4rem;
-
-        .btn-wrap {
-          @include pos($type: absolute, $bottom: 0, $right: unset, $left: 50%, $transX: -50%);
-          gap: 2rem;
-
-          .btn-prev {
-            width: 2.4rem;
-            height: 2.4rem;
-            background: url('/images/sub/icon-core-value-arrow.svg') no-repeat 0 / cover;
-          }
-
-          .btn-next {
-            transform: rotate(180deg);
-            width: 2.4rem;
-            height: 2.4rem;
-            background: url('/images/sub/icon-core-value-arrow.svg') no-repeat 0 / cover;
-          }
-
-          .swiper-button-disabled {
-            opacity: 0.3;
-            pointer-events: none;
-          }
-        }
-      }
-
-      .coreval-list {
-        @include flex($direction: column);
-        gap: 4rem;
-        width: 100%;
-      }
-
-      .right-box {
-        margin: 0 auto;
-        width: 100%;
-        text-align: center;
-
-        .img-box {
-          margin-top: 0;
-          left: 50%;
-          transform: translateX(-50%);
-        }
-
-        .txt-box {
-          margin-top: 3rem;
-
-          .tit {
-            font-size: 1.6rem;
-          }
-
-          .txt {
-            font-size: 1.5rem;
-          }
-        }
       }
     }
   }

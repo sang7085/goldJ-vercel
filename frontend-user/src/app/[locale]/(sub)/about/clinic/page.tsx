@@ -5,6 +5,7 @@ import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
 import Image from 'next/image';
 import Link from 'next/link';
+import CoreValueSection from '@/components/sub/CoreValueSection/page';
 
 // plugin
 import AOS from 'aos';
@@ -93,184 +94,306 @@ const philTxt = [
 ];
 
 // history section data
-const historyData = [
-  // 달마다 느는 구조
-  {
-    year: 2022,
-    // month: '03',
-    items: [
-      {
-        txt: ['골드제이의원 개원'],
-        img: '',
-      },
-    ],
-  },
-  {
-    year: 2023,
-    // month: '01',
-    items: [
-      {
-        txt: ['휴젤 프로토콜 개발센터 파트너 선정 & 바이리즌 심포지엄 SPEAKER'],
-        img: '',
-      },
-      {
-        txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
-        img: '/images/sub/img-history01.jpg',
-      },
-      {
-        txt: ['가로확장입술필러 커스텀 입술필러 프로그램 개발'],
-        img: '',
-      },
-      {
-        txt: ['필러 시술 월 500cc 돌파'],
-        img: '',
-      },
-    ],
-  },
-  {
-    year: 2024,
-    // month: '08',
-    items: [
-      {
-        txt: ['Atlas Aesthetics 저널 입술필러 집필'],
-        img: '',
-      },
-      {
-        txt: ['갈더마 레스틸렌입술 & 눈밑 Case Sharing 필러 대표 강연'],
-        img: '/images/sub/img-history02.jpg',
-      },
-      {
-        txt: ['갈더마 레스틸렌 아이라이트 런칭 심포지엄 런칭 멤버 아이라이트 SPEAKER'],
-        img: '/images/sub/img-history03.jpg',
-      },
-      {
-        txt: ['골드제이의원 이현주 대표원장, ‘탑어워즈 한국인물대상’ 수상'],
-        img: '',
-      },
-      {
-        txt: ['탑어워즈(Top Awards) 의료계·필러실리프팅부문 대상'],
-        img: '/images/sub/img-history04.jpg',
-      },
-      {
-        txt: ['브라이트아이즈 커스텀 눈밑시술 프로그램 개발'],
-        img: '',
-      },
-      {
-        txt: ['필러 시술 월 800cc 돌파'],
-        img: '',
-      },
-      {
-        txt: ['MBC 오늘N 입술노화편 자문 출연'],
-        img: '/images/sub/img-history05.jpg',
-      },
-      {
-        txt: ['콜라겐 센터 설립. 티베룩, 튠베룩 콜라겐 프로그램 개발 및 특허 상표권 등록'],
-        img: '',
-      },
-    ],
-  },
-  {
-    year: 2025,
-    // month: '08',
-    items: [
-      {
-        txt: ['필러 시술 월 1000cc 돌파'],
-        img: '',
-      },
-      {
-        txt: ['골드제이의원 확장개원'],
-        img: '/images/sub/img-history06.jpg',
-      },
-      {
-        txt: ['멀츠 벨로테로 BEC 선정 필러 가이드라인 시술법 공동 집필'],
-        img: '',
-      },
-      {
-        txt: ['멀츠 레디어스 트레이닝 센터 지정 및 MEX 라이브 세미나 진행'],
-        img: '/images/sub/img-history07.jpg',
-      },
-      {
-        txt: ['갈더마 "SKIN GALLERY“ 성수팝업 입술필러 대표 강연'],
-        img: '/images/sub/img-history08.jpg',
-      },
-      {
-        txt: ['갈더마 스킨부스터 런칭 멤버 참여 journey of glow SPEAKER'],
-        img: '/images/sub/img-history09.jpg',
-      },
-      {
-        txt: ['갈더마 스킨부스터 런칭 멤버 참여 journey of glow SPEAKER'],
-        img: '/images/sub/img-history09.jpg',
-      },
-      {
-        txt: ['커스텀 리프팅 프로그램 개발 (스캔 울쎄라 / 웜업 써마지)'],
-        img: '',
-      },
-      {
-        txt: ['바임 글로벌 쥬베룩 주피터 심포지엄 쥬베룩 강연'],
-        img: '/images/sub/img-history10.jpg',
-      },
-      {
-        txt: ['가로확장입술필러 터치업키스 특허 상표권 등록'],
-        img: '',
-      },
-      {
-        txt: ['갈더마 HERO NIGHT 입술필러 대표 강연'],
-        img: '/images/sub/img-history11.jpg',
-      },
-      {
-        txt: ['Atlas Aesthetics 저널 레스틸렌 스킨부스터 비탈라이트 스페셜 에디터'],
-        img: '/images/sub/img-history12.jpg',
-      },
-      {
-        txt: ['브라이트아이즈 특허 상표권 등록'],
-        img: '',
-      },
-      {
-        txt: ['멀츠 벨로테로 엑스퍼트 심포지엄 필러 대표 강연'],
-        img: '/images/sub/img-history13.jpg',
-      },
-    ],
-  },
-];
+// const historyData = [
+//   // 달마다 느는 구조
+//   {
+//     year: 2022,
+//     // month: '03',
+//     items: [
+//       {
+//         txt: ['골드제이의원 개원'],
+//         img: '',
+//       },
+//     ],
+//   },
+//   {
+//     year: 2023,
+//     // month: '01',
+//     items: [
+//       {
+//         txt: ['휴젤 프로토콜 개발센터 파트너 선정 & 바이리즌 심포지엄 SPEAKER'],
+//         img: '',
+//       },
+//       {
+//         txt: ['갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER'],
+//         img: '/images/sub/img-history01.jpg',
+//       },
+//       {
+//         txt: ['가로확장입술필러 커스텀 입술필러 프로그램 개발'],
+//         img: '',
+//       },
+//       {
+//         txt: ['필러 시술 월 500cc 돌파'],
+//         img: '',
+//       },
+//     ],
+//   },
+//   {
+//     year: 2024,
+//     // month: '08',
+//     items: [
+//       {
+//         txt: ['Atlas Aesthetics 저널 입술필러 집필'],
+//         img: '',
+//       },
+//       {
+//         txt: ['갈더마 레스틸렌입술 & 눈밑 Case Sharing 필러 대표 강연'],
+//         img: '/images/sub/img-history02.jpg',
+//       },
+//       {
+//         txt: ['갈더마 레스틸렌 아이라이트 런칭 심포지엄 런칭 멤버 아이라이트 SPEAKER'],
+//         img: '/images/sub/img-history03.jpg',
+//       },
+//       {
+//         txt: ['골드제이의원 이현주 대표원장, ‘탑어워즈 한국인물대상’ 수상'],
+//         img: '',
+//       },
+//       {
+//         txt: ['탑어워즈(Top Awards) 의료계·필러실리프팅부문 대상'],
+//         img: '/images/sub/img-history04.jpg',
+//       },
+//       {
+//         txt: ['브라이트아이즈 커스텀 눈밑시술 프로그램 개발'],
+//         img: '',
+//       },
+//       {
+//         txt: ['필러 시술 월 800cc 돌파'],
+//         img: '',
+//       },
+//       {
+//         txt: ['MBC 오늘N 입술노화편 자문 출연'],
+//         img: '/images/sub/img-history05.jpg',
+//       },
+//       {
+//         txt: ['콜라겐 센터 설립. 티베룩, 튠베룩 콜라겐 프로그램 개발 및 특허 상표권 등록'],
+//         img: '',
+//       },
+//     ],
+//   },
+//   {
+//     year: 2025,
+//     // month: '08',
+//     items: [
+//       {
+//         txt: ['필러 시술 월 1000cc 돌파'],
+//         img: '',
+//       },
+//       {
+//         txt: ['골드제이의원 확장개원'],
+//         img: '/images/sub/img-history06.jpg',
+//       },
+//       {
+//         txt: ['멀츠 벨로테로 BEC 선정 필러 가이드라인 시술법 공동 집필'],
+//         img: '',
+//       },
+//       {
+//         txt: ['멀츠 레디어스 트레이닝 센터 지정 및 MEX 라이브 세미나 진행'],
+//         img: '/images/sub/img-history07.jpg',
+//       },
+//       {
+//         txt: ['갈더마 "SKIN GALLERY“ 성수팝업 입술필러 대표 강연'],
+//         img: '/images/sub/img-history08.jpg',
+//       },
+//       {
+//         txt: ['갈더마 스킨부스터 런칭 멤버 참여 journey of glow SPEAKER'],
+//         img: '/images/sub/img-history09.jpg',
+//       },
+//       {
+//         txt: ['갈더마 스킨부스터 런칭 멤버 참여 journey of glow SPEAKER'],
+//         img: '/images/sub/img-history09.jpg',
+//       },
+//       {
+//         txt: ['커스텀 리프팅 프로그램 개발 (스캔 울쎄라 / 웜업 써마지)'],
+//         img: '',
+//       },
+//       {
+//         txt: ['바임 글로벌 쥬베룩 주피터 심포지엄 쥬베룩 강연'],
+//         img: '/images/sub/img-history10.jpg',
+//       },
+//       {
+//         txt: ['가로확장입술필러 터치업키스 특허 상표권 등록'],
+//         img: '',
+//       },
+//       {
+//         txt: ['갈더마 HERO NIGHT 입술필러 대표 강연'],
+//         img: '/images/sub/img-history11.jpg',
+//       },
+//       {
+//         txt: ['Atlas Aesthetics 저널 레스틸렌 스킨부스터 비탈라이트 스페셜 에디터'],
+//         img: '/images/sub/img-history12.jpg',
+//       },
+//       {
+//         txt: ['브라이트아이즈 특허 상표권 등록'],
+//         img: '',
+//       },
+//       {
+//         txt: ['멀츠 벨로테로 엑스퍼트 심포지엄 필러 대표 강연'],
+//         img: '/images/sub/img-history13.jpg',
+//       },
+//     ],
+//   },
+// ];
 
-// core-value section data
-const coreValueData = [
+const historyData = [
   {
-    iconImg: '/images/sub/icon-core-value01.svg',
-    img: '/images/sub/img-core-value01.jpg',
-    imgMob: '/images/sub/img-core-value01-mob.jpg',
-    tit: '1. 황금비율을 향한 원장님의 진심 어린 1:1 디자인',
-    txt: (
-      <>
-        골드제이 원장님은 고객님의 이야기를 경청하고, 얼굴 윤곽, 표정 습관, 노화 패턴 등을 손수
-        파악하여 황금비율에 가까운 맞춤 디자인을 직접 설계합니다.
-      </>
-    ),
+    year: 25,
+    pages: [
+      [
+        {
+          year: 2025,
+          img: '/images/sub/img-history25-01.jpg',
+          txt: <>필러 시술 월 1000cc 돌파</>,
+        },
+        {
+          year: 2025,
+          img: '/images/sub/img-history25-02.jpg',
+          txt: <>골드제이의원 확장개원</>,
+        },
+        {
+          year: 2025,
+          img: '/images/sub/img-history25-03.jpg',
+          txt: <>멀츠 벨로테로 BEC 선정 필러 가이드라인 시술법 공동 집필</>,
+        },
+        {
+          year: 2025,
+          img: '/images/sub/img-history25-04.jpg',
+          txt: <>멀츠 레디어스 트레이닝 센터 지정 및 MEX 라이브 세미나 진행</>,
+        },
+      ],
+      [
+        {
+          year: 2025,
+          img: '/images/sub/img-history25-05.jpg',
+          txt: <>갈더마 "SKIN GALLERY“ 성수팝업 입술필러 대표 강연</>,
+        },
+        {
+          year: 2025,
+          img: '/images/sub/img-history25-06.jpg',
+          txt: <>갈더마 스킨부스터 런칭 멤버 참여 journey of glow SPEAKER</>,
+        },
+        {
+          year: 2025,
+          img: '/images/sub/img-history25-07.jpg',
+          txt: <>커스텀 리프팅 프로그램 개발 (스캔 울쎄라 / 웜업 써마지)</>,
+        },
+        {
+          year: 2025,
+          img: '/images/sub/img-history25-08.jpg',
+          txt: <>커스텀 리프팅 프로그램 개발 (스캔 울쎄라 / 웜업 써마지)</>,
+        },
+      ],
+      [
+        {
+          year: 2025,
+          img: '/images/sub/img-history25-09.jpg',
+          txt: <>갈더마 "SKIN GALLERY“ 성수팝업 입술필러 대표 강연</>,
+        },
+        {
+          year: 2025,
+          img: '/images/sub/img-history25-10.jpg',
+          txt: <>갈더마 스킨부스터 런칭 멤버 참여 journey of glow SPEAKER</>,
+        },
+        {
+          year: 2025,
+          img: '/images/sub/img-history25-11.jpg',
+          txt: <>갈더마 HERO NIGHT 입술필러 대표 강연</>,
+        },
+        {
+          year: 2025,
+          img: '/images/sub/img-history25-12.jpg',
+          txt: <>갈더마 HERO NIGHT 입술필러 대표 강연</>,
+        },
+      ],
+      [
+        {
+          year: 2025,
+          img: '/images/sub/img-history25-13.jpg',
+          txt: <>브라이트아이즈 특허 상표권 등록</>,
+        },
+        {
+          year: 2025,
+          img: '/images/sub/img-history25-14.jpg',
+          txt: <>멀츠 벨로테로 엑스퍼트 심포지엄 필러 대표 강연</>,
+        },
+      ],
+    ],
   },
   {
-    iconImg: '/images/sub/icon-core-value02.svg',
-    img: '/images/sub/img-core-value02.jpg',
-    imgMob: '/images/sub/img-core-value02-mob.jpg',
-    tit: '2. 눈에 보이는 과학적 정밀 시스템',
-    txt: (
-      <>
-        골드제이는 감(感)에 의존하지 않습니다. 초음파를 비롯한 전문 진단 장비를 활용하여 피부 속
-        상태를 정확하게 측정합니다.
-      </>
-    ),
+    year: 24,
+    pages: [
+      [
+        {
+          year: 2024,
+          img: '/images/sub/img-history24-01.jpg',
+          txt: <>Atlas Aesthetics 저널 입술필러 집필</>,
+        },
+        {
+          year: 2024,
+          img: '/images/sub/img-history24-02.jpg',
+          txt: <>갈더마 레스틸렌 입술 & 눈밑 Case Sharing 필러 대표 강연</>,
+        },
+        {
+          year: 2024,
+          img: '/images/sub/img-history24-03.jpg',
+          txt: <>갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER</>,
+        },
+        {
+          year: 2024,
+          img: '/images/sub/img-history24-04.jpg',
+          txt: <>골드제이의원 이현주 대표원장, ‘탑어워즈 한국인물대상’ 수상 | 탑어워즈(Top Awards) 의료계·필러실리프팅부문 대상</>,
+        },
+      ],
+      [
+        {
+          year: 2024,
+          img: '/images/sub/img-history24-05.jpg',
+          txt: <>브라이트아이즈 커스텀 눈밑시술 프로그램 개발</>,
+        },
+        {
+          year: 2024,
+          img: '/images/sub/img-history24-06.jpg',
+          txt: <>필러 시술 월 800cc 돌파</>,
+        },
+        {
+          year: 2024,
+          img: '/images/sub/img-history24-07.jpg',
+          txt: <>MBC 오늘N 입술노화편 자문 출연</>,
+        },
+        {
+          year: 2024,
+          img: '/images/sub/img-history24-08.jpg',
+          txt: <>콜라겐 센터 설립. 티베룩, 튠베룩 콜라겐 프로그램 개발 및 특허 상표권 등록</>,
+        },
+      ],
+    ],
   },
   {
-    iconImg: '/images/sub/icon-core-value03.svg',
-    img: '/images/sub/img-core-value03.jpg',
-    imgMob: '/images/sub/img-core-value03-mob.jpg',
-    tit: '3. 안전하고 섬세한 시술로 완성하는 자연스러운 결과',
-    txt: (
-      <>
-        진단과 디자인이 아무리 좋아도 시술이 섬세하지 못하면 부자연스럽습니다. 골드제이 원장님은
-        정밀 진단 데이터를 바탕으로 오차 없는 정교한 테크닉을 적용합니다.
-      </>
-    ),
-  },
+    year: 23,
+    pages: [
+      [
+        {
+          year: 2022,
+          img: '/images/sub/img-history22-01.jpg',
+          txt: <>골드제이의원 개원</>,
+        },
+        {
+          year: 2023,
+          img: '/images/sub/img-history23-01.jpg',
+          txt: <>휴젤 프로토콜 개발센터 파트너 선정 & 바이리즌 심포지엄 SPEAKER</>,
+        },
+        {
+          year: 2023,
+          img: '/images/sub/img-history23-02.jpg',
+          txt: <>갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER</>,
+        },
+        {
+          year: 2023,
+          img: '/images/sub/img-history23-03.jpg',
+          txt: <>가로확장입술필러 커스텀 입술필러 프로그램 개발</>,
+        },
+      ],
+    ],
+  }
 ];
 
 export default function ClinicPage() {
@@ -290,8 +413,13 @@ export default function ClinicPage() {
   const infoRefs = useRef<(HTMLElement | null)[]>([]);
 
   // history 관련
-  const yearRef = useRef<any>(null);
-  const historyItemRefs = useRef<any[]>([]);
+  // const yearRef = useRef<any>(null);
+  // const historyItemRefs = useRef<any[]>([]);
+
+  // history type2
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const total = historyData.length;
+  const currentYearData = historyData[currentIndex];
 
   // Aos
   useEffect(() => {
@@ -386,42 +514,42 @@ export default function ClinicPage() {
   }, []);
 
   // history
-  useEffect(() => {
-    if (!yearRef.current) return;
+  // useEffect(() => {
+  //   if (!yearRef.current) return;
 
-    const devicePointStart =
-      isDevice === 'pc' ? 'top +=15%' : isDevice === 'tablet' ? 'top +=30%' : 'top +=30%';
+  //   const devicePointStart =
+  //     isDevice === 'pc' ? 'top +=15%' : isDevice === 'tablet' ? 'top +=30%' : 'top +=30%';
 
-    const devicePointEnd =
-      isDevice === 'pc' ? 'bottom +=15%' : isDevice === 'tablet' ? 'bottom +=30%' : 'bottom +=30%';
+  //   const devicePointEnd =
+  //     isDevice === 'pc' ? 'bottom +=15%' : isDevice === 'tablet' ? 'bottom +=30%' : 'bottom +=30%';
 
-    historyItemRefs.current.forEach((el: HTMLElement | null) => {
-      if (!el) return;
+  //   historyItemRefs.current.forEach((el: HTMLElement | null) => {
+  //     if (!el) return;
 
-      gsap.to(
-        {},
-        {
-          scrollTrigger: {
-            trigger: el,
-            start: devicePointStart,
-            end: devicePointEnd,
-            onEnter: () => {
-              const year = el.getAttribute('data-year');
-              if (year && yearRef.current) {
-                yearRef.current.textContent = year;
-              }
-            },
-            onEnterBack: () => {
-              const year = el.getAttribute('data-year');
-              if (year && yearRef.current) {
-                yearRef.current.textContent = year;
-              }
-            },
-          },
-        }
-      );
-    });
-  }, []);
+  //     gsap.to(
+  //       {},
+  //       {
+  //         scrollTrigger: {
+  //           trigger: el,
+  //           start: devicePointStart,
+  //           end: devicePointEnd,
+  //           onEnter: () => {
+  //             const year = el.getAttribute('data-year');
+  //             if (year && yearRef.current) {
+  //               yearRef.current.textContent = year;
+  //             }
+  //           },
+  //           onEnterBack: () => {
+  //             const year = el.getAttribute('data-year');
+  //             if (year && yearRef.current) {
+  //               yearRef.current.textContent = year;
+  //             }
+  //           },
+  //         },
+  //       }
+  //     );
+  //   });
+  // }, []);
 
   return (
     <>
@@ -749,7 +877,7 @@ export default function ClinicPage() {
       </div>
       {/* sub Specialty section end */}
       {/* sub History section start */}
-      <div className="history-section con-1440">
+      {/* <div className="history-section con-1440">
         <div className="content">
           <div className="year-wrap">
             <div className="tit-wrap">
@@ -770,7 +898,6 @@ export default function ClinicPage() {
                 }}
                 key={i}
               >
-                {/* <div className="month">{item.month}</div> */}
                 <div className="info-box">
                   {item.items.map((block, j) => (
                     <div className="info-list" key={j}>
@@ -792,6 +919,70 @@ export default function ClinicPage() {
             ))}
           </div>
         </div>
+      </div> */}
+      <div className="history-section con-1440 tit-sec type2">
+        <div className="tit-wrap">
+          <div className="sub-tit">Gold J History</div>
+          <div className="tit">
+            골드제이는 멈추지 않는 연구로, <br />
+            오늘도 새로운 기록을 이어갑니다.
+          </div>
+        </div>
+        <div className="content">
+          <div className="roll-con">
+            <div className="btn-date">
+              <div className="year">
+                <p>20</p>
+                <div
+                  className="rolling-wrap"
+                  style={{
+                    transform: `translateY(-${currentIndex * 100}%)`,
+                  }}
+                >
+                  {historyData.map((item, index) => (
+                    <span key={index}>{item.year}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="remote-btn-wrap">
+              <button
+                className="remote-btn prev"
+                onClick={() => {
+                  setCurrentIndex((prev) => (prev - 1 + total) % total);
+                }}
+              ></button>
+
+              <button
+                className="remote-btn next"
+                onClick={() => {
+                  setCurrentIndex((prev) => (prev + 1) % total);
+                }}
+              ></button>
+            </div>
+          </div>
+          <div className="history-con">
+            <div className="history-box">
+              {currentYearData?.pages.map((page, pageIndex) => (
+                <div className="item-list" key={pageIndex}>
+                  {page.map((item, i) => (
+                    <div className="item" key={i}>
+                      <div className="item-info">
+                        <div className="tit">{item.year}</div>
+
+                        <div className="img-box">
+                          <Image src={item.img} alt="" width={280} height={170} />
+                        </div>
+
+                        <p className="txt">{item.txt}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
       {/* sub History section end */}
       {/* coreValue section start */}
@@ -801,49 +992,7 @@ export default function ClinicPage() {
           <div className="tit">골드제이의원의 핵심가치</div>
         </div>
         <div className="content">
-          <Swiper
-            modules={[EffectFade, Pagination, Navigation]}
-            className="coreval-swiper"
-            effect="fade"
-            fadeEffect={{ crossFade: true }}
-            slidesPerView={1}
-            navigation={{
-              nextEl: '.btn-next',
-              prevEl: '.btn-prev',
-            }}
-          >
-            {coreValueData.map((item, i) => (
-              <SwiperSlide className="coreval-list" key={i}>
-                <div className="left-box box-area">
-                  <div className="img-box">
-                    <Image
-                      src={`${isDevice === 'pc' ? item.img : item.imgMob}`}
-                      alt=""
-                      width={832}
-                      height={539}
-                    />
-                  </div>
-                </div>
-                <div className="right-box box-area">
-                  <div className="tit-wrap only-pc">
-                    <div className="sub-tit">Core Values of Gold J Clinic</div>
-                    <div className="tit">골드제이의원의 핵심가치</div>
-                  </div>
-                  <div className="img-box">
-                    <Image src={item.iconImg} alt="" fill />
-                  </div>
-                  <div className="txt-box">
-                    <div className="tit">{item.tit}</div>
-                    <p className="txt">{item.txt}</p>
-                  </div>
-                </div>
-              </SwiperSlide>
-            ))}
-            <div className="btn-wrap">
-              <button className="btn-prev"></button>
-              <button className="btn-next"></button>
-            </div>
-          </Swiper>
+          <CoreValueSection />
         </div>
       </div>
       {/* coreValue section end */}
