@@ -45,7 +45,7 @@ export default function HomePage() {
 
       <HeroSection onReady={() => setHeroReady(true)} />
 
-      {heroReady && (
+      {true && (
         <>
           <SketchVideoSection />
           <LiftingFillerSec />
