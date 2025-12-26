@@ -10,6 +10,7 @@ import Image from 'next/image';
 import { useAtomValue } from 'jotai';
 import { isIntroFinishedAtom } from '@/stores/uiAtoms';
 import { useDevice } from '@/hooks/useDevice';
+import { usePathname } from 'next/navigation';
 import { detectScrollDirection } from '@/lib/utils/scrollDetector';
 
 // 푸터 모달
@@ -38,6 +39,8 @@ export default function Footer() {
   // 비급여 수가표 불러오기
   const setPaymentOpen = useSetAtom(paymentModalAtom);
 
+  const pathname = usePathname();
+
   useEffect(() => {
     const handleScroll = () => {
       const currentScroll = Math.max(window.scrollY, 0);
@@ -60,13 +63,16 @@ export default function Footer() {
   };
 
   useEffect(() => {
-    if (isIntroFinished) {
+    const segments = pathname.split('/').filter(Boolean);
+    const isHome = segments.length === 0 || segments.length === 1;
+  
+    if (!isHome || isIntroFinished) {
       gsap.to(quickCardRef.current, {
         opacity: 1,
         delay: 3.5,
       });
     }
-  }, [isIntroFinished]); // 마운트시점엔 true여서 배열에 finished 된걸 알려줘야됌
+  }, [isIntroFinished, pathname]);
 
   return (
     <>

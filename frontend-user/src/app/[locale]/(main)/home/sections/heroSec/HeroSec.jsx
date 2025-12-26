@@ -1,16 +1,16 @@
 'use client';
-import { use, useEffect, useRef, useState } from 'react';
+
+import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import Link from 'next/link';
 import Image from 'next/image';
-import { isIntroFinishedAtom } from '@/stores/uiAtoms';
 import { useAtomValue } from 'jotai';
+import { isIntroFinishedAtom } from '@/stores/uiAtoms';
 import { useDevice } from '@/hooks/useDevice';
-import "./heroSec.scss"
+import './heroSec.scss';
 
-export default function HeroSection() {
+export default function HeroSection({ onReady }) {
   const isIntroFinished = useAtomValue(isIntroFinishedAtom);
-
   const isDevice = useDevice();
 
   const introImgRef01 = useRef();
@@ -28,111 +28,106 @@ export default function HeroSection() {
   const sketchRef03 = useRef();
 
   useEffect(() => {
-    if (isIntroFinished) {
-      const tl = gsap.timeline();
-      tl.to(introImgRef01.current, {
+    if (!isIntroFinished) return;
+
+    const viewed =
+      typeof window !== 'undefined' &&
+      sessionStorage.getItem('INTRO_VIEWED') === 'true';
+
+    // ✅ 재방문 → 즉시 세팅
+    if (viewed) {
+      gsap.set(introImgRef01.current, {
         bottom: '12.1rem',
-        left: isDevice === 'pc' ? '-3.5rem' : '-3.5rem',
+        left: '-3.5rem',
+        scale: 1,
+      });
+
+      gsap.set(introImgRef02.current, {
+        top: '5.6rem',
+        left: '7rem',
+        scale: 1,
+        opacity: isDevice === 'pc' ? 1 : 0,
+        rotate: 0,
+      });
+
+      gsap.set(introImgRef0301.current, {
+        bottom: '9.3rem',
+        right: '20.1rem',
+        scale: 1,
+        opacity: isDevice === 'pc' ? 1 : 0,
+      });
+
+      gsap.set(introImgRef0302.current, {
+        bottom: '3.3rem',
+        right: '4.1rem',
+        scale: 1,
+        opacity: isDevice === 'pc' ? 1 : 0,
+      });
+
+      gsap.set(
+        [
+          opacityRef02.current,
+          opacityRef03.current,
+          opacityRef04.current,
+          opacityRef05.current,
+        ],
+        { opacity: 1, y: 0 }
+      );
+
+      gsap.set(
+        [sketchRef01.current, sketchRef02.current, sketchRef03.current],
+        { clipPath: 'inset(0 0% 0 0)' }
+      );
+
+      // 🔥 여기 중요
+      onReady && onReady();
+      return;
+    }
+
+    // ✅ 첫 방문 → Hero 모션
+    const tl = gsap.timeline({
+      onComplete: () => {
+        sessionStorage.setItem('INTRO_VIEWED', 'true');
+        onReady && onReady(); // 🔥 여기
+      },
+    });
+
+    tl.to(introImgRef01.current, {
+      bottom: '12.1rem',
+      left: '-3.5rem',
+      scale: 1,
+      duration: 1.2,
+    })
+      .to(introImgRef02.current, {
+        top: '5.6rem',
+        left: '7rem',
         scale: 1,
         duration: 1.2,
-      })
-        .to(
-          introImgRef02.current,
-          {
-            top: '5.6rem',
-            left: '7rem',
-            scale: 1,
-            duration: 1.2,
-            opacity: isDevice === 'pc' ? 1 : 0,
-          },
-          '<'
-        )
-        .to(
-          introImgRef0301.current,
-          {
-            bottom: '9.3rem',
-            right: '20.1rem',
-            scale: 1,
-            duration: 1.2,
-            opacity: isDevice === 'pc' ? 1 : 0,
-          },
-          '<'
-        )
-        .to(
-          introImgRef0302.current,
-          {
-            bottom: '3.3rem',
-            right: '4.1rem',
-            scale: 1,
-            duration: 1.2,
-            opacity: isDevice === 'pc' ? 1 : 0,
-          },
-          '<'
-        )
-        .to(
-          opacityRef03.current,
-          {
-            opacity: 1,
-            y: 0,
-          },
-          '-=.2'
-        )
-        .to(
-          introImgRef02.current,
-          {
-            rotate: 0,
-            duration: 1.2,
-          },
-          '<'
-        )
-        .to(
-          opacityRef04.current,
-          {
-            opacity: 0.8,
-            y: 0,
-          },
-          `${isDevice === 'pc' ? '-=.2' : '<'}`
-        )
-        .to(
-          opacityRef05.current,
-          {
-            opacity: 1,
-            right: 0,
-            rotate: 0,
-          },
-          '-=.2'
-        )
-        .to(
-          opacityRef02.current,
-          {
-            opacity: 1,
-            y: 0,
-          },
-          '-=.2'
-        )
-        .to(
-          sketchRef01.current,
-          {
-            clipPath: 'inset(0 0% 0 0)',
-          },
-          '-=.2'
-        )
-        .to(
-          sketchRef02.current,
-          {
-            clipPath: 'inset(0 0% 0 0)',
-          },
-          '-=.3'
-        )
-        .to(
-          sketchRef03.current,
-          {
-            clipPath: 'inset(0 0% 0 0)',
-          },
-          '-=.3'
-        );
-    }
-  }, [isIntroFinished]);
+        opacity: isDevice === 'pc' ? 1 : 0,
+      }, '<')
+      .to(introImgRef0301.current, {
+        bottom: '9.3rem',
+        right: '20.1rem',
+        scale: 1,
+        duration: 1.2,
+        opacity: isDevice === 'pc' ? 1 : 0,
+      }, '<')
+      .to(introImgRef0302.current, {
+        bottom: '3.3rem',
+        right: '4.1rem',
+        scale: 1,
+        duration: 1.2,
+        opacity: isDevice === 'pc' ? 1 : 0,
+      }, '<')
+      .to(opacityRef03.current, { opacity: 1, y: 0 }, '-=.2')
+      .to(introImgRef02.current, { rotate: 0, duration: 1.2 }, '<')
+      .to(opacityRef04.current, { opacity: 0.8, y: 0 }, '-=.2')
+      .to(opacityRef05.current, { opacity: 1, right: 0, rotate: 0 }, '-=.2')
+      .to(opacityRef02.current, { opacity: 1, y: 0 }, '-=.2')
+      .to(sketchRef01.current, { clipPath: 'inset(0 0% 0 0)' }, '-=.2')
+      .to(sketchRef02.current, { clipPath: 'inset(0 0% 0 0)' }, '-=.3')
+      .to(sketchRef03.current, { clipPath: 'inset(0 0% 0 0)' }, '-=.3');
+  }, [isIntroFinished, isDevice, onReady]);
 
   return (
     <section className="hero-sec">
