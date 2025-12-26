@@ -9,7 +9,6 @@ import { convertImageUrl, convertImageUrls } from '@/lib/utils/backend-image';
 import { getCurrentFullUrl } from '@/lib/utils/getCurrentFullUrl';
 import { getFormattedHp } from '@/lib/utils/getFormattedHp';
 import './landing-reset.css';
-import { ApiResponse } from '@/types/api.type';
 
 export default function LandingPage() {
   const searchParams = useSearchParams();
@@ -131,7 +130,9 @@ export default function LandingPage() {
       });
 
       if (response.success) {
-        router.push(`/landing/complete?seq=${seq}`);
+        // window.location.href를 사용하여 확실하게 페이지 이동
+        window.location.href = `/landing/complete?seq=${seq}`;
+        return; // 리다이렉트 후 코드 실행 중단
       } else {
         // 백엔드에서 보낸 message가 있으면 그걸 사용, 없으면 기본 메시지
         alert(response.message || '신청에 실패했습니다.');

@@ -25,6 +25,8 @@ export default function AuthFooter({
   alertType,
   onCloseModal,
   signUpStep1Valid,
+  onSignUp,
+  onFindPwd,
 }: {
   step: FindStep;
   setStep: (step: FindStep) => void;
@@ -33,20 +35,17 @@ export default function AuthFooter({
   alertType: AlertType | null;
   onCloseModal: () => void;
   signUpStep1Valid?: boolean;
+  onSignUp?: () => void;
+  onFindPwd?: () => void;
 }) {
   // 아이디 찾기
   switch (step) {
     case 'find-id':
+      // FindIdContent의 ref를 통해 handleFindId 호출
       return (
-        // 로그인 정보일치 할 때,
         <button className="auth-primary" onClick={onFindIdClick}>
           아이디 찾기
         </button>
-
-        // 로그인 정보일치하지 않을 때,
-        // <button className="auth-primary" onClick={() => openAuthAlert('find-id-fail')}>
-        //   아이디 찾기
-        // </button>
       );
 
     // 아이디찾기 성공
@@ -55,7 +54,13 @@ export default function AuthFooter({
         <>
           <button
             className="auth-primary white-type"
-            onClick={() => openAuthAlert('temporary-password')}
+            onClick={() => {
+              if (onFindPwd) {
+                onFindPwd();
+              } else {
+                openAuthAlert('temporary-password');
+              }
+            }}
           >
             임시 비밀번호 발급
           </button>
@@ -87,7 +92,16 @@ export default function AuthFooter({
           <button className="auth-primary white-type" onClick={() => setStep('sign-up-step1')}>
             이전
           </button>
-          <button className="auth-primary" onClick={() => openAuthAlert('sign-up-complete')}>
+          <button
+            className="auth-primary"
+            onClick={() => {
+              if (onSignUp) {
+                onSignUp();
+              } else {
+                openAuthAlert('sign-up-complete');
+              }
+            }}
+          >
             가입하기
           </button>
         </>

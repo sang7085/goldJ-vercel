@@ -1,7 +1,6 @@
-import { Suspense } from 'react';
-import './landing-reset.css';
+'use client';
 
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import './landing-reset.css';
 
 export default function LandingLayout({ children }: { children: React.ReactNode }) {

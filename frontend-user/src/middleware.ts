@@ -33,7 +33,7 @@ export default auth((req: any) => {
   const pathname = req.nextUrl.pathname;
   
   // ✅ /landing 경로는 미들웨어 처리 없이 바로 통과
-  if (pathname === '/landing') {
+  if (pathname === '/landing' || pathname.startsWith('/landing/')) {
     return NextResponse.next();
   }
 

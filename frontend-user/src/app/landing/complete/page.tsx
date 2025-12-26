@@ -14,7 +14,8 @@ export default function LandingCompletePage() {
 
   const goBack = () => {
     if (seq) {
-      router.push(`/landing?seq=${seq}`);
+      // router.push(`/landing?seq=${seq}`);
+      window.location.href = `/landing?seq=${seq}`;
     } else {
       router.push('/');
     }
