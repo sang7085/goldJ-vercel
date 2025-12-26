@@ -48,3 +48,30 @@ export const convertImageUrls = (imageUrls: string[] | null | undefined): string
   return imageUrls.map((url) => convertImageUrl(url));
 };
 
+/**
+ * HTML content 내부의 이미지 경로를 절대 경로로 변환
+ * 
+ * @param htmlContent - 변환할 HTML 문자열
+ * @returns 변환된 HTML 문자열
+ * 
+ * @example
+ * convertContentImageUrls('<img src="/uploads/editor/image.jpg">')
+ * // => '<img src="http://localhost:4000/uploads/editor/image.jpg">'
+ */
+export const convertContentImageUrls = (htmlContent: string | null | undefined): string => {
+  if (!htmlContent) return '';
+  
+  const IS_SERVER = typeof window === 'undefined';
+  const apiUrl = IS_SERVER
+    ? process.env.INTERNAL_API_URL || 'http://backend:4000/api'
+    : process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+  
+  const baseUrl = apiUrl.replace(/\/api$/, '');
+  
+  // HTML 내부의 <img src="/uploads/..."> 패턴을 절대 경로로 변환
+  return htmlContent.replace(
+    /src="(\/uploads\/[^"]+)"/g,
+    `src="${baseUrl}$1"`
+  );
+};
+

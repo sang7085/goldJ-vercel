@@ -4,6 +4,8 @@ import { useState } from "react";
 import style from "../submission.module.css";
 import dayjs from "dayjs";
 import { submissionAPI } from "@/lib/api";
+import Toast from "@/components/common/Toast";
+import { useToast } from "@/hooks/useToast";
 
 export default function SubmissionRow({
   item,
@@ -16,8 +18,10 @@ export default function SubmissionRow({
   const [savedMemo, setSavedMemo] = useState(item.memo || "");
   const [status, setStatus] = useState(item.status || "");
   const [isSaving, setIsSaving] = useState(false);
-  const [showStatusToast, setShowStatusToast] = useState(false);
-  const [showMemoToast, setShowMemoToast] = useState(false);
+  
+  // 토스트
+  const statusToast = useToast();
+  const memoToast = useToast();
 
   const getCateLabel = (cate) => {
     switch (cate) {
@@ -82,10 +86,7 @@ export default function SubmissionRow({
         status: status || "",
       });
       setSavedMemo(memo.trim());
-      setShowMemoToast(true);
-      setTimeout(() => {
-        setShowMemoToast(false);
-      }, 1800);
+      memoToast.showToastMessage("메모가 저장되었습니다.");
     } catch (error) {
       console.error(error);
       alert("저장 중 오류가 발생했습니다.");
@@ -104,10 +105,7 @@ export default function SubmissionRow({
         status: newStatus,
       });
       setSavedMemo(memo.trim());
-      setShowStatusToast(true);
-      setTimeout(() => {
-        setShowStatusToast(false);
-      }, 1800);
+      statusToast.showToastMessage("상태가 변경되었습니다.");
     } catch (error) {
       console.error(error);
       alert("저장 중 오류가 발생했습니다.");
@@ -275,16 +273,10 @@ export default function SubmissionRow({
           </button>
         </div>
       </td>
-      {showStatusToast && (
-        <td>
-          <div className={style.status_toast}>상태가 변경되었습니다.</div>
-        </td>
-      )}
-      {showMemoToast && (
-        <td>
-          <div className={style.status_toast}>메모가 저장되었습니다.</div>
-        </td>
-      )}
+      
+      {/* 토스트 알림 */}
+      <Toast show={statusToast.showToast} message={statusToast.toastMessage} />
+      <Toast show={memoToast.showToast} message={memoToast.toastMessage} />
     </tr>
   );
 }

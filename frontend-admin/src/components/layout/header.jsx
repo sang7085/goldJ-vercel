@@ -126,6 +126,9 @@ export default function Header() {
     const isSettingActive = pathname.startsWith('/setting');
     const isLandingActive = pathname.startsWith('/board');
 
+    // 통합 DB 메뉴 활성화 상태 체크
+    const isIcrmActive = pathname.startsWith('/icrm') || pathname.startsWith('/item');
+
     useEffect(() => {
         if (isCommunityActive && !openMenus.includes(1)) {
             setOpenMenus((prev) => [...prev, 1]);
@@ -144,14 +147,20 @@ export default function Header() {
         }
     }, [isSettingActive, openMenus]);
 
+    useEffect(() => {
+        if (isIcrmActive && !openMenus.includes(4)) {
+            setOpenMenus((prev) => [...prev, 4]);
+        }
+    }, [isIcrmActive, openMenus]);
+
     // 뎁스가 열려 있는데 내부에 선택된 페이지가 없으면 (URL 변경 시) 자동으로 닫기
     useEffect(() => {
         // 랜딩페이지 뎁스(메뉴 인덱스 2): /board?code=LANDING 또는 /submission?code=LANDING 인 경우만 선택된 상태로 간주
         const hasLandingDepthSelection =
             boardCode === 'LANDING' && (pathname === '/board' || pathname === '/submission');
 
-        // 통합 DB 뎁스(메뉴 인덱스 4): /icrm?code=LANDING 인 경우만 선택된 상태로 간주
-        const hasIcrmDepthSelection = boardCode === 'LANDING' && pathname === '/icrm';
+        // 통합 DB 뎁스(메뉴 인덱스 4): /icrm 또는 /item 경로인 경우 선택된 상태로 간주
+        const hasIcrmDepthSelection = pathname.startsWith('/icrm') || pathname.startsWith('/item');
 
         setOpenMenus((prev) => {
             let next = prev;
@@ -347,7 +356,7 @@ export default function Header() {
                             </div>
 
                             <div className={styles.dep_2}>
-                                <div className={`${styles.dep_1} ${openMenus.includes(4) ? styles.on : ''}`} onClick={() => handleMenuClick(4)}>
+                                <div className={`${styles.dep_1} ${openMenus.includes(4) || isIcrmActive ? styles.on : ''}`} onClick={() => handleMenuClick(4)}>
                                     <div className={styles.icon_title_box}>
                                         <span className={styles.home_icon}>
                                             <Image src="/database.svg" alt="" width={24} height={24} />
@@ -355,15 +364,15 @@ export default function Header() {
                                         <p>통합 DB</p>
                                     </div>
                                     <div>
-                                        <span className={`${styles.right_arrow} ${openMenus.includes(4) ? styles.arrow_open : ''}`}>
+                                        <span className={`${styles.right_arrow} ${openMenus.includes(4) || isIcrmActive ? styles.arrow_open : ''}`}>
                                             <svg xmlns='http://www.w3.org/2000/svg' height='24px' viewBox='0 -960 960 960' width='24px' fill='#5f6368'>
                                                 <path d='M480-372.92q-7.23 0-13.46-2.31t-11.85-7.92L274.92-562.92q-8.3-8.31-8.5-20.89-.19-12.57 8.5-21.27 8.7-8.69 21.08-8.69 12.38 0 21.08 8.69L480-442.15l162.92-162.93q8.31-8.3 20.89-8.5 12.57-.19 21.27 8.5 8.69 8.7 8.69 21.08 0 12.38-8.69 21.08L505.31-383.15q-5.62 5.61-11.85 7.92-6.23 2.31-13.46 2.31Z'></path>
                                             </svg>
                                         </span>
                                     </div>
                                 </div>
-                                <ul className={`${styles.dep_2_list} ${openMenus.includes(4) ? styles.on : ''}`}>
-                                    <li className={pathname === '/icrm' && boardCode === 'LANDING' ? styles.on : ''}>
+                                <ul className={`${styles.dep_2_list} ${openMenus.includes(4) || isIcrmActive ? styles.on : ''}`}>
+                                    <li className={pathname === '/icrm' ? styles.on : ''}>
                                         <Link href={'/icrm'}>
                                             <span className={styles.home_icon}>
                                                 <svg xmlns='http://www.w3.org/2000/svg' height='24px' viewBox='0 -960 960 960' width='24px' fill='#5f6368'>

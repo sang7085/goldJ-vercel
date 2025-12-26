@@ -51,6 +51,7 @@
     "react-day-picker": "^9.11.2",
     "react-dom": "^19.2.1",
     "react-hook-form": "^7.49.3",
+    "sortablejs": "^1.15.6",
     "tailwind-merge": "^2.2.0",
     "three-stdlib": "^2.36.1",
     "xlsx": "^0.18.5",

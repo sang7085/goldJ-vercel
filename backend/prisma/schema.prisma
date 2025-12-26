@@ -239,6 +239,7 @@ model Visit {
 // ==============================================
 model ICRM {
   seq                 Int       @id @default(autoincrement())
+  code           String
   inflow_dt           String?
   manager1            String?   
   manager2            String?   
@@ -268,15 +269,23 @@ model ICRM {
   etc                 String?
   id                  String?   @db.Text
   ad_id               String?
+  ad_name             String?
   adset_id            String?
   adset_name          String?
   campaign_id         String?
   campaign_name       String?
   form_id             String?
   form_name           String?
-  is_organic          Int?
+  is_organic          String?
   platform            String?
-  call_agree          Int?
+  call_agree          String?
+  adgroup_id          String? 
+  adgroup_name        String?
+  source              String?
+  source_action       String?
+  ad_type             String?
+  ad_account          String?
+  business_account    String?
   createdAt           DateTime @default(now()) @db.Timestamptz(3)
   updatedAt           DateTime @updatedAt @db.Timestamptz(3)
 }

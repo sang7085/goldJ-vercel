@@ -1,0 +1,694 @@
+/* 페이지 래퍼 */
+.pageWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+
+.pageTitle {
+  color: rgba(43, 51, 61, 0.9);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  margin: 0;
+}
+
+/* 토스트 알림 */
+.status_toast {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: rgba(43, 51, 61, 0.95);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  z-index: 2000;
+  animation: toast-fade-in-out 1.8s ease-in-out forwards;
+}
+
+@keyframes toast-fade-in-out {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* 설정 컨테이너 */
+.settingsContainer {
+  max-width: 100%;
+  padding: 20px 0;
+  height: calc(100vh - 200px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 탭 네비게이션 */
+.tabNavigation {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.tabBtn {
+  flex: 1;
+  background: #f8f9fa;
+  border: none;
+  padding: 20px 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #6c757d;
+  border-right: 1px solid #e9ecef;
+}
+
+.tabBtn:last-child {
+  border-right: none;
+}
+
+.tabBtn.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: 600;
+}
+
+.tabBtn:not(.active):hover {
+  background: #e9ecef;
+  color: #495057;
+}
+
+/* 탭 컨텐츠 */
+.tabContentContainer {
+  flex: 1;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.tabContent {
+  display: none;
+  height: 100%;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.tabContent.active {
+  display: block;
+}
+
+.contentHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.contentHeader h2 {
+  color: #333;
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.headerButtons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btnAdd {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btnAdd:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btnSaveTab {
+  background: linear-gradient(135deg, #fd7e14 0%, #e83e8c 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btnSaveTab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(253, 126, 20, 0.4);
+}
+
+.btnSaveTab.hasChanges {
+  background: linear-gradient(135deg, #fd7e14 0%, #e83e8c 100%);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(253, 126, 20, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(253, 126, 20, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(253, 126, 20, 0);
+  }
+}
+
+.itemsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 15px;
+  max-height: calc(100vh - 400px);
+  padding-right: 10px;
+}
+
+/* 항목 카드 */
+.itemCard {
+  background: #f8f9ff;
+  border: 2px solid #e3e8ff;
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  gap: 12px;
+  cursor: grab;
+}
+
+.itemCard:hover {
+  border-color: #667eea;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+}
+
+.itemCard:active {
+  cursor: grabbing;
+}
+
+.itemCard.disabled {
+  opacity: 0.6;
+  background: #f5f5f5;
+  border-color: #ddd;
+}
+
+.itemCard.disabled .itemInput {
+  color: #999;
+  background: #f9f9f9;
+  cursor: not-allowed;
+}
+
+.itemCard.disabled .toggleSlider {
+  background-color: #ddd;
+}
+
+.itemCard.disabled .itemOrder {
+  background: #999;
+}
+
+.itemCard.dragging {
+  opacity: 0.8;
+  transform: rotate(5deg);
+  z-index: 1000;
+}
+
+.itemCard.statusChanged {
+  border-color: #ffc107;
+  box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.2);
+}
+
+.itemCard.nameChanged {
+  border-color: #17a2b8;
+  box-shadow: 0 0 0 2px rgba(23, 162, 184, 0.2);
+}
+
+.itemCard.orderChanged {
+  animation: orderChange 1s ease-in-out;
+}
+
+@keyframes orderChange {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+    background: rgba(102, 126, 234, 0.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 드래그 핸들 */
+.dragHandle {
+  color: #ccc;
+  cursor: grab;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  transition: color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.dragHandle:hover {
+  color: #667eea;
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+.dragHandle svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 항목 순서 */
+.itemOrder {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  min-width: 40px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.orderInput {
+  width: 40px;
+  padding: 4px 6px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  background: transparent;
+  text-align: center;
+  outline: none;
+  appearance: textfield;
+  -moz-appearance: textfield;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.orderInput::-webkit-outer-spin-button,
+.orderInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.orderInput:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.orderInput:focus {
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.orderInput:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* 항목 정보 */
+.itemInfo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.itemInput {
+  min-width: 80px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  background: transparent;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.itemInput:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  transform: scale(1.02);
+}
+
+.itemInput:hover {
+  border-color: #e3e8ff;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.itemInput:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* 드래그 중일 때 입력 필드 비활성화 */
+.dragging .itemInput {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.dragging .toggleSwitch {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.dragging .itemActions {
+  pointer-events: none;
+}
+
+/* 항목 상태 (토글 스위치) */
+.itemStatus {
+  display: flex;
+  align-items: center;
+  margin: 0 10px;
+  flex-shrink: 0;
+}
+
+.toggleSwitch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.toggleSwitch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggleSlider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.toggleSlider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.toggleSwitch input:checked + .toggleSlider {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  animation: toggleOn 0.3s ease;
+}
+
+.toggleSwitch input:checked + .toggleSlider:before {
+  transform: translateX(26px);
+}
+
+.toggleSwitch input:not(:checked) + .toggleSlider {
+  animation: toggleOff 0.3s ease;
+}
+
+.toggleSwitch:hover .toggleSlider {
+  box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+}
+
+.toggleSwitch input:disabled + .toggleSlider {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes toggleOn {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes toggleOff {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 항목 액션 */
+.itemActions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btnDelete {
+  background: none;
+  border: none;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f44336;
+}
+
+.btnDelete:hover {
+  background: #f44336;
+  color: white;
+}
+
+.btnDelete svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 모달 바디 */
+.modalBody {
+  padding: 25px;
+}
+
+.inputGroup {
+  margin-bottom: 20px;
+}
+
+.inputGroup label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-weight: 500;
+}
+
+.inputGroup input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.inputGroup input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.modalButtons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 25px;
+}
+
+.btnCancel {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  background: #6c757d;
+  color: white;
+}
+
+.btnCancel:hover {
+  background: #5a6268;
+}
+
+.btnSave {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.btnSave:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .tabNavigation {
+    flex-wrap: wrap;
+  }
+
+  .tabBtn {
+    flex: 1 0 50%;
+    min-width: 50%;
+  }
+
+  .itemsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .contentHeader {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .headerButtons {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .btnAdd,
+  .btnSaveTab {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .settingsContainer {
+    height: auto;
+  }
+
+  .dragHandle {
+    padding: 8px;
+  }
+
+  .dragHandle svg {
+    font-size: 18px;
+  }
+
+  .itemCard {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .itemInput {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .toggleSwitch {
+    width: 45px;
+    height: 22px;
+  }
+
+  .toggleSlider:before {
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+  }
+
+  .toggleSwitch input:checked + .toggleSlider:before {
+    transform: translateX(23px);
+  }
+}
+
+@media (max-width: 480px) {
+  .tabBtn {
+    flex: 1 0 100%;
+    min-width: 100%;
+  }
+}
