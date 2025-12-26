@@ -4,10 +4,14 @@ import { CATEGORY_LABELS } from "@/lib/constants/boardConstants";
 export default function BnfFields({ 
   formData,
   handleInputChange,
-  handleThumbnailChange,
-  removeNewThumbnail,
-  fileInputRef,
-  existingThumbnail,
+  handleBnfBeforeChange,
+  handleBnfAfterChange,
+  removeBnfBefore,
+  removeBnfAfter,
+  bnfBeforeFileInputRef,
+  bnfAfterFileInputRef,
+  existingBnfBefore,
+  existingBnfAfter,
 }) {
   return (
     <>
@@ -48,25 +52,25 @@ export default function BnfFields({
           </div>
           <div className="write_text">
             <div className="input_file_box">
-              <label htmlFor="thumbnail">파일선택</label>
+              <label htmlFor="bnfBefore">파일선택</label>
               <input
-                ref={fileInputRef}
-                id="thumbnail"
+                ref={bnfBeforeFileInputRef}
+                id="bnfBefore"
                 type="file"
-                name="thumbnail"
+                name="bnfBefore"
                 accept="image/*"
-                onChange={handleThumbnailChange}
+                onChange={handleBnfBeforeChange}
                 style={{ display: "none" }}
               />
               <span className="file_name_1">
-                {formData.thumbnail
+                {formData.bnfBefore
                   ? // 새로 선택한 파일: 파일 이름 + 삭제 버튼
                     (
                       <>
-                        {formData.thumbnail.name}
+                        {formData.bnfBefore.name}
                         <button
                           type="button"
-                          onClick={removeNewThumbnail}
+                          onClick={removeBnfBefore}
                           style={{
                             marginLeft: "8px",
                             background: "none",
@@ -80,10 +84,10 @@ export default function BnfFields({
                         </button>
                       </>
                     )
-                  : // 기존 썸네일이 있을 때: 파일명만 노출
-                  existingThumbnail
+                  : // 기존 이미지가 있을 때: 파일명만 노출
+                  existingBnfBefore
                   ? decodeURIComponent(
-                      existingThumbnail.split("/").pop() || existingThumbnail
+                      existingBnfBefore.split("/").pop() || existingBnfBefore
                     )
                   : "선택된 파일이 없습니다."}
               </span>
@@ -100,25 +104,25 @@ export default function BnfFields({
           </div>
           <div className="write_text">
             <div className="input_file_box">
-              <label htmlFor="thumbnail">파일선택</label>
+              <label htmlFor="bnfAfter">파일선택</label>
               <input
-                ref={fileInputRef}
-                id="thumbnail"
+                ref={bnfAfterFileInputRef}
+                id="bnfAfter"
                 type="file"
-                name="thumbnail"
+                name="bnfAfter"
                 accept="image/*"
-                onChange={handleThumbnailChange}
+                onChange={handleBnfAfterChange}
                 style={{ display: "none" }}
               />
               <span className="file_name_1">
-                {formData.thumbnail
+                {formData.bnfAfter
                   ? // 새로 선택한 파일: 파일 이름 + 삭제 버튼
                     (
                       <>
-                        {formData.thumbnail.name}
+                        {formData.bnfAfter.name}
                         <button
                           type="button"
-                          onClick={removeNewThumbnail}
+                          onClick={removeBnfAfter}
                           style={{
                             marginLeft: "8px",
                             background: "none",
@@ -132,10 +136,10 @@ export default function BnfFields({
                         </button>
                       </>
                     )
-                  : // 기존 썸네일이 있을 때: 파일명만 노출
-                  existingThumbnail
+                  : // 기존 이미지가 있을 때: 파일명만 노출
+                  existingBnfAfter
                   ? decodeURIComponent(
-                      existingThumbnail.split("/").pop() || existingThumbnail
+                      existingBnfAfter.split("/").pop() || existingBnfAfter
                     )
                   : "선택된 파일이 없습니다."}
               </span>

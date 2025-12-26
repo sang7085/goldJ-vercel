@@ -278,4 +278,29 @@ export const uploadAPI = {
   },
 };
 
+// ICRM API 
+export const icrmAPI = {
+  getList: (params = {}) => api.get("/icrm", { params }),
+  getItem: (seq) => api.get(`/icrm/${seq}`),
+  createItem: (data) => api.post("/icrm", data),
+  updateItem: (seq, data) => api.patch(`/icrm/${seq}`, data),
+  deleteItem: (seq) => api.delete(`/icrm/${seq}`),
+  uploadExcel: (data) => {
+    const config = {};
+    if (data instanceof FormData) {
+      config.headers = { "Content-Type": undefined };
+    }
+    return api.post("/icrm/excel-upload", data, config);
+  },
+};
+
+// Item API (ICRM_ITEM)
+export const itemAPI = {
+  getItems: () => api.get("/item"),
+  addItem: (data) => api.post("/item", data),
+  updateItems: (data) => api.put("/item", data),
+  deleteItem: (seq) => api.delete(`/item/${seq}`),
+  updateSort: (data) => api.post("/item/sort", data),
+};
+
 export default api;

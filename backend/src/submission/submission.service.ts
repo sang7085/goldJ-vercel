@@ -166,7 +166,7 @@ export class SubmissionService {
   async findAll(
     filterSubmissionDto: FilterSubmissionDto,
   ): Promise<PaginatedResponse<Submission>> {
-    const { code, search, page, itemsPerPage, pagingLimit } =
+    const { code, search, title, page, itemsPerPage, pagingLimit } =
       filterSubmissionDto;
 
     const where: any = {
@@ -174,12 +174,16 @@ export class SubmissionService {
       deletedAt: null,
     };
 
+    // title로 정확한 일치 필터링
+    if (title) {
+      where.title = title;
+    }
+
     if (search) {
       where.OR = [
         { name: { contains: search, mode: 'insensitive' } },
         { hp: { contains: search, mode: 'insensitive' } },
         { content: { contains: search, mode: 'insensitive' } },
-        { title: { contains: search, mode: 'insensitive' } },
       ];
     }
 

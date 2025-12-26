@@ -467,6 +467,63 @@ body {
   }
 }
 
+/* ICRM 페이지 테이블 열 너비 오버라이드 - ICRM 페이지에만 적용 */
+.icrm-page .line [class*="table_table"] {
+  table-layout: fixed !important;
+  width: 100% !important;
+}
+
+/* 1번째 칸 (번호) - 가장 작게 */
+.icrm-page .line [class*="table_table"] th:nth-child(1),
+.icrm-page .line [class*="table_table"] td:nth-child(1) {
+  width: 2% !important;
+  min-width: 40px !important;
+  max-width: 50px !important;
+  font-size: 13px !important;
+  padding: 15px 5px !important;
+}
+
+/* 2번째 칸 (체크박스) - 가장 작게 */
+.icrm-page .line [class*="table_table"] th:nth-child(2),
+.icrm-page .line [class*="table_table"] td:nth-child(2) {
+  width: 2% !important;
+  min-width: 40px !important;
+  max-width: 50px !important;
+}
+
+/* 나머지 칸들 (3번째부터 14번째까지) - 동일한 크기 */
+.icrm-page .line [class*="table_table"] th:nth-child(3),
+.icrm-page .line [class*="table_table"] td:nth-child(3),
+.icrm-page .line [class*="table_table"] th:nth-child(4),
+.icrm-page .line [class*="table_table"] td:nth-child(4),
+.icrm-page .line [class*="table_table"] th:nth-child(5),
+.icrm-page .line [class*="table_table"] td:nth-child(5),
+.icrm-page .line [class*="table_table"] th:nth-child(6),
+.icrm-page .line [class*="table_table"] td:nth-child(6),
+.icrm-page .line [class*="table_table"] th:nth-child(7),
+.icrm-page .line [class*="table_table"] td:nth-child(7),
+.icrm-page .line [class*="table_table"] th:nth-child(8),
+.icrm-page .line [class*="table_table"] td:nth-child(8),
+.icrm-page .line [class*="table_table"] th:nth-child(9),
+.icrm-page .line [class*="table_table"] td:nth-child(9),
+.icrm-page .line [class*="table_table"] th:nth-child(10),
+.icrm-page .line [class*="table_table"] td:nth-child(10),
+.icrm-page .line [class*="table_table"] th:nth-child(11),
+.icrm-page .line [class*="table_table"] td:nth-child(11),
+.icrm-page .line [class*="table_table"] th:nth-child(12),
+.icrm-page .line [class*="table_table"] td:nth-child(12),
+.icrm-page .line [class*="table_table"] th:nth-child(13),
+.icrm-page .line [class*="table_table"] td:nth-child(13) {
+  width: 8% !important;
+}
+
+.icrm-page .line [class*="table_table"] th:nth-child(14),
+.icrm-page .line [class*="table_table"] td:nth-child(14) {
+  width: 5% !important;
+  min-width: 40px !important;
+  max-width: 50px !important;
+}
+
 @media screen and (max-width: 1280px) {
   .header_wrap {
     min-width: 260px;
@@ -1626,4 +1683,17 @@ body.login-page {
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
   text-align: center;
   backdrop-filter: blur(10px);
+}
+
+/* SortableJS 드래그 앤 드롭 스타일 */
+.sortable-ghost {
+  opacity: 0.4;
+}
+
+.sortable-chosen {
+  cursor: grabbing;
+}
+
+.sortable-drag {
+  opacity: 0.8;
 }

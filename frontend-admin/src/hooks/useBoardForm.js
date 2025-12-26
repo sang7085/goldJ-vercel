@@ -53,6 +53,8 @@ export const useBoardForm = () => {
 
   const fileInputRef = useRef(null);
   const landingImageFileInputRef = useRef(null);
+  const bnfBeforeFileInputRef = useRef(null);
+  const bnfAfterFileInputRef = useRef(null);
   const [content, setContent] = useState("");
   const [formData, setFormData] = useState(() => ({
     code: code,
@@ -62,6 +64,8 @@ export const useBoardForm = () => {
     writer: "",
     thumbnail: null,
     landingImage: null,
+    bnfBefore: null, // BNF Before 이미지
+    bnfAfter: null, // BNF After 이미지
     attachments: [],
     etc1: null,
     etc2: null,
@@ -91,6 +95,8 @@ export const useBoardForm = () => {
   const [existingFiles, setExistingFiles] = useState({
     thumbnail: null, // URL string
     landingImage: null, // URL string (attachments에서 추출)
+    bnfBefore: null, // BNF Before 이미지 URL
+    bnfAfter: null, // BNF After 이미지 URL
     attachments: [], // URL strings array
   });
   const [loading, setLoading] = useState(false);
@@ -124,19 +130,37 @@ export const useBoardForm = () => {
           isActive: data.isActive ? "1" : "0",
           thumbnail: null,
           landingImage: null,
+          bnfBefore: null,
+          bnfAfter: null,
           attachments: [],
           isAdmin: true,
         }));
 
-        setContent(data.content || "");
+        // 에디터 content의 상대 경로를 절대 경로로 변환 (에디터 표시용)
+        let editorContent = data.content || "";
+        if (editorContent) {
+          const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+          const baseUrl = apiUrl.replace(/\/api$/, "");
+          // 상대 경로(/uploads/...)를 절대 경로로 변환
+          editorContent = editorContent.replace(
+            /src="(\/uploads\/[^"]+)"/g,
+            `src="${baseUrl}$1"`
+          );
+        }
+        setContent(editorContent);
 
         const attachments = parseAttachments(data.attachments);
         // 랜딩 이미지는 attachments의 첫 번째 이미지로 간주
         const landingImageUrl = attachments.length > 0 ? attachments[0] : null;
+        // BNF의 경우: Before는 thumbnail, After는 attachments의 첫 번째
+        const bnfBeforeUrl = code === 'BNF' ? data.thumbnail : null;
+        const bnfAfterUrl = code === 'BNF' && attachments.length > 0 ? attachments[0] : null;
 
         setExistingFiles({
           thumbnail: data.thumbnail,
           landingImage: landingImageUrl,
+          bnfBefore: bnfBeforeUrl,
+          bnfAfter: bnfAfterUrl,
           attachments: attachments,
         });
       } catch (error) {
@@ -218,6 +242,38 @@ export const useBoardForm = () => {
     }
   };
 
+  // BNF Before 이미지 변경 핸들러
+  const handleBnfBeforeChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setFormData((prev) => ({ ...prev, bnfBefore: file }));
+    }
+  };
+
+  // BNF After 이미지 변경 핸들러
+  const handleBnfAfterChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setFormData((prev) => ({ ...prev, bnfAfter: file }));
+    }
+  };
+
+  // BNF Before 이미지 제거
+  const removeBnfBefore = () => {
+    setFormData((prev) => ({ ...prev, bnfBefore: null }));
+    if (bnfBeforeFileInputRef.current) {
+      bnfBeforeFileInputRef.current.value = "";
+    }
+  };
+
+  // BNF After 이미지 제거
+  const removeBnfAfter = () => {
+    setFormData((prev) => ({ ...prev, bnfAfter: null }));
+    if (bnfAfterFileInputRef.current) {
+      bnfAfterFileInputRef.current.value = "";
+    }
+  };
+
   const removeNewAttachment = (index) => {
     setFormData((prev) => ({
       ...prev,
@@ -237,12 +293,27 @@ export const useBoardForm = () => {
       //   return;
       // }
 
+      // 에디터 content의 절대 경로를 상대 경로로 변환 (DB 저장용)
+      let contentToSave = content;
+      if (contentToSave) {
+        // 절대 URL을 상대 경로로 변환
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+        const baseUrl = apiUrl.replace(/\/api$/, "");
+        // 정규식으로 절대 URL을 상대 경로로 변환
+        // 예: http://localhost:4000/uploads/editor/... -> /uploads/editor/...
+        const escapedBaseUrl = baseUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        contentToSave = contentToSave.replace(
+          new RegExp(`${escapedBaseUrl}(/uploads/[^"']+)`, 'g'),
+          '$1'
+        );
+      }
+
       const submitData = new FormData();
       submitData.append("code", formData.code);
       submitData.append("cate", formData.cate);
       submitData.append("title", formData.title);
       submitData.append("writer", formData.writer);
-      submitData.append("content", content && content.trim() ? content : " ");
+      submitData.append("content", contentToSave && contentToSave.trim() ? contentToSave : " ");
       submitData.append("isActive", formData.isActive === "1" ? "1" : "0");
 
       if (formData.etc1) submitData.append("etc1", formData.etc1);
@@ -257,14 +328,29 @@ export const useBoardForm = () => {
       if (formData.etc10) submitData.append("etc10", formData.etc10);
 
       // 파일 추가
-      if (formData.thumbnail) {
-        submitData.append("thumbnail", formData.thumbnail);
+      if (code === 'BNF') {
+        // BNF의 경우: Before는 thumbnail, After는 attachments의 첫 번째
+        if (formData.bnfBefore) {
+          submitData.append("thumbnail", formData.bnfBefore);
+        }
+        if (formData.bnfAfter) {
+          submitData.append("attachments", formData.bnfAfter);
+        }
+        // BNF의 경우 다른 attachments도 추가
+        (formData.attachments || []).forEach((file) => {
+          submitData.append("attachments", file);
+        });
+      } else {
+        // 다른 코드의 경우 기존 로직 사용
+        if (formData.thumbnail) {
+          submitData.append("thumbnail", formData.thumbnail);
+        }
+        // 랜딩 이미지는 attachments로 전송 (이미 attachments 배열에 포함되어 있음)
+        // 다중 파일은 같은 키 'attachments'로 여러 번 append
+        (formData.attachments || []).forEach((file) => {
+          submitData.append("attachments", file);
+        });
       }
-      // 랜딩 이미지는 attachments로 전송 (이미 attachments 배열에 포함되어 있음)
-      // 다중 파일은 같은 키 'attachments'로 여러 번 append
-      (formData.attachments || []).forEach((file) => {
-        submitData.append("attachments", file);
-      });
 
       // API 호출
       let response;
@@ -296,6 +382,8 @@ export const useBoardForm = () => {
     listUrl,
     fileInputRef,
     landingImageFileInputRef,
+    bnfBeforeFileInputRef,
+    bnfAfterFileInputRef,
     content,
     setContent,
     formData,
@@ -305,9 +393,13 @@ export const useBoardForm = () => {
     handleInputChange,
     handleThumbnailChange,
     handleLandingImageChange,
+    handleBnfBeforeChange,
+    handleBnfAfterChange,
     handleAttachmentChange,
     removeNewThumbnail,
     removeNewLandingImage,
+    removeBnfBefore,
+    removeBnfAfter,
     removeNewAttachment,
     handleSubmit,
     goToList,

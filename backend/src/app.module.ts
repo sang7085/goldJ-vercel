@@ -18,6 +18,8 @@ import { PopupModule } from './popup/popup.module';
 import { UploadModule } from './upload/upload.module';
 import { SettingModule } from './setting/setting.module';
 import { ScheduleModule } from './schedule/schedule.module';
+import { IcrmModule } from './icrm/icrm.module';
+import { ItemModule } from './item/item.module';
 
 @Module({
   imports: [
@@ -51,6 +53,8 @@ import { ScheduleModule } from './schedule/schedule.module';
     UploadModule,
     SettingModule,
     ScheduleModule,
+    IcrmModule,
+    ItemModule,
   ],
   controllers: [AppController],
   providers: [

@@ -418,14 +418,19 @@ export function SimpleEditor({ initialContent, content, onChange, placeholder = 
     },
   });
 
-  // 이미지 경로 변환을 위한 effect
+  // 이미지 경로 변환을 위한 effect (상대 경로를 절대 경로로 변환)
   React.useEffect(() => {
     if (editor && editor.view) {
       const convertImageUrls = () => {
         const images = editor.view.dom.querySelectorAll("img");
         images.forEach((img) => {
-          if (img.src && img.src.includes("/img/board/op_ex/")) {
-            img.src = img.src.replace("/img/board/op_ex/", "/img/uploads/");
+          if (!img.src) return;
+          
+          // /uploads/... 경로를 백엔드 API URL과 결합하여 절대 경로로 변환 (상대 경로인 경우만)
+          if (img.src.startsWith("/uploads/") && !img.src.startsWith("http")) {
+            const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+            const baseUrl = apiUrl.replace(/\/api$/, "");
+            img.src = `${baseUrl}${img.src}`;
           }
         });
       };

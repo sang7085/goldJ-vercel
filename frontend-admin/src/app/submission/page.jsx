@@ -83,7 +83,7 @@ export default function SubmissionPage() {
                   { value: "name", label: "이름" },
                   { value: "hp", label: "연락처" },
                   { value: "content", label: "내용" },
-                  ...(code === "LANDING" ? [{ value: "title", label: "제목" }] : []),
+                  // ...(code === "LANDING" ? [{ value: "title", label: "제목" }] : []),
                 ]}
               />
             </div>

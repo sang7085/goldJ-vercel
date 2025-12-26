@@ -1,12 +1,37 @@
 import { Suspense } from 'react';
 import './landing-reset.css';
 
-export const metadata = {
-  title: '랜딩 페이지',
-  // icons를 제거하여 기본 브라우저 파비콘(globe icon) 사용
-};
+import { useEffect } from 'react';
+import './landing-reset.css';
 
 export default function LandingLayout({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    // 파비콘 링크 제거
+    const removeFavicons = () => {
+      const existingLinks = document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]');
+      existingLinks.forEach(link => {
+        link.remove();
+      });
+    };
+
+    // 즉시 실행 및 DOM 변경 감지
+    removeFavicons();
+    
+    // MutationObserver로 동적으로 추가되는 파비콘도 제거
+    const observer = new MutationObserver(() => {
+      removeFavicons();
+    });
+
+    observer.observe(document.head, {
+      childList: true,
+      subtree: true
+    });
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <>
       <style dangerouslySetInnerHTML={{

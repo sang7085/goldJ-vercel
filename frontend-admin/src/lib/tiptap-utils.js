@@ -185,8 +185,9 @@ export const handleImageUpload = async (
         throw new Error("No image URL returned from server");
       }
 
-      // 상대경로 그대로 반환 (/img/uploads/filename 형태)
-      return imageUrl;
+      // 에디터에 삽입할 때는 절대 경로로 변환 (에디터 내에서 이미지가 보이도록)
+      // 저장 시에는 useBoardForm에서 상대 경로로 변환하여 DB에 저장
+      return convertImageUrl(imageUrl);
     } else {
       throw new Error("Upload failed");
     }
@@ -238,9 +239,9 @@ export const convertFileToBase64 = (file, abortSignal) => {
 };
 
 /**
- * Converts image URLs to ensure they work with the current server setup
+ * Converts image URLs to absolute URLs based on the application's API URL
  * @param imageUrl The image URL to convert
- * @returns The converted image URL
+ * @returns The converted absolute image URL
  */
 export const convertImageUrl = (imageUrl) => {
   if (!imageUrl) return imageUrl;
@@ -250,12 +251,7 @@ export const convertImageUrl = (imageUrl) => {
     return imageUrl;
   }
 
-  // // 기존 /img/board/op_ex/ 경로를 /img/uploads/로 변환 (레거시)
-  // if (imageUrl.startsWith("/img/board/op_ex/")) {
-  //   return imageUrl.replace("/img/board/op_ex/", "/img/uploads/");
-  // }
-
-  // 백엔드 업로드 경로(/uploads/...)인 경우 백엔드 API URL과 결합
+  // 백엔드 업로드 경로(/uploads/...)인 경우 백엔드 API URL과 결합하여 절대 경로로 변환
   if (imageUrl.startsWith("/uploads/")) {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
     // API URL에서 /api 제거 (정적 파일은 /api 없이 서빙됨)

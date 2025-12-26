@@ -12,6 +12,7 @@ import { Reflector } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import * as bcrypt from 'bcrypt';
 import * as path from 'path';
+import * as express from 'express';
 
 async function bootstrap() {
   // 앱 생성
@@ -111,6 +112,11 @@ async function bootstrap() {
 
   // Cookie Parser
   app.use(cookieParser());
+
+  // Body Parser 설정 (페이로드 크기 제한 증가)
+  // 엑셀 업로드 시 많은 데이터가 전송되므로 제한을 늘림 (50MB)
+  app.use(express.json({ limit: '50mb' }));
+  app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
   // 전역 파이프 설정 (Validation Pipe, DTO Validation, 데이터 변환 등)
   app.useGlobalPipes(

@@ -79,7 +79,9 @@
 
 
 .con {
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
     display: flex;
     flex-direction: column;
+    max-height: calc(100vh - 200px);
 }
