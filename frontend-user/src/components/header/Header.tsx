@@ -16,7 +16,7 @@ import { Link, usePathname } from '@/lib/i18n/navigation';
 import { detectScrollDirection } from '@/lib/utils/scrollDetector';
 
 import { useAtom, useSetAtom } from 'jotai';
-import { modalAtom } from '@/stores/uiAtoms';
+import { authModalAtom } from '@/stores/uiAtoms';
 
 export default function Header() {
   const [hoverIndex, setHoverIndex] = useState(null);
@@ -29,7 +29,7 @@ export default function Header() {
   const pathname = usePathname(); // 현재 경로
 
   // 모달
-  const setModal = useSetAtom(modalAtom);
+  const setAuthOpen = useSetAtom(authModalAtom);
 
   // 헤더 열림 상태
   const [isHeaderOpen, setIsHeaderOpen] = useAtom(isHeaderOpenAtom);
@@ -231,7 +231,14 @@ export default function Header() {
         <div className="slide-menu" data-lenis-prevent={isLenisPrevent}>
           <div className="profile">
             <div className="profile-box"></div>
-            <button className="login">LOGIN</button>
+            <button
+              className="login"
+              onClick={() => {
+                setAuthOpen(true);
+              }}
+            >
+              LOGIN
+            </button>
           </div>
           <div className="promo-box">
             <Link href={'/ko/promotion'} className="primary-btn">
@@ -347,9 +354,7 @@ export default function Header() {
           <button
             className="my-page"
             onClick={() => {
-              console.log('Login button clicked!');
-              setModal('auth');
-              console.log('setModal called');
+              setAuthOpen(true);
             }}
           >
             <div className="img-box">

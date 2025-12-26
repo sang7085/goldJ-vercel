@@ -1,3 +1,4 @@
+// middleware.ts
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './lib/i18n/routing';
 import { auth } from './auth';
@@ -30,15 +31,16 @@ function isAuthRoute(pathname: string): boolean {
 
 export default auth((req: any) => {
   const pathname = req.nextUrl.pathname;
+  
+  // ✅ /landing 경로는 미들웨어 처리 없이 바로 통과
+  if (pathname === '/landing') {
+    return NextResponse.next();
+  }
+
   const locale = pathname.split('/')[1] || 'ko';
   const isLoggedIn = !!req.auth?.user;
 
   const callbackUrl = encodeURIComponent(req.nextUrl.pathname + req.nextUrl.search);
-
-  // /landing 경로는 i18n 라우팅에서 제외
-  if (pathname.startsWith('/landing')) {
-    return NextResponse.next();
-  }
 
   // 로그인 필요한 페이지 + 비로그인
   if (isProtectedRoute(pathname) && !isLoggedIn) {

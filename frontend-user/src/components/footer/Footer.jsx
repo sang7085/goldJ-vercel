@@ -12,6 +12,11 @@ import { isIntroFinishedAtom } from '@/stores/uiAtoms';
 import { useDevice } from '@/hooks/useDevice';
 import { detectScrollDirection } from '@/lib/utils/scrollDetector';
 
+// 푸터 모달
+
+import { useAtom, useSetAtom } from 'jotai';
+import { privacyModalAtom, termsModalAtom, patientModalAtom, paymentModalAtom } from '@/stores/uiAtoms';
+
 export default function Footer() {
   const [isClose, setIsClose] = useState(false);
   const isDevice = useDevice();
@@ -20,6 +25,18 @@ export default function Footer() {
   // 스크롤 상태
   const [isScroll, setIsScroll] = useState(true);
   const lastScroll = useRef(0);
+
+  // 개인정보처리방침 불러오기
+  const setPrivacyOpen = useSetAtom(privacyModalAtom);
+
+  // 이용약관 불러오기
+  const setTermsOpen = useSetAtom(termsModalAtom);
+
+  // 환자의권리와의무 불러오기
+  const setPatientOpen = useSetAtom(patientModalAtom);
+  
+  // 비급여 수가표 불러오기
+  const setPaymentOpen = useSetAtom(paymentModalAtom);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -101,13 +118,16 @@ export default function Footer() {
             </ul>
             <ul className="members">
               <li>
-                <Link href="#">비금여수가표</Link>
+                <button type="button" onClick={() => setPaymentOpen(true)}>비급여수가표</button>
               </li>
               <li>
-                <Link href="#">이용약관</Link>
+                <button type="button" onClick={() => setTermsOpen(true)}>이용약관</button>
               </li>
               <li>
-                <Link href="#">개인정보처리방침</Link>
+                <button type="button" onClick={() => setPrivacyOpen(true)}>개인정보처리방침</button>
+              </li>
+              <li>
+                <button type="button" onClick={() => setPatientOpen(true)}>환자의권리와의무</button>
               </li>
             </ul>
             <div className="copyright">

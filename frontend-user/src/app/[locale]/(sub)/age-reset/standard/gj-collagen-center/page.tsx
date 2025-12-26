@@ -7,6 +7,7 @@ import DragImage from '@/components/sub/DragImage/page';
 import HandsSwiper from '@/components/sub/HandsSwiper/page';
 import SubMaskSection from '@/components/sub/SubMaskSection/page';
 import SynergySwiper from '@/components/sub/SynergySwiper/page';
+import CoreValueSection from '@/components/sub/CoreValueSection/page';
 
 // hooks
 import { useEffect, useRef, useState } from 'react';

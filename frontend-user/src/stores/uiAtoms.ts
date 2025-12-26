@@ -2,23 +2,43 @@ import { getDeviceType } from '@/lib/utils/deviceDetector';
 import { atom } from 'jotai';
 
 export const isHeaderOpenAtom = atom(false);
-export const isModalOpenAtom = atom(false);
 export const isIntroFinishedAtom = atom(false);
 
-export const closeAllUiAtoms = atom(null, (get, set) => {
-  set(isHeaderOpenAtom, false);
-  set(isModalOpenAtom, false);
+export const isAnyModalOpenAtom = atom((get) => {
+  return get(authModalAtom) || get(parkingModalAtom) || get(privacyModalAtom) || get(termsModalAtom) || get(patientModalAtom) || get(paymentModalAtom);
 });
 
 export const deviceAtom = atom<'pc' | 'tablet' | 'mobile'>(getDeviceType());
 
-export const toastAtom = atom<{ message: string; type: 'success' | 'error' } | null>(null);
+export const toastAtom = atom<{
+  message: string;
+  type: 'success' | 'error';
+} | null>(null);
 
-// 모달 타입으로 구분
-export type ModalType =
-  | 'parking'
-  | 'confirm'
-  | 'auth'
-  | null;
+// Auth (로그인 / 회원가입)
+export const authModalAtom = atom(false);
 
-export const modalAtom = atom<ModalType>(null);
+// Parking (주차)
+export const parkingModalAtom = atom(false);
+
+// 개인정보방침
+export const privacyModalAtom = atom(false);
+
+// 이용약관
+export const termsModalAtom = atom(false);
+
+// 환자의권리와의무
+export const patientModalAtom = atom(false);
+
+// 환자의권리와의무
+export const paymentModalAtom = atom(false);
+
+export const closeAllUiAtoms = atom(null, (get, set) => {
+  set(isHeaderOpenAtom, false);
+  set(authModalAtom, false);
+  set(parkingModalAtom, false);
+  set(privacyModalAtom, false);
+  set(termsModalAtom, false);
+  set(patientModalAtom, false);
+  set(paymentModalAtom, false);
+});

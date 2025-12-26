@@ -56,7 +56,16 @@ export const subTopDataMap: Record<string, SubTopData> = {
     desc: '골드제이는 정확한 진단과 최적의 시술을 위한\n 국내외 프리미엄 장비 시스템을 구축했습니다',
     bgKey: 'equipment',
     white: true,
-    size: 'large',
+    size: 'small',
+    center: true,
+  },
+  'about/academic-press': {
+    title: 'Gold J Clinic',
+    subTitle: '학술활동 & 언론보도',
+    desc: '골드제이의원은 학술 활동과 연구를 지속하며 \n 전문성을 높이고 있습니다.',
+    bgKey: 'academic-press',
+    white: true, 
+    size: 'small',
     center: true,
   },
 
@@ -67,7 +76,7 @@ export const subTopDataMap: Record<string, SubTopData> = {
     desc: '진단 초음파로 한 번, 울쎄라로 정확하게 두 번 \n 두단계로 완성되는 차별화된 탄력',
     bgKey: 'scan-ulthera',
     white: false,
-    size: 'large',
+    size: 'small',
     center: false,
   },
 
@@ -77,7 +86,7 @@ export const subTopDataMap: Record<string, SubTopData> = {
     desc: '개별 맞춤 디자인으로, 섬세한 결과의 차이를 만들다 \n 독자적인 웜업 써마지 FLX 프로그램 적용',
     bgKey: 'thermage-flx',
     white: false,
-    size: 'large',
+    size: 'small',
     center: false,
   },
 

@@ -1,4 +1,5 @@
-'use client';
+import { Suspense } from 'react';
+import './landing-reset.css';
 
 import { useEffect } from 'react';
 import './landing-reset.css';
@@ -46,8 +47,18 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
           }
         `
       }} />
-      {children}
+      <Suspense fallback={
+        <div style={{ 
+          display: 'flex', 
+          justifyContent: 'center', 
+          alignItems: 'center', 
+          height: '100vh' 
+        }}>
+          로딩 중...
+        </div>
+      }>
+        {children}
+      </Suspense>
     </>
   );
 }
-
