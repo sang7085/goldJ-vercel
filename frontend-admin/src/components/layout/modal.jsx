@@ -23,10 +23,17 @@ export default function Modal({
 
   if (!isOpen) return null;
 
+  const handleBackdropClick = (e) => {
+    // 배경(backdrop)을 클릭했을 때만 모달 닫기
+    if (e.target === e.currentTarget) {
+      onClose();
+    }
+  };
+
   return (
     <div
       className={`${styles.modal} ${isOpen ? styles.on : ""}`}
-      onClick={onClose}
+      onClick={handleBackdropClick}
     >
       <div className={styles.content} style={{ maxWidth: width }}>
         <div className={styles.header}>

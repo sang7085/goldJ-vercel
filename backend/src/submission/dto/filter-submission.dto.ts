@@ -19,6 +19,10 @@ export class FilterSubmissionDto {
   search?: string;
 
   @IsOptional()
+  @IsString()
+  title?: string;
+
+  @IsOptional()
   @Type(() => Number)
   @IsInt()
   @Min(1)

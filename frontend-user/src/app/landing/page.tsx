@@ -43,7 +43,7 @@ export default function LandingPage() {
         }
 
         // status 체크 
-        if (response.data.isActive === 0) {
+        if (response.data.isActive === 0 || response.data.code !== 'LANDING') {
           setIsLoading(false);
           router.push('/not-found');
           return;
@@ -178,9 +178,6 @@ export default function LandingPage() {
   // 폼 사용 여부
   const showForm = landingData.etc1 === '1';
 
-  // 여백 설정 
-  const leftRightMargin = landingData.etc2 ? parseInt(landingData.etc2, 10) || 0 : 0;
-
   return (
     <div className="landingPage">
       <div className="container">
@@ -189,14 +186,13 @@ export default function LandingPage() {
           {imageUrls.length > 0 ? (
             imageUrls.map((imageUrl, index) => {
               return (
-                <div key={index} className="imageWrapper" style={{ paddingLeft: `${leftRightMargin}px`, paddingRight: `${leftRightMargin}px` }}>
+                <div key={index} className="imageWrapper">
                   <Image
                     src={imageUrl}
                     alt=""
                     width={1000}
                     height={1000}
                     className="image"
-                    style={{ width: leftRightMargin > 0 ? `calc(100% - ${leftRightMargin * 2}px)` : '100%', maxWidth: '1000px', height: 'auto' }}
                     unoptimized
                   />
                 </div>

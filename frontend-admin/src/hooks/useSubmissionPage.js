@@ -53,7 +53,6 @@ export function useSubmissionPage() {
       const response = await boardAPI.getBoards({
         code: "LANDING",
         page: 1,
-        itemsPerPage: 100, // 모든 랜딩페이지 가져오기
         isAdmin: true,
       });
       const items = response?.data?.data?.items || response?.data?.items || [];

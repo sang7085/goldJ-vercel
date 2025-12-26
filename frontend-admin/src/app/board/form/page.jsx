@@ -23,6 +23,8 @@ export default function BoardFormPage() {
     listUrl,
     fileInputRef,
     landingImageFileInputRef,
+    bnfBeforeFileInputRef,
+    bnfAfterFileInputRef,
     content,
     setContent,
     formData,
@@ -30,9 +32,13 @@ export default function BoardFormPage() {
     handleInputChange,
     handleThumbnailChange,
     handleLandingImageChange,
+    handleBnfBeforeChange,
+    handleBnfAfterChange,
     handleAttachmentChange,
     removeNewThumbnail,
     removeNewLandingImage,
+    removeBnfBefore,
+    removeBnfAfter,
     handleSubmit,
     goToList,
   } = useBoardForm();
@@ -86,6 +92,14 @@ export default function BoardFormPage() {
                 <BnfFields
                   formData={formData}
                   handleInputChange={handleInputChange}
+                  handleBnfBeforeChange={handleBnfBeforeChange}
+                  handleBnfAfterChange={handleBnfAfterChange}
+                  removeBnfBefore={removeBnfBefore}
+                  removeBnfAfter={removeBnfAfter}
+                  bnfBeforeFileInputRef={bnfBeforeFileInputRef}
+                  bnfAfterFileInputRef={bnfAfterFileInputRef}
+                  existingBnfBefore={existingFiles.bnfBefore}
+                  existingBnfAfter={existingFiles.bnfAfter}
                 />
               )}
 

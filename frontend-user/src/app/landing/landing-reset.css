@@ -40,31 +40,46 @@ body * {
   color: #666;
 }
 
-.imageSection {
-  padding-bottom: 90px;
-}
-
 .imageWrapper {
   width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
+  max-width: 100%;
+  margin: 0;
   text-align: center;
 }
 
 .imageWrapper:not(:last-child) {
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
 
 .imageWrapper img {
-  margin: 0 auto;
+  margin: 0;
+  display: block;
 }
 
 .image {
   width: 100%;
   height: auto;
   display: block;
-  object-fit: contain;
+  object-fit: cover;
   max-width: 100%;
+}
+
+/* etc2 값이 있을 때 여백 적용 */
+.imageWrapper.has-margin {
+  padding-left: var(--image-margin);
+  padding-right: var(--image-margin);
+}
+
+.imageWrapper.has-margin .image {
+  width: 100%;
+  max-width: 1000px;
+}
+
+@media (max-width: 767px) {
+  .imageWrapper img,
+  .imageWrapper .image {
+    width: 100% !important;
+  }
 }
 
 .noImage {
