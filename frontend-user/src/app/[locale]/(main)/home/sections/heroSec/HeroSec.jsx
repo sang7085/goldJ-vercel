@@ -4,13 +4,15 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useAtomValue } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
+import { mainPopupAtom } from '@/stores/uiAtoms';
 import { isIntroFinishedAtom } from '@/stores/uiAtoms';
 import { useDevice } from '@/hooks/useDevice';
 import './heroSec.scss';
 
 export default function HeroSection({ onReady }) {
   const isIntroFinished = useAtomValue(isIntroFinishedAtom);
+  const openMainPopup = useSetAtom(mainPopupAtom);
   const isDevice = useDevice();
 
   const introImgRef01 = useRef();
@@ -79,8 +81,14 @@ export default function HeroSection({ onReady }) {
         { clipPath: 'inset(0 0% 0 0)' }
       );
 
-      // 🔥 여기 중요
-      onReady && onReady();
+      const hideToday =
+        typeof window !== 'undefined' &&
+        localStorage.getItem('MAIN_POPUP_HIDE_TODAY') === 'true';
+
+      if (!hideToday) {
+        openMainPopup(true);
+      }
+
       return;
     }
 
@@ -88,7 +96,14 @@ export default function HeroSection({ onReady }) {
     const tl = gsap.timeline({
       onComplete: () => {
         sessionStorage.setItem('INTRO_VIEWED', 'true');
-        onReady && onReady(); // 🔥 여기
+
+        const hideToday =
+          typeof window !== 'undefined' &&
+          localStorage.getItem('MAIN_POPUP_HIDE_TODAY') === 'true';
+
+        if (!hideToday) {
+          openMainPopup(true);
+        }
       },
     });
 
