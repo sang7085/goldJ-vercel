@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 import CoreValueSection from '@/components/sub/CoreValueSection/page';
@@ -668,7 +669,7 @@ export default function ClinicPage() {
       </div>
       {/* sub ability section end */}
       {/* sub heritage section start */}
-      <div className="tit-sec con-1440 heritage-section">
+      <div className="tit-sec con-1440 heritage-section patb-300">
         <div className="left-box" data-aos="fade-up">
           <div className="tit-wrap">
             <div className="sub-tit">The Heritage of Gold J Expertise</div>
@@ -763,7 +764,7 @@ export default function ClinicPage() {
             <div className="tit-wrap">
               <div className="sub-tit">Gold J’s Philsophy</div>
               <div className="tit">골드제이의 철학</div>
-              <p className="txt">고객의 삶을 빛내는 네 가지 약속</p>
+              <p className="txt">: 고객의 삶을 빛내는 네 가지 약속</p>
             </div>
             <ul className="info-wrap">
               {philTxt.map((item, i) => (

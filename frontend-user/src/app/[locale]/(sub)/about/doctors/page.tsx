@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLenis } from '@/provider/lenisProvider';
@@ -22,6 +23,11 @@ import {
   AccordionContent,
 } from '@/components/ui/accordion';
 
+type ClinicDay = {
+  day: '월' | '화' | '수' | '목' | '금' | '토';
+  status: '진료' | '휴진';
+};
+
 const doctorsData = [
   {
     button: '이현주 대표원장',
@@ -39,6 +45,14 @@ const doctorsData = [
         다녀가신 분들이 만족하시고 다시 내원하실 수 있도록 언제나 최선을 다해 노력하겠습니다.
       </>
     ),
+    clinicHours: [
+      { day: '월', status: '진료' },
+      { day: '화', status: '진료' },
+      { day: '수', status: '진료' },
+      { day: '목', status: '휴진' },
+      { day: '금', status: '진료' },
+      { day: '토', status: '진료' },
+    ],
     profile: [
       '경희대학교 의과대학/의학전문대학원 졸업',
       '삼성서울병원 수련',
@@ -73,6 +87,14 @@ const doctorsData = [
         시술 시간이 오래 걸리더라도 정성과 책임을 다해 최상의 결과를 추구합니다.
       </>
     ),
+    clinicHours: [
+      { day: '월', status: '진료' },
+      { day: '화', status: '진료' },
+      { day: '수', status: '휴진' },
+      { day: '목', status: '휴진' },
+      { day: '금', status: '진료' },
+      { day: '토', status: '진료' },
+    ],
     profile: [
       '순천향대학교 의학과 졸업',
       '순천향대학교 서울병원 가정의학과 전문의',
@@ -100,6 +122,14 @@ const doctorsData = [
         함께하겠습니다.
       </>
     ),
+    clinicHours: [
+      { day: '월', status: '진료' },
+      { day: '화', status: '진료' },
+      { day: '수', status: '휴진' },
+      { day: '목', status: '진료' },
+      { day: '금', status: '진료' },
+      { day: '토', status: '진료' },
+    ],
     profile: [
       '이화여자대학교 의과대학 졸업',
       '가톨릭중앙의료원 수련',
@@ -126,6 +156,14 @@ const doctorsData = [
         균형 잡힌 디자인과 섬세한 손길로, 자연스럽지만 확실한 아름다움을 완성해 드리겠습니다.
       </>
     ),
+    clinicHours: [
+      { day: '월', status: '진료' },
+      { day: '화', status: '휴진' },
+      { day: '수', status: '진료' },
+      { day: '목', status: '진료' },
+      { day: '금', status: '진료' },
+      { day: '토', status: '진료' },
+    ],
     profile: [
       '중앙대학교 의과대학 졸업',
       '중앙대학교병원 수련',
@@ -152,6 +190,14 @@ const doctorsData = [
         대신, 충분한 상담을 통해 오래 만족할 선택을 함께 고민합니다.
       </>
     ),
+    clinicHours: [
+      { day: '월', status: '진료' },
+      { day: '화', status: '휴진' },
+      { day: '수', status: '진료' },
+      { day: '목', status: '진료' },
+      { day: '금', status: '진료' },
+      { day: '토', status: '진료' },
+    ],
     profile: [
       '경북대학교 의과대학 졸업',
       '연세대학교 졸업',
@@ -182,17 +228,17 @@ export default function DoctorsPage() {
   useEffect(() => {
     const container = tabWrapRef.current;
     const activeBtn = tabBtnRefs.current[activeTab];
-  
+
     if (!container || !activeBtn) return;
-  
+
     const containerRect = container.getBoundingClientRect();
     const btnRect = activeBtn.getBoundingClientRect();
-  
+
     const offset =
       btnRect.left -
       containerRect.left -
       (containerRect.width / 2 - btnRect.width / 2);
-  
+
     container.scrollTo({
       left: container.scrollLeft + offset,
       behavior: 'smooth',
@@ -270,6 +316,19 @@ export default function DoctorsPage() {
                 </div>
                 <div className="tit">{item.title}</div>
                 <div className="txt">{item.desc}</div>
+                <div className="clinic-hours">
+                <div className="day-row">
+                  {item.clinicHours.map((dayItem, idx) => (
+                    <div
+                      key={idx}
+                      className={`day-col ${dayItem.status === '휴진' ? 'off' : 'on'}`}
+                    >
+                      <div className="day">{dayItem.day}</div>
+                      <div className="status"><span>{dayItem.status}</span></div>
+                    </div>
+                  ))}
+                </div>
+              </div>
                 <div
                   className="profile-box lenis-ignore"
                   onMouseEnter={() => lenis?.stop()}

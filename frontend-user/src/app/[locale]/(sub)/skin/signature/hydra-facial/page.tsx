@@ -454,7 +454,7 @@ export default function HydraFacialPage() {
         </div>
         <div className="right-box">
           <div className="img-box">
-            <Image src={'/images/sub/img-skin-effect.jpg'} alt="" width={710} height={466} />
+            <Image src={'/images/sub/img-skin-effect.gif'} alt="" width={710} height={466} />
           </div>
         </div>
       </div>
@@ -531,7 +531,7 @@ export default function HydraFacialPage() {
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Signature Synergy</div>
           <div className="tit">
-            골드제이 스캔 울쎄라와 <br /> 함께하면 좋은 시술
+            골드제이 하이드라페이셜과 <br /> 함께하면 좋은 시술
           </div>
         </div>
         <div className="content" data-aos="fade-up">

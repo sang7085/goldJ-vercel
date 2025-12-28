@@ -13,6 +13,7 @@ import SynergySwiper from '@/components/sub/SynergySwiper/page';
 import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -242,8 +243,10 @@ export default function EyeFillerPage() {
   const swiperRef = useRef<any>(null);
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  // tab 관련
   const [tabActiveIndex, setTabActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
+  const intervalRef = useRef<number | null>(null);
 
   // Aos
   useEffect(() => {
@@ -264,6 +267,57 @@ export default function EyeFillerPage() {
     });
   }, []);
 
+  // tab process 자동 루프
+  useEffect(() => {
+    if (!sectionRef.current) return;
+  
+    gsap.registerPlugin(ScrollTrigger);
+  
+    ScrollTrigger.create({
+      trigger: sectionRef.current,
+      start: 'top 70%',
+      end: 'bottom 30%',
+      onEnter: () => {
+        if (intervalRef.current !== null) return;
+        intervalRef.current = window.setInterval(() => {
+          setTabActiveIndex((prev) =>
+            prev === tabProcessData.length - 1 ? 0 : prev + 1
+          );
+        }, 3000);
+      },
+      onLeave: () => {
+        if (intervalRef.current !== null) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+      },
+      onEnterBack: () => {
+        if (intervalRef.current !== null) return;
+        intervalRef.current = window.setInterval(() => {
+          setTabActiveIndex((prev) =>
+            prev === tabProcessData.length - 1 ? 0 : prev + 1
+          );
+        }, 3000);
+      },
+      onLeaveBack: () => {
+        if (intervalRef.current !== null) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+      },
+    });
+  
+    return () => {
+      if (intervalRef.current !== null) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+      ScrollTrigger.getAll().forEach((st) => {
+        if (st.trigger === sectionRef.current) st.kill();
+      });
+    };
+  }, []);
+
   return (
     <>
       {/* drag section start */}
@@ -272,9 +326,8 @@ export default function EyeFillerPage() {
           <div className="sub-tit">About Eye filler</div>
           <div className="tit">커스텀 눈밑필러란?</div>
           <p className="txt">
-            눈밑필러는 단순히 ‘꺼진 부위를 채우는 시술’이 아닙니다. 눈밑의 함몰, 다크서클, 잔주름, 피로해 보이는 인상을 개선하기 위해<br/>
-            피부 두께 · 지방층 · 근육 구조를 정밀하게 고려한 입체적인 디자인 필러 시술입니다 골드제이의 커스텀 눈밑필러는<br/>
-            개인의 눈 밑 구조, 피부 두께, 혈관 분포를 초음파로 분석한 뒤 필러의 종류 · 양 · 주입 깊이를 세밀하게 조정하는 1:1 맞춤 시술입니다.<br/>
+            골드제이의 커스텀 눈밑필러는 개인의 눈 밑 구조, 피부 두께, 혈관 분포를 초음파로 분석한 뒤<br />
+            필러의 종류 · 양 · 주입 깊이를 세밀하게 조정하는 1:1 맞춤 시술입니다.<br />
             레스틸렌 필러의 부드럽고 유연한 젤 구조를 활용해 자연스러운 볼륨 회복 + 매끄러운 라인 보정 + 이물감 없는 결과를 완성합니다.
           </p>
         </div>
@@ -312,7 +365,7 @@ export default function EyeFillerPage() {
       </div>
       {/* mask section end */}
       {/* tab text section start */}
-      <div className="tit-sec tab-process-section">
+       <div className="tit-sec tab-process-section" ref={sectionRef}>
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Eye filler Treatment Process</div>
           <div className="tit">커스텀 눈밑필러 시술 과정</div>
@@ -385,8 +438,8 @@ export default function EyeFillerPage() {
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Eye filler Speciality</div>
           <div className="tit">
-            골드제이 <br />
-            커스텀 눈밑필러의 <br />
+            골드제이 <br className="only-pc" />
+            커스텀 눈밑필러의 <br className="only-pc" />
             특별함
           </div>
           <div className="img-box">
@@ -421,7 +474,7 @@ export default function EyeFillerPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}

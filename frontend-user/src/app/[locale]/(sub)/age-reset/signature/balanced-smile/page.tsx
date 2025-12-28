@@ -13,6 +13,7 @@ import CoreValueSection from '@/components/sub/CoreValueSection/page';
 import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -411,7 +412,6 @@ export default function BalancedSmilePage() {
   const swiperRef = useRef<any>(null);
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
-  const [tabActiveIndex, setTabActiveIndex] = useState(0);
 
   // video motion start
   const videoSecRef = useRef<HTMLDivElement | null>(null);
@@ -421,6 +421,11 @@ export default function BalancedSmilePage() {
 
   // tab
   const [activeTab, setActiveTab] = useState(0);
+
+  // tab 관련
+  const [tabActiveIndex, setTabActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
+  const intervalRef2 = useRef<number | null>(null);
 
   // clock
   const [isAutoPlay, setIsAutoPlay] = useState(true);
@@ -475,6 +480,57 @@ export default function BalancedSmilePage() {
       },
     });
   }, []);
+
+    // tab process 자동 루프
+    useEffect(() => {
+      if (!sectionRef.current) return;
+    
+      gsap.registerPlugin(ScrollTrigger);
+    
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top 70%',
+        end: 'bottom 30%',
+        onEnter: () => {
+          if (intervalRef2.current !== null) return;
+          intervalRef2.current = window.setInterval(() => {
+            setTabActiveIndex((prev) =>
+              prev === tabProcessData.length - 1 ? 0 : prev + 1
+            );
+          }, 3000);
+        },
+        onLeave: () => {
+          if (intervalRef2.current !== null) {
+            clearInterval(intervalRef2.current);
+            intervalRef2.current = null;
+          }
+        },
+        onEnterBack: () => {
+          if (intervalRef2.current !== null) return;
+          intervalRef2.current = window.setInterval(() => {
+            setTabActiveIndex((prev) =>
+              prev === tabProcessData.length - 1 ? 0 : prev + 1
+            );
+          }, 3000);
+        },
+        onLeaveBack: () => {
+          if (intervalRef2.current !== null) {
+            clearInterval(intervalRef2.current);
+            intervalRef2.current = null;
+          }
+        },
+      });
+    
+      return () => {
+        if (intervalRef2.current !== null) {
+          clearInterval(intervalRef2.current);
+          intervalRef2.current = null;
+        }
+        ScrollTrigger.getAll().forEach((st) => {
+          if (st.trigger === sectionRef.current) st.kill();
+        });
+      };
+    }, []);
 
   return (
     <>
@@ -587,7 +643,7 @@ export default function BalancedSmilePage() {
       </div>
       {/* mask section end */}
       {/* tab text section start */}
-      <div className="tit-sec tab-process-section">
+       <div className="tit-sec tab-process-section" ref={sectionRef}>
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Balanced Smile Treatment Process</div>
           <div className="tit">밸런스드 스마일 시술 과정</div>
@@ -662,7 +718,7 @@ export default function BalancedSmilePage() {
           <div className="tit">
             골드제이
             <br />
-            글로우핏 아이즈의  <br />
+            밸런스드 스마일의  <br />
             특별함
           </div>
           <div className="img-box">

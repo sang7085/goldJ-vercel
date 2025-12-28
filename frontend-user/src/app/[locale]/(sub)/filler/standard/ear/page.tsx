@@ -13,6 +13,7 @@ import CoreValueSection from '@/components/sub/CoreValueSection/page';
 import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -80,7 +81,7 @@ const maskData = [
     tit: '귀 상단 라인',
     subTit: 'Helix Line',
     txt: <>피부와 근막 사이의 꺼진 부위를 자연스럽게 채워 그림자 개선과 탄력 복원을 동시에 실현합니다.</>,
-    img: '/images/sub/img-mask-face.png',
+    img: '/images/sub/img-mask-helix-line.png',
     pos: {
       pc: { top: '22.3rem', right: '14rem',},
       tablet: { top: '11.5rem', right: '7rem',},
@@ -91,7 +92,7 @@ const maskData = [
     tit: '귀 끝 부분',
     subTit: 'Upper Tip',
     txt: <>귀 끝을 살짝 세워 얼굴형이 더 작고 또렷해 보이도록 디자인합니다.</>,
-    img: '/images/sub/img-mask-forehead.png',
+    img: '/images/sub/img-mask-upper-tip.png',
     pos: {
       pc: { top: '28.2rem', left: '21.5rem' },
       tablet: { top: '14.1rem', left: '10.8rem' },
@@ -102,7 +103,7 @@ const maskData = [
     tit: '귀 앞 연결부',
     subTit: 'Scapha or Root',
     txt: <>얼굴 방향으로 이어지는 라인을 보완해 자연스럽고 부드러운 귀의 흐름을 완성합니다.</>,
-    img: '/images/sub/img-mask-forehead.png',
+    img: '/images/sub/img-mask-scapha-root.png',
     pos: {
       pc: { top: '24.2rem', left: '19.5rem' },
       tablet: { top: '12.1rem', left: '9.7rem' },
@@ -144,9 +145,9 @@ const tabProcessData = [
 
 // accordion section data
 const accordionData = {
-  titleKo: '가로확장 입술 필러 종류',
+  titleKo: '엘프 귀 필러 종류',
   // 영문일때 subTitEn, 한글일 때 subTitKo
-  subTitEn: 'Types of Lip Fillers',
+  subTitEn: 'Types of Ear filler',
   // tab 있을 때 start
   tabs: ['더 채움', '레스틸렌'],
   images: ['/images/sub/img-acco-chaeum.png', '/images/sub/img-acco-restulane.png'],
@@ -218,7 +219,7 @@ const handsData = [
     ),
   },
   {
-    img: '/images/sub/img-hand-demo.jpg',
+    img: '/images/sub/img-hand-ear02.jpg',
     tit: '세밀한 주입 기술',
     txt: (
       <>
@@ -278,8 +279,10 @@ export default function EarFillerPage() {
   const swiperRef = useRef<any>(null);
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  // tab 관련
   const [tabActiveIndex, setTabActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
+  const intervalRef = useRef<number | null>(null);
 
   // Aos
   useEffect(() => {
@@ -299,6 +302,58 @@ export default function EarFillerPage() {
       },
     });
   }, []);
+
+     // tab process 자동 루프
+     useEffect(() => {
+      if (!sectionRef.current) return;
+    
+      gsap.registerPlugin(ScrollTrigger);
+    
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top 70%',
+        end: 'bottom 30%',
+        onEnter: () => {
+          if (intervalRef.current !== null) return;
+          intervalRef.current = window.setInterval(() => {
+            setTabActiveIndex((prev) =>
+              prev === tabProcessData.length - 1 ? 0 : prev + 1
+            );
+          }, 3000);
+        },
+        onLeave: () => {
+          if (intervalRef.current !== null) {
+            clearInterval(intervalRef.current);
+            intervalRef.current = null;
+          }
+        },
+        onEnterBack: () => {
+          if (intervalRef.current !== null) return;
+          intervalRef.current = window.setInterval(() => {
+            setTabActiveIndex((prev) =>
+              prev === tabProcessData.length - 1 ? 0 : prev + 1
+            );
+          }, 3000);
+        },
+        onLeaveBack: () => {
+          if (intervalRef.current !== null) {
+            clearInterval(intervalRef.current);
+            intervalRef.current = null;
+          }
+        },
+      });
+    
+      return () => {
+        if (intervalRef.current !== null) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+        ScrollTrigger.getAll().forEach((st) => {
+          if (st.trigger === sectionRef.current) st.kill();
+        });
+      };
+    }, []);
+
 
   return (
     <>
@@ -348,7 +403,7 @@ export default function EarFillerPage() {
       </div>
       {/* mask section end */}
       {/* tab text section start */}
-      <div className="tit-sec tab-process-section">
+       <div className="tit-sec tab-process-section" ref={sectionRef}>
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Ear filler Treatment Process</div>
           <div className="tit">엘프 귀 필러 시술 과정</div>
@@ -421,8 +476,8 @@ export default function EarFillerPage() {
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Eye filler Speciality</div>
           <div className="tit">
-            골드제이 <br />
-            엘프 귀 필러의 <br />
+            골드제이 <br className="only-pc" />
+            엘프 귀 필러의 <br className="only-pc" />
             특별함
           </div>
           <div className="img-box">
@@ -457,7 +512,7 @@ export default function EarFillerPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}

@@ -13,6 +13,7 @@ import CoreValueSection from '@/components/sub/CoreValueSection/page';
 import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 
 // plugin
@@ -309,8 +310,10 @@ export default function TiveRookPage() {
   const swiperRef = useRef<any>(null);
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  // tab 관련
   const [tabActiveIndex, setTabActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
+  const intervalRef = useRef<number | null>(null);
 
   // Aos
   useEffect(() => {
@@ -329,6 +332,57 @@ export default function TiveRookPage() {
         start: 'top center',
       },
     });
+  }, []);
+
+  // tab process 자동 루프
+  useEffect(() => {
+    if (!sectionRef.current) return;
+  
+    gsap.registerPlugin(ScrollTrigger);
+  
+    ScrollTrigger.create({
+      trigger: sectionRef.current,
+      start: 'top 70%',
+      end: 'bottom 30%',
+      onEnter: () => {
+        if (intervalRef.current !== null) return;
+        intervalRef.current = window.setInterval(() => {
+          setTabActiveIndex((prev) =>
+            prev === tabProcessData.length - 1 ? 0 : prev + 1
+          );
+        }, 3000);
+      },
+      onLeave: () => {
+        if (intervalRef.current !== null) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+      },
+      onEnterBack: () => {
+        if (intervalRef.current !== null) return;
+        intervalRef.current = window.setInterval(() => {
+          setTabActiveIndex((prev) =>
+            prev === tabProcessData.length - 1 ? 0 : prev + 1
+          );
+        }, 3000);
+      },
+      onLeaveBack: () => {
+        if (intervalRef.current !== null) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+      },
+    });
+  
+    return () => {
+      if (intervalRef.current !== null) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+      ScrollTrigger.getAll().forEach((st) => {
+        if (st.trigger === sectionRef.current) st.kill();
+      });
+    };
   }, []);
 
   return (
@@ -403,10 +457,10 @@ export default function TiveRookPage() {
       </div>
       {/* mask section end */}
       {/* tab text section start */}
-      <div className="tit-sec tab-process-section">
+       <div className="tit-sec tab-process-section" ref={sectionRef}>
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">Ulthera Treatment Process</div>
-          <div className="tit">울쎄라 시술 과정</div>
+          <div className="sub-tit">TIVEROOK Treatment Process</div>
+          <div className="tit">티베룩 시술 과정</div>
         </div>
         {isDevice === 'pc' || isDevice === 'tablet' ? (
           <>
@@ -453,7 +507,7 @@ export default function TiveRookPage() {
               </div>
               <div className="img-box">
                 <Image
-                  src={'/images/sub/img-tab-demo-mob-bg.jpg'}
+                  src={'/images/sub/img-sub-process-mob05.jpg'}
                   alt=""
                   width={333}
                   height={220}
@@ -476,7 +530,7 @@ export default function TiveRookPage() {
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J TIVEROOK Speciality</div>
           <div className="tit">
-            골드제이 <br />
+            골드제이 <br className="only-pc" />
             티베룩의 특별함
           </div>
           <div className="img-box">

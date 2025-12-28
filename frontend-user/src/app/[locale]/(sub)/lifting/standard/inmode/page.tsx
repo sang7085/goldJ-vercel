@@ -12,6 +12,7 @@ import CoreValueSection from '@/components/sub/CoreValueSection/page';
 import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -302,8 +303,10 @@ export default function TitaniumPage() {
   const swiperRef = useRef<any>(null);
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  // tab 관련
   const [tabActiveIndex, setTabActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
+  const intervalRef = useRef<number | null>(null);
 
   // Aos
   useEffect(() => {
@@ -322,6 +325,57 @@ export default function TitaniumPage() {
         start: 'top center',
       },
     });
+  }, []);
+
+  // tab process 자동 루프
+  useEffect(() => {
+    if (!sectionRef.current) return;
+  
+    gsap.registerPlugin(ScrollTrigger);
+  
+    ScrollTrigger.create({
+      trigger: sectionRef.current,
+      start: 'top 70%',
+      end: 'bottom 30%',
+      onEnter: () => {
+        if (intervalRef.current !== null) return;
+        intervalRef.current = window.setInterval(() => {
+          setTabActiveIndex((prev) =>
+            prev === tabProcessData.length - 1 ? 0 : prev + 1
+          );
+        }, 3000);
+      },
+      onLeave: () => {
+        if (intervalRef.current !== null) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+      },
+      onEnterBack: () => {
+        if (intervalRef.current !== null) return;
+        intervalRef.current = window.setInterval(() => {
+          setTabActiveIndex((prev) =>
+            prev === tabProcessData.length - 1 ? 0 : prev + 1
+          );
+        }, 3000);
+      },
+      onLeaveBack: () => {
+        if (intervalRef.current !== null) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+      },
+    });
+  
+    return () => {
+      if (intervalRef.current !== null) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+      ScrollTrigger.getAll().forEach((st) => {
+        if (st.trigger === sectionRef.current) st.kill();
+      });
+    };
   }, []);
 
   return (
@@ -374,7 +428,7 @@ export default function TitaniumPage() {
       </div>
       {/* mask section end */}
       {/* tab text section start */}
-      <div className="tit-sec tab-process-section">
+       <div className="tit-sec tab-process-section" ref={sectionRef}>
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">INMODE Treatment Process</div>
           <div className="tit">인모드 시술 과정</div>
@@ -447,7 +501,8 @@ export default function TitaniumPage() {
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J INMODE Speciality</div>
           <div className="tit">
-            골드제이 <br />인모드의 특별함
+            골드제이 <br className="only-pc" />
+            인모드의 특별함
           </div>
           <div className="img-box">
             <img src="/images/common/img-hands-on.png" alt="" className="path-out" ref={hands} />

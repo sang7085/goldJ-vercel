@@ -51,8 +51,12 @@
         margin-right: 0;
       }
     }
-    .imb-box {
+    .img-box {
       @include pos($type: relative);
+      height: 50rem;
+      img {
+        height: 100%;
+      }
     }
     .info-box {
       margin-top: 2.8rem;
@@ -69,7 +73,8 @@
           font-size: 2rem;
           font-weight: 300;
           line-height: 130%;
-          color: $color-gray-800;
+          // color: $color-gray-800;
+          color: $color-shadow;
         }
       }
       .txt {
@@ -95,7 +100,7 @@
       &.small {
         .tit {
           text-align: center;
-          font-size: 1.6rem;
+          font-size: 2rem;
         }
       }
       .sub-tit {
@@ -123,6 +128,7 @@
         .img-box {
           margin: 0 auto;
           width: 50%;
+          height: 35.6rem
         }
         .info-box {
           text-align: center;

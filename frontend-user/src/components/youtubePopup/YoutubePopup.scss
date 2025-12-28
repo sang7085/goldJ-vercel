@@ -68,7 +68,7 @@
         color: $color-gray-800;
       }
   
-      a {
+      .counsel {
         @include flex-center();
         margin-top: 1.6rem;
         padding: 1.6rem 0;
@@ -96,7 +96,20 @@
         &:last-child {
           border-right: none;
         }
-  
+
+        .btn-link {
+          padding: 1.5rem 0;
+          width: 100%;
+          font-family: Pretendard;
+          font-size: 1.6rem;
+          font-weight: 500;
+          text-align: center;
+          line-height: 100%;
+          letter-spacing: -0.32px;
+          color: #565656;
+          transition: all 0.3s ease;
+        }
+        
         button {
           padding: 1.5rem 0;
           width: 100%;

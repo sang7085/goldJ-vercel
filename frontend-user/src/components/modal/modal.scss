@@ -134,12 +134,16 @@
         }
   
         .select-body {
-            @include pos($type: absolute, $top: 4.2rem);
+            @include pos($type: absolute, $top: 4.8rem);
             opacity: 0;
             visibility: hidden;
-            transition: opacity .3s ease, visibility .3s ease;
+            padding: 1.2rem;
             width: 100%;
+            border: 1px solid $color-shadow;
             background-color: $color-white;
+            box-shadow: 0 4px 30px 0 rgba(152, 118, 84, 0.2);
+            transition: opacity .3s ease, visibility .3s ease;
+
           .select-list {
             text-align: center;
             font-size: 1.6rem;
@@ -151,19 +155,18 @@
             max-height: 20rem;
             overflow-y: auto;
             background-color: $color-white;
-            box-shadow: 0 4px 30px 0 rgba(152, 118, 84, 0.2);
 
             &::-webkit-scrollbar {
               width: 2px;
             }
             &::-webkit-scrollbar-track {
               height: 100%;
-              background: $color-gray-300;
+              background: $color-gj-white;
             }
 
             &::-webkit-scrollbar-thumb {
               height: 30px;
-              background: $color-gray-800;
+              background: $color-shadow;
             }
   
             li {
@@ -178,7 +181,7 @@
         margin-top: 0.8rem;
         width: 100%;
         thead {
-          border-right: 1px solid var(--Gray-200, #e5e5e5);
+          border-right: 1px solid $color-gray-200;
           th {
             padding: 0.6rem 1.6rem;
             text-align: left;
@@ -482,7 +485,7 @@
             font-size: 1.2rem;
           }
           .select-body {
-            top: 3.5rem;
+            top: 4.2rem;
             font-size: 1.2rem;
             .select-list {
               font-size: 1.2rem;
