@@ -34,7 +34,7 @@ const mainPopupData: MainPopupItem[] = [
     title: '메인 팝업 1',
     href: '#',
     img: '/images/common/main-popup01.jpg',
-    imgMob: '/images/popup/main-popup-01-mob.jpg',
+    // imgMob: '/images/popup/main-popup-01-mob.jpg',
     alt: '메인 팝업 1',
   },
   {
@@ -42,7 +42,7 @@ const mainPopupData: MainPopupItem[] = [
     title: '메인 팝업 2',
     href: '#',
     img: '/images/common/main-popup01.jpg',
-    imgMob: '/images/popup/main-popup-02-mob.jpg',
+    // imgMob: '/images/popup/main-popup-02-mob.jpg',
     alt: '메인 팝업 2',
   },
   {
@@ -50,7 +50,7 @@ const mainPopupData: MainPopupItem[] = [
     title: '메인 팝업 3',
     href: '#',
     img: '/images/common/main-popup01.jpg',
-    imgMob: '/images/popup/main-popup-03-mob.jpg',
+    // imgMob: '/images/popup/main-popup-03-mob.jpg',
     alt: '메인 팝업 3',
   },
 ];
@@ -111,14 +111,14 @@ export default function MainPopupSwiper() {
                 height={600}
                 priority
               />
-              <Image
+              {/* <Image
                 className="only-mob"
                 src={item.imgMob ?? item.img}
                 alt={item.alt ?? ''}
                 width={750}
                 height={900}
                 priority
-              />
+              /> */}
               {item.title ? <div className="sr-only">{item.title}</div> : null}
             </div>
           );

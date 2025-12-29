@@ -30,7 +30,7 @@ body {
     @include pos($type: sticky, $top: 0, $left: 0);
     width: 100%;
     height: 100vh;
-    border: 10px solid #EDE7DD;
+    // border: 10px solid #EDE7DD;
   }
 
   .video-wrap {
