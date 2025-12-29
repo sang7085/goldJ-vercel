@@ -119,7 +119,7 @@ export default function MainPopupSwiper() {
                 height={900}
                 priority
               /> */}
-              {item.title ? <div className="sr-only">{item.title}</div> : null}
+              {/* {item.title ? <div className="sr-only">{item.title}</div> : null} */}
             </div>
           );
 
