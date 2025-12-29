@@ -17,6 +17,7 @@ import { detectScrollDirection } from '@/lib/utils/scrollDetector';
 
 import { useAtom, useSetAtom } from 'jotai';
 import { authModalAtom } from '@/stores/uiAtoms';
+import { useAuth } from '@/hooks/useAuth';
 
 export default function Header() {
   const [hoverIndex, setHoverIndex] = useState(null);
@@ -33,6 +34,9 @@ export default function Header() {
 
   // 헤더 열림 상태
   const [isHeaderOpen, setIsHeaderOpen] = useAtom(isHeaderOpenAtom);
+
+  // 인증 상태 확인
+  const { isAuthenticated, logout } = useAuth();
 
   const localeTextMatcher = (text: string): string => {
     switch (text) {
@@ -217,9 +221,24 @@ export default function Header() {
                   ))}
               </ul>
             </div>
-            <button className="my-page">
+            <button
+              className="my-page"
+              onClick={() => {
+                if (isAuthenticated) {
+                  if (confirm('로그아웃하시겠습니까?')) {
+                    logout();
+                  }
+                } else {
+                  setAuthOpen(true);
+                }
+              }}
+            >
               <div className="img-box">
-                <Image src="/images/icons/icon-mypage.svg" alt="" fill></Image>
+                <Image
+                  src={isAuthenticated ? '/images/icons/icon-logout.svg' : '/images/icons/icon-mypage.svg'}
+                  alt={isAuthenticated ? '로그아웃' : '마이페이지'}
+                  fill
+                />
               </div>
             </button>
           </div>
@@ -231,14 +250,27 @@ export default function Header() {
         <div className="slide-menu" data-lenis-prevent={isLenisPrevent}>
           <div className="profile">
             <div className="profile-box"></div>
-            <button
-              className="login"
-              onClick={() => {
-                setAuthOpen(true);
-              }}
-            >
-              LOGIN
-            </button>
+            {isAuthenticated ? (
+              <button
+                className="login"
+                onClick={() => {
+                  if (confirm('로그아웃하시겠습니까?')) {
+                    logout();
+                  }
+                }}
+              >
+                LOGOUT
+              </button>
+            ) : (
+              <button
+                className="login"
+                onClick={() => {
+                  setAuthOpen(true);
+                }}
+              >
+                LOGIN
+              </button>
+            )}
           </div>
           <div className="promo-box">
             <Link href={'/ko/promotion'} className="primary-btn">
@@ -354,11 +386,21 @@ export default function Header() {
           <button
             className="my-page"
             onClick={() => {
-              setAuthOpen(true);
+              if (isAuthenticated) {
+                if (confirm('로그아웃하시겠습니까?')) {
+                  logout();
+                }
+              } else {
+                setAuthOpen(true);
+              }
             }}
           >
             <div className="img-box">
-              <Image src="/images/icons/icon-mypage.svg" alt="" fill></Image>
+              <Image
+                src={isAuthenticated ? '/images/icons/icon-logout.svg' : '/images/icons/icon-mypage.svg'}
+                alt={isAuthenticated ? '로그아웃' : '마이페이지'}
+                fill
+              />
             </div>
           </button>
         </div>

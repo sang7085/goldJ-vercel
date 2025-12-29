@@ -6,10 +6,10 @@ import { MSWBrowserProvider } from '@/provider/mswBrowserProvider';
 import RouteChangeHandler from '@/provider/routeChangeHandler';
 import ViewportHeightUpdater from '@/provider/viewportHeightUpdater';
 import React from 'react';
-import { SessionProvider } from 'next-auth/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { DeviceInitializer } from '@/provider/DeviceInitializer';
 import { Provider as JotaiProvider } from 'jotai';
+import { AuthProvider } from '@/hooks/useAuth';
 
 const queryClient = new QueryClient();
 
@@ -25,9 +25,9 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
         {/* 이외 providers */}
         {/* <MSWBrowserProvider> */}
         <QueryClientProvider client={queryClient}>
-          <SessionProvider>
+          <AuthProvider>
             <LenisProvider>{children}</LenisProvider>
-          </SessionProvider>
+          </AuthProvider>
         </QueryClientProvider>
         {/* </MSWBrowserProvider> */}
       </JotaiProvider>
