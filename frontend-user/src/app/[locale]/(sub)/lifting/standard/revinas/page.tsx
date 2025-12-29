@@ -485,7 +485,7 @@ export default function TitaniumPage() {
       {/* hands section start */}
       <div className="tit-sec hands-section" ref={handsSec}>
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">Gold J Scan REVINAS Speciality</div>
+          <div className="sub-tit">Gold J REVINAS Speciality</div>
           <div className="tit">
             골드제이 <br className="only-pc" />
             레비나스의<br className="only-pc" />
@@ -505,7 +505,7 @@ export default function TitaniumPage() {
       <div className="tit-sec recommend-section">
         <div className="content" data-aos="fade-up">
           <div className="tit-wrap">
-            <div className="sub-tit">Gold J Scan REVINAS</div>
+            <div className="sub-tit">Gold J REVINAS</div>
             <div className="tit">레비나스 이런 분들께 권장합니다</div>
           </div>
           <div className="info-wrap">

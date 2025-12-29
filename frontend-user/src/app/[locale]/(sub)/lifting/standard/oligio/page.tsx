@@ -498,7 +498,7 @@ export default function TitaniumPage() {
       {/* hands section start */}
       <div className="tit-sec hands-section" ref={handsSec}>
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">Gold J Scan Oligio Lifting Speciality</div>
+          <div className="sub-tit">Gold J Oligio Lifting Speciality</div>
           <div className="tit">
             골드제이 <br className="only-pc" />
             올리지오 리프팅의<br className="only-pc" />
