@@ -59,7 +59,23 @@
             display: none;
           }
         }
-
+      
+        &.login {
+          .img-box {
+            .after-wrap {
+              background: transparent;
+              
+              .filter-txt {
+                display: none;
+              }
+              
+              img {
+                filter: blur(0);
+              }
+            }
+          }
+        }
+        
         img {
           height: 100%;
         }

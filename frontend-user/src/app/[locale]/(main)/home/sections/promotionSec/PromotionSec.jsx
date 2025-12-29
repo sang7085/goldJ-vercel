@@ -1,6 +1,6 @@
 'use client';
 import "./promotionSec.scss"
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -11,6 +11,9 @@ import 'swiper/css/pagination';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useDevice } from '@/hooks/useDevice';
+import { useParams } from 'next/navigation';
+import { getMainBoards } from '@/lib/api/board';
+import { convertImageUrl } from '@/lib/utils/backend-image';
 
 export default function HandsSec({}) {
   const swiperRef = useRef(null);
@@ -18,24 +21,60 @@ export default function HandsSec({}) {
   const promoTit = useRef();
   const promoTxt = useRef();
   const isDevice = useDevice();
+  const params = useParams();
+  const locale = params.locale || 'ko';
+  
+  const [promotionList, setPromotionList] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const listData = [
-    {
-      img: '/images/common/img-promo01.jpg',
-      tit: '에이지 리셋 솔루션',
-      date: '2025.09.01~',
-    },
-    {
-      img: '/images/common/img-promo02.jpg',
-      tit: '에이지 리셋 솔루션',
-      date: '2025.09.01~',
-    },
-    {
-      img: '/images/common/img-promo03.jpg',
-      tit: '에이지 리셋 솔루션',
-      date: '2025.09.01~',
-    },
-  ];
+  // const listData = [
+  //   {
+  //     img: '/images/common/img-promo01.jpg',
+  //     tit: '에이지 리셋 솔루션',
+  //     date: '2025.09.01~',
+  //   },
+  //   {
+  //     img: '/images/common/img-promo02.jpg',
+  //     tit: '에이지 리셋 솔루션',
+  //     date: '2025.09.01~',
+  //   },
+  //   {
+  //     img: '/images/common/img-promo03.jpg',
+  //     tit: '에이지 리셋 솔루션',
+  //     date: '2025.09.01~',
+  //   },
+  // ];
+
+  // 메인페이지 노출 프로모션 조회 
+  useEffect(() => {
+    const fetchPromotions = async () => {
+      setIsLoading(true);
+      try {
+        const response = await getMainBoards('PROMO', 3); 
+
+        if (response.success && response.data) {
+          setPromotionList(response.data);
+        } else {
+          console.error('프로모션 목록 조회 실패:', response.message);
+          setPromotionList([]);
+        }
+      } catch (error) {
+        console.error('프로모션 목록 조회 오류:', error);
+        setPromotionList([]);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchPromotions();
+  }, []);
+
+  // 날짜 포맷팅
+  const formatDate = (dateString) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
+  };
 
   useEffect(() => {
     if (!isDevice) return;
@@ -199,21 +238,52 @@ export default function HandsSec({}) {
             //   disableOnInteraction: false,
             // }}
           >
-            {listData.map((list, i) => {
-              return (
-                <SwiperSlide className="promo-list" key={i}>
-                  <Link href="#">
-                    <div className="img-box vertical">
-                      <Image src={list.img} alt="" fill quality={90} />
-                    </div>
-                    <div className="hover-info">
-                      <div className="tit">{list.tit}</div>
-                      <p className="date">{list.date}</p>
-                    </div>
-                  </Link>
-                </SwiperSlide>
-              );
-            })}
+            {isLoading ? (
+              <SwiperSlide className="promo-list">
+                <div className="img-box vertical">
+                  <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    로딩 중...
+                  </div>
+                </div>
+              </SwiperSlide>
+            ) : promotionList.length === 0 ? (
+              <SwiperSlide className="promo-list">
+                <div className="img-box vertical">
+                  <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    등록된 프로모션이 없습니다.
+                  </div>
+                </div>
+              </SwiperSlide>
+            ) : (
+              promotionList.map((item) => {
+                return (
+                  <SwiperSlide className="promo-list" key={item.seq}>
+                    <Link href={`/${locale}/promotion/${item.seq}`}>
+                      <div className="img-box vertical">
+                        {item.thumbnail ? (
+                          <img
+                            src={convertImageUrl(item.thumbnail)}
+                            alt={item.title}
+                            style={{
+                              width: '100%',
+                              height: '100%',
+                              objectFit: 'cover',
+                            }}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div style={{ width: '100%', height: '100%', backgroundColor: '#f0f0f0' }} />
+                        )}
+                      </div>
+                      <div className="hover-info">
+                        <div className="tit">{item.title}</div>
+                        <p className="date">{formatDate(item.etc10 || item.createdAt)}</p>
+                      </div>
+                    </Link>
+                  </SwiperSlide>
+                );
+              })
+            )}
             <div className="custom-pagination"></div>
           </Swiper>
         </div>
