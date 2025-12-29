@@ -11,10 +11,25 @@ import PrivacyModal from '@/components/modal/privacyModal/privacyModal';
 import TermsModal from '@/components/modal/termsModal/TermsModal';
 import PatientModal from '@/components/modal/patientModal/PatientModal';
 import PaymentModal from '@/components/modal/paymentModal/PaymentModal';
+import MainPopup from '@/components/modal/MainPopup/mainPopup';
 
 export const metadata = {
   title: '골드제이의원',
   description: '골드제이의원입니다.',
+  openGraph: {
+    type: 'website',
+    siteName: '골드제이의원',
+    title: '골드제이의원',
+    description: '프리미엄 피부과 골드제이의원',
+    images: [
+      {
+        url: '/images/common/og-img.jpg',
+        width: 1200,
+        height: 630,
+        alt: '골드제이의원',
+      },
+    ],
+  },
 };
 
 export default async function LocaleLayout({
@@ -42,6 +57,7 @@ export default async function LocaleLayout({
           <Header />
           <main>{children}</main>
           <Footer />
+          <MainPopup />
           <AuthModal />
           <ParkingModal />
           <PrivacyModal />

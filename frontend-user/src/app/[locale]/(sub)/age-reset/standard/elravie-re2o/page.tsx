@@ -12,6 +12,7 @@ import CoreValueSection from '@/components/sub/CoreValueSection/page';
 import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -45,7 +46,7 @@ const cards = [
     img: '/images/sub/img-elravie-re2o-card01.jpg',
   },
   {
-    title: '자연스러운 윤곽과 볼륨',
+    title: 'Real Human Skin 성분을 피부에 직접 보충',
     txt: (
       <>
         콜라겐·엘라스틴·히알루론산 등 실제 피부 ECM 구성 <br/>
@@ -56,7 +57,7 @@ const cards = [
     img: '/images/sub/img-elravie-re2o-card02.jpg',
   },
   {
-    title: 'Real Human Skin 성분을 피부에 직접 보충',
+    title: '다양한 피부 고민에 대한 완벽한 솔루션',
     txt: (
       <>
         미백 · 주름 · 모공 · 피부결 등 <br/>
@@ -74,7 +75,7 @@ const maskData = [
     id: '1',
     tit: '눈가',
     subTit: 'Eye area',
-    txt: <>미세한 주름과 탄력 저하가 생기기 쉬운 부위로, 콜라겐 생성을 유도해 잔주름 완화와 피부결 개선 효과를 줍니다.</>,
+    txt: <>얇고 민감한 부위에 시술하여 잔주름 완화와 피부결 개선에 도움을 줍니다.</>,
     img: '/images/sub/img-mask-eyearea.png',
     pos: {
       pc: { top: '20.7rem', right: '11.3rem' },
@@ -95,8 +96,8 @@ const maskData = [
   {
     id: '3',
     tit: '볼 · 광대',
-    subTit: 'Eye area',
-    txt: <>Cheeks · Cheekbones 탄력이 떨어지거나 건조한 부위에 콜라겐 재생과 보습 효과를 더해 촉촉하고 매끄러운 피부로 개선합니다..</>,
+    subTit: 'Cheeks · Cheekbones',
+    txt: <>탄력이 떨어지거나 건조한 부위에 콜라겐 재생과 보습 효과를 더해 촉촉하고 매끄러운 피부로 개선합니다..</>,
     img: '/images/sub/img-mask-cheek-temple.png',
     pos: {
       pc: { top: '26.7rem', right: '11.3rem' },
@@ -163,7 +164,7 @@ const tabProcessData = [
 // accordion section data
 const accordionData = {
   title: 'ELRAVIE RE2O',
-  subTitKo: '시간이 지나도 탄력은 그대로, 레디어스',
+  subTitKo: '세상에 없던 진짜 피부, 5세대 ECM 스킨부스터',
   image: '/images/sub/img-acco-elravie-re2o.png',
   items: [
     {
@@ -266,7 +267,6 @@ export default function ElravieRe2oPage() {
   const swiperRef = useRef<any>(null);
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
-  const [tabActiveIndex, setTabActiveIndex] = useState(0);
 
   // video motion start
   const videoSecRef = useRef<HTMLDivElement | null>(null);
@@ -276,6 +276,11 @@ export default function ElravieRe2oPage() {
 
   // tab
   const [activeTab, setActiveTab] = useState(0);
+  
+  // tab 관련
+  const [tabActiveIndex, setTabActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
+  const intervalRef = useRef<number | null>(null);
 
   // Aos
   useEffect(() => {
@@ -295,6 +300,57 @@ export default function ElravieRe2oPage() {
       },
     });
   }, []);
+
+    // tab process 자동 루프
+    useEffect(() => {
+      if (!sectionRef.current) return;
+    
+      gsap.registerPlugin(ScrollTrigger);
+    
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top 70%',
+        end: 'bottom 30%',
+        onEnter: () => {
+          if (intervalRef.current !== null) return;
+          intervalRef.current = window.setInterval(() => {
+            setTabActiveIndex((prev) =>
+              prev === tabProcessData.length - 1 ? 0 : prev + 1
+            );
+          }, 3000);
+        },
+        onLeave: () => {
+          if (intervalRef.current !== null) {
+            clearInterval(intervalRef.current);
+            intervalRef.current = null;
+          }
+        },
+        onEnterBack: () => {
+          if (intervalRef.current !== null) return;
+          intervalRef.current = window.setInterval(() => {
+            setTabActiveIndex((prev) =>
+              prev === tabProcessData.length - 1 ? 0 : prev + 1
+            );
+          }, 3000);
+        },
+        onLeaveBack: () => {
+          if (intervalRef.current !== null) {
+            clearInterval(intervalRef.current);
+            intervalRef.current = null;
+          }
+        },
+      });
+    
+      return () => {
+        if (intervalRef.current !== null) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+        ScrollTrigger.getAll().forEach((st) => {
+          if (st.trigger === sectionRef.current) st.kill();
+        });
+      };
+    }, []);
 
   return (
     <>
@@ -330,7 +386,7 @@ export default function ElravieRe2oPage() {
       <div className="tit-sec sub-card-section">
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Advantages of ELRAVIE RE2O</div>
-          <div className="tit">엘라이베 리투오의 장점</div>
+          <div className="tit">엘라비에 리투오의 장점</div>
         </div>
         <div className={`card-wrap col-${cards.length}`} data-aos="fade-up">
           {cards.map((item, i) => (
@@ -357,9 +413,9 @@ export default function ElravieRe2oPage() {
       </div>
       {/* mask section end */}
       {/* tab text section start */}
-      <div className="tit-sec tab-process-section">
+       <div className="tit-sec tab-process-section" ref={sectionRef}>
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">ELRAVIE RE2O Treatment Process</div>
+          <div className="sub-tit">ELRAVIE RE2O Treatment</div>
           <div className="tit">엘라비에 리투오 시술 과정</div>
         </div>
         {isDevice === 'pc' || isDevice === 'tablet' ? (

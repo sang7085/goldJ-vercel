@@ -398,7 +398,7 @@ input {
           padding: 1.8rem 0.8rem 1.8rem 0;
           .col-num {
             width: 2rem;
-            font-size: 2rem;
+            font-size: 1.2rem;
           }
 
           .col-title {
@@ -667,6 +667,7 @@ input {
                 border-left: 1px solid $color-white;
 
                 .filter-txt {
+                  padding: 0 3rem;
                   font-size: 1.2rem;
                 }
 
@@ -711,12 +712,17 @@ input {
   width: 100%;
   background: $color-gj-white;
 
+  
   &.pdb-0 {
     padding-bottom: 0;
   }
 
   &.pdt-0 {
     padding-top: 0;
+  }
+
+  &.patb-300 {
+    padding: 30rem 0;
   }
 }
 
@@ -731,6 +737,10 @@ input {
   .con-1440 {
     padding: 6rem 2rem;
     width: 100%;
+  
+    &.patb-300 {
+      padding: 6rem 0;
+    }
   }
 }
 
@@ -839,6 +849,9 @@ input {
     .tit-wrap {
       .sub-tit {
         font-size: 1.4rem;
+        &.ko {
+          font-size: 1.8rem;
+        }
       }
 
       .tit {
@@ -847,6 +860,15 @@ input {
       
         &.small-tit {
           font-size: 2rem;
+        }
+      }
+
+      .txt-bold {
+        margin-top: 0.8rem;
+        font-size: 1.6rem;
+
+        & + .txt {
+          margin-top: 3rem;
         }
       }
 
@@ -1124,12 +1146,15 @@ input {
       }
 
       .tit {
+        margin-top: 0;
+        font-size: 4.2rem;
         text-align: left;
         letter-spacing: -1.52px;
       }
 
       .txt {
         text-align: left;
+        letter-spacing: -0.36px;
       }
     }
   }
@@ -1183,6 +1208,7 @@ input {
         }
 
         .tit {
+          font-size: 2rem;
           text-align: center;
         }
 
@@ -1469,7 +1495,7 @@ body {
         }
 
         .txt {
-          margin-top: 0.8rem;
+          margin-top: 3rem;
           font-size: 1.8rem;
           font-weight: 400;
           line-height: 160%;
@@ -1571,14 +1597,17 @@ body {
           text-align: center;
 
           .sub-tit {
+            font-size: 1.4rem;
             color: $color-white;
           }
 
           .tit {
+            font-size: 2rem;
             color: $color-white;
           }
 
           .txt {
+            margin-top: 2rem;
             color: $color-white;
           }
         }
@@ -2280,8 +2309,61 @@ body {
           line-height: 160%;
         }
 
+        .clinic-hours {
+          margin-top: 4rem;
+          .day-row {
+            @include flex();
+            width: 100%;
+            border-bottom: 1px solid $color-cotton;
+            .day-col {
+              width: calc(100% / 6);
+              &.on {
+                .status {
+                  span {
+                    background-color: $color-shadow;
+                  }
+                }
+              }
+              &.off {
+                .status {
+                  span {
+                    background-color: $color-sienna;
+                  }
+                }
+              }
+              .day {
+                padding: 0.7rem 0;
+                text-align: center;
+                font-size: 1.6rem;
+                font-weight: 500;
+                line-height: 160%;
+                letter-spacing: -0.32px;
+                color: $color-white;
+                background-color: $color-shadow;
+              }
+              .status {
+                @include flex-center();
+                padding: 1.5rem 0;
+
+                span {
+                  padding: 0.2rem 1.2rem;
+                  display: inline-block;
+                  text-align: center;
+                  font-size: 1.6rem;
+                  font-weight: 500;
+                  line-height: 160%;
+                  letter-spacing: -0.32px;
+                  color: $color-white;
+                  border-radius: 9999px;
+                  background: $color-shadow;
+                }
+              }
+            }
+          }
+        }
+
         .profile-box {
-          margin-top: 5rem;
+          margin-top: 2.4rem;
           padding: 3.6rem 7rem 3.6rem 4rem;
           width: 100%;
           height: 38.9rem;
@@ -2395,6 +2477,25 @@ body {
             font-size: 1.5rem;
           }
 
+          .clinic-hours {
+            .day-row {
+              .day-col {
+                .day {
+                  padding: 0.5rem 0;
+                  font-size: 1.2rem;
+                }
+                .status {
+                  padding: 1.1rem 0;
+  
+                  span {
+                    padding: 0.1rem 0.9rem;
+                    font-size: 1.2rem;
+                  }
+                }
+              }
+            }
+          }
+
           .profile-box {
             margin-top: 2rem;
             padding: 2rem 1.6rem;
@@ -2433,6 +2534,9 @@ body {
 
     .tab-panel {
       .doctor-list {
+        .img-box {
+          width: 100%;
+        }
         .width {
           width: 100%;
         }
@@ -2451,7 +2555,7 @@ body {
   }
 
   @media (max-width: 1023px) {
-    padding: 3rem 0;
+    padding: 0;
   }
 }
 
@@ -2949,6 +3053,7 @@ body {
 
 @media (max-width: 767px) {
   .interior-section {
+    padding: 6rem 2rem;
     .tit-wrap {
       .tit {
         font-size: 1.6rem;
@@ -2967,6 +3072,11 @@ body {
 
         .tab-btn {
           font-size: 1.6rem;
+
+          &::before {
+            width: 0.8rem;
+            height: 0.8rem;
+          }
         }
       }
 
@@ -3247,7 +3357,7 @@ body {
     width: 100%;
 
     .tit-wrap {
-      padding: 0 2rem;
+      // padding: 0 2rem;
 
       .tit {
         width: 100%;
@@ -3261,10 +3371,10 @@ body {
     }
 
     .content {
-      margin-top: 1.8rem;
+      margin-top: 3rem;
 
       .tab-btn-wrap {
-        padding: 0 2rem 1.8rem;
+        padding: 0 2rem 1.8rem 0;
       }
 
       .tab-panel {
@@ -3282,7 +3392,7 @@ body {
 
           .con {
             .equipment-swiper {
-              padding: 0 3rem 3rem;
+              padding: 0 3rem 3rem 0;
 
               .swiper-pagination {
                 display: none;
@@ -4031,6 +4141,10 @@ body {
   .img-box {
     @include pos($type: relative);
     margin-top: 8rem;
+
+    &.mix-multy {
+      mix-blend-mode: multiply;
+    }
 
     &.mgt-small {
       margin-top: 6rem;
@@ -5190,6 +5304,7 @@ body {
 
         .txt {
           margin-top: 1rem;
+          text-align: center;
         }
       }
 
@@ -5233,12 +5348,18 @@ body {
         gap: 2.5rem;
 
         .left-box {
+          margin: 0 auto;
           width: 50%;
         }
 
         .right-box {
+          display: none;
           width: 50%;
         }
+      }
+      .img-box {
+        margin: 0 auto;
+        width: 50%;
       }
     }
   }
@@ -5255,6 +5376,7 @@ body {
         gap: 2.5rem;
 
         .left-box {
+          width: 100%;
           .txt {
             font-size: 1.5rem;
           }
@@ -5266,6 +5388,9 @@ body {
             font-size: 3.2rem;
           }
         }
+      }
+      .img-box {
+        width: 100%;
       }
     }
   }
@@ -5279,10 +5404,10 @@ body {
 .skin-intro-section {
   .tit-wrap {
     .sub-tit {
-      font-family: $NanumMyeongjo;
-      font-size: 3rem;
-      font-weight: 400;
-      line-height: 150%;
+      font-family: $fahkwang;
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 130%;
       color: $color-shadow;
     }
 
@@ -5321,6 +5446,7 @@ body {
       width: 70.9rem;
 
       .img-box {
+        
         &.person {
           width: 51.1rem;
           filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.2));
@@ -6001,7 +6127,7 @@ body {
 }
 
 .skin-effect-section {
-  @include flex($justify: space-between);
+  @include flex($justify: space-between, $align: center);
   gap: 17.2rem;
 
   .left-box {
@@ -6598,6 +6724,7 @@ body {
       }
 
       .tit {
+        margin-top: 1.2rem;
         font-family: $NanumMyeongjo;
         font-size: 3.8rem;
         font-weight: 400;
@@ -6879,6 +7006,7 @@ body {
         }
 
         .tit {
+          margin-top: 0.8rem;
           font-size: 2rem;
         }
       }
@@ -7069,7 +7197,7 @@ body {
     }
 
     .right-box {
-      padding: 0 2rem;
+      // padding: 0 2rem;
 
       .img-box {
         width: 100%;
@@ -7529,15 +7657,18 @@ body {
         .tit-wrap {
           .sub-tit {
             font-size: 1.6rem;
+            text-align: center;
           }
-
+          
           .tit {
             font-size: 2rem;
+            text-align: center;
           }
-
+          
           .info-txt {
             .txt {
               font-size: 1.5rem;
+              text-align: center;
             }
           }
         }
@@ -9050,7 +9181,7 @@ body {
       .right-box {
         .img-box {
           &:nth-child(1) {
-            width: 100%;
+            width: 17.8rem;
           }
         }
       }
@@ -9296,6 +9427,7 @@ body {
 
         .sub-tit {
           margin-top: 0.4rem;
+          font-family: Pretendard;
           font-size: 2rem;
           font-weight: 500;
           line-height: 150%;
@@ -9717,6 +9849,7 @@ body {
       }
 
       .txt {
+        font-family: Pretendard;
         margin-top: 1rem;
         text-align: center;
         font-size: 1.8rem;

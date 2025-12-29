@@ -39,7 +39,8 @@ const cards = [
         활성 성분을 좀 더 쉽게 흡수할 수 있는 환경을 만듭니다.
       </>
     ),
-    img: '/images/sub/img-geneo-x-card01.jpg',
+    poster: '/images/sub/img-geneo-x-card01.jpg',
+    video: '/videos/geneo-x01.mp4',
   },
   {
     title: '2. LUX | 영양공급',
@@ -50,7 +51,8 @@ const cards = [
         영상성분의 흡수를 돕습니다.
       </>
     ),
-    img: '/images/sub/img-geneo-x-card02.jpg',
+    poster: '/images/sub/img-geneo-x-card02.jpg',
+    video: '/videos/geneo-x02.mp4',
   },
   {
     title: '3. LIFT | 디톡스 및 리프팅',
@@ -61,7 +63,8 @@ const cards = [
         피부의 영양성분 흡수를 도와줍니다.
       </>
     ),
-    img: '/images/sub/img-geneo-x-card03.jpg',
+    poster: '/images/sub/img-geneo-x-card03.jpg',
+    video: '/videos/geneo-x03.mp4',
   },
 ];
 
@@ -269,7 +272,7 @@ export default function GeneoXPage() {
             즉각적인 효과를 확인할 수 있습니다.
           </p>
         </div>
-        <div className="img-box" data-aos="fade-up">
+        <div className="img-box mix-multy" data-aos="fade-up">
           <Image
             className="only-pc"
             src={'/images/sub/img-geneo-x.png'}

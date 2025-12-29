@@ -12,6 +12,7 @@ import CoreValueSection from '@/components/sub/CoreValueSection/page';
 import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -146,7 +147,7 @@ const tabProcessData = [
         진피층 깊숙이 RF 에너지를 전달하여 콜라겐 섬유를 수축시키고, 피부 속 탄력 구조를 재정비합니다.
       </>
     ),
-    tab: '쿨링 시스템 및 진정 관리',
+    tab: '고주파 에너지 전달',
   },
   {
     num: '3',
@@ -155,7 +156,7 @@ const tabProcessData = [
         시술 중 냉각 시스템이 작동해 표피 온도를 일정하게 유지하며, 열 자극과 통증을 완화합니다.
       </>
     ),
-    tab: '콜라겐 재생 및 탄력 개선',
+    tab: '쿨링 시스템 및 진정 관리',
   },
   {
     num: '4',
@@ -224,7 +225,7 @@ const handsData = [
     ),
   },
   {
-    img: '/images/sub/img-hand-demo.jpg',
+    img: '/images/sub/img-hand-oligio03.jpg',
     tit: '맞춤 에너지 설계로 모든 피부에 안전',
     txt: (
       <>
@@ -300,8 +301,10 @@ export default function TitaniumPage() {
   const swiperRef = useRef<any>(null);
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  // tab 관련
   const [tabActiveIndex, setTabActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
+  const intervalRef = useRef<number | null>(null);
 
   // Aos
   useEffect(() => {
@@ -320,6 +323,57 @@ export default function TitaniumPage() {
         start: 'top center',
       },
     });
+  }, []);
+
+  // tab process 자동 루프
+  useEffect(() => {
+    if (!sectionRef.current) return;
+  
+    gsap.registerPlugin(ScrollTrigger);
+  
+    ScrollTrigger.create({
+      trigger: sectionRef.current,
+      start: 'top 70%',
+      end: 'bottom 30%',
+      onEnter: () => {
+        if (intervalRef.current !== null) return;
+        intervalRef.current = window.setInterval(() => {
+          setTabActiveIndex((prev) =>
+            prev === tabProcessData.length - 1 ? 0 : prev + 1
+          );
+        }, 3000);
+      },
+      onLeave: () => {
+        if (intervalRef.current !== null) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+      },
+      onEnterBack: () => {
+        if (intervalRef.current !== null) return;
+        intervalRef.current = window.setInterval(() => {
+          setTabActiveIndex((prev) =>
+            prev === tabProcessData.length - 1 ? 0 : prev + 1
+          );
+        }, 3000);
+      },
+      onLeaveBack: () => {
+        if (intervalRef.current !== null) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+      },
+    });
+  
+    return () => {
+      if (intervalRef.current !== null) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+      ScrollTrigger.getAll().forEach((st) => {
+        if (st.trigger === sectionRef.current) st.kill();
+      });
+    };
   }, []);
 
   return (
@@ -372,7 +426,7 @@ export default function TitaniumPage() {
       </div>
       {/* mask section end */}
       {/* tab text section start */}
-      <div className="tit-sec tab-process-section">
+      <div className="tit-sec tab-process-section" ref={sectionRef}>
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Oligio Lifting Treatment Process</div>
           <div className="tit">올리지오 리프팅 시술 과정</div>
@@ -445,7 +499,9 @@ export default function TitaniumPage() {
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Scan Oligio Lifting Speciality</div>
           <div className="tit">
-            골드제이 <br />올리지오 리프팅의<br /> 특별함
+            골드제이 <br className="only-pc" />
+            올리지오 리프팅의<br className="only-pc" />
+            특별함
           </div>
           <div className="img-box">
             <img src="/images/common/img-hands-on.png" alt="" className="path-out" ref={hands} />

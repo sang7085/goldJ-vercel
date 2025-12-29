@@ -1,4 +1,7 @@
-'use client';
+'use client'; // 해당 부분 useEffect 에러 터짐
+
+import { Suspense } from 'react';
+import './landing-reset.css';
 
 import { Suspense, useEffect } from 'react';
 import './landing-reset.css';

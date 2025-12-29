@@ -134,12 +134,16 @@
         }
   
         .select-body {
-            @include pos($type: absolute, $top: 4.2rem);
+            @include pos($type: absolute, $top: 4.8rem);
             opacity: 0;
             visibility: hidden;
-            transition: opacity .3s ease, visibility .3s ease;
+            padding: 1.2rem;
             width: 100%;
+            border: 1px solid $color-shadow;
             background-color: $color-white;
+            box-shadow: 0 4px 30px 0 rgba(152, 118, 84, 0.2);
+            transition: opacity .3s ease, visibility .3s ease;
+
           .select-list {
             text-align: center;
             font-size: 1.6rem;
@@ -151,19 +155,18 @@
             max-height: 20rem;
             overflow-y: auto;
             background-color: $color-white;
-            box-shadow: 0 4px 30px 0 rgba(152, 118, 84, 0.2);
 
             &::-webkit-scrollbar {
               width: 2px;
             }
             &::-webkit-scrollbar-track {
               height: 100%;
-              background: $color-gray-300;
+              background: $color-gj-white;
             }
 
             &::-webkit-scrollbar-thumb {
               height: 30px;
-              background: $color-gray-800;
+              background: $color-shadow;
             }
   
             li {
@@ -178,7 +181,7 @@
         margin-top: 0.8rem;
         width: 100%;
         thead {
-          border-right: 1px solid var(--Gray-200, #e5e5e5);
+          border-right: 1px solid $color-gray-200;
           th {
             padding: 0.6rem 1.6rem;
             text-align: left;
@@ -482,7 +485,7 @@
             font-size: 1.2rem;
           }
           .select-body {
-            top: 3.5rem;
+            top: 4.2rem;
             font-size: 1.2rem;
             .select-list {
               font-size: 1.2rem;
@@ -646,6 +649,127 @@
 
     .modal-body {
     
+    }
+  }
+}
+
+
+// mainPopup
+.main-popup {
+  z-index: 99999999999;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 0;
+  }
+
+  .main-popup-swiper {
+    position: relative;
+    z-index: 1;
+    width: 48rem;
+    height: 60rem;
+
+    .swiper-wrapper {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .main-popup-slide {
+    border: 1px solid red;
+
+    .slide-link,
+    .slide-inner {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide-inner {
+      position: relative;
+
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .only-pc {
+        display: block;
+      }
+
+      .only-mob {
+        display: none;
+      }
+    }
+  }
+
+  .swiper-controls {
+    position: absolute;
+    bottom: 2.4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2; // swiper 위
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+  }
+
+  .swiper-btn {
+    width: 4.8rem;
+    height: 4.8rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1rem;
+      height: 1rem;
+      border-top: 2px solid #fff;
+      border-right: 2px solid #fff;
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    &.prev::before {
+      transform: translate(-50%, -50%) rotate(-135deg);
+    }
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  .swiper-pagination {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    gap: 0.8rem;
+
+    .swiper-pagination-bullet {
+      width: 0.8rem;
+      height: 0.8rem;
+      background: rgba(255, 255, 255, 0.4);
+      opacity: 1;
+      margin: 0;
+
+      &-active {
+        background: #fff;
+      }
     }
   }
 }

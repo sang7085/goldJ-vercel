@@ -459,7 +459,7 @@ export default function CustomSkinClinicPage() {
               </div>
             </div>
             <div className="img-box">
-              <Image src={'/images/sub/img-mark-vu-process.png'} alt="" width={588} height={212} />
+              <Image src={'/images/sub/img-mark-vu-process3.png'} alt="" width={588} height={212} />
             </div>
           </div>
           <div className="right-box" data-aos="fade-up">
@@ -665,9 +665,8 @@ export default function CustomSkinClinicPage() {
         <div className="tit-wrap small" data-aos="fade-up">
           <div className="sub-tit">Gold J Pigmentation Treatment Speciality</div>
           <div className="tit">
-            골드제이 <br />
-            커스텀 색소 치료의
-            <br />
+            골드제이 <br className="only-pc" />
+            커스텀 색소 치료의 <br className="only-pc" />
             특별함
           </div>
           <div className="img-box">

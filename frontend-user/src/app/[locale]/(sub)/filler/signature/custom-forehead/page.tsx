@@ -11,6 +11,7 @@ import CoreValueSection from '@/components/sub/CoreValueSection/page';
 import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -336,13 +337,15 @@ const recommendData = [
   },
 ];
 
-export default function BrightEyesPage() {
+export default function CustomForeHeadPage() {
   const isDevice = useDevice();
   const swiperRef = useRef<any>(null);
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  // tab 관련
   const [tabActiveIndex, setTabActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
+  const intervalRef = useRef<number | null>(null);
 
   // video motion start
   const videoSecRef = useRef<HTMLDivElement | null>(null);
@@ -397,6 +400,57 @@ export default function BrightEyesPage() {
       },
     });
   }, []);
+    // tab process 자동 루프
+    useEffect(() => {
+      if (!sectionRef.current) return;
+    
+      gsap.registerPlugin(ScrollTrigger);
+    
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top 70%',
+        end: 'bottom 30%',
+        onEnter: () => {
+          if (intervalRef.current !== null) return;
+          intervalRef.current = window.setInterval(() => {
+            setTabActiveIndex((prev) =>
+              prev === tabProcessData.length - 1 ? 0 : prev + 1
+            );
+          }, 3000);
+        },
+        onLeave: () => {
+          if (intervalRef.current !== null) {
+            clearInterval(intervalRef.current);
+            intervalRef.current = null;
+          }
+        },
+        onEnterBack: () => {
+          if (intervalRef.current !== null) return;
+          intervalRef.current = window.setInterval(() => {
+            setTabActiveIndex((prev) =>
+              prev === tabProcessData.length - 1 ? 0 : prev + 1
+            );
+          }, 3000);
+        },
+        onLeaveBack: () => {
+          if (intervalRef.current !== null) {
+            clearInterval(intervalRef.current);
+            intervalRef.current = null;
+          }
+        },
+      });
+    
+      return () => {
+        if (intervalRef.current !== null) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+        ScrollTrigger.getAll().forEach((st) => {
+          if (st.trigger === sectionRef.current) st.kill();
+        });
+      };
+    }, []);
+    
   return (
     <>
       {/* sub hero section start */}
@@ -405,15 +459,9 @@ export default function BrightEyesPage() {
           <div className="sub-tit">About Custom Forehead Filler</div>
           <div className="tit">커스텀 이마 필러란?</div>
           <p className="txt">
-            커스텀 이마 필러(Custom Forehead Filler)는 절개나 마취 없이 이마의 꺼짐, 주름, 비율
-            불균형을 개선하는 비수술 윤곽 교정 시술입니다.
-            <br />
-            이마의 피부 아래 진피층과 피하층에 히알루론산 필러(Hyaluronic Acid Filler)를 미세하게
-            주입하여 볼륨이 부족한 부위를 채워주고, <br />
-            얼굴 전체의 입체감과 부드러운 곡선미를 만들어줍니다. 골드제이의원에서는 단순히 볼륨을
-            넣는 수준이 아닌, <br />
-            이마의 곡률 · 피부 두께 · 눈썹 · 광대 · 코 라인까지 세밀하게 분석하여 얼굴 전체의 비율이
-            가장 조화롭게 맞춰지도록 디자인합니다.
+            커스텀 이마 필러(Custom Forehead Filler)는 절개나 마취 없이 이마의 꺼짐, 주름, 비율 불균형을 개선하는 비수술 윤곽 교정 시술입니다.<br/> 
+            이마의 피부 아래 진피층과 피하층에 히알루론산 필러(Hyaluronic Acid Filler) 를 미세하게 주입하여 볼륨이 부족한 부위를 채워주고, <br/>
+            얼굴 전체의 입체감과 부드러운 곡선미를 만들어줍니다.
           </p>
         </div>
         <div className="img-box" data-aos="fade-up">
@@ -493,7 +541,7 @@ export default function BrightEyesPage() {
       </div>
       {/* mask section end */}
       {/* tab text section start */}
-      <div className="tit-sec tab-process-section">
+       <div className="tit-sec tab-process-section" ref={sectionRef}>
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Custom Forehead Filler Treatment Process</div>
           <div className="tit">커스텀 이마 필러 시술 과정</div>
@@ -543,7 +591,7 @@ export default function BrightEyesPage() {
               </div>
               <div className="img-box">
                 <Image
-                  src={'/images/sub/img-tab-demo-mob-bg.jpg'}
+                  src={'/images/sub/img-sub-process-mob01.jpg'}
                   alt=""
                   width={333}
                   height={220}
@@ -566,9 +614,9 @@ export default function BrightEyesPage() {
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Custom Forehead Filler Speciality</div>
           <div className="tit">
-            골드제이 <br />
+            골드제이 <br className="only-pc" />
             커스텀 이마 필러의
-            <br />
+            <br className="only-pc" />
             특별함
           </div>
           <div className="img-box">

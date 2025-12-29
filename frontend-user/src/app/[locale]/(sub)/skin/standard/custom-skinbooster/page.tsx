@@ -295,8 +295,8 @@ export default function CustomSkinBoosterPage() {
         </div>
         <div className="floating-txt">
           <div className="track">
-            <div className="item">Ear Filler Ear Filler Ear Filler Ear Filler</div>
-            <div className="item">Ear Filler Ear Filler Ear Filler Ear Filler</div>
+            <div className="item">Gold J Skin Booster Gold J Skin Booster</div>
+            <div className="item">Gold J Skin Booster Gold J Skin Booster</div>
           </div>
         </div>
       </div>
@@ -358,9 +358,8 @@ export default function CustomSkinBoosterPage() {
         <div className="tit-wrap small" data-aos="fade-up">
           <div className="sub-tit">Gold J Skinbooster Speciality</div>
           <div className="tit">
-            골드제이 <br />
-            커스텀 스킨부스터의
-            <br />
+            골드제이 <br className="only-pc" />
+            커스텀 스킨부스터의 <br className="only-pc" />
             특별함
           </div>
           <div className="img-box">

@@ -13,6 +13,7 @@ import CoreValueSection from '@/components/sub/CoreValueSection/page';
 import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -218,7 +219,7 @@ const handsData = [
     ),
   },
   {
-    img: '/images/sub/img-hand-demo.jpg',
+    img: '/images/sub/img-hand-neck02.jpg',
     tit: '초미세 주입으로 매끄러운 피부결',
     txt: (
       <>
@@ -305,8 +306,11 @@ export default function NeckFillerPage() {
   const swiperRef = useRef<any>(null);
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  
+  // tab 관련
   const [tabActiveIndex, setTabActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
+  const intervalRef = useRef<number | null>(null);
 
   // Aos
   useEffect(() => {
@@ -327,6 +331,57 @@ export default function NeckFillerPage() {
     });
   }, []);
 
+    // tab process 자동 루프
+    useEffect(() => {
+      if (!sectionRef.current) return;
+    
+      gsap.registerPlugin(ScrollTrigger);
+    
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top 70%',
+        end: 'bottom 30%',
+        onEnter: () => {
+          if (intervalRef.current !== null) return;
+          intervalRef.current = window.setInterval(() => {
+            setTabActiveIndex((prev) =>
+              prev === tabProcessData.length - 1 ? 0 : prev + 1
+            );
+          }, 3000);
+        },
+        onLeave: () => {
+          if (intervalRef.current !== null) {
+            clearInterval(intervalRef.current);
+            intervalRef.current = null;
+          }
+        },
+        onEnterBack: () => {
+          if (intervalRef.current !== null) return;
+          intervalRef.current = window.setInterval(() => {
+            setTabActiveIndex((prev) =>
+              prev === tabProcessData.length - 1 ? 0 : prev + 1
+            );
+          }, 3000);
+        },
+        onLeaveBack: () => {
+          if (intervalRef.current !== null) {
+            clearInterval(intervalRef.current);
+            intervalRef.current = null;
+          }
+        },
+      });
+    
+      return () => {
+        if (intervalRef.current !== null) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+        ScrollTrigger.getAll().forEach((st) => {
+          if (st.trigger === sectionRef.current) st.kill();
+        });
+      };
+    }, []);
+
   return (
     <>
       {/* drag section start */}
@@ -335,7 +390,6 @@ export default function NeckFillerPage() {
           <div className="sub-tit">About Neck filler</div>
           <div className="tit">목주름 지우개란?</div>
           <p className="txt">
-            목은 얼굴보다 얇고 움직임이 많아 주름이 쉽게 생기고 회복이 더딘 부위입니다.<br/>
             골드제이의 목주름 지우개 프로그램은 목 피부의 주름선과 탄력 저하를 완화하기 위해 미세 입자의 히알루론산 필러(바이리즌, 벨로테로 소프트)를 <br/>
             진피층에 정밀하게 주입하는 비수술적 주름 개선 시술입니다. 피부층의 수분 함량과 탄력섬유를 복원시켜 주름선이 매끄럽게 펴지고,<br/>
             목 피부 전체가 부드럽고 윤기 있게 개선됩니다.
@@ -375,7 +429,7 @@ export default function NeckFillerPage() {
       </div>
       {/* mask section end */}
       {/* tab text section start */}
-      <div className="tit-sec tab-process-section">
+       <div className="tit-sec tab-process-section" ref={sectionRef}>
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Neck filler Treatment Process</div>
           <div className="tit">목주름 지우개 시술 과정</div>
@@ -406,7 +460,7 @@ export default function NeckFillerPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-tab-demo-bg.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process01.jpg'} alt="" width={1440} height={520} />
               </div>
             </div>
           </>
@@ -425,7 +479,7 @@ export default function NeckFillerPage() {
               </div>
               <div className="img-box">
                 <Image
-                  src={'/images/sub/img-tab-demo-mob-bg.jpg'}
+                  src={'/images/sub/img-sub-process-mob01.jpg'}
                   alt=""
                   width={333}
                   height={220}
@@ -448,8 +502,8 @@ export default function NeckFillerPage() {
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Neck filler Speciality</div>
           <div className="tit">
-            골드제이 <br />
-            목주름 지우개의 <br />
+            골드제이 <br className="only-pc" />
+            목주름 지우개의 <br className="only-pc" />
             특별함
           </div>
           <div className="img-box">
@@ -484,7 +538,7 @@ export default function NeckFillerPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}

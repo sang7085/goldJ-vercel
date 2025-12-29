@@ -8,10 +8,10 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 
-// 모달 닫기
+// 모달 닫기 & 인트로
 import { atom } from 'jotai';
 import { useAtomValue } from 'jotai';
-import { isAnyModalOpenAtom } from '@/stores/uiAtoms';
+import { isIntroFinishedAtom, isAnyModalOpenAtom } from '@/stores/uiAtoms';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
@@ -148,19 +148,41 @@ export default function LenisProvider({ children, options }: LenisProviderProps)
   }, [pathname, lenis]);
 
     // 모달 열림 여부에 따른 Lenis 제어
+    const isIntroFinished = useAtomValue(isIntroFinishedAtom);
     const isAnyModalOpen = useAtomValue(isAnyModalOpenAtom);
-
+    
     useEffect(() => {
       if (!lenis) return;
-  
-      if (isAnyModalOpen) {
+    
+      const segments = pathname.split('/').filter(Boolean);
+      const isHome = segments.length === 0 || segments.length === 1;
+    
+      if (!isHome) {
+        lenis.start();
+        document.body.style.overflow = '';
+        return;
+      }
+    
+      if (!isIntroFinished) {
         lenis.stop();
         document.body.style.overflow = 'hidden';
       } else {
         lenis.start();
         document.body.style.overflow = '';
       }
-    }, [isAnyModalOpen, lenis]);
+    }, [pathname, isIntroFinished, lenis]);
+
+    // useEffect(() => {
+    //   if (!lenis) return;
+  
+    //   if (isAnyModalOpen) {
+    //     lenis.stop();
+    //     document.body.style.overflow = 'hidden';
+    //   } else {
+    //     lenis.start();
+    //     document.body.style.overflow = '';
+    //   }
+    // }, [isAnyModalOpen, lenis]);
 
   // 부드러운 스크롤 헬퍼 함수
   const smoothScrollTo = (target: ScrollTarget, opts?: Partial<LenisConstructorOptions>) => {

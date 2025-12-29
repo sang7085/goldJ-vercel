@@ -19,16 +19,6 @@ export default function IntroSec() {
   const target = useRef({ x: 50, y: 50 });
   const lenis = useLenis();
 
-  useEffect(() => {
-    if (!lenis) return;
-
-    if (!isIntroFinished) {
-      lenis.stop();
-    } else {
-      lenis.start();
-    }
-  }, [isIntroFinished, lenis]);
-
   // 기존 GSAP 애니메이션
   useEffect(() => {
     const tl = gsap.timeline();

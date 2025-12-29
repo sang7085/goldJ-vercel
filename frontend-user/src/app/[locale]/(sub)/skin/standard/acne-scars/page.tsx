@@ -678,10 +678,10 @@ export default function AcneScarsPage() {
       {/* hands section start */}
       <div className="tit-sec hands-section" ref={handsSec}>
         <div className="tit-wrap small" data-aos="fade-up">
-          <div className="sub-tit">Gold J Pigmentation Treatment Speciality</div>
+          <div className="sub-tit">Gold J Acne scar treatment Speciality</div>
           <div className="tit">
-            골드제이 <br/>
-            여드름/흉터 치료의<br/>
+            골드제이 <br className="only-pc" />
+            여드름/흉터 치료의<br className="only-pc" />
             특별함
           </div>
           <div className="img-box">

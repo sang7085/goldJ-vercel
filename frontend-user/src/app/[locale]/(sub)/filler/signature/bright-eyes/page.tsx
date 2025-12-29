@@ -8,6 +8,7 @@ import CoreValueSection from '@/components/sub/CoreValueSection/page';
 import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -109,13 +110,15 @@ const recommendData = [
   },
 ];
 
-export default function TouchUpKissPage() {
+export default function BrightEyesPage() {
   const isDevice = useDevice();
   const swiperRef = useRef<any>(null);
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  // tab 관련
   const [tabActiveIndex, setTabActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
+  const intervalRef = useRef<number | null>(null);
 
   // video motion start
   const videoSecRef = useRef<HTMLDivElement | null>(null);
@@ -170,6 +173,58 @@ export default function TouchUpKissPage() {
       },
     });
   }, []);
+
+   // tab process 자동 루프
+   useEffect(() => {
+    if (!sectionRef.current) return;
+  
+    gsap.registerPlugin(ScrollTrigger);
+  
+    ScrollTrigger.create({
+      trigger: sectionRef.current,
+      start: 'top 70%',
+      end: 'bottom 30%',
+      onEnter: () => {
+        if (intervalRef.current !== null) return;
+        intervalRef.current = window.setInterval(() => {
+          setTabActiveIndex((prev) =>
+            prev === tabProcessData.length - 1 ? 0 : prev + 1
+          );
+        }, 3000);
+      },
+      onLeave: () => {
+        if (intervalRef.current !== null) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+      },
+      onEnterBack: () => {
+        if (intervalRef.current !== null) return;
+        intervalRef.current = window.setInterval(() => {
+          setTabActiveIndex((prev) =>
+            prev === tabProcessData.length - 1 ? 0 : prev + 1
+          );
+        }, 3000);
+      },
+      onLeaveBack: () => {
+        if (intervalRef.current !== null) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+      },
+    });
+  
+    return () => {
+      if (intervalRef.current !== null) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+      ScrollTrigger.getAll().forEach((st) => {
+        if (st.trigger === sectionRef.current) st.kill();
+      });
+    };
+  }, []);
+
   return (
     <>
       {/* sub hero section start */}
@@ -244,7 +299,7 @@ export default function TouchUpKissPage() {
       <div className="tit-sec currection-section">
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">The Core of Under-Eye Correction</div>
-          <div className="tit">눈밑 교정의 핵심, 다크서클이 생기는 원인 파악</div>
+          <div className="tit">눈밑 교정의 핵심,<br className="only-mob" /> 다크서클이 생기는 원인 파악</div>
           <p className="txt-bold">눈밑 지방 재배치 VS 필러: 내 다크서클은 필러만으로 충분할까?</p>
           <p className="txt">
             대부분이 해당하는 유형인 '눈밑 꺼짐'으로 인해 발생하는 다크서클은 간단한 필러시술로
@@ -356,7 +411,7 @@ export default function TouchUpKissPage() {
           <div className="float-item">
             <div className="left-box">
               <Image src={'/images/sub/img-expertise2.jpg'} alt="" width={410} height={280} />
-              <p className="txt">레스틸렌 LMT 선정 | 브라이트 아이즈 공식 자문위원</p>
+              <p className="txt">레스틸렌 LMT 선정 |<br className="only-mob"/> 브라이트 아이즈 공식 자문위원</p>
             </div>
             <div className="right-box">
               <p className="txt">
@@ -380,7 +435,7 @@ export default function TouchUpKissPage() {
       </div>
       {/* expertise section end */}
       {/* tab text section start */}
-      <div className="tit-sec tab-process-section">
+       <div className="tit-sec tab-process-section" ref={sectionRef}>
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Bright Eyes Treatment Process</div>
           <div className="tit">브라이트 아이즈 시술 과정</div>
@@ -430,7 +485,7 @@ export default function TouchUpKissPage() {
               </div>
               <div className="img-box">
                 <Image
-                  src={'/images/sub/img-tab-demo-mob-bg.jpg'}
+                  src={'/images/sub/img-sub-process-mob01.jpg'}
                   alt=""
                   width={333}
                   height={220}
@@ -463,7 +518,7 @@ export default function TouchUpKissPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}

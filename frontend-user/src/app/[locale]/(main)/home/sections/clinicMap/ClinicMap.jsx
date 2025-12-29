@@ -292,23 +292,27 @@ export default function ClinicMap({}) {
                       allowTouchMove={true}
                       loop={false}
                       autoplay={false}
-                      pagination={{ el: paginationRef.current[i], clickable: true }}
+                      pagination={
+                        isDevice === 'pc'
+                          ? { el: paginationRef.current[i], clickable: true }
+                          : false
+                      }
                       onSwiper={(swiper) => {
                         swiperRef.current[i] = swiper;
                         swiper.autoplay?.stop();
                       
-                        requestAnimationFrame(() => {
-                          if (isDevice !== 'pc') return;
+                        // requestAnimationFrame(() => {
+                        //   if (isDevice !== 'pc') return;
                       
-                          const pag = paginationRef.current[i];
-                          if (!pag) return;
+                        //   const pag = paginationRef.current[i];
+                        //   if (!pag) return;
                       
-                          swiper.params.pagination.el = pag;
-                          swiper.pagination.destroy();
-                          swiper.pagination.init();
-                          swiper.pagination.render();
-                          swiper.pagination.update();
-                        });
+                        //   swiper.params.pagination.el = pag;
+                        //   swiper.pagination.destroy();
+                        //   swiper.pagination.init();
+                        //   swiper.pagination.render();
+                        //   swiper.pagination.update();
+                        // });
                       }}
 
                       onSlideChange={(swiper) => {

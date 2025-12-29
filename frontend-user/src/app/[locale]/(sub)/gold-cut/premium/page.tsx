@@ -661,8 +661,8 @@ export default function PremiumPage() {
         <div className="tit-wrap small" data-aos="fade-up">
           <div className="sub-tit">Gold J Fat-Dissolving Solution Speciality</div>
           <div className="tit">
-            골드제이 <br/>
-            지방분해 솔루션의<br/>
+            골드제이 <br className="only-pc" />
+            지방분해 솔루션의<br className="only-pc" />
             특별함
           </div>
           <div className="img-box">

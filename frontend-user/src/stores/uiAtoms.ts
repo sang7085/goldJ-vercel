@@ -15,6 +15,9 @@ export const toastAtom = atom<{
   type: 'success' | 'error';
 } | null>(null);
 
+// mainPopup
+export const mainPopupAtom = atom(false);
+
 // Auth (로그인 / 회원가입)
 export const authModalAtom = atom(false);
 

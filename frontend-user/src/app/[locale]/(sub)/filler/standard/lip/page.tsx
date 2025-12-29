@@ -13,6 +13,7 @@ import CoreValueSection from '@/components/sub/CoreValueSection/page';
 import { useEffect, useRef, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -117,7 +118,7 @@ const certData = [
     tit: "가로확장 입술필러",
     txt: <>골드제이의원은 입술 미학의 새로운 패러다임을 열기 위해 끊임없는 연구와 노하우를 바탕으로 가로확장 입술필러 시그니처 프로그램을 개발·운영하고 있습니다.</>,
     certTxt: <>가로확장 입술필러<br /> 특허 상표권 등록</>,
-    certImg: "/images/sub/img-cert-tiverook-mob.jpg",
+    certImg: "/images/sub/img-cert-lip-mob.jpg",
   }
 ]
 
@@ -319,8 +320,10 @@ export default function LipFillerPage() {
   const swiperRef = useRef<any>(null);
   const hands = useRef<any>(null);
   const handsSec = useRef<any>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  // tab 관련
   const [tabActiveIndex, setTabActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
+  const intervalRef = useRef<number | null>(null);
 
   // Aos
   useEffect(() => {
@@ -340,6 +343,57 @@ export default function LipFillerPage() {
       },
     });
   }, []);
+
+    // tab process 자동 루프
+    useEffect(() => {
+      if (!sectionRef.current) return;
+    
+      gsap.registerPlugin(ScrollTrigger);
+    
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top 70%',
+        end: 'bottom 30%',
+        onEnter: () => {
+          if (intervalRef.current !== null) return;
+          intervalRef.current = window.setInterval(() => {
+            setTabActiveIndex((prev) =>
+              prev === tabProcessData.length - 1 ? 0 : prev + 1
+            );
+          }, 3000);
+        },
+        onLeave: () => {
+          if (intervalRef.current !== null) {
+            clearInterval(intervalRef.current);
+            intervalRef.current = null;
+          }
+        },
+        onEnterBack: () => {
+          if (intervalRef.current !== null) return;
+          intervalRef.current = window.setInterval(() => {
+            setTabActiveIndex((prev) =>
+              prev === tabProcessData.length - 1 ? 0 : prev + 1
+            );
+          }, 3000);
+        },
+        onLeaveBack: () => {
+          if (intervalRef.current !== null) {
+            clearInterval(intervalRef.current);
+            intervalRef.current = null;
+          }
+        },
+      });
+    
+      return () => {
+        if (intervalRef.current !== null) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+        ScrollTrigger.getAll().forEach((st) => {
+          if (st.trigger === sectionRef.current) st.kill();
+        });
+      };
+    }, []);
 
   return (
     <>
@@ -413,7 +467,7 @@ export default function LipFillerPage() {
       </div>
       {/* cert section end */}
       {/* tab text section start */}
-      <div className="tit-sec tab-process-section">
+       <div className="tit-sec tab-process-section" ref={sectionRef}>
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Lip filler Treatment Process</div>
           <div className="tit">가로확장 입술필러 시술 과정</div>
@@ -486,8 +540,8 @@ export default function LipFillerPage() {
         <div className="tit-wrap" data-aos="fade-up">
           <div className="sub-tit">Gold J Lip filler Speciality</div>
           <div className="tit">
-            골드제이 <br />
-            가로확장 입술필러의 <br />
+            골드제이 <br className="only-pc" />
+            가로확장 입술필러의 <br className="only-pc" />
             특별함
           </div>
           <div className="img-box">
