@@ -7,8 +7,12 @@ import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation, EffectFade } from 'swiper/modules';
 
-import { useAtom } from 'jotai';
-import { mainPopupAtom } from '@/stores/uiAtoms';
+import { useAtom, useSetAtom } from 'jotai';
+import {
+  mainPopupAtom,
+  mainPopupVisibleAtom,
+  closeAllUiAtoms,
+} from '@/stores/uiAtoms';
 
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -28,33 +32,48 @@ const mainPopupData: MainPopupItem[] = [
   {
     id: 'popup-1',
     title: '메인 팝업 1',
-    href: '/ko/event',
-    img: '/images/popup/main-popup-01.jpg',
+    href: '#',
+    img: '/images/common/main-popup01.jpg',
     imgMob: '/images/popup/main-popup-01-mob.jpg',
     alt: '메인 팝업 1',
   },
   {
     id: 'popup-2',
     title: '메인 팝업 2',
-    href: '/ko/lifting',
-    img: '/images/popup/main-popup-02.jpg',
+    href: '#',
+    img: '/images/common/main-popup01.jpg',
     imgMob: '/images/popup/main-popup-02-mob.jpg',
     alt: '메인 팝업 2',
   },
   {
     id: 'popup-3',
     title: '메인 팝업 3',
-    href: '/ko/skin',
-    img: '/images/popup/main-popup-03.jpg',
+    href: '#',
+    img: '/images/common/main-popup01.jpg',
     imgMob: '/images/popup/main-popup-03-mob.jpg',
     alt: '메인 팝업 3',
   },
 ];
 
+const POPUP_COOKIE_NAME = 'hideMainPopup';
+
 export default function MainPopupSwiper() {
   const prevRef = useRef<HTMLButtonElement | null>(null);
   const nextRef = useRef<HTMLButtonElement | null>(null);
-  const [open, setOpen] = useAtom(mainPopupAtom);
+
+  // ⭐ open 판단은 쿠키 포함 atom
+  const [open] = useAtom(mainPopupVisibleAtom);
+
+  // ⭐ 닫기 / 상태 변경은 기존 atom 사용
+  const setMainPopup = useSetAtom(mainPopupAtom);
+  const closeAll = useSetAtom(closeAllUiAtoms);
+
+  // ⭐ 오늘 하루 보지 않기 (쿠키 24시간)
+  const handleHideToday = () => {
+    const maxAge = 60 * 60 * 24; // 24시간
+    document.cookie = `${POPUP_COOKIE_NAME}=true; max-age=${maxAge}; path=/`;
+    setMainPopup(false);
+  };
 
   if (!open) return null;
 
@@ -74,7 +93,7 @@ export default function MainPopupSwiper() {
         }}
         pagination={{
           el: '.main-popup .swiper-pagination',
-          clickable: true,
+          type: 'fraction',
         }}
         navigation={{
           prevEl: '.main-popup .swiper-btn.prev',
@@ -107,7 +126,11 @@ export default function MainPopupSwiper() {
           return (
             <SwiperSlide key={item.id} className="main-popup-slide">
               {item.href ? (
-                <Link href={item.href} className="slide-link" aria-label={item.title ?? 'main popup'}>
+                <Link
+                  href={item.href}
+                  className="slide-link"
+                  aria-label={item.title ?? 'main popup'}
+                >
                   {content}
                 </Link>
               ) : (
@@ -116,13 +139,31 @@ export default function MainPopupSwiper() {
             </SwiperSlide>
           );
         })}
-      </Swiper>
 
-      <div className="swiper-controls">
-        <button ref={prevRef} type="button" className="swiper-btn prev" aria-label="prev" />
-        <button ref={nextRef} type="button" className="swiper-btn next" aria-label="next" />
-        <div className="swiper-pagination" />
-      </div>
+        <div className="swiper-controls">
+          <button ref={prevRef} type="button" className="swiper-btn prev" aria-label="prev" />
+          <button ref={nextRef} type="button" className="swiper-btn next" aria-label="next" />
+          <div className="swiper-pagination" />
+        </div>
+
+        <div className="remote-btn">
+          <button
+            type="button"
+            className="day-close"
+            onClick={handleHideToday}
+          >
+            오늘 하루 보지 않기
+          </button>
+
+          <button
+            type="button"
+            className="popup-close"
+            onClick={closeAll}
+          >
+            닫기
+          </button>
+        </div>
+      </Swiper>
     </div>
   );
 }

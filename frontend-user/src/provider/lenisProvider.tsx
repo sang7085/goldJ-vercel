@@ -148,41 +148,55 @@ export default function LenisProvider({ children, options }: LenisProviderProps)
   }, [pathname, lenis]);
 
     // 모달 열림 여부에 따른 Lenis 제어
-    const isIntroFinished = useAtomValue(isIntroFinishedAtom);
+    // const isIntroFinished = useAtomValue(isIntroFinishedAtom);
     const isAnyModalOpen = useAtomValue(isAnyModalOpenAtom);
     
-    useEffect(() => {
-      if (!lenis) return;
-    
-      const segments = pathname.split('/').filter(Boolean);
-      const isHome = segments.length === 0 || segments.length === 1;
-    
-      if (!isHome) {
-        lenis.start();
-        document.body.style.overflow = '';
-        return;
-      }
-    
-      if (!isIntroFinished) {
-        lenis.stop();
-        document.body.style.overflow = 'hidden';
-      } else {
-        lenis.start();
-        document.body.style.overflow = '';
-      }
-    }, [pathname, isIntroFinished, lenis]);
-
     // useEffect(() => {
     //   if (!lenis) return;
-  
-    //   if (isAnyModalOpen) {
+    
+    //   const segments = pathname.split('/').filter(Boolean);
+    //   const isHome = segments.length === 0 || segments.length === 1;
+    
+    //   if (!isHome) {
+    //     lenis.start();
+    //     document.body.style.overflow = '';
+    //     return;
+    //   }
+    
+    //   if (!isIntroFinished) {
     //     lenis.stop();
     //     document.body.style.overflow = 'hidden';
     //   } else {
     //     lenis.start();
     //     document.body.style.overflow = '';
     //   }
-    // }, [isAnyModalOpen, lenis]);
+    // }, [pathname, isIntroFinished, lenis]);
+
+    useEffect(() => {
+      if (!lenis) return;
+    
+      if (isAnyModalOpen) {
+        // 1. Lenis 정지
+        lenis.stop();
+    
+        // 2. ScrollTrigger 완전 정지
+        ScrollTrigger.disable(true);
+    
+        // 3. 네이티브 스크롤 차단
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+      } else {
+        // 1. Lenis 재시작
+        lenis.start();
+    
+        // 2. ScrollTrigger 다시 활성화
+        ScrollTrigger.enable();
+    
+        // 3. overflow 복구
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+      }
+    }, [isAnyModalOpen, lenis]);
 
   // 부드러운 스크롤 헬퍼 함수
   const smoothScrollTo = (target: ScrollTarget, opts?: Partial<LenisConstructorOptions>) => {
