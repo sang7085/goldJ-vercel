@@ -72,7 +72,7 @@ export default function ColumnPage() {
       <div className="column-section con-1440 tit-sec">
         <div className="left-box" data-aos="fade-up">
           <div className="img-box">
-            <Image src={'/images/sub/img-sub-column01.jpg'} alt="" width={588} height={740} />
+            <Image src={'/images/sub/img-sub-column01.jpg'} alt="" width={588} height={740} quality={90} />
           </div>
         </div>
         <div className="right-box" data-aos="fade-up">
@@ -93,7 +93,7 @@ export default function ColumnPage() {
             </p>
           </div>
           <div className="img-box">
-            <Image src={'/images/sub/img-sub-column02.jpg'} alt="" width={344} height={234} />
+            <Image src={'/images/sub/img-sub-column02.jpg'} alt="" width={344} height={234} quality={90} />
           </div>
         </div>
       </div>

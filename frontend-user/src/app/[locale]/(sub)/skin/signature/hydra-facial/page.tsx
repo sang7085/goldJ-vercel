@@ -338,8 +338,8 @@ export default function HydraFacialPage() {
                 }}
               >
                 <div className="img-box">
-                  <Image className="on" src={tab.btnImgOn} alt="" width={120} height={120} />
-                  <Image className="off" src={tab.btnImgOff} alt="" width={120} height={120} />
+                  <Image className="on" src={tab.btnImgOn} alt="" width={120} height={120} quality={90} />
+                  <Image className="off" src={tab.btnImgOff} alt="" width={120} height={120} quality={90} />
                 </div>
               </button>
             ))}
@@ -454,7 +454,7 @@ export default function HydraFacialPage() {
         </div>
         <div className="right-box">
           <div className="img-box">
-            <Image src={'/images/sub/img-skin-effect.gif'} alt="" width={710} height={466} />
+            <Image src={'/images/sub/img-skin-effect.gif'} alt="" width={710} height={466} quality={90} />
           </div>
         </div>
       </div>
@@ -567,6 +567,7 @@ export default function HydraFacialPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -579,6 +580,7 @@ export default function HydraFacialPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -597,6 +599,7 @@ export default function HydraFacialPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -609,6 +612,7 @@ export default function HydraFacialPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -627,6 +631,7 @@ export default function HydraFacialPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -639,6 +644,7 @@ export default function HydraFacialPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

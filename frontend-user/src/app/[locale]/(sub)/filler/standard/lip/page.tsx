@@ -456,7 +456,7 @@ export default function LipFillerPage() {
             </div>
           </div>
           <div className="cert-box">
-            <Image src={certData[0]!.certImg} alt="" width={212} height={300} />
+            <Image src={certData[0]!.certImg} alt="" width={212} height={300} quality={90} />
           </div>
           <div className="txt-box">
             <p className="txt">본 명칭은 골드제이의원의 등록상표로, 지적재산권의 보호를 받습니다.<br className="only-pc" />
@@ -498,7 +498,7 @@ export default function LipFillerPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-sub-process02.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process02.jpg'} alt="" width={1440} height={520} quality={90} />
               </div>
             </div>
           </>
@@ -521,6 +521,7 @@ export default function LipFillerPage() {
                   alt=""
                   width={333}
                   height={220}
+                  quality={90}
                 />
               </div>
             </div>
@@ -576,7 +577,7 @@ export default function LipFillerPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} quality={90} />
         </div>
       </div>
       {/* recommend section end */}
@@ -584,7 +585,7 @@ export default function LipFillerPage() {
       <div className="tit-sec balance-section">
         <div className="left-box" data-aos="fade-up">
           <div className="img-box">
-            <Image src={'/images/sub/img-sub-balance01.jpg'} alt="" width={610} height={680} />
+            <Image src={'/images/sub/img-sub-balance01.jpg'} alt="" width={610} height={680} quality={90} />
           </div>
         </div>
         <div className="right-box" data-aos="fade-up">
@@ -604,6 +605,7 @@ export default function LipFillerPage() {
                     alt=""
                     width={300}
                     height={352}
+                    quality={90}
                   />
                 </div>
                 <div className="info-wrap">
@@ -622,6 +624,7 @@ export default function LipFillerPage() {
                     alt=""
                     width={300}
                     height={352}
+                    quality={90}
                   />
                 </div>
                 <div className="info-wrap">
@@ -664,6 +667,7 @@ export default function LipFillerPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -676,6 +680,7 @@ export default function LipFillerPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -694,6 +699,7 @@ export default function LipFillerPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -706,6 +712,7 @@ export default function LipFillerPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -724,6 +731,7 @@ export default function LipFillerPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -736,6 +744,7 @@ export default function LipFillerPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

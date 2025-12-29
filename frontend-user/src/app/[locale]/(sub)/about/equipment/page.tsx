@@ -183,7 +183,7 @@ export default function EquipmentPage() {
             국내외 프리미엄 장비 시스템을 구축했습니다.
           </div>
           <div className="img-box">
-            <Image src={'/images/sub/img-sub-logo.svg'} alt="" width={120} height={120} />
+            <Image src={'/images/sub/img-sub-logo.svg'} alt="" width={120} height={120} quality={90} />
           </div>
         </div>
 
@@ -221,7 +221,7 @@ export default function EquipmentPage() {
                     {tab.slides?.map((slide, idx) => (
                       <SwiperSlide key={idx}>
                         <div className="img-box">
-                          <Image src={slide.img} alt="" width={320} height={360} />
+                          <Image src={slide.img} alt="" width={320} height={360} quality={90} />
                         </div>
 
                         <div className="info-box">

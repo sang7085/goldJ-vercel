@@ -67,7 +67,7 @@ export default function InteriorPage() {
             온전히 몰입할 수 있도록 설계된 프리미엄 프라이빗 공간입니다.
           </div>
           <div className="img-box">
-            <Image src={'/images/sub/img-sub-logo.svg'} alt="" width={120} height={120} />
+            <Image src={'/images/sub/img-sub-logo.svg'} alt="" width={120} height={120} quality={90} />
           </div>
         </div>
 
@@ -105,7 +105,7 @@ export default function InteriorPage() {
                     {tab.images.map((src, idx) => (
                       <SwiperSlide key={idx}>
                         <div className="img-box">
-                          <Image src={src} alt="" width={1440} height={800} />
+                          <Image src={src} alt="" width={1440} height={800} quality={90} />
                         </div>
                       </SwiperSlide>
                     ))}

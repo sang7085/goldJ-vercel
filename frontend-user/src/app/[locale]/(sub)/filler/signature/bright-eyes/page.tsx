@@ -358,7 +358,7 @@ export default function BrightEyesPage() {
           <div className="process-box">
             <div className="process-list">
               <div className="img-box">
-                <Image src={'/images/sub/img-beneath01.jpg'} alt="" width={400} height={180} />
+                <Image src={'/images/sub/img-beneath01.jpg'} alt="" width={400} height={180} quality={90} />
               </div>
               <div className="info-box">
                 <div className="tit">눈밑 꺼짐 1단계</div>
@@ -370,7 +370,7 @@ export default function BrightEyesPage() {
             </div>
             <div className="process-list">
               <div className="img-box">
-                <Image src={'/images/sub/img-beneath01.jpg'} alt="" width={400} height={180} />
+                <Image src={'/images/sub/img-beneath01.jpg'} alt="" width={400} height={180} quality={90} />
               </div>
               <div className="info-box">
                 <div className="tit">눈밑 꺼짐 2단계</div>
@@ -381,7 +381,7 @@ export default function BrightEyesPage() {
             </div>
             <div className="process-list">
               <div className="img-box">
-                <Image src={'/images/sub/img-beneath01.jpg'} alt="" width={400} height={180} />
+                <Image src={'/images/sub/img-beneath01.jpg'} alt="" width={400} height={180} quality={90} />
               </div>
               <div className="info-box">
                 <div className="tit">눈밑 꺼짐 3단계</div>
@@ -410,7 +410,7 @@ export default function BrightEyesPage() {
         <div className="content" data-aos="fade-up">
           <div className="float-item">
             <div className="left-box">
-              <Image src={'/images/sub/img-expertise2.jpg'} alt="" width={410} height={280} />
+              <Image src={'/images/sub/img-expertise2.jpg'} alt="" width={410} height={280} quality={90} />
               <p className="txt">레스틸렌 LMT 선정 |<br className="only-mob"/> 브라이트 아이즈 공식 자문위원</p>
             </div>
             <div className="right-box">
@@ -429,7 +429,7 @@ export default function BrightEyesPage() {
             </div>
           </div>
           <div className="img-box">
-            <Image src={'/images/sub/img-expertise.png'} alt="" width={500} height={600} />
+            <Image src={'/images/sub/img-expertise.png'} alt="" width={500} height={600} quality={90} />
           </div>
         </div>
       </div>
@@ -466,7 +466,7 @@ export default function BrightEyesPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-sub-process01.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process01.jpg'} alt="" width={1440} height={520} quality={90} />
               </div>
             </div>
           </>
@@ -518,7 +518,7 @@ export default function BrightEyesPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} quality={90} />
         </div>
       </div>
       {/* recommend section end */}
@@ -526,7 +526,7 @@ export default function BrightEyesPage() {
       <div className="tit-sec balance-section">
         <div className="left-box" data-aos="fade-up">
           <div className="img-box">
-            <Image src={'/images/sub/img-sub-balance01.jpg'} alt="" width={610} height={680} />
+            <Image src={'/images/sub/img-sub-balance01.jpg'} alt="" width={610} height={680} quality={90} />
           </div>
         </div>
         <div className="right-box" data-aos="fade-up">
@@ -546,6 +546,7 @@ export default function BrightEyesPage() {
                     alt=""
                     width={300}
                     height={352}
+                    quality={90}
                   />
                 </div>
                 <div className="info-wrap">
@@ -606,6 +607,7 @@ export default function BrightEyesPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -618,6 +620,7 @@ export default function BrightEyesPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -636,6 +639,7 @@ export default function BrightEyesPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -648,6 +652,7 @@ export default function BrightEyesPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -666,6 +671,7 @@ export default function BrightEyesPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -678,6 +684,7 @@ export default function BrightEyesPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

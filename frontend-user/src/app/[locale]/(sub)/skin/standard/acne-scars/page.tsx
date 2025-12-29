@@ -492,12 +492,12 @@ export default function AcneScarsPage() {
               </div>
             </div>
             <div className="img-box">
-              <Image src={'/images/sub/img-mark-vu-process2.png'} alt="" width={588} height={212} />
+              <Image src={'/images/sub/img-mark-vu-process2.png'} alt="" width={588} height={212} quality={90} />
             </div>
           </div>
           <div className="right-box" data-aos="fade-up">
             <div className="img-box">
-              <Image src={'/images/sub/img-mark-vu.png'} alt="" width={710} height={408} />
+              <Image src={'/images/sub/img-mark-vu.png'} alt="" width={710} height={408} quality={90} />
             </div>
           </div>
         </div>
@@ -553,10 +553,10 @@ export default function AcneScarsPage() {
           </div>
           <div className="right-box" data-aos="fade-up">
             <div className="img-box">
-              <Image src={'/images/sub/img-skin-graph-face.png'} alt="" width={513} height={635} />
+              <Image src={'/images/sub/img-skin-graph-face.png'} alt="" width={513} height={635} quality={90} />
             </div>
             <div className="img-box">
-              <Image src={'/images/sub/img-skin-graph-highlight.png'} alt="" width={274} height={354} />
+              <Image src={'/images/sub/img-skin-graph-highlight.png'} alt="" width={274} height={354} quality={90} />
             </div>
           </div>
         </div>
@@ -573,7 +573,7 @@ export default function AcneScarsPage() {
             <div className="scar-list">
               <div className="info-box">
                 <div className="img-box">
-                  <Image src={'/images/sub/icon-scar-type01.svg'} alt="" width={120} height={134} />
+                  <Image src={'/images/sub/icon-scar-type01.svg'} alt="" width={120} height={134} quality={90} />
                 </div>
                 <p className="txt">V형</p>
               </div>
@@ -581,7 +581,7 @@ export default function AcneScarsPage() {
             <div className="scar-list">
               <div className="info-box">
                 <div className="img-box">
-                  <Image src={'/images/sub/icon-scar-type02.svg'} alt="" width={120} height={134} />
+                  <Image src={'/images/sub/icon-scar-type02.svg'} alt="" width={120} height={134} quality={90} />
                 </div>
                 <p className="txt">U형</p>
               </div>
@@ -589,14 +589,14 @@ export default function AcneScarsPage() {
             <div className="scar-list">
               <div className="info-box">
                 <div className="img-box">
-                  <Image src={'/images/sub/icon-scar-type03.svg'} alt="" width={120} height={134} />
+                  <Image src={'/images/sub/icon-scar-type03.svg'} alt="" width={120} height={134} quality={90} />
                 </div>
                 <p className="txt">박스형</p>
               </div>
             </div><div className="scar-list">
               <div className="info-box">
                 <div className="img-box">
-                  <Image src={'/images/sub/icon-scar-type04.svg'} alt="" width={120} height={134} />
+                  <Image src={'/images/sub/icon-scar-type04.svg'} alt="" width={120} height={134} quality={90} />
                 </div>
                 <p className="txt">켈로이드형</p>
               </div>
@@ -658,7 +658,7 @@ export default function AcneScarsPage() {
               {equipData.map((item, idx) => (
                 <SwiperSlide key={idx}>
                   <div className="img-box">
-                    <Image src={item.img} alt={item.btn} width={400} height={310} />
+                    <Image src={item.img} alt={item.btn} width={400} height={310} quality={90} />
                   </div>
                   <div className="info-box">
                     <div className="tit">{item.btn}</div>
@@ -722,6 +722,7 @@ export default function AcneScarsPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -734,6 +735,7 @@ export default function AcneScarsPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -752,6 +754,7 @@ export default function AcneScarsPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -764,6 +767,7 @@ export default function AcneScarsPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -782,6 +786,7 @@ export default function AcneScarsPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -794,6 +799,7 @@ export default function AcneScarsPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

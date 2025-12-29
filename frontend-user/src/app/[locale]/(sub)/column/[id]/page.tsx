@@ -139,7 +139,7 @@ export default function ColumnDetailPage() {
                 <div className="tit">{item.title}</div>
                 <p className="txt">{item.txt}</p>
                 <div className="img-box">
-                  <Image src={item.image} alt="" width={600} height={354} />
+                  <Image src={item.image} alt="" width={600} height={354} quality={90} />
                 </div>
               </div>
             ))}

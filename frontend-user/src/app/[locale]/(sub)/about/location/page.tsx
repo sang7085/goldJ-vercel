@@ -67,8 +67,8 @@ export default function LocationPage() {
           </div>
         </div>
         <div className="location-img-box">
-          <Image className="only-pc" src={"/images/sub/img-location.jpg"} alt="" width={1440} height={600} />
-          <Image className="only-mob" src={"/images/sub/img-location-mob.jpg"} alt="" width={332} height={221} />
+          <Image className="only-pc" src={"/images/sub/img-location.jpg"} alt="" width={1440} height={600} quality={90} />
+          <Image className="only-mob" src={"/images/sub/img-location-mob.jpg"} alt="" width={332} height={221} quality={90} />
         </div>
       </div>
       <div className="directions-section">

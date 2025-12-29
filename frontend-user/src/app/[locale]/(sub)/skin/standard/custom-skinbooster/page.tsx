@@ -198,8 +198,8 @@ export default function CustomSkinBoosterPage() {
         </div>
         <div className="content" data-aos="fade-up">
           <div className="img-box">
-            <Image className="only-pc" src={'/images/sub/img-sub-intro-custom-skinbooster01.png'} alt="" width={1440} height={360}/>
-            <Image className="only-mob" src={'/images/sub/img-sub-intro-custom-skinbooster01-mob.png'} alt="" width={332} height={414}/>
+            <Image className="only-pc" src={'/images/sub/img-sub-intro-custom-skinbooster01.png'} alt="" width={1440} height={360} quality={90}/>
+            <Image className="only-mob" src={'/images/sub/img-sub-intro-custom-skinbooster01-mob.png'} alt="" width={332} height={414} quality={90}/>
           </div>
         </div>
       </div>
@@ -232,7 +232,7 @@ export default function CustomSkinBoosterPage() {
             </div>
             <div className="pentagon-wrap">
               <div className="img-box">
-                <Image src={'/images/sub/img-pentagon.png'} alt="" width={396} height={360}/>
+                <Image src={'/images/sub/img-pentagon.png'} alt="" width={396} height={360} quality={90}/>
               </div>
               <div className="path-wrap">
                 <div className="path"></div>
@@ -258,7 +258,7 @@ export default function CustomSkinBoosterPage() {
               {equipData.map((item, idx) => (
                 <SwiperSlide key={idx}>
                   <div className="img-box">
-                    <Image src={item.img} alt={item.btn} width={400} height={310} />
+                    <Image src={item.img} alt={item.btn} width={400} height={310} quality={90} />
                   </div>
                   <div className="info-box">
                     <div className="tit">{item.btn}</div>
@@ -279,7 +279,7 @@ export default function CustomSkinBoosterPage() {
       <div className="custom-skin-banner">
         <div className="content" data-aos="fade-up">
           <div className="img-box">
-            <Image src={'/images/sub/img-skin-booster-dropper.png'} alt="" width={375} height={272}/>  
+            <Image src={'/images/sub/img-skin-booster-dropper.png'} alt="" width={375} height={272} quality={90}/>  
           </div>
           <div className="left-box">
             <div className="tit-wrap">
@@ -310,7 +310,7 @@ export default function CustomSkinBoosterPage() {
         <div className="content" data-aos="fade-up">
           <div className="step-list">
             <div className="img-box">
-              <Image src={'/images/sub/icon-skin-step01.svg'} alt="" width={150} height={150}/>  
+              <Image src={'/images/sub/icon-skin-step01.svg'} alt="" width={150} height={150} quality={90}/>  
             </div>
             <div className="tit-wrap">
               <div className="tit">Precision Layer</div>
@@ -324,7 +324,7 @@ export default function CustomSkinBoosterPage() {
           </div>
           <div className="step-list">
             <div className="img-box">
-              <Image src={'/images/sub/icon-skin-step02.svg'} alt="" width={150} height={150}/>  
+              <Image src={'/images/sub/icon-skin-step02.svg'} alt="" width={150} height={150} quality={90}/>  
             </div>
             <div className="tit-wrap">
               <div className="tit">Solution Mapping</div>
@@ -338,7 +338,7 @@ export default function CustomSkinBoosterPage() {
           </div>
           <div className="step-list">
             <div className="img-box">
-              <Image src={'/images/sub/icon-skin-step03.svg'} alt="" width={150} height={150}/>  
+              <Image src={'/images/sub/icon-skin-step03.svg'} alt="" width={150} height={150} quality={90}/>  
             </div>
             <div className="tit-wrap">
               <div className="tit">Optimal Blending</div>
@@ -400,6 +400,7 @@ export default function CustomSkinBoosterPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -412,6 +413,7 @@ export default function CustomSkinBoosterPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -430,6 +432,7 @@ export default function CustomSkinBoosterPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -442,6 +445,7 @@ export default function CustomSkinBoosterPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -460,6 +464,7 @@ export default function CustomSkinBoosterPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -472,6 +477,7 @@ export default function CustomSkinBoosterPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

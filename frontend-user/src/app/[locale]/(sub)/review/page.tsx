@@ -41,7 +41,7 @@ export default function ReviewPage() {
             보정없는 전후사진을 확인하세요.
           </div>
           <div className="img-box">
-            <Image src={'/images/sub/img-sub-logo.svg'} alt="" width={120} height={120} />
+            <Image src={'/images/sub/img-sub-logo.svg'} alt="" width={120} height={120} quality={90} />
           </div>
         </div>
         <div className="content">
@@ -63,13 +63,13 @@ export default function ReviewPage() {
                 <div className="review-list">
                 <div className="img-box">
                   <div className="before">
-                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   <div className="after">
                     <div className="filter-txt">
                       <p>골드제이의원은 의료법을 준수합니다.<br/> 로그인 후 <b className="only-mob"/> 확인할 수 있습니다.</p>
                     </div>
-                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   </div>
                   <div className="info-box">
@@ -83,13 +83,13 @@ export default function ReviewPage() {
                 <div className="review-list">
                 <div className="img-box">
                   <div className="before">
-                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   <div className="after">
                     <div className="filter-txt">
                       <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
                     </div>
-                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   </div>
                   <div className="info-box">
@@ -103,13 +103,13 @@ export default function ReviewPage() {
                 <div className="review-list">
                 <div className="img-box">
                   <div className="before">
-                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   <div className="after">
                     <div className="filter-txt">
                       <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
                     </div>
-                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   </div>
                   <div className="info-box">
@@ -123,13 +123,13 @@ export default function ReviewPage() {
                 <div className="review-list">
                 <div className="img-box">
                   <div className="before">
-                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   <div className="after">
                     <div className="filter-txt">
                       <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
                     </div>
-                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   </div>
                   <div className="info-box">
@@ -143,13 +143,13 @@ export default function ReviewPage() {
                 <div className="review-list">
                 <div className="img-box">
                   <div className="before">
-                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   <div className="after">
                     <div className="filter-txt">
                       <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
                     </div>
-                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   </div>
                   <div className="info-box">
@@ -163,13 +163,13 @@ export default function ReviewPage() {
                 <div className="review-list">
                 <div className="img-box">
                   <div className="before">
-                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   <div className="after">
                     <div className="filter-txt">
                       <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
                     </div>
-                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   </div>
                   <div className="info-box">
@@ -183,13 +183,13 @@ export default function ReviewPage() {
                 <div className="review-list">
                 <div className="img-box">
                   <div className="before">
-                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   <div className="after">
                     <div className="filter-txt">
                       <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
                     </div>
-                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   </div>
                   <div className="info-box">
@@ -203,13 +203,13 @@ export default function ReviewPage() {
                 <div className="review-list">
                 <div className="img-box">
                   <div className="before">
-                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   <div className="after">
                     <div className="filter-txt">
                       <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
                     </div>
-                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   </div>
                   <div className="info-box">
@@ -223,13 +223,13 @@ export default function ReviewPage() {
                 <div className="review-list">
                 <div className="img-box">
                   <div className="before">
-                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-before-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   <div className="after">
                     <div className="filter-txt">
                       <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
                     </div>
-                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority />
+                    <Image src={'/images/sub/img-review-after-demo.jpg'} alt="" width={233} height={233} priority quality={90} />
                   </div>
                   </div>
                   <div className="info-box">

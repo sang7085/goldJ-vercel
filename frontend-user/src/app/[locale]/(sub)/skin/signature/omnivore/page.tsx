@@ -229,7 +229,7 @@ export default function OmnivorePage() {
           </div>
         </div>
         <div className="condition-bg">
-          <Image src={'/images/sub/img-sub-condition-bg.png'} alt="" width={640} height={610} />
+          <Image src={'/images/sub/img-sub-condition-bg.png'} alt="" width={640} height={610} quality={90} />
         </div>
       </div>
       {/* skin condition end */}
@@ -256,7 +256,7 @@ export default function OmnivorePage() {
               <div className="sub-tit">Acne Omnivore</div>
               <div className="tit">여드름 옴니보어 프로그램</div>
               <div className="hide-box">
-                <Image src={'/images/sub/img-receipt-mob01.jpg'} alt="" width={220} height={245} />
+                <Image src={'/images/sub/img-receipt-mob01.jpg'} alt="" width={220} height={245} quality={90} />
               </div>
               <div className="info-txt">
                 <div className="txt color-shadow">
@@ -308,7 +308,7 @@ export default function OmnivorePage() {
           </div>
           <div className="right-box" data-aos="fade-up">
             <div className="img-box">
-              <Image src={'/images/sub/img-receipt01.jpg'} alt="" width={588} height={656} />
+              <Image src={'/images/sub/img-receipt01.jpg'} alt="" width={588} height={656} quality={90} />
             </div>
           </div>
         </div>
@@ -318,7 +318,7 @@ export default function OmnivorePage() {
               <div className="sub-tit">Premium Omnivore</div>
               <div className="tit">프리미엄 옴니보어</div>
               <div className="hide-box">
-                <Image src={'/images/sub/img-receipt-mob02.jpg'} alt="" width={220} height={245} />
+                <Image src={'/images/sub/img-receipt-mob02.jpg'} alt="" width={220} height={245} quality={90} />
               </div>
               <div className="info-txt">
                 <div className="txt color-shadow">
@@ -368,7 +368,7 @@ export default function OmnivorePage() {
           </div>
           <div className="right-box" data-aos="fade-up">
             <div className="img-box">
-              <Image src={'/images/sub/img-receipt02.jpg'} alt="" width={588} height={656} />
+              <Image src={'/images/sub/img-receipt02.jpg'} alt="" width={588} height={656} quality={90} />
             </div>
           </div>
         </div>
@@ -390,12 +390,12 @@ export default function OmnivorePage() {
               </div>
             </div>
             <div className="img-box">
-              <Image src={'/images/sub/img-mark-vu-process.png'} alt="" width={588} height={212} />
+              <Image src={'/images/sub/img-mark-vu-process.png'} alt="" width={588} height={212} quality={90} />
             </div>
           </div>
           <div className="right-box" data-aos="fade-up">
             <div className="img-box">
-              <Image src={'/images/sub/img-mark-vu.png'} alt="" width={710} height={408} />
+              <Image src={'/images/sub/img-mark-vu.png'} alt="" width={710} height={408} quality={90} />
             </div>
           </div>
         </div>
@@ -477,6 +477,7 @@ export default function OmnivorePage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -489,6 +490,7 @@ export default function OmnivorePage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -507,6 +509,7 @@ export default function OmnivorePage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -519,6 +522,7 @@ export default function OmnivorePage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -537,6 +541,7 @@ export default function OmnivorePage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -549,6 +554,7 @@ export default function OmnivorePage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

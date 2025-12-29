@@ -307,8 +307,8 @@ export default function DoctorsPage() {
           {doctorsData.map((item, i) => (
             <div className={`doctor-list ${activeTab === i ? 'active' : ''}`} key={i}>
               <div className="img-box">
-                <Image className="only-pc" src={item.img} alt="" width={610} height={730} />
-                <Image className="only-mob" src={item.imgMob} alt="" width={333} height={240} />
+                <Image className="only-pc" src={item.img} alt="" width={610} height={730} quality={90} />
+                <Image className="only-mob" src={item.imgMob} alt="" width={333} height={240} quality={90} />
               </div>
               <div className="info-box">
                 <div className="name">
@@ -371,7 +371,7 @@ export default function DoctorsPage() {
             <Link href={""} className="more">
               <span>Read More</span>
               <div className="img-box">
-                <Image src={"/images/sub/icon-sub-more.svg"} alt="" width={48} height={48} />
+                <Image src={"/images/sub/icon-sub-more.svg"} alt="" width={48} height={48} quality={90} />
               </div>
             </Link>
           </SwiperSlide>
@@ -383,7 +383,7 @@ export default function DoctorsPage() {
             <Link href={""} className="more">
               <span>Read More</span>
               <div className="img-box">
-                <Image src={"/images/sub/icon-sub-more.svg"} alt="" width={48} height={48} />
+                <Image src={"/images/sub/icon-sub-more.svg"} alt="" width={48} height={48} quality={90} />
               </div>
             </Link>
           </SwiperSlide>
@@ -395,7 +395,7 @@ export default function DoctorsPage() {
             <Link href={""} className="more">
               <span>Read More</span>
               <div className="img-box">
-                <Image src={"/images/sub/icon-sub-more.svg"} alt="" width={48} height={48} />
+                <Image src={"/images/sub/icon-sub-more.svg"} alt="" width={48} height={48} quality={90} />
               </div>
             </Link>
           </SwiperSlide>
@@ -415,7 +415,7 @@ export default function DoctorsPage() {
         <div className="content">
           <Link href={""} className="item-list">
             <div className="img-box">
-              <Image src={"/images/sub/img-academics01.jpg"} alt="" width={240} height={150} />
+              <Image src={"/images/sub/img-academics01.jpg"} alt="" width={240} height={150} quality={90} />
             </div>
             <div className="info-box">
               <div className="sub-tit">이현주 대표원장</div>
@@ -425,7 +425,7 @@ export default function DoctorsPage() {
           </Link>
           <Link href={""} className="item-list">
             <div className="img-box">
-              <Image src={"/images/sub/img-academics01.jpg"} alt="" width={240} height={150} />
+              <Image src={"/images/sub/img-academics01.jpg"} alt="" width={240} height={150} quality={90} />
             </div>
             <div className="info-box">
               <div className="sub-tit">이현주 대표원장</div>
@@ -435,7 +435,7 @@ export default function DoctorsPage() {
           </Link>
           <Link href={""} className="item-list">
             <div className="img-box">
-              <Image src={"/images/sub/img-academics02.jpg"} alt="" width={240} height={150} />
+              <Image src={"/images/sub/img-academics02.jpg"} alt="" width={240} height={150} quality={90} />
             </div>
             <div className="info-box">
               <div className="sub-tit">이현주 대표원장</div>
@@ -445,7 +445,7 @@ export default function DoctorsPage() {
           </Link>
           <Link href={""} className="item-list">
             <div className="img-box">
-              <Image src={"/images/sub/img-academics03.jpg"} alt="" width={240} height={150} />
+              <Image src={"/images/sub/img-academics03.jpg"} alt="" width={240} height={150} quality={90} />
             </div>
             <div className="info-box">
               <div className="sub-tit">이현주 대표원장</div>
@@ -455,7 +455,7 @@ export default function DoctorsPage() {
           </Link>
           <Link href={""} className="item-list">
             <div className="img-box">
-              <Image src={"/images/sub/img-academics04.jpg"} alt="" width={240} height={150} />
+              <Image src={"/images/sub/img-academics04.jpg"} alt="" width={240} height={150} quality={90} />
             </div>
             <div className="info-box">
               <div className="sub-tit">이현주 대표원장</div>
@@ -465,7 +465,7 @@ export default function DoctorsPage() {
           </Link>
           <Link href={""} className="item-list">
             <div className="img-box">
-              <Image src={"/images/sub/img-academics05.jpg"} alt="" width={240} height={150} />
+              <Image src={"/images/sub/img-academics05.jpg"} alt="" width={240} height={150} quality={90} />
             </div>
             <div className="info-box">
               <div className="sub-tit">이현주 대표원장</div>

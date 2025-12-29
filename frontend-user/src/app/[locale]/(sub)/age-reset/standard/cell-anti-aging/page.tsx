@@ -388,7 +388,7 @@ export default function CellAntiAginPage() {
           </div>
           <div className="clock-wrap">
             <div className="clock">
-              <Image src={"/images/sub/img-anti-clock-circle.png"} alt="" width={392} height={392} />
+              <Image src={"/images/sub/img-anti-clock-circle.png"} alt="" width={392} height={392} quality={90} />
               <div className="clock-hands">
                 <div className="hour-hand"></div>
                 <div className="minute-hand"></div>
@@ -436,8 +436,8 @@ export default function CellAntiAginPage() {
           <p className="txt">골드제이의원 셀 안티에이징은 재생에 필수적인 5가지 세포를 모두 함께 이식합니다.</p>
         </div>
         <div className="img-box">
-          <Image className="only-pc" src={"/images/sub/img-anti-process.png"} alt="" width={1366} height={300} />
-          <Image className="only-mob" src={"/images/sub/img-anti-process-mob.png"} alt="" width={1366} height={300} />
+          <Image className="only-pc" src={"/images/sub/img-anti-process.png"} alt="" width={1366} height={300} quality={90} />
+          <Image className="only-mob" src={"/images/sub/img-anti-process-mob.png"} alt="" width={1366} height={300} quality={90} />
         </div>
       </div>
       {/* anti process section end */}
@@ -473,7 +473,7 @@ export default function CellAntiAginPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-sub-process08.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process08.jpg'} alt="" width={1440} height={520} quality={90} />
               </div>
             </div>
           </>
@@ -567,7 +567,7 @@ export default function CellAntiAginPage() {
           </div>
           <div className="right-box">
             <div className="img-box">
-              <Image src={'/images/sub/img-after-care.png'} alt="" width={600} height={600} />
+              <Image src={'/images/sub/img-after-care.png'} alt="" width={600} height={600} quality={90} />
             </div>
           </div>
         </div>
@@ -580,7 +580,7 @@ export default function CellAntiAginPage() {
             <div className="tit-wrap">
               <div className="tit">Gold J Heritage</div>
               <div className="img-box">
-                <Image src={'/images/sub/icon-heritage-type2.svg'} alt="" width={90} height={90} />
+                <Image src={'/images/sub/icon-heritage-type2.svg'} alt="" width={90} height={90} quality={90} />
               </div>
               <p className="txt">
                 골드제이는 볼륨만 10년 이상 연구한 이현주 원장님의 노하우를
@@ -597,7 +597,7 @@ export default function CellAntiAginPage() {
             </div>
           </div>
           <div className="right-box" data-aos="fade-up">
-            <Image src={'/images/sub/img-heritage-type2.png'} alt="" width={705} height={622} />
+            <Image src={'/images/sub/img-heritage-type2.png'} alt="" width={705} height={622} quality={90} />
           </div>
         </div>
       </div>
@@ -623,7 +623,7 @@ export default function CellAntiAginPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} quality={90} />
         </div>
       </div>
       {/* recommend section end */}
@@ -710,6 +710,7 @@ export default function CellAntiAginPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -722,6 +723,7 @@ export default function CellAntiAginPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -740,6 +742,7 @@ export default function CellAntiAginPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -752,6 +755,7 @@ export default function CellAntiAginPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -770,6 +774,7 @@ export default function CellAntiAginPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -782,6 +787,7 @@ export default function CellAntiAginPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

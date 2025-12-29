@@ -19,7 +19,7 @@ export default function PromotionDetailPage() {
         </div>
         <div className="content">
           <div className="img-box">
-            <Image src={'/images/sub/img-promo-detail-demo.jpg'} alt="" width={900} height={1080} />
+            <Image src={'/images/sub/img-promo-detail-demo.jpg'} alt="" width={900} height={1080} quality={90} />
           </div>
         </div>
         <button className="primary-btn big center">

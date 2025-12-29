@@ -655,7 +655,7 @@ export default function BalanceLiftingPage() {
             <div className="tab-panel">
               {clockData.map((item, i) => (
                 <div key={i} className={`tab-list ${activeIndex === i ? 'active' : ''}`}>
-                  <Image src={item.img} alt="" width={393} height={393} />
+                  <Image src={item.img} alt="" width={393} height={393} quality={90} />
                 </div>
               ))}
             </div>
@@ -792,7 +792,7 @@ export default function BalanceLiftingPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-sub-process01.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process01.jpg'} alt="" width={1440} height={520} quality={90} />
               </div>
             </div>
           </>
@@ -810,7 +810,7 @@ export default function BalanceLiftingPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-sub-process-mob01.jpg'} alt="" width={333} height={220} />
+                <Image src={'/images/sub/img-sub-process-mob01.jpg'} alt="" width={333} height={220} quality={90} />
               </div>
             </div>
           </>
@@ -867,7 +867,7 @@ export default function BalanceLiftingPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} quality={90} />
         </div>
       </div>
       {/* recommend section end */}
@@ -957,6 +957,7 @@ export default function BalanceLiftingPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -969,6 +970,7 @@ export default function BalanceLiftingPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -987,6 +989,7 @@ export default function BalanceLiftingPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -999,6 +1002,7 @@ export default function BalanceLiftingPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -1017,6 +1021,7 @@ export default function BalanceLiftingPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -1029,6 +1034,7 @@ export default function BalanceLiftingPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

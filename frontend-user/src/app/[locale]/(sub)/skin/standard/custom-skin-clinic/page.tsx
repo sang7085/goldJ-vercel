@@ -438,7 +438,7 @@ export default function CustomSkinClinicPage() {
             <div className="bubble txt opa-2">색소침착</div>
           </div>
           <div className="img-box">
-            <Image src={'/images/sub/img-bubble-intro01.png'} alt="" width={500} height={500} />
+            <Image src={'/images/sub/img-bubble-intro01.png'} alt="" width={500} height={500} quality={90} />
           </div>
         </div>
       </div>
@@ -459,12 +459,12 @@ export default function CustomSkinClinicPage() {
               </div>
             </div>
             <div className="img-box">
-              <Image src={'/images/sub/img-mark-vu-process3.png'} alt="" width={588} height={212} />
+              <Image src={'/images/sub/img-mark-vu-process3.png'} alt="" width={588} height={212} quality={90} />
             </div>
           </div>
           <div className="right-box" data-aos="fade-up">
             <div className="img-box">
-              <Image src={'/images/sub/img-mark-vu.png'} alt="" width={710} height={408} />
+              <Image src={'/images/sub/img-mark-vu.png'} alt="" width={710} height={408} quality={90} />
             </div>
           </div>
         </div>
@@ -486,7 +486,7 @@ export default function CustomSkinClinicPage() {
             <div className="tab-img-box">
               {colorTabs.map((tab, i) => (
                 <div key={i} className={`img-box ${activeIndex === i ? 'active' : ''}`}>
-                  <Image src={tab.img} alt="" width={250} height={300} />
+                  <Image src={tab.img} alt="" width={250} height={300} quality={90} />
                 </div>
               ))}
             </div>
@@ -513,7 +513,7 @@ export default function CustomSkinClinicPage() {
             <div className="bg-wrap">
               {colorTabs.map((tab, i) => (
                 <div className={`bg ${activeIndex === i ? 'active' : ''}`} key={i}>
-                  <Image src={tab.bg} alt="" width={435} height={620} />
+                  <Image src={tab.bg} alt="" width={435} height={620} quality={90} />
                 </div>
               ))}
             </div>
@@ -574,7 +574,7 @@ export default function CustomSkinClinicPage() {
           </div>
           <div className="right-box" data-aos="fade-up">
             <div className="img-box">
-              <Image src={'/images/sub/img-color-process01.png'} alt="" width={344} height={344} />
+              <Image src={'/images/sub/img-color-process01.png'} alt="" width={344} height={344} quality={90} />
             </div>
             <div className="txt">
               
@@ -583,7 +583,7 @@ export default function CustomSkinClinicPage() {
               some time
             </div>
             <div className="img-box">
-              <Image src={'/images/sub/img-color-process02.png'} alt="" width={344} height={344} />
+              <Image src={'/images/sub/img-color-process02.png'} alt="" width={344} height={344} quality={90} />
             </div>
           </div>
         </div>
@@ -643,7 +643,7 @@ export default function CustomSkinClinicPage() {
               {equipData.map((item, idx) => (
                 <SwiperSlide key={idx}>
                   <div className="img-box">
-                    <Image src={item.img} alt={item.btn} width={400} height={310} />
+                    <Image src={item.img} alt={item.btn} width={400} height={310} quality={90} />
                   </div>
                   <div className="info-box">
                     <div className="tit">{item.btn}</div>
@@ -707,6 +707,7 @@ export default function CustomSkinClinicPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -719,6 +720,7 @@ export default function CustomSkinClinicPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -737,6 +739,7 @@ export default function CustomSkinClinicPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -749,6 +752,7 @@ export default function CustomSkinClinicPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -767,6 +771,7 @@ export default function CustomSkinClinicPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -779,6 +784,7 @@ export default function CustomSkinClinicPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

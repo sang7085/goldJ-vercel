@@ -434,7 +434,7 @@ export default function EarFillerPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-sub-process01.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process01.jpg'} alt="" width={1440} height={520} quality={90} />
               </div>
             </div>
           </>
@@ -457,6 +457,7 @@ export default function EarFillerPage() {
                   alt=""
                   width={333}
                   height={220}
+                  quality={90}
                 />
               </div>
             </div>
@@ -512,7 +513,7 @@ export default function EarFillerPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} quality={90} />
         </div>
       </div>
       {/* recommend section end */}
@@ -520,7 +521,7 @@ export default function EarFillerPage() {
       <div className="tit-sec balance-section">
         <div className="left-box" data-aos="fade-up">
           <div className="img-box">
-            <Image src={'/images/sub/img-sub-balance01.jpg'} alt="" width={610} height={680} />
+            <Image src={'/images/sub/img-sub-balance01.jpg'} alt="" width={610} height={680} quality={90} />
           </div>
         </div>
         <div className="right-box" data-aos="fade-up">
@@ -600,6 +601,7 @@ export default function EarFillerPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -612,6 +614,7 @@ export default function EarFillerPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -630,6 +633,7 @@ export default function EarFillerPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -642,6 +646,7 @@ export default function EarFillerPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -660,6 +665,7 @@ export default function EarFillerPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -672,6 +678,7 @@ export default function EarFillerPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

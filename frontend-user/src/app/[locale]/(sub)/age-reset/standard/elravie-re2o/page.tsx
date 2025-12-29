@@ -444,7 +444,7 @@ export default function ElravieRe2oPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-sub-process01.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process01.jpg'} alt="" width={1440} height={520} quality={90} />
               </div>
             </div>
           </>
@@ -538,7 +538,7 @@ export default function ElravieRe2oPage() {
           </div>
           <div className="right-box">
             <div className="img-box">
-              <Image src={'/images/sub/img-after-care.png'} alt="" width={600} height={600} />
+              <Image src={'/images/sub/img-after-care.png'} alt="" width={600} height={600} quality={90} />
             </div>
           </div>
         </div>
@@ -551,7 +551,7 @@ export default function ElravieRe2oPage() {
             <div className="tit-wrap">
               <div className="tit">Gold J Heritage</div>
               <div className="img-box">
-                <Image src={'/images/sub/icon-heritage-type2.svg'} alt="" width={90} height={90} />
+                <Image src={'/images/sub/icon-heritage-type2.svg'} alt="" width={90} height={90} quality={90} />
               </div>
               <p className="txt">
                 골드제이는 볼륨만 10년 이상 연구한 이현주 원장님의 노하우를
@@ -568,7 +568,7 @@ export default function ElravieRe2oPage() {
             </div>
           </div>
           <div className="right-box" data-aos="fade-up">
-            <Image src={'/images/sub/img-heritage-type2.png'} alt="" width={705} height={622} />
+            <Image src={'/images/sub/img-heritage-type2.png'} alt="" width={705} height={622} quality={90} />
           </div>
         </div>
       </div>
@@ -594,7 +594,7 @@ export default function ElravieRe2oPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} quality={90} />
         </div>
       </div>
       {/* recommend section end */}
@@ -684,6 +684,7 @@ export default function ElravieRe2oPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -696,6 +697,7 @@ export default function ElravieRe2oPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -714,6 +716,7 @@ export default function ElravieRe2oPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -726,6 +729,7 @@ export default function ElravieRe2oPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -744,6 +748,7 @@ export default function ElravieRe2oPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -756,6 +761,7 @@ export default function ElravieRe2oPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

@@ -578,6 +578,7 @@ export default function ClinicPage() {
                 width={976}
                 height={600}
                 priority
+                quality={90}
               />
             </div>
           </div>
@@ -615,6 +616,7 @@ export default function ClinicPage() {
                       width={344}
                       height={340}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="info-box">
@@ -634,6 +636,7 @@ export default function ClinicPage() {
                       width={344}
                       height={340}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="info-box">
@@ -662,6 +665,7 @@ export default function ClinicPage() {
                 width={508}
                 height={818}
                 priority
+                quality={90}
               />
             </div>
           </div>
@@ -689,6 +693,7 @@ export default function ClinicPage() {
             width={954}
             height={344}
             priority
+            quality={90}
           />
           <Image
             className="only-mob"
@@ -697,6 +702,7 @@ export default function ClinicPage() {
             width={240}
             height={666}
             priority
+            quality={90}
           />
         </div>
       </div>
@@ -711,6 +717,7 @@ export default function ClinicPage() {
               width={1090}
               height={739}
               priority
+              quality={90}
             />
           </div>
           <div className="letter-wrap">
@@ -747,6 +754,7 @@ export default function ClinicPage() {
                     width={849}
                     height={944}
                     priority
+                    quality={90}
                   />
                   <Image
                     className="only-mob"
@@ -755,6 +763,7 @@ export default function ClinicPage() {
                     width={375}
                     height={678}
                     priority
+                    quality={90}
                   />
                 </div>
               ))}
@@ -808,6 +817,7 @@ export default function ClinicPage() {
                 width={200}
                 height={400}
                 priority
+                quality={90}
               />
               <Image
                 className="only-mob"
@@ -816,6 +826,7 @@ export default function ClinicPage() {
                 width={335}
                 height={130}
                 priority
+                quality={90}
               />
             </div>
             <div className="info-box">
@@ -832,6 +843,7 @@ export default function ClinicPage() {
                 width={200}
                 height={400}
                 priority
+                quality={90}
               />
               <Image
                 className="only-mob"
@@ -840,6 +852,7 @@ export default function ClinicPage() {
                 width={335}
                 height={130}
                 priority
+                quality={90}
               />
             </div>
             <div className="info-box">
@@ -859,6 +872,7 @@ export default function ClinicPage() {
                 width={200}
                 height={400}
                 priority
+                quality={90}
               />
               <Image
                 className="only-mob"
@@ -867,6 +881,7 @@ export default function ClinicPage() {
                 width={335}
                 height={130}
                 priority
+                quality={90}
               />
             </div>
             <div className="info-box">
@@ -910,7 +925,7 @@ export default function ClinicPage() {
 
                       {block.img && (
                         <div className="img-box">
-                          <Image src={block.img} alt="" width={640} height={400} priority />
+                          <Image src={block.img} alt="" width={640} height={400} priority quality={90} />
                         </div>
                       )}
                     </div>
@@ -972,7 +987,7 @@ export default function ClinicPage() {
                         <div className="tit">{item.year}</div>
 
                         <div className="img-box">
-                          <Image src={item.img} alt="" width={280} height={170} />
+                          <Image src={item.img} alt="" width={280} height={170} quality={90} />
                         </div>
 
                         <p className="txt">{item.txt}</p>
@@ -1017,6 +1032,7 @@ export default function ClinicPage() {
             alt=""
             width={1440}
             height={532}
+            quality={90}
           />
           <Image
             className="only-mob"
@@ -1024,6 +1040,7 @@ export default function ClinicPage() {
             alt=""
             width={332}
             height={356}
+            quality={90}
           />
         </div>
       </div>

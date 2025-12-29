@@ -46,7 +46,7 @@ export default function PromotionPage() {
               <li className="board-row">
                 <Link href="/promotion/1" className="col-list">
                   <div className="img-box">
-                    <Image src={"/images/sub/img-promo-demo01.jpg"} alt="" width={440} height={440} />
+                    <Image src={"/images/sub/img-promo-demo01.jpg"} alt="" width={440} height={440} quality={90} />
                   </div>
                   <p className="txt">11월 금손 어벤져스</p>
                 </Link>
@@ -54,7 +54,7 @@ export default function PromotionPage() {
               <li className="board-row">
                 <Link href="/promotion/2" className="col-list">
                   <div className="img-box">
-                    <Image src={"/images/sub/img-promo-demo02.jpg"} alt="" width={440} height={440} />
+                    <Image src={"/images/sub/img-promo-demo02.jpg"} alt="" width={440} height={440} quality={90} />
                   </div>
                   <p className="txt">에이지 리셋 솔루션 에이지 리셋 솔루션 에이지 리셋 솔루션 에이지 리셋 솔루션 에이지 리셋 솔루션 에이지 리셋 솔루션 에이지 리셋 솔루션 에이지 리셋 솔루션</p>
                 </Link>
@@ -62,7 +62,7 @@ export default function PromotionPage() {
               <li className="board-row">
                 <Link href="/promotion/3" className="col-list">
                   <div className="img-box">
-                    <Image src={"/images/sub/img-promo-demo03.jpg"} alt="" width={440} height={440} />
+                    <Image src={"/images/sub/img-promo-demo03.jpg"} alt="" width={440} height={440} quality={90} />
                   </div>
                   <p className="txt">11월 금손 어벤져스</p>
                 </Link>
@@ -70,7 +70,7 @@ export default function PromotionPage() {
               <li className="board-row">
                 <Link href="/promotion/4" className="col-list">
                   <div className="img-box">
-                    <Image src={"/images/sub/img-promo-demo01.jpg"} alt="" width={440} height={440} />
+                    <Image src={"/images/sub/img-promo-demo01.jpg"} alt="" width={440} height={440} quality={90} />
                   </div>
                   <p className="txt">11월 금손 어벤져스</p>
                 </Link>
@@ -78,7 +78,7 @@ export default function PromotionPage() {
               <li className="board-row">
                 <Link href="/promotion/5" className="col-list">
                   <div className="img-box">
-                    <Image src={"/images/sub/img-promo-demo02.jpg"} alt="" width={440} height={440} />
+                    <Image src={"/images/sub/img-promo-demo02.jpg"} alt="" width={440} height={440} quality={90} />
                   </div>
                   <p className="txt">11월 금손 어벤져스</p>
                 </Link>
@@ -86,7 +86,7 @@ export default function PromotionPage() {
               <li className="board-row">
                 <Link href="/promotion/6" className="col-list">
                   <div className="img-box">
-                    <Image src={"/images/sub/img-promo-demo03.jpg"} alt="" width={440} height={440} />
+                    <Image src={"/images/sub/img-promo-demo03.jpg"} alt="" width={440} height={440} quality={90} />
                   </div>
                   <p className="txt">11월 금손 어벤져스</p>
                 </Link>

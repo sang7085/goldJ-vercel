@@ -300,7 +300,7 @@ export default function GeneoXPage() {
           <div className="info-box" data-aos="fade-up">
             <div className="left-box">
               <div className="img-box">
-                <Image src={'/images/sub/img-bohr.png'} alt="" width={466} height={553} />
+                <Image src={'/images/sub/img-bohr.png'} alt="" width={466} height={553} quality={90} />
               </div>
               <p className="txt">Christian Harald Lauritz Peter Emil Bohr</p>
             </div>
@@ -327,13 +327,13 @@ export default function GeneoXPage() {
                 <div className="process">
                   <div className="process-list">
                     <div className="img-box">
-                      <Image src={'/images/sub/img-bohr01.jpg'} alt="" width={213} height={160} />
+                      <Image src={'/images/sub/img-bohr01.jpg'} alt="" width={213} height={160} quality={90} />
                     </div>
                     <p className="txt">이산화탄소 버블을 생성</p>
                   </div>
                   <div className="process-list">
                     <div className="img-box">
-                      <Image src={'/images/sub/img-bohr02.jpg'} alt="" width={213} height={160} />
+                      <Image src={'/images/sub/img-bohr02.jpg'} alt="" width={213} height={160} quality={90} />
                     </div>
                     <p className="txt">
                       이산화탄소 증가에 대한 균형을 맞추기 위해 피부에 산소를 공급
@@ -341,7 +341,7 @@ export default function GeneoXPage() {
                   </div>
                   <div className="process-list">
                     <div className="img-box">
-                      <Image src={'/images/sub/img-bohr03.jpg'} alt="" width={213} height={160} />
+                      <Image src={'/images/sub/img-bohr03.jpg'} alt="" width={213} height={160} quality={90} />
                     </div>
                     <p className="txt">증가된 산소는 피부의 영양분 흡수를 도움</p>
                   </div>
@@ -382,7 +382,7 @@ export default function GeneoXPage() {
                 onClick={() => setActiveTab(i)}
               >
                 <div className="img-box">
-                  <Image src={tab.btnImg} alt="" width={60} height={60} />
+                  <Image src={tab.btnImg} alt="" width={60} height={60} quality={90} />
                 </div>
               </button>
             ))}
@@ -408,7 +408,7 @@ export default function GeneoXPage() {
             {skinTabs.map((tab, i) => (
               <div className={`tab-list ${activeTab === i ? 'active' : ''}`} key={i}>
                 <div className="img-box">
-                  <Image src={tab.panelImg} alt="" width={710} height={480} />
+                  <Image src={tab.panelImg} alt="" width={710} height={480} quality={90} />
                 </div>
               </div>
             ))}
@@ -507,6 +507,7 @@ export default function GeneoXPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -519,6 +520,7 @@ export default function GeneoXPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -537,6 +539,7 @@ export default function GeneoXPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -549,6 +552,7 @@ export default function GeneoXPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -567,6 +571,7 @@ export default function GeneoXPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -579,6 +584,7 @@ export default function GeneoXPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

@@ -280,7 +280,7 @@ export default function AcademicPressPage() {
                           {item.images.map((src, imgIdx) => (
                             <SwiperSlide key={imgIdx}>
                               <div className="img-box">
-                                <Image src={src} alt="" width={640} height={400} />
+                                <Image src={src} alt="" width={640} height={400} quality={90} />
                               </div>
                             </SwiperSlide>
                           ))}
