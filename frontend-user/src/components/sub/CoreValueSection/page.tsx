@@ -63,8 +63,11 @@ export default function CoreValueSection() {
     effect="fade"
     fadeEffect={{ crossFade: true }}
     slidesPerView={1}
-    loop={true}
-    loopAdditionalSlides={1}
+    // loop={true}
+    // loopAdditionalSlides={1}
+    // onReachEnd={(swiper) => {
+    //   swiper.slideTo(0, 0);
+    // }}
     autoplay={{
       delay: 3000,
     }}

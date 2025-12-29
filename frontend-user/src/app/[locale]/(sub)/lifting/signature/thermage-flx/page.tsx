@@ -445,8 +445,8 @@ export default function ThermagePage() {
       {/* tab text section start */}
        <div className="tit-sec tab-process-section" ref={sectionRef}>
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">Ulthera Treatment Process</div>
-          <div className="tit">울쎄라 시술 과정</div>
+          <div className="sub-tit">Thermage Treatment Process</div>
+          <div className="tit">웜업 써마지 FLX 시술 과정</div>
         </div>
         {isDevice === 'pc' || isDevice === 'tablet' ? (
           <>

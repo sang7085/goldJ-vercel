@@ -304,11 +304,16 @@ export default function ClinicMap({}) {
                         if (isDevice !== 'pc') return;
                       
                         requestAnimationFrame(() => {
-                          if (isDevice !== 'pc') return;
+                          // swiper 자체 방어
+                          if (!swiper || swiper.destroyed) return;
+                        
+                          // params 방어
+                          if (!swiper.params) return;
                         
                           const pag = paginationRef.current[i];
                           if (!pag) return;
                         
+                          // pagination 객체 보장
                           if (!swiper.params.pagination) {
                             swiper.params.pagination = {};
                           }
@@ -316,10 +321,13 @@ export default function ClinicMap({}) {
                           swiper.params.pagination.el = pag;
                           swiper.params.pagination.clickable = true;
                         
-                          swiper.pagination?.destroy();
-                          swiper.pagination?.init();
-                          swiper.pagination?.render();
-                          swiper.pagination?.update();
+                          // pagination 모듈이 존재할 때만
+                          if (swiper.pagination) {
+                            swiper.pagination.destroy();
+                            swiper.pagination.init();
+                            swiper.pagination.render();
+                            swiper.pagination.update();
+                          }
                         });
                       }}
 
