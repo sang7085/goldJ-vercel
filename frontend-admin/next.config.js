@@ -14,8 +14,13 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'firsteye-s3-bucket-251113114922.s3.ap-northeast-2.amazonaws.com',
-        pathname: '/**',
+        hostname: 'api.goldjclinic.com',
+        pathname: '/uploads/**',
+      },
+      {
+        protocol: 'http',
+        hostname: 'api.goldjclinic.com',
+        pathname: '/uploads/**',
       },
       {
         protocol: 'https',

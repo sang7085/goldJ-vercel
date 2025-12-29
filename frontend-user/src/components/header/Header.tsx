@@ -18,11 +18,15 @@ import { detectScrollDirection } from '@/lib/utils/scrollDetector';
 import { useAtom, useSetAtom } from 'jotai';
 import { authModalAtom } from '@/stores/uiAtoms';
 import { useAuth } from '@/hooks/useAuth';
+import { getBoardList } from '@/lib/api/board';
+import { convertImageUrl } from '@/lib/utils/backend-image';
 
 export default function Header() {
   const [hoverIndex, setHoverIndex] = useState(null);
   const [isDown, setIsDown] = useState(null);
   const [isLenisPrevent, setIsLenisPrevent] = useState(false);
+  const [promotionList, setPromotionList] = useState<any[]>([]);
+  const [isLoadingPromo, setIsLoadingPromo] = useState(true);
   const lenis = useLenis();
   const isDevice = useDevice();
 
@@ -48,6 +52,33 @@ export default function Header() {
       window.removeEventListener('openAuthModal', handleOpenAuthModal);
     };
   }, [setAuthOpen]);
+
+  useEffect(() => {
+    const fetchHeaderPromotions = async () => {
+      setIsLoadingPromo(true);
+      try {
+        const response = await getBoardList({
+          code: 'PROMO',
+          page: 1,
+          itemsPerPage: 5,
+          pagingLimit: 10,
+        });
+        if (response.success && response.data) {
+          setPromotionList(response.data.items);
+        } else {
+          console.error(response.message);
+          setPromotionList([]);
+        }
+      } catch (error) {
+        console.error(error);
+        setPromotionList([]);
+      } finally {
+        setIsLoadingPromo(false);
+      }
+    };
+
+    fetchHeaderPromotions();
+  }, []);
 
   const localeTextMatcher = (text: string): string => {
     switch (text) {
@@ -445,48 +476,44 @@ export default function Header() {
                   nextEl: '.swiper-prev',
                 }}
                 autoplay={{ delay: 2500, disableOnInteraction: false }}
-                loop={true}
+                loop={promotionList.length > 1}
               >
-                <SwiperSlide>
-                  <Link href="#">
-                    <Image
-                      src="/images/common/img-head-promo01.png"
-                      alt="배너1"
-                      width={240}
-                      height={240}
-                    />
-                  </Link>
-                </SwiperSlide>
-                <SwiperSlide>
-                  <Link href="#">
-                    <Image
-                      src="/images/common/img-head-promo01.png"
-                      alt="배너2"
-                      width={240}
-                      height={240}
-                    />
-                  </Link>
-                </SwiperSlide>
-                <SwiperSlide>
-                  <Link href="#">
-                    <Image
-                      src="/images/common/img-head-promo01.png"
-                      alt="배너3"
-                      width={240}
-                      height={240}
-                    />
-                  </Link>
-                </SwiperSlide>
-                <SwiperSlide>
-                  <Link href="#">
-                    <Image
-                      src="/images/common/img-head-promo01.png"
-                      alt="배너4"
-                      width={240}
-                      height={240}
-                    />
-                  </Link>
-                </SwiperSlide>
+                {isLoadingPromo ? (
+                  <SwiperSlide>
+                    <div style={{ width: 240, height: 240, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      로딩 중...
+                    </div>
+                  </SwiperSlide>
+                ) : promotionList.length === 0 ? (
+                  <SwiperSlide>
+                    <div style={{ width: 240, height: 240, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      등록된 프로모션이 없습니다.
+                    </div>
+                  </SwiperSlide>
+                ) : (
+                  promotionList.map((item, index) => (
+                    <SwiperSlide key={item.seq || index}>
+                      <Link href={`/${currentLocale}/promotion/${item.seq}`}>
+                        {item.thumbnail ? (
+                          <img
+                            src={convertImageUrl(item.thumbnail)}
+                            alt={item.title || `배너${index + 1}`}
+                            width={240}
+                            height={240}
+                            style={{
+                              width: '100%',
+                              height: '100%',
+                              objectFit: 'cover',
+                            }}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div style={{ width: 240, height: 240, backgroundColor: '#f0f0f0' }} />
+                        )}
+                      </Link>
+                    </SwiperSlide>
+                  ))
+                )}
               </Swiper>
               <button className="swiper-prev" aria-label="이전 슬라이드"></button>
               <button className="swiper-next" aria-label="다음 슬라이드"></button>

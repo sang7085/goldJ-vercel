@@ -6,10 +6,15 @@ import { ConfigService } from '@nestjs/config';
 @Injectable()
 export class KakaoStrategy extends PassportStrategy(KakaoPassportStrategy, 'kakao') {
   constructor(private configService: ConfigService) {
+    const clientID = configService.get<string>('KAKAO_CLIENT_ID');
+    const callbackURL = configService.get<string>('KAKAO_CALLBACK_URL');
+
+    // 환경 변수가 없으면 Strategy를 생성하지 않음 (AuthModule에서 조건부 등록)
+    // 하지만 혹시 모를 경우를 대비해 기본값 제공
     super({
-      clientID: configService.get<string>('KAKAO_CLIENT_ID'),
-      clientSecret: configService.get<string>('KAKAO_CLIENT_SECRET'),
-      callbackURL: configService.get<string>('KAKAO_CALLBACK_URL'),
+      clientID: clientID || 'dummy',
+      clientSecret: configService.get<string>('KAKAO_CLIENT_SECRET') || undefined,
+      callbackURL: callbackURL || 'http://localhost:4000/api/auth/kakao/callback',
     });
   }
 

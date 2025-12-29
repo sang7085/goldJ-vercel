@@ -194,7 +194,7 @@ export class AuthService {
     const { provider, providerId, email, name, hp } = socialUser;
 
     // 소셜 로그인 사용자 찾기
-    let user = await this.userService.findBySocialId(provider, providerId);
+    let user: User | null = await this.userService.findBySocialId(provider, providerId);
 
     if (!user) {
       // 신규 사용자인 경우 회원가입 처리
@@ -219,14 +219,17 @@ export class AuthService {
         // 이메일이 없으면 임시 이메일 생성
         const userEmail = email || `${socialId}@${provider}.local`;
 
-        user = await this.userService.createSocialUser({
+        const newUser = await this.userService.createSocialUser({
           id: socialId,
           name,
           email: userEmail,
-          hp: hp || '',
+          hp: hp || null,
           provider,
           providerId,
+          pwd: null, // 소셜 로그인 사용자는 비밀번호 없음
         });
+        // pwd가 없는 User 타입으로 변환 (실제로는 pwd가 null이지만 타입 체크를 위해)
+        user = { ...newUser, pwd: null } as User;
       }
     }
 

@@ -270,6 +270,7 @@ export default function BoardPage() {
                     </div>
                   </th>
                   <th>상태</th>
+                  {code === 'PROMO' && <th>메인 노출 여부</th>}
                   {(code === 'BNF') && <th>카테고리</th>}
                   {(code === 'LANDING') && 
                     <>
@@ -321,6 +322,7 @@ export default function BoardPage() {
                         </td>
                         <td><span className={`state ${item.isActive === 1 ? '_3' : '_4'}`}>
                           {item.isActive === 1 ? "사용중" : "미사용"}</span></td>
+                        {code === 'PROMO' && <td><span className={`state ${item.etc1 === "1" ? '_2' : '_4'}`}>{item.etc1 === "1" ? "노출" : "미노출"}</span></td>}
                         {(code === 'BNF') && 
                         <td><span className="state _2">{getCategoryLabel(item.cate)}</span></td>} 
                         {code === 'LANDING' && 
@@ -442,7 +444,7 @@ export default function BoardPage() {
                 ) : (
                   <tr>
                     <td
-                      colSpan="10"
+                      colSpan="50"
                       style={{ textAlign: "center", padding: "30px 0" }}
                     >
                       검색 결과가 없습니다.

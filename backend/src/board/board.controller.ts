@@ -49,6 +49,17 @@ export class BoardController {
     return this.boardService.create(createBoardDto, files);
   }
 
+  @Get('main/:code')
+  @ApiOperation({ summary: '메인 페이지용 게시물 조회 (code별)' })
+  @ApiResponse({ status: 200, description: '메인 페이지용 게시물 배열' })
+  @ResponseMessage('메인 페이지용 게시물을 성공적으로 조회했습니다.')
+  async findMainBoards(
+    @Param('code') code: string,
+    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+  ): Promise<Board[]> {
+    return this.boardService.findMainBoards(code, limit);
+  }
+
   @Get()
   @ApiOperation({ summary: '게시물 목록 조회' })
   @ApiResponse({ status: 200, type: PaginatedResponse<Board> })

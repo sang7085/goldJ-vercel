@@ -5,6 +5,7 @@ import { useState, useRef, useEffect } from "react";
 import { boardAPI } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 import { CATEGORY_LABELS } from "@/lib/constants/boardConstants";
+import dayjs from "dayjs";
 
 // 백엔드에서 오는 attachments는 상황에 따라
 // - null
@@ -316,7 +317,12 @@ export const useBoardForm = () => {
       submitData.append("content", contentToSave && contentToSave.trim() ? contentToSave : " ");
       submitData.append("isActive", formData.isActive === "1" ? "1" : "0");
 
-      if (formData.etc1) submitData.append("etc1", formData.etc1);
+      // etc1은 PROMO의 경우 항상 전송 (체크박스이므로 0 또는 1)
+      if (code === 'PROMO') {
+        submitData.append("etc1", formData.etc1 || "0");
+      } else if (formData.etc1) {
+        submitData.append("etc1", formData.etc1);
+      }
       if (formData.etc2) submitData.append("etc2", formData.etc2);
       if (formData.etc3) submitData.append("etc3", formData.etc3);
       if (formData.etc4) submitData.append("etc4", formData.etc4);
@@ -325,7 +331,9 @@ export const useBoardForm = () => {
       if (formData.etc7) submitData.append("etc7", formData.etc7);
       if (formData.etc8) submitData.append("etc8", formData.etc8);
       if (formData.etc9) submitData.append("etc9", formData.etc9);
-      if (formData.etc10) submitData.append("etc10", formData.etc10);
+      // etc10(작성일)은 항상 전송 (값이 없으면 기본값으로 오늘 날짜 전송)
+      const etc10Value = formData.etc10 || dayjs().format('YYYY-MM-DD');
+      submitData.append("etc10", etc10Value);
 
       // 파일 추가
       if (code === 'BNF') {

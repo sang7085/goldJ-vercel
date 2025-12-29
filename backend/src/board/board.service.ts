@@ -74,6 +74,44 @@ export class BoardService {
     }
   }
 
+  /**
+   * 메인 페이지용 게시물 조회 (code별로 다른 조건 적용)
+   * @param code 게시판 코드 
+   * @param limit 조회할 개수 (기본값: 10)
+   */
+  async findMainBoards(code: string, limit: number = 10): Promise<Board[]> {
+    const where: any = {
+      code: code,
+      isActive: 1,
+      deletedAt: null,
+    };
+
+    // code별로 다른 메인 페이지 노출 조건 적용
+    switch (code) {
+      case 'PROMO':
+        // PROMO: etc1 === '1'인 것만 메인 페이지 노출
+        where.etc1 = '1';
+        break;
+      // 다른 code의 경우 여기에 추가
+      // case 'NEWS':
+      //   where.etc2 = '1'; // 예시: NEWS는 etc2 === '1'인 것만
+      //   break;
+      default:
+        // 기본값: code만으로 필터링 (모든 활성 게시물)
+        break;
+    }
+
+    return this.prisma.board.findMany({
+      where,
+      orderBy: [
+        // etc10(설정 작성일)이 있으면 우선 정렬, 없으면 createdAt(실제 생성일)로 정렬
+        { etc10: { sort: 'desc', nulls: 'last' } },
+        { createdAt: 'desc' },
+      ],
+      take: limit,
+    });
+  }
+
   async findAll(
     filterBoardDto: FilterBoardDto,
     isAdmin: boolean,
@@ -247,7 +285,7 @@ export class BoardService {
       content: board.content,
       code: board.code,
       cate: board.cate,
-      date: board.createdAt,
+      date: board.etc10 ? new Date(board.etc10) : board.createdAt,
       category: board.cate,
       thumbnail: board.thumbnail,
       attachments: board.attachments as string[],

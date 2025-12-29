@@ -219,17 +219,24 @@ export default function PopupPage() {
                           </Link>
                         </td>
                         <td>
-                          {item.imgPc && (
-                            <Image
+                          {item.imgPc ? (
+                            <img
                               className={style.thumbImg}
                               src={convertImageUrl(item.imgPc)}
                               onClick={() => {
                                 handleThumbnailClick(item);
                               }}
-                              alt=""
+                              alt={item.title || ""}
                               width={50}
                               height={50}
+                              loading="lazy"
+                              style={{
+                                objectFit: 'cover',
+                                cursor: 'pointer'
+                              }}
                             />
+                          ) : (
+                            <p>-</p>
                           )}
                         </td>
                         <td>{item.url ? item.url : "-"}</td>

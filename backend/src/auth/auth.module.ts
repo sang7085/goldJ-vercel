@@ -27,7 +27,20 @@ import { MailModule } from 'src/common/mail/mail.module';
     }),
   ],
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy, KakaoStrategy, NaverStrategy, UserService],
+  providers: [
+    AuthService,
+    JwtStrategy,
+    UserService,
+    // 환경 변수가 설정된 경우에만 소셜 로그인 Strategy 등록
+    ...(process.env.KAKAO_CLIENT_ID && process.env.KAKAO_CALLBACK_URL
+      ? [KakaoStrategy]
+      : []),
+    ...(process.env.NAVER_CLIENT_ID &&
+    process.env.NAVER_CLIENT_SECRET &&
+    process.env.NAVER_CALLBACK_URL
+      ? [NaverStrategy]
+      : []),
+  ],
   exports: [AuthService],
 })
 export class AuthModule {}
