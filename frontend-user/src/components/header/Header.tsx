@@ -38,6 +38,17 @@ export default function Header() {
   // 인증 상태 확인
   const { isAuthenticated, logout } = useAuth();
 
+  // 401 에러 시 모달 열기 이벤트 리스너
+  useEffect(() => {
+    const handleOpenAuthModal = () => {
+      setAuthOpen(true);
+    };
+    window.addEventListener('openAuthModal', handleOpenAuthModal);
+    return () => {
+      window.removeEventListener('openAuthModal', handleOpenAuthModal);
+    };
+  }, [setAuthOpen]);
+
   const localeTextMatcher = (text: string): string => {
     switch (text) {
       case 'ko':

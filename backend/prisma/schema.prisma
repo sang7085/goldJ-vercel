@@ -46,16 +46,20 @@ enum Role {
 // 사용자 모델
 // ==============================================
 model User {
-  seq       Int      @id @default(autoincrement()) // PK 컬럼, 자동 증가
-  id        String   @unique
-  pwd       String
-  name      String
-  email     String   @unique
-  hp        String
-  role      Role     @default(USER)
-  isActive  Int      @default(1)
-  createdAt DateTime @default(now()) @db.Timestamptz(3) // 생성 시각, 기본값은 현재 시각 (UTC)
-  updatedAt DateTime @updatedAt @db.Timestamptz(3) // 수정 시각, 자동 업데이트 (UTC)
+  seq         Int      @id @default(autoincrement()) // PK 컬럼, 자동 증가
+  id          String   @unique
+  pwd         String?  // 소셜 로그인 사용자는 비밀번호 없음
+  name        String
+  email       String   @unique
+  hp          String?
+  provider    String?  // 소셜 로그인 제공자: 'kakao', 'naver', null(일반)
+  providerId  String?  // 소셜 로그인 제공자의 사용자 ID
+  role        Role     @default(USER)
+  isActive    Int      @default(1)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3) // 생성 시각, 기본값은 현재 시각 (UTC)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3) // 수정 시각, 자동 업데이트 (UTC)
+
+  @@unique([provider, providerId]) // provider와 providerId 조합으로 유니크 제약
 }
 
 // ==============================================
