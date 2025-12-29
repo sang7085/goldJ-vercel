@@ -45,7 +45,7 @@ export class MailService {
     // this.configService.get<string>('SMTP_USER') ||
     // 'no-reply@example.com';
 
-    const subject = '첫눈애안과 임시 비밀번호 안내';
+    const subject = '골드제이의원 임시 비밀번호 안내';
 
     const html = `
       <div style="margin:0;padding:0;background:#f4f7fb;font-family:'Pretendard',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1f2933;">
@@ -59,7 +59,7 @@ export class MailService {
                     style="background:linear-gradient(135deg,#3fb5ff,#2bace5);padding:28px 32px 20px 32px;text-align:left;color:#ffffff;"
                   >
                     <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.9;">
-                      FIRST EYE CLINIC
+                      GOLD J CLINIC
                     </div>
                     <div style="font-size:22px;font-weight:700;margin-top:8px;">
                       임시 비밀번호 안내
@@ -71,7 +71,7 @@ export class MailService {
                 <tr>
                   <td style="padding:28px 32px 24px 32px;text-align:center;">
                     <p style="margin:0 0 12px 0;font-size:15px;line-height:1.6;color:#111827;">
-                      안녕하세요, <strong>첫눈애안과</strong>입니다.
+                      안녕하세요, <strong>골드제이의원</strong>입니다.
                     </p>
                     <p style="margin:0 0 18px 0;font-size:14px;line-height:1.7;color:#4b5563;">
                       요청하신 계정의 임시 비밀번호를 아래와 같이 발급해 드렸습니다.
@@ -114,11 +114,11 @@ export class MailService {
                   <td
                     style="padding:16px 32px 20px 32px;border-top:1px solid #e5e7eb;background:#f9fafb;font-size:11px;color:#9ca3af;line-height:1.5;text-align:center;"
                   >
-                    <div style="font-weight:600;color:#6b7280;">첫눈애안과의원</div>
+                    <div style="font-weight:600;color:#6b7280;">골드제이의원</div>
                     <div style="margin-top:4px;">
                       본 메일은 발신 전용이며 회신이 불가능합니다.
                     </div>
-                    <div style="margin-top:4px;color:#9ca3af;">© 2025 First Eye Clinic. All rights reserved.</div>
+                    <div style="margin-top:4px;color:#9ca3af;">© 2025 Gold J Clinic. All rights reserved.</div>
                   </td>
                 </tr>
               </table>
