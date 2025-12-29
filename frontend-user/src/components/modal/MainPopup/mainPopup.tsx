@@ -61,14 +61,11 @@ export default function MainPopupSwiper() {
   const prevRef = useRef<HTMLButtonElement | null>(null);
   const nextRef = useRef<HTMLButtonElement | null>(null);
 
-  // ⭐ open 판단은 쿠키 포함 atom
   const [open] = useAtom(mainPopupVisibleAtom);
 
-  // ⭐ 닫기 / 상태 변경은 기존 atom 사용
   const setMainPopup = useSetAtom(mainPopupAtom);
   const closeAll = useSetAtom(closeAllUiAtoms);
 
-  // ⭐ 오늘 하루 보지 않기 (쿠키 24시간)
   const handleHideToday = () => {
     const maxAge = 60 * 60 * 24; // 24시간
     document.cookie = `${POPUP_COOKIE_NAME}=true; max-age=${maxAge}; path=/`;
