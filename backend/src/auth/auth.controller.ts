@@ -11,7 +11,6 @@ import {
   Res,
   UseGuards,
   Redirect,
-  BadRequestException,
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { SignInDto } from './dto/sign-in.dto';
@@ -102,10 +101,6 @@ export class AuthController {
   @UseGuards(AuthGuard('kakao'))
   @ApiOperation({ summary: '카카오 소셜 로그인' })
   async kakaoAuth() {
-    // 환경 변수가 설정되지 않은 경우 에러 처리
-    if (!process.env.KAKAO_CLIENT_ID || !process.env.KAKAO_CALLBACK_URL) {
-      throw new BadRequestException('카카오 소셜 로그인이 설정되지 않았습니다.');
-    }
     // Passport가 자동으로 카카오 인증 페이지로 리다이렉트
   }
 
@@ -140,14 +135,6 @@ export class AuthController {
   @UseGuards(AuthGuard('naver'))
   @ApiOperation({ summary: '네이버 소셜 로그인' })
   async naverAuth() {
-    // 환경 변수가 설정되지 않은 경우 에러 처리
-    if (
-      !process.env.NAVER_CLIENT_ID ||
-      !process.env.NAVER_CLIENT_SECRET ||
-      !process.env.NAVER_CALLBACK_URL
-    ) {
-      throw new BadRequestException('네이버 소셜 로그인이 설정되지 않았습니다.');
-    }
     // Passport가 자동으로 네이버 인증 페이지로 리다이렉트
   }
 

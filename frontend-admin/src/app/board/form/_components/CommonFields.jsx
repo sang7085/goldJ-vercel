@@ -49,32 +49,6 @@ export default function CommonFields({
           </div>
         </div>
       </div>
-
-      {/* 메인페이지 노출 (PROMO만) */}
-      {code === 'PROMO' && (
-        <div className="write_box">
-          <div className="write_title">
-            <span>
-              <Image src="/eyes.png" alt="메인페이지 노출" width={24} height={24} />
-            </span>
-            <p className="f_500">메인 노출</p>
-          </div>
-          <div className="write_text">
-            <div className="checkbox_style">
-              <input
-                type="checkbox"
-                name="etc1"
-                id="etc1"
-                checked={formData.etc1 === "1"}
-                onChange={handleInputChange}
-              />
-              <label htmlFor="etc1">
-                {formData.etc1 === "1" ? "노출" : "미노출"}
-              </label>
-            </div>
-          </div>
-        </div>
-      )}
       
       {/* 썸네일 */}
       {(code === 'PROMO') && (

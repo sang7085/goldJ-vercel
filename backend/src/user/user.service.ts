@@ -4,7 +4,7 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
 import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
-import { Role, User, Prisma } from '@prisma/client';
+import { Role, User } from '@prisma/client';
 import { FilterUserDto } from './dto/filter-user.dto';
 import { PaginatedResponse } from 'src/common/dto/frontend-user-response.dto';
 
@@ -48,7 +48,6 @@ export class UserService {
       data: {
         ...createUserDto,
         pwd: hashedPassword,
-        hp: createUserDto.hp || null, // hp가 없으면 null로 명시적 설정
         role: Role.USER,
       },
     });
@@ -260,18 +259,13 @@ export class UserService {
    * @param providerId 소셜 로그인 제공자의 사용자 ID
    */
   async findBySocialId(provider: string, providerId: string) {
-    // 복합 유니크 인덱스는 findFirst로 조회
-    // Prisma Client가 nullable 필드를 인식하지 못하는 경우를 대비해
-    // 타입 단언을 사용하되, Prisma.UserWhereInput으로 제한하여 타입 안전성 유지
-    return this.prisma.user.findFirst({
+    return this.prisma.user.findUnique({
       where: {
-        provider: {
-          equals: provider,
+        provider_providerId: {
+          provider,
+          providerId,
         },
-        providerId: {
-          equals: providerId,
-        },
-      } as Prisma.UserWhereInput,
+      },
     });
   }
 
@@ -293,21 +287,20 @@ export class UserService {
     id: string;
     name: string;
     email: string;
-    hp: string | null;
+    hp: string;
     provider: string;
     providerId: string;
-    pwd: string | null; // 소셜 로그인 사용자는 비밀번호 없음 (명시적으로 null 전달 필요)
-  }): Promise<Omit<User, 'pwd'>> {
+  }) {
     const newUser = await this.prisma.user.create({
       data: {
         ...userData,
-        pwd: userData.pwd, // 명시적으로 null 설정
+        pwd: null, // 소셜 로그인 사용자는 비밀번호 없음
         role: Role.USER,
       },
     });
 
     // 비밀번호 제외하고 반환
     const { pwd, ...userWithoutPwd } = newUser;
-    return userWithoutPwd as Omit<User, 'pwd'>;
+    return userWithoutPwd;
   }
 }
