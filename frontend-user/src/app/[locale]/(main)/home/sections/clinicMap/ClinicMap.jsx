@@ -252,7 +252,7 @@ export default function ClinicMap({}) {
                 }}
               >
                 <div className="img-box">
-                  <Image src={item.img} alt="" fill />
+                  <Image src={item.img} alt="" fill quality={90} />
                 </div>
                 <div className="tit">{item.tit}</div>
                 <p className="txt">{item.txt}</p>
@@ -301,18 +301,26 @@ export default function ClinicMap({}) {
                         swiperRef.current[i] = swiper;
                         swiper.autoplay?.stop();
                       
-                        // requestAnimationFrame(() => {
-                        //   if (isDevice !== 'pc') return;
+                        if (isDevice !== 'pc') return;
                       
-                        //   const pag = paginationRef.current[i];
-                        //   if (!pag) return;
-                      
-                        //   swiper.params.pagination.el = pag;
-                        //   swiper.pagination.destroy();
-                        //   swiper.pagination.init();
-                        //   swiper.pagination.render();
-                        //   swiper.pagination.update();
-                        // });
+                        requestAnimationFrame(() => {
+                          if (isDevice !== 'pc') return;
+                        
+                          const pag = paginationRef.current[i];
+                          if (!pag) return;
+                        
+                          if (!swiper.params.pagination) {
+                            swiper.params.pagination = {};
+                          }
+                        
+                          swiper.params.pagination.el = pag;
+                          swiper.params.pagination.clickable = true;
+                        
+                          swiper.pagination?.destroy();
+                          swiper.pagination?.init();
+                          swiper.pagination?.render();
+                          swiper.pagination?.update();
+                        });
                       }}
 
                       onSlideChange={(swiper) => {
@@ -330,8 +338,8 @@ export default function ClinicMap({}) {
                       {maps.items.map((items, i) => (
                         <SwiperSlide key={i}>
                           {/* {items.mobImg} */}
-                          <Image className="only-pc" src={items.img} alt="" fill />
-                          <Image className="only-mob" src={items.mobImg} alt="" fill />
+                          <Image className="only-pc" src={items.img} alt="" fill quality={90} />
+                          <Image className="only-mob" src={items.mobImg} alt="" fill quality={90} />
                         </SwiperSlide>
                       ))}
                     </Swiper>

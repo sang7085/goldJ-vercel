@@ -93,12 +93,12 @@ export default function DoctorsTeam({}) {
             <div key={i} className={`doctor-list ${activeIndex === i ? 'active' : ''}`}>
               <div className="doctor-wrap">
                 <div className="img-box" onClick={() => setActiveIndex(i)}>
-                  <Image className="only-pc" src={doctor.img} alt="" fill />
-                  <Image className="only-mob" src={doctor.imgTablet} alt="" fill />
+                  <Image className="only-pc" src={doctor.img} alt="" fill quality={90} />
+                  <Image className="only-mob" src={doctor.imgTablet} alt="" fill quality={90} />
                 </div>
                 <div className="doctor-info">
                   <div className="logo-box">
-                    <Image src="/images/common/img-logo-none-text.svg" alt="" fill />
+                    <Image src="/images/common/img-logo-none-text.svg" alt="" fill quality={90} />
                     <div className="hover-dimd"></div>
                   </div>
                   <h2 className="tit">

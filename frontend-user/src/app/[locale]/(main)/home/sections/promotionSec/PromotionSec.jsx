@@ -204,7 +204,7 @@ export default function HandsSec({}) {
                 <SwiperSlide className="promo-list" key={i}>
                   <Link href="#">
                     <div className="img-box vertical">
-                      <Image src={list.img} alt="" fill />
+                      <Image src={list.img} alt="" fill quality={90} />
                     </div>
                     <div className="hover-info">
                       <div className="tit">{list.tit}</div>
@@ -218,7 +218,7 @@ export default function HandsSec({}) {
           </Swiper>
         </div>
         <div className="promo-txt" ref={promoTxt}>
-          <Image src="/images/common/img-promo-section-tit.svg" alt="" fill />
+          <Image src="/images/common/img-promo-section-tit.svg" alt="" fill quality={90} />
         </div>
       </div>
     </section>
