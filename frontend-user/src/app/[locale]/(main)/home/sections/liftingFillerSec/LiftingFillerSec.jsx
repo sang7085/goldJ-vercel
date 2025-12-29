@@ -277,13 +277,12 @@ export default function LiftingFillerSec() {
             <div className="sketch-box" ref={hideTxtRef1}>
               <p className="txt">Full-face</p>
               <div className="img-box">
-                <Image className="only-pc" src="/images/common/img-txt-arrow.svg" alt="" fill />
+                <Image className="only-pc" src="/images/common/img-txt-arrow.svg" alt="" fill quality={90} />
                 <Image
                   className="only-mob"
                   src="/images/common/img-txt-arrow-mob.svg"
                   alt=""
-                  fill
-                />
+                  fill quality={90} />
               </div>
             </div>
             <div className="sketch-box" ref={hideTxtRef2}>
@@ -293,14 +292,12 @@ export default function LiftingFillerSec() {
                   className="only-pc"
                   src="/images/common/img-txt-arrow-white.svg"
                   alt=""
-                  fill
-                />
+                  fill quality={90} />
                 <Image
                   className="only-mob"
                   src="/images/common/img-txt-arrow-mob.svg"
                   alt=""
-                  fill
-                />
+                  fill quality={90} />
               </div>
             </div>
             <div className="sketch-box" ref={hideTxtRef3}>
@@ -310,14 +307,12 @@ export default function LiftingFillerSec() {
                   className="only-pc"
                   src="/images/common/img-txt-arrow-white.svg"
                   alt=""
-                  fill
-                />
+                  fill quality={90} />
                 <Image
                   className="only-mob"
                   src="/images/common/img-txt-arrow-mob.svg"
                   alt=""
-                  fill
-                />
+                  fill quality={90} />
               </div>
             </div>
             <div className="sketch-box" ref={hideTxtRef4}>
@@ -327,14 +322,12 @@ export default function LiftingFillerSec() {
                   className="only-pc"
                   src="/images/common/img-txt-arrow-white.svg"
                   alt=""
-                  fill
-                />
+                  fill quality={90} />
                 <Image
                   className="only-mob"
                   src="/images/common/img-txt-arrow-mob.svg"
                   alt=""
-                  fill
-                />
+                  fill quality={90} />
               </div>
             </div>
           </div>
@@ -361,21 +354,21 @@ export default function LiftingFillerSec() {
                 <div className="item-wrap">
                   {liftingData.map((item, i) => (
                     <Link href={item.url} className="item" key={i}>
-                      <Image className="only-pc" src={item.img} alt="" fill />
-                      <Image className="only-pc on" src={item.imgOn} alt="" fill />
+                      <Image className="only-pc" src={item.img} alt="" fill quality={90} />
+                      <Image className="only-pc on" src={item.imgOn} alt="" fill quality={90} />
                       <div className="mob-item only-mob">
-                        <Image className="mob-img" src={item.mobImg} alt="" fill />
+                        <Image className="mob-img" src={item.mobImg} alt="" fill quality={90} />
                       </div>
                       <p className="mob-txt only-mob">{item.mobTxt}</p>
                       {/* {isDevice === 'pc' ? (
                         <>
-                          <Image src={item.img} alt="" fill />
-                          <Image className="on" src={item.imgOn} alt="" fill />
+                          <Image src={item.img} alt="" fill quality={90} />
+                          <Image className="on" src={item.imgOn} alt="" fill quality={90} />
                         </>
                       ) : (
                         <>
                           <div className="mob-item">
-                            <Image className="mob-img" src={item.mobImg} alt="" fill />
+                            <Image className="mob-img" src={item.mobImg} alt="" fill quality={90} />
                           </div>
                           <p className="mob-txt">{item.mobTxt}</p>
                         </>
@@ -408,21 +401,21 @@ export default function LiftingFillerSec() {
                 <div className="item-wrap">
                   {fillerData.map((item, i) => (
                     <Link href={item.url} className="item" key={i}>
-                      <Image className="only-pc" src={item.img} alt="" fill />
-                      <Image className="on only-pc" src={item.imgOn} alt="" fill />
+                      <Image className="only-pc" src={item.img} alt="" fill quality={90} />
+                      <Image className="on only-pc" src={item.imgOn} alt="" fill quality={90} />
                       <div className="mob-item only-mob">
-                        <Image className="mob-img" src={item.mobImg} alt="" fill />
+                        <Image className="mob-img" src={item.mobImg} alt="" fill quality={90} />
                       </div>
                       <p className="mob-txt only-mob">{item.mobTxt}</p>
                       {/* {isDevice === 'pc' ? (
                         <>
-                          <Image src={item.img} alt="" fill />
-                          <Image className="on" src={item.imgOn} alt="" fill />
+                          <Image src={item.img} alt="" fill quality={90} />
+                          <Image className="on" src={item.imgOn} alt="" fill quality={90} />
                         </>
                       ) : (
                         <>
                           <div className="mob-item">
-                            <Image className="mob-img" src={item.mobImg} alt="" fill />
+                            <Image className="mob-img" src={item.mobImg} alt="" fill quality={90} />
                           </div>
                           <p className="mob-txt">{item.mobTxt}</p>
                         </>
@@ -456,16 +449,16 @@ export default function LiftingFillerSec() {
 
         <div className="float-img-wrap">
           <div className="float-img">
-            <Image src="/images/common/img-floating01.png" alt="" fill />
+            <Image src="/images/common/img-floating01.png" alt="" fill quality={90} />
           </div>
           <div className="float-img">
-            <Image src="/images/common/img-floating02.png" alt="" fill />
+            <Image src="/images/common/img-floating02.png" alt="" fill quality={90} />
           </div>
           <div className="float-img">
-            <Image src="/images/common/img-floating03.png" alt="" fill />
+            <Image src="/images/common/img-floating03.png" alt="" fill quality={90} />
           </div>
           <div className="float-img">
-            <Image src="/images/common/img-floating04.png" alt="" fill />
+            <Image src="/images/common/img-floating04.png" alt="" fill quality={90} />
           </div>
         </div>
       </div>

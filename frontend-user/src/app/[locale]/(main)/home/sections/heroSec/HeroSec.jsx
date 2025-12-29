@@ -148,52 +148,52 @@ export default function HeroSection({ onReady }) {
     <section className="hero-sec">
       <div className="img-box">
         <div className="hero-item" ref={introImgRef01}>
-          <Image src="/images/common/img-intro-01.png" alt="" fill />
+          <Image src="/images/common/img-intro-01.png" alt="" fill quality={90} /> 
         </div>
         <div className="hero-item" ref={introImgRef02}>
-          <Image src="/images/common/img-intro-02.png" alt="" fill />
+          <Image src="/images/common/img-intro-02.png" alt="" fill quality={90} /> 
         </div>
         <div className="hero-item" ref={opacityRef04}>
-          <Image src="/images/common/img-intro-03.png" alt="" fill />
+          <Image src="/images/common/img-intro-03.png" alt="" fill quality={90} /> 
         </div>
         <div className="hero-item" ref={introImgRef0301}>
-          <Image src="/images/common/img-intro-04-01.png" alt="" fill />
+          <Image src="/images/common/img-intro-04-01.png" alt="" fill quality={90} /> 
         </div>
         <div className="hero-item" ref={introImgRef0302}>
-          <Image src="/images/common/img-intro-04-02.png" alt="" fill />
+          <Image src="/images/common/img-intro-04-02.png" alt="" fill quality={90} /> 
         </div>
         <div className="hero-item" ref={opacityRef05}>
-          <Image src="/images/common/img-intro-05.png" alt="" fill />
+          <Image src="/images/common/img-intro-05.png" alt="" fill quality={90} /> 
         </div>
         <div className="hero-item" ref={opacityRef03}>
-          <Image className="only-pc" src="/images/common/img-intro-main.png" alt="" fill />
-          <Image className="only-mob" src="/images/common/img-intro-main-mob.png" alt="" fill />
-          <Image className="pc-effect" src="/images/common/img-intro-main-effect.png" alt="" fill />
+          <Image className="only-pc" src="/images/common/img-intro-main.png" alt="" fill quality={90} /> 
+          <Image className="only-mob" src="/images/common/img-intro-main-mob.png" alt="" fill quality={90} /> 
+          <Image className="pc-effect" src="/images/common/img-intro-main-effect.png" alt="" fill quality={90} /> 
           {/* {isDevice === 'pc' ? (
-            <Image src="/images/common/img-intro-main.png" alt="" fill />
+            <Image src="/images/common/img-intro-main.png" alt="" fill quality={90} /> 
           ) : (
-            <Image src="/images/common/img-intro-main-mob.png" alt="" fill />
+            <Image src="/images/common/img-intro-main-mob.png" alt="" fill quality={90} /> 
           )} */}
         </div>
       </div>
       <div className="img-box sketch">
         <div className="hero-sketch" ref={sketchRef01}>
           <p className="txt">Timeless Beauty</p>
-          {/* <Image src="/images/common/img-intro-sketch01.svg" alt="" fill /> */}
+          {/* <Image src="/images/common/img-intro-sketch01.svg" alt="" fill quality={90} />  */}
         </div>
         <div className="hero-sketch" ref={sketchRef02}>
           <p className="txt">Touch-up Kiss</p>
-          {/* <Image src="/images/common/img-intro-sketch03.svg" alt="" fill /> */}
+          {/* <Image src="/images/common/img-intro-sketch03.svg" alt="" fill quality={90} />  */}
         </div>
         <div className="hero-sketch" ref={sketchRef03}>
           <p className="txt">Bright Eyes</p>
-          {/* <Image src="/images/common/img-intro-sketch04.svg" alt="" fill /> */}
+          {/* <Image src="/images/common/img-intro-sketch04.svg" alt="" fill quality={90} />  */}
         </div>
       </div>
       <div className="info-wrap" ref={opacityRef02}>
         <div className="sketch-txt">
           <p className="sub-tit">Timeless Beauty, Crafted by Experts </p>
-          {/* <Image src="/images/common/img-intro-sketch02.svg" alt="" fill /> */}
+          {/* <Image src="/images/common/img-intro-sketch02.svg" alt="" fill quality={90} />  */}
         </div>
         <div className="tit">
           가장 섬세한 두 부위, <br />
