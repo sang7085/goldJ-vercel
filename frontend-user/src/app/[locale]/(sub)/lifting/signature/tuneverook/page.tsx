@@ -406,7 +406,7 @@ export default function TuneVerookPage() {
             </div>
           </div>
           <div className="cert-box">
-            <Image src={certData[0]!.certImg} alt="" width={212} height={300} />
+            <Image src={certData[0]!.certImg} alt="" width={212} height={300} quality={90} />
           </div>
           <div className="txt-box">
             <p className="txt">본 명칭은 골드제이의원의 등록상표로, 지적재산권의 보호를 받습니다.<br className="only-pc" />
@@ -478,7 +478,7 @@ export default function TuneVerookPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-sub-process06.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process06.jpg'} alt="" width={1440} height={520} quality={90} />
               </div>
             </div>
           </>
@@ -555,7 +555,7 @@ export default function TuneVerookPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend03.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend03.jpg'} alt="" width={488} height={620} quality={90} />
         </div>
       </div>
       {/* recommend section end */}
@@ -598,6 +598,7 @@ export default function TuneVerookPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -610,6 +611,7 @@ export default function TuneVerookPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -628,6 +630,7 @@ export default function TuneVerookPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -640,6 +643,7 @@ export default function TuneVerookPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -658,6 +662,7 @@ export default function TuneVerookPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -670,6 +675,7 @@ export default function TuneVerookPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

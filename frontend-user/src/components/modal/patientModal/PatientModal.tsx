@@ -22,7 +22,7 @@ export default function PatientModal() {
         <div className="modal-head">
           <h2 className="modal-title">환자의 권리와 의무</h2>
           <button type="button" className="modal-close" onClick={close}>
-            <Image src="/images/icons/icon-modal-close.svg" alt="" width={24} height={24} />
+            <Image src="/images/icons/icon-modal-close.svg" alt="" width={24} height={24} quality={90} />
           </button>
         </div>
 

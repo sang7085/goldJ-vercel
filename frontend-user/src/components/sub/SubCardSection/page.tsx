@@ -34,7 +34,7 @@ export default function SubCardSection({
         </div>
       ) : img ? (
         <div className="img-box">
-          <Image src={img} alt="" width={440} height={280} />
+          <Image src={img} alt="" width={440} height={280} quality={90} />
         </div>
       ) : null}
       <div className="info-wrap">

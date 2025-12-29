@@ -201,7 +201,7 @@ export default function Header() {
         <div className="header-wrap">
           <h1 className="logo">
             <Link href="/">
-              <Image src="/images/common/logo.svg" alt="골드제이 로고" fill />
+              <Image src="/images/common/logo.svg" alt="골드제이 로고" fill quality={90} />
             </Link>
           </h1>
           <div className="utils">
@@ -211,7 +211,7 @@ export default function Header() {
             >
               <button className="lang-box">
                 <div className="img-box">
-                  <Image src={`/images/icons/icon-lang-${currentLocale}.svg`} alt="" fill></Image>
+                  <Image src={`/images/icons/icon-lang-${currentLocale}.svg`} alt="" fill quality={90}></Image>
                 </div>
                 <div className="lang-btn">{localeTextMatcher(currentLocale)}</div>
               </button>
@@ -249,12 +249,13 @@ export default function Header() {
                   src={isAuthenticated ? '/images/icons/icon-logout.svg' : '/images/icons/icon-mypage.svg'}
                   alt={isAuthenticated ? '로그아웃' : '마이페이지'}
                   fill
+                  quality={90}
                 />
               </div>
             </button>
           </div>
           <button role="button" className="hamberger-menu" onClick={toggleMenu}>
-            <Image src="/images/icons/icon-hamberger.svg" alt="햄버거 메뉴" fill />
+            <Image src="/images/icons/icon-hamberger.svg" alt="햄버거 메뉴" fill quality={90} />
           </button>
         </div>
         <div className="dimd" onClick={toggleMenu}></div>
@@ -317,7 +318,7 @@ export default function Header() {
             <li>
               <Link href={'/ko/promotion'}>
                 <div className="img-box">
-                  <Image src="/images/icons/icon-sns01-mo.svg" alt="" fill />
+                  <Image src="/images/icons/icon-sns01-mo.svg" alt="" fill quality={90} />
                 </div>
                 <span>프로모션</span>
               </Link>
@@ -325,7 +326,7 @@ export default function Header() {
             <li>
               <Link href="#">
                 <div className="img-box">
-                  <Image src="/images/icons/icon-sns02-mo.svg" alt="" fill />
+                  <Image src="/images/icons/icon-sns02-mo.svg" alt="" fill quality={90} />
                 </div>
                 <span>카톡상담</span>
               </Link>
@@ -333,7 +334,7 @@ export default function Header() {
             <li>
               <Link href="#">
                 <div className="img-box">
-                  <Image src="/images/icons/icon-sns03-mo.svg" alt="" fill />
+                  <Image src="/images/icons/icon-sns03-mo.svg" alt="" fill quality={90} />
                 </div>
                 <span>시술예약</span>
               </Link>
@@ -341,7 +342,7 @@ export default function Header() {
             <li>
               <Link href={'/ko/review'}>
                 <div className="img-box">
-                  <Image src="/images/icons/icon-sns04-mo.svg" alt="" fill />
+                  <Image src="/images/icons/icon-sns04-mo.svg" alt="" fill quality={90} />
                 </div>
                 <span>전후사진</span>
               </Link>
@@ -354,7 +355,7 @@ export default function Header() {
       <div className={`header-pc`}>
         <h1 className="logo">
           <Link href="/">
-            <Image src="/images/common/logo.svg" alt="골드제이 로고" fill />
+            <Image src="/images/common/logo.svg" alt="골드제이 로고" fill quality={90} />
           </Link>
         </h1>
 
@@ -373,7 +374,7 @@ export default function Header() {
           >
             <button className="lang-box">
               <div className="img-box">
-                <Image src={`/images/icons/icon-lang-${currentLocale}.svg`} alt="" fill></Image>
+                <Image src={`/images/icons/icon-lang-${currentLocale}.svg`} alt="" fill quality={90}></Image>
               </div>
               <div className="lang-btn">{localeTextMatcher(currentLocale)}</div>
             </button>
@@ -387,6 +388,7 @@ export default function Header() {
                         src={`/images/icons/icon-lang-${locale}.svg`}
                         alt={`language_icon_${locale}`}
                         fill
+                        quality={90}
                       />
                     </div>
                     <div className="lang-btn">{localeTextMatcher(locale)}</div>
@@ -454,6 +456,7 @@ export default function Header() {
                       alt="배너1"
                       width={240}
                       height={240}
+                      quality={90}
                     />
                   </Link>
                 </SwiperSlide>
@@ -464,6 +467,7 @@ export default function Header() {
                       alt="배너2"
                       width={240}
                       height={240}
+                      quality={90}
                     />
                   </Link>
                 </SwiperSlide>
@@ -474,6 +478,7 @@ export default function Header() {
                       alt="배너3"
                       width={240}
                       height={240}
+                      quality={90}
                     />
                   </Link>
                 </SwiperSlide>
@@ -484,6 +489,7 @@ export default function Header() {
                       alt="배너4"
                       width={240}
                       height={240}
+                      quality={90}
                     />
                   </Link>
                 </SwiperSlide>

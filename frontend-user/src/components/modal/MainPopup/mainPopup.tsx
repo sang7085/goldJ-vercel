@@ -107,6 +107,7 @@ export default function MainPopupSwiper() {
                 width={1440}
                 height={600}
                 priority
+                quality={90}
               />
               {/* <Image
                 className="only-mob"
@@ -115,6 +116,7 @@ export default function MainPopupSwiper() {
                 width={750}
                 height={900}
                 priority
+                quality={90}
               /> */}
               {/* {item.title ? <div className="sr-only">{item.title}</div> : null} */}
             </div>

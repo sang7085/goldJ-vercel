@@ -66,7 +66,7 @@ export default function ParkingModal() {
         <div className="modal-head">
           <h2 className="modal-title">개인정보취급방침</h2>
           <button type="button" className="modal-close" onClick={close}>
-            <Image src="/images/icons/icon-modal-close.svg" alt="" width={24} height={24} />
+            <Image src="/images/icons/icon-modal-close.svg" alt="" width={24} height={24} quality={90} />
           </button>
         </div>
 
@@ -76,7 +76,7 @@ export default function ParkingModal() {
             <div className="left-box">
               <div className="tit">주차 가능 차량 제원</div>
               <div className="img-box">
-                <Image src="/images/sub/img-modal-parking.png" alt="" width={402} height={174} />
+                <Image src="/images/sub/img-modal-parking.png" alt="" width={402} height={174} quality={90} />
               </div>
               <table className="info-table">
                 <colgroup>

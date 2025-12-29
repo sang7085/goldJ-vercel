@@ -22,7 +22,7 @@ export default function PrivacyModal() {
         <div className="modal-head">
           <h2 className="modal-title">개인정보취급방침</h2>
           <button type="button" className="modal-close" onClick={close}>
-            <Image src="/images/icons/icon-modal-close.svg" alt="" width={24} height={24} />
+            <Image src="/images/icons/icon-modal-close.svg" alt="" width={24} height={24} quality={90} />
           </button>
         </div>
 

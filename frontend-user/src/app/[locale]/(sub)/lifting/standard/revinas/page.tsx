@@ -377,8 +377,8 @@ export default function TitaniumPage() {
           </p>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image className="only-pc" src={'/images/sub/img-revinas-01.png'} alt="" width={707} height={400} />
-          <Image className="only-mob" src={'/images/sub/img-revinas-01-mob.png'} alt="" width={335} height={187} />
+          <Image className="only-pc" src={'/images/sub/img-revinas-01.png'} alt="" width={707} height={400} quality={90} />
+          <Image className="only-mob" src={'/images/sub/img-revinas-01-mob.png'} alt="" width={335} height={187} quality={90} />
         </div>
       </div>
       {/* tab text section end */}
@@ -444,7 +444,7 @@ export default function TitaniumPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-sub-process09.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process09.jpg'} alt="" width={1440} height={520} quality={90} />
               </div>
             </div>
           </>
@@ -467,6 +467,7 @@ export default function TitaniumPage() {
                   alt=""
                   width={333}
                   height={220}
+                  quality={90}
                 />
               </div>
             </div>
@@ -522,7 +523,7 @@ export default function TitaniumPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend03.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend03.jpg'} alt="" width={488} height={620} quality={90} />
         </div>
       </div>
       {/* recommend section end */}
@@ -567,6 +568,7 @@ export default function TitaniumPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -579,6 +581,7 @@ export default function TitaniumPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -597,6 +600,7 @@ export default function TitaniumPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -609,6 +613,7 @@ export default function TitaniumPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -627,6 +632,7 @@ export default function TitaniumPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -639,6 +645,7 @@ export default function TitaniumPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

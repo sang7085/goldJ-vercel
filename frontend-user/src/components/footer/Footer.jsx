@@ -103,22 +103,22 @@ export default function Footer() {
             <ul className="copy-sns">
               <li>
                 <Link href="#">
-                  <Image src="/images/icons/icon-copy-sns01.svg" alt="" fill />
+                  <Image src="/images/icons/icon-copy-sns01.svg" alt="" fill quality={90} />
                 </Link>
               </li>
               <li>
                 <Link href="#">
-                  <Image src="/images/icons/icon-copy-sns02.svg" alt="" fill />
+                  <Image src="/images/icons/icon-copy-sns02.svg" alt="" fill quality={90} />
                 </Link>
               </li>
               <li>
                 <Link href="#">
-                  <Image src="/images/icons/icon-copy-sns03.svg" alt="" fill />
+                  <Image src="/images/icons/icon-copy-sns03.svg" alt="" fill quality={90} />
                 </Link>
               </li>
               <li>
                 <Link href="#">
-                  <Image src="/images/icons/icon-copy-sns04.svg" alt="" fill />
+                  <Image src="/images/icons/icon-copy-sns04.svg" alt="" fill quality={90} />
                 </Link>
               </li>
             </ul>
@@ -143,7 +143,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="milestone">
-          <Image src="/images/common/img-footer-demo.png" alt="" fill />
+          <Image src="/images/common/img-footer-demo.png" alt="" fill quality={90} />
         </div>
       </footer>
 
@@ -176,7 +176,7 @@ export default function Footer() {
               <li className="quick-list">
                 <Link href={"/ko/promotion"}>
                   <div className="img-box">
-                    <Image src="/images/icons/icon-sns01-quick.svg" alt="" fill />
+                    <Image src="/images/icons/icon-sns01-quick.svg" alt="" fill quality={90} />
                   </div>
                   <span>프로모션</span>
                 </Link>
@@ -185,7 +185,7 @@ export default function Footer() {
               <li className="quick-list">
                 <Link href="#">
                   <div className="img-box">
-                    <Image src="/images/icons/icon-sns02-quick.svg" alt="" fill />
+                    <Image src="/images/icons/icon-sns02-quick.svg" alt="" fill quality={90} />
                   </div>
                   <span>카톡상담</span>
                 </Link>
@@ -194,7 +194,7 @@ export default function Footer() {
               <li className="quick-list">
                 <Link href="#">
                   <div className="img-box">
-                    <Image src="/images/icons/icon-sns03-quick.svg" alt="" fill />
+                    <Image src="/images/icons/icon-sns03-quick.svg" alt="" fill quality={90} />
                   </div>
                   <span>시술 예약</span>
                 </Link>
@@ -203,7 +203,7 @@ export default function Footer() {
               <li className="quick-list">
                 <Link href={"/ko/review"}>
                   <div className="img-box">
-                    <Image src="/images/icons/icon-sns04-quick.svg" alt="" fill />
+                    <Image src="/images/icons/icon-sns04-quick.svg" alt="" fill quality={90} />
                   </div>
                   <span>전후 사진</span>
                 </Link>
@@ -212,7 +212,7 @@ export default function Footer() {
           </div>
           <div className={`quick-card ${isClose ? 'close' : ''}`} ref={quickCardRef}>
             <button className="close-card" onClick={toggleClose}>
-              <Image src="/images/icons/icon-close.svg" alt="" fill />
+              <Image src="/images/icons/icon-close.svg" alt="" fill quality={90} />
             </button>
             <div className="card back"></div>
             <div className="card inner">
@@ -242,7 +242,7 @@ export default function Footer() {
           <div className={`card-folded ${isClose ? 'active' : ''}`} onClick={toggleClose}>
             <button className="folded">
               <div className="img-box">
-                <Image src="/images/common/img-folded.png" alt="" fill />
+                <Image src="/images/common/img-folded.png" alt="" fill quality={90} />
               </div>
               <span>빠른 상담</span>
             </button>

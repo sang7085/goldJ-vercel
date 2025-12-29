@@ -113,12 +113,12 @@ export default function SubAccordionSection({ data }: SubAccordionSectionProps) 
               key={i}
               className={`img-box ${activeTab === i ? 'active' : ''}`}
             >
-              <Image src={img} alt="" width={710} height={675} />
+              <Image src={img} alt="" width={710} height={675} quality={90} />
             </div>
           ))
         ) : (
           <div className="img-box active">
-            {image && <Image src={image} alt="" width={710} height={675} />}
+            {image && <Image src={image} alt="" width={710} height={675} quality={90} />}
           </div>
         )}
       </div>

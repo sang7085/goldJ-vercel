@@ -124,7 +124,7 @@ export default function LoginContent({ setStep }: { setStep: (s: any) => void })
             disabled={isLoading}
           >
             <div className="img-box">
-              <Image src="/images/icons/icon-sns-naver.svg" alt="" width={28} height={28} />
+              <Image src="/images/icons/icon-sns-naver.svg" alt="" width={28} height={28} quality={90} />
             </div>
             <p className="txt">네이버</p>
           </button>
@@ -137,7 +137,7 @@ export default function LoginContent({ setStep }: { setStep: (s: any) => void })
             disabled={isLoading}
           >
             <div className="img-box">
-              <Image src="/images/icons/icon-sns-kakao.svg" alt="" width={28} height={28} />
+              <Image src="/images/icons/icon-sns-kakao.svg" alt="" width={28} height={28} quality={90} />
             </div>
             <p className="txt">카카오톡</p>
           </button>

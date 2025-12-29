@@ -602,7 +602,7 @@ export default function ElravieRe2oPage() {
       <div className="tit-sec balance-section">
         <div className="left-box" data-aos="fade-up">
           <div className="img-box">
-            <Image src={'/images/sub/img-sub-balance01.jpg'} alt="" width={610} height={680} />
+            <Image src={'/images/sub/img-sub-balance02.jpg'} alt="" width={610} height={680} quality={90} />
           </div>
         </div>
         <div className="right-box" data-aos="fade-up">

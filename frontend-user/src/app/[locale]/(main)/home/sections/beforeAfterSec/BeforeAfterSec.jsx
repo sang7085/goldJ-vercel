@@ -133,14 +133,14 @@ export default function BeforeAfterSec() {
                 <Link href="#">
                   <div className="img-box">
                     <div className="before-wrap">
-                      <Image src={item.before} alt="" fill />
+                      <Image src={item.before} alt="" fill quality={90} />
                     </div>
                     <div className="after-wrap">
                       <div className="filter-txt">
                         골드제이의원은 의료법을 준수합니다. <br />
                         로그인 후 확인할 수 있습니다.
                       </div>
-                      <Image src={item.after} alt="" fill />
+                      <Image src={item.after} alt="" fill quality={90} />
                     </div>
                   </div>
                   <div className="tit">{item.tit}</div>

@@ -77,8 +77,8 @@ export default function CoreValueSection() {
         <SwiperSlide className="coreval-list" key={i}>
           <div className="left-box box-area">
             <div className="img-box">
-              <Image className="only-pc" src={item.img} alt="" width={832} height={539} />
-              <Image className="only-mob" src={item.imgMob} alt="" width={332} height={356} />
+              <Image className="only-pc" src={item.img} alt="" width={832} height={539} quality={90} />
+              <Image className="only-mob" src={item.imgMob} alt="" width={332} height={356} quality={90} />
             </div>
           </div>
           <div className="right-box box-area">
@@ -87,7 +87,7 @@ export default function CoreValueSection() {
               <div className="tit">골드제이의원의 핵심가치</div>
             </div>
             <div className="img-box">
-              <Image src={item.iconImg} alt="" fill />
+              <Image src={item.iconImg} alt="" fill quality={90} />
             </div>
             <div className="txt-box">
               <div className="tit">{item.tit}</div>

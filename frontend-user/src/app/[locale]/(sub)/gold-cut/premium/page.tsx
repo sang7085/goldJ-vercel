@@ -169,6 +169,7 @@ export default function PremiumPage() {
                       alt=""
                       width={488}
                       height={300}
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -195,6 +196,7 @@ export default function PremiumPage() {
                         alt=""
                         width={60}
                         height={60}
+                        quality={90}
                       />
                     </div>
                     <p className="txt">
@@ -210,6 +212,7 @@ export default function PremiumPage() {
                         alt=""
                         width={60}
                         height={60}
+                        quality={90}
                       />
                     </div>
                     <p className="txt">
@@ -225,6 +228,7 @@ export default function PremiumPage() {
                         alt=""
                         width={60}
                         height={60}
+                        quality={90}
                       />
                     </div>
                     <p className="txt">
@@ -240,6 +244,7 @@ export default function PremiumPage() {
                         alt=""
                         width={60}
                         height={60}
+                        quality={90}
                       />
                     </div>
                     <p className="txt">
@@ -254,6 +259,7 @@ export default function PremiumPage() {
                         alt=""
                         width={60}
                         height={60}
+                        quality={90}
                       />
                     </div>
                     <p className="txt">
@@ -269,6 +275,7 @@ export default function PremiumPage() {
                         alt=""
                         width={60}
                         height={60}
+                        quality={90}
                       />
                     </div>
                     <p className="txt">
@@ -284,6 +291,7 @@ export default function PremiumPage() {
                         alt=""
                         width={60}
                         height={60}
+                        quality={90}
                       />
                     </div>
                     <p className="txt">
@@ -298,10 +306,10 @@ export default function PremiumPage() {
           </div>
           <div className="float-item">
             <div className="img-box">
-              <Image src={'/images/sub/img-gold-float02.jpg'} alt="" width={460} height={600} />
+              <Image src={'/images/sub/img-gold-float02.jpg'} alt="" width={460} height={600} quality={90} />
             </div>
             <div className="img-box">
-              <Image src={'/images/sub/img-gold-float01.jpg'} alt="" width={460} height={600} />
+              <Image src={'/images/sub/img-gold-float01.jpg'} alt="" width={460} height={600} quality={90} />
             </div>
           </div>
         </div>
@@ -328,6 +336,7 @@ export default function PremiumPage() {
                 alt=""
                 width={300}
                 height={300}
+                quality={90}
               />
             </div>
             <p className="txt">1. 지방층 주사 주입</p>
@@ -339,6 +348,7 @@ export default function PremiumPage() {
                 alt=""
                 width={300}
                 height={300}
+                quality={90}
               />
             </div>
             <p className="txt">2. 지방세포 분해</p>
@@ -350,6 +360,7 @@ export default function PremiumPage() {
                 alt=""
                 width={300}
                 height={300}
+                quality={90}
               />
             </div>
             <p className="txt">3. 체외 배출</p>
@@ -361,6 +372,7 @@ export default function PremiumPage() {
                 alt=""
                 width={300}
                 height={300}
+                quality={90}
               />
             </div>
             <p className="txt">4. 슬림해진 라인</p>
@@ -379,7 +391,7 @@ export default function PremiumPage() {
             </div>
           </div>
           <div className="img-box">
-            <Image src={'/images/sub/img-gold-cut-syringe.png'} alt="" width={236} height={480} />
+            <Image src={'/images/sub/img-gold-cut-syringe.png'} alt="" width={236} height={480} quality={90} />
           </div>
           <div className="right-box">
             <div className="tit-wrap">
@@ -417,7 +429,7 @@ export default function PremiumPage() {
             </div>
           </div>
           <div className="cert-box">
-            <Image src={certData[0]!.certImg} alt="" width={212} height={300} />
+            <Image src={certData[0]!.certImg} alt="" width={212} height={300} quality={90} />
           </div>
           <div className="txt-box">
             <p className="txt">
@@ -450,6 +462,7 @@ export default function PremiumPage() {
                       alt=""
                       width={80}
                       height={80}
+                      quality={90}
                     />
                   </div>
                   <p className="txt">옆광대</p>
@@ -461,6 +474,7 @@ export default function PremiumPage() {
                       alt=""
                       width={80}
                       height={80}
+                      quality={90}
                     />
                   </div>
                   <p className="txt">심부볼</p>
@@ -474,6 +488,7 @@ export default function PremiumPage() {
                       alt=""
                       width={80}
                       height={80}
+                      quality={90}
                     />
                   </div>
                   <p className="txt">턱라인</p>
@@ -485,6 +500,7 @@ export default function PremiumPage() {
                       alt=""
                       width={80}
                       height={80}
+                      quality={90}
                     />
                   </div>
                   <p className="txt">이중턱</p>
@@ -503,6 +519,7 @@ export default function PremiumPage() {
                       alt=""
                       width={80}
                       height={80}
+                      quality={90}
                     />
                   </div>
                   <p className="txt">부유방, 팔뚝</p>
@@ -514,6 +531,7 @@ export default function PremiumPage() {
                       alt=""
                       width={80}
                       height={80}
+                      quality={90}
                     />
                   </div>
                   <p className="txt">옆구리</p>
@@ -527,6 +545,7 @@ export default function PremiumPage() {
                       alt=""
                       width={80}
                       height={80}
+                      quality={90}
                     />
                   </div>
                   <p className="txt">복부</p>
@@ -538,6 +557,7 @@ export default function PremiumPage() {
                       alt=""
                       width={80}
                       height={80}
+                      quality={90}
                     />
                   </div>
                   <p className="txt">허벅지, 종아리</p>
@@ -564,6 +584,7 @@ export default function PremiumPage() {
             alt=""
             width={1440}
             height={500}
+            quality={90}
           />
           <Image
             className="only-mob"
@@ -571,6 +592,7 @@ export default function PremiumPage() {
             alt=""
             width={335}
             height={173}
+            quality={90}
           />
         </div>
       </div>
@@ -715,6 +737,7 @@ export default function PremiumPage() {
             alt=""
             width={488}
             height={620}
+            quality={90}
           />
         </div>
       </div>
@@ -747,6 +770,7 @@ export default function PremiumPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -759,6 +783,7 @@ export default function PremiumPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -777,6 +802,7 @@ export default function PremiumPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -789,6 +815,7 @@ export default function PremiumPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -807,6 +834,7 @@ export default function PremiumPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -819,6 +847,7 @@ export default function PremiumPage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

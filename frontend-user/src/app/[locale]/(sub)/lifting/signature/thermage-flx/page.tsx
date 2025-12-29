@@ -399,6 +399,7 @@ export default function ThermagePage() {
             alt=""
             width={845}
             height={480}
+            quality={90}
           />
           <Image
             className="only-mob"
@@ -406,6 +407,7 @@ export default function ThermagePage() {
             alt=""
             width={335}
             height={173}
+            quality={90}
           />
         </div>
       </div>
@@ -472,7 +474,7 @@ export default function ThermagePage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-sub-process04.jpg'} alt="" width={1440} height={520} />
+                <Image src={'/images/sub/img-sub-process04.jpg'} alt="" width={1440} height={520} quality={90} />
               </div>
             </div>
           </>
@@ -495,6 +497,7 @@ export default function ThermagePage() {
                   alt=""
                   width={333}
                   height={220}
+                  quality={90}
                 />
               </div>
             </div>
@@ -550,7 +553,7 @@ export default function ThermagePage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend03.jpg'} alt="" width={488} height={620} />
+          <Image src={'/images/sub/img-sub-recommend03.jpg'} alt="" width={488} height={620} quality={90} />
         </div>
       </div>
       {/* recommend section end */}
@@ -593,6 +596,7 @@ export default function ThermagePage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -605,6 +609,7 @@ export default function ThermagePage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -623,6 +628,7 @@ export default function ThermagePage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -635,6 +641,7 @@ export default function ThermagePage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>
@@ -653,6 +660,7 @@ export default function ThermagePage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                   <div className="after">
@@ -665,6 +673,7 @@ export default function ThermagePage() {
                       width={233}
                       height={233}
                       priority
+                      quality={90}
                     />
                   </div>
                 </div>

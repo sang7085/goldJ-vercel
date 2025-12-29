@@ -195,6 +195,7 @@ export default function LandingPage() {
                     height={1000}
                     className="image"
                     unoptimized
+                    quality={90}
                   />
                 </div>
               );

@@ -36,7 +36,7 @@ export default function HandsSwiper({
           {data.map((item, i) => (
             <SwiperSlide className="hands-list" key={i}>
               <div className="img-box">
-                <Image src={item.img} alt="" width={466} height={500} />
+                <Image src={item.img} alt="" width={466} height={500} quality={90} />
               </div>
               <div className="info-box">
                 <div className={`tit ${infoTitClassName}`}>{item.tit}</div>
@@ -51,7 +51,7 @@ export default function HandsSwiper({
           {data.map((item, i) => (
             <div className="hands-list" key={i}>
               <div className="img-box">
-                <Image src={item.img} alt="" width={466} height={500} />
+                <Image src={item.img} alt="" width={466} height={500} quality={90} />
               </div>
               <div className="info-box">
                 <div className={`tit ${infoTitClassName}`}>{item.tit}</div>

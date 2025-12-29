@@ -66,9 +66,9 @@ const clockData = [
     ),
   },
   {
-    hourTxt: <>Age reset solution</>,
+    hourTxt: <>Balance Lifting</>,
     img: '/images/sub/img-clock-bg-sub02.png',
-    tit: 'Age reset solution',
+    tit: 'Balance Lifting',
     subTit: '밸런스 리프팅',
     desc: (
       <>
@@ -79,10 +79,10 @@ const clockData = [
     ),
   },
   {
-    hourTxt: <>Age reset solution</>,
+    hourTxt: <>Glow Fit Eyes</>,
     img: '/images/sub/img-clock-bg-sub03.png',
-    tit: 'Age reset solution',
-    subTit: '밸런스드 스마일',
+    tit: 'Glow Fit Eyes',
+    subTit: '글로우 핏 아이즈',
     desc: (
       <>
         골드제이 글로우핏 아이즈(GLOW FIT EYES) 는 <br className="only-pc" />
@@ -92,10 +92,10 @@ const clockData = [
     ),
   },
   {
-    hourTxt: <>Age reset solution</>,
+    hourTxt: <>Balanced Smile</>,
     img: '/images/sub/img-clock-bg-sub04.png',
-    tit: 'Age reset solution',
-    subTit: '에이지 리셋 솔루션',
+    tit: 'Balanced Smile',
+    subTit: '밸런스드 스마일',
     desc: (
       <>
         골드제이 밸런스드 스마일(Balanced Smile) 은 <br className="only-pc" />
@@ -234,7 +234,8 @@ const accordionData = {
   subTitEn: 'Types of Glow Fit Eyes',
   // tab 있을 때 start
   tabs: ['바이리즌', '리바이브', "레디어스", "레스틸렌 비탈라이트"],
-  images: ['/images/sub/img-acco-byryzn.png', '/images/sub/img-acco-revive.png', "/images/sub/img-acco-radiesse.png", "/images/sub/img-acco-restylane.png"],
+  images: ['/images/sub/img-acco-byryzn.png',
+    '/images/sub/img-acco-revive.png', "/images/sub/img-acco-radiesse.png", "/images/sub/img-acco-restylane.png"],
   // tab 있을 때 end
   tabList: [
     {
@@ -760,7 +761,7 @@ export default function GlowFitEyesPage() {
       <div className="tit-sec balance-section">
         <div className="left-box" data-aos="fade-up">
           <div className="img-box">
-            <Image src={'/images/sub/img-sub-balance01.jpg'} alt="" width={610} height={680} />
+            <Image src={'/images/sub/img-sub-balance02.jpg'} alt="" width={610} height={680} quality={90} />
           </div>
         </div>
         <div className="right-box" data-aos="fade-up">

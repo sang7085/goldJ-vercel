@@ -176,7 +176,7 @@ export default function AuthModal() {
       >
         <div className="auth-head">
           <button className="close" onClick={() => setAuthOpen(false)}>
-            <Image src="/images/icons/icon-modal-close.svg" alt="" width={24} height={24} />
+            <Image src="/images/icons/icon-modal-close.svg" alt="" width={24} height={24} quality={90} />
           </button>
           <div className="auth-step">{signUpStep}</div>
           <div className={`auth-tit ${align === 'center' ? 'center' : ''}`}>{title}</div>
