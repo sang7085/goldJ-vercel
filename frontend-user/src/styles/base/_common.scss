@@ -1784,10 +1784,11 @@ body {
         }
       }
       .remote-btn-wrap {
+        margin-left: 2.1rem;
         .remote-btn {
           display: block;
-          width: 2.2rem;
-          height: 2.2rem;
+          width: 3.6rem;
+          height: 3.6rem;
           background: url('/images/sub/icon-academic-press-arrow.svg') no-repeat 0 / cover;
           &.next {
             transform: rotate(180deg);
@@ -1978,6 +1979,7 @@ body {
             }
           }
           .remote-btn-wrap {
+            margin-left: 0;
             .remote-btn {
               @include pos($type: absolute);
               &.prev {
