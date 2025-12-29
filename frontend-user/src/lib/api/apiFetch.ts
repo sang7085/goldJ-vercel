@@ -29,9 +29,9 @@ export async function apiFetch<T>(url: string, options?: FetchOptions): Promise<
       fullUrl += `?${queryParams.toString()}`;
     }
     // fetch 옵션 구성
-    const headers: HeadersInit = {
+    const headers: Record<string, string> = {
       'Content-Type': 'application/json',
-      ...fetchOptions.headers,
+      ...(fetchOptions.headers as Record<string, string> || {}),
     };
 
     // 토큰이 있으면 Authorization 헤더에 추가
@@ -70,12 +70,13 @@ export async function apiFetch<T>(url: string, options?: FetchOptions): Promise<
       if (res.status === 401 && typeof window !== 'undefined') {
         localStorage.removeItem('user-auth.session-token');
         localStorage.removeItem('user-auth.user');
-        // 로그인 페이지가 아닌 경우에만 리다이렉트 (무한 리다이렉트 방지)
+        // 로그인 모달이 열려있지 않은 경우에만 모달 열기 (무한 리다이렉트 방지)
         const isAuthPage = window.location.pathname.includes('/sign-in') || 
-                          window.location.pathname.includes('/sign-up');
+                          window.location.pathname.includes('/sign-up') ||
+                          window.location.pathname.includes('/auth/callback');
         if (!isAuthPage) {
-          const locale = window.location.pathname.split('/')[1] || 'ko';
-          window.location.href = `/${locale}/sign-in`;
+          // 커스텀 이벤트를 발생시켜 Header에서 모달 열기
+          window.dispatchEvent(new CustomEvent('openAuthModal'));
         }
       }
 

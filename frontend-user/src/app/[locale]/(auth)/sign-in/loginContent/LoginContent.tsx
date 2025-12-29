@@ -49,12 +49,14 @@ export default function LoginContent({ setStep }: { setStep: (s: any) => void })
         // 로그인 성공 - 페이지 새로고침으로 상태 업데이트
         window.location.reload();
       } else {
-        alert(result.error || '아이디 또는 비밀번호가 올바르지 않습니다.');
+        // alert(result.error || '아이디 또는 비밀번호가 올바르지 않습니다.');
+        // alert 제거하고 인풋 아래 에러 메시지로 통일
         setErrors({ id: true, password: true });
       }
     } catch (error) {
       console.error('Login error:', error);
-      alert('로그인 중 오류가 발생했습니다.');
+      // alert('로그인 중 오류가 발생했습니다.');
+      // alert 제거하고 인풋 아래 에러 메시지로 통일
       setErrors({ id: true, password: true });
     } finally {
       setIsLoading(false);
@@ -80,7 +82,7 @@ export default function LoginContent({ setStep }: { setStep: (s: any) => void })
           disabled={isLoading}
         />
       </div>
-      {errors.id && <p className="error-txt">아이디가 올바르지 않습니다.</p>}
+      {/* {errors.id && <p className="error-txt">아이디가 올바르지 않습니다.</p>} */}
       <div className={`inp-con password-inp ${errors.password ? 'error' : ''}`}>
         <input
           id="login-password"
@@ -92,7 +94,8 @@ export default function LoginContent({ setStep }: { setStep: (s: any) => void })
           disabled={isLoading}
         />
       </div>
-      {errors.password && <p className="error-txt">비밀번호가 올바르지 않습니다.</p>}
+      {/* {errors.password && <p className="error-txt">비밀번호가 올바르지 않습니다.</p>} */}
+      {errors.password && <p className="error-txt">아이디 또는 비밀번호가 올바르지 않습니다.</p>}
       <div className="btn-wrap">
         <button
           className="auth-primary"
@@ -112,13 +115,27 @@ export default function LoginContent({ setStep }: { setStep: (s: any) => void })
       <div className="other-login">
         <div className="tit">SNS계정으로 로그인</div>
         <div className="sns-box">
-          <button className="sns-btn naver">
+          <button
+            className="sns-btn naver"
+            onClick={() => {
+              const apiUrl = process.env.NEXT_PUBLIC_API_URL || '/api';
+              window.location.href = `${apiUrl}/auth/naver`;
+            }}
+            disabled={isLoading}
+          >
             <div className="img-box">
               <Image src="/images/icons/icon-sns-naver.svg" alt="" width={28} height={28} />
             </div>
             <p className="txt">네이버</p>
           </button>
-          <button className="sns-btn kakao">
+          <button
+            className="sns-btn kakao"
+            onClick={() => {
+              const apiUrl = process.env.NEXT_PUBLIC_API_URL || '/api';
+              window.location.href = `${apiUrl}/auth/kakao`;
+            }}
+            disabled={isLoading}
+          >
             <div className="img-box">
               <Image src="/images/icons/icon-sns-kakao.svg" alt="" width={28} height={28} />
             </div>
