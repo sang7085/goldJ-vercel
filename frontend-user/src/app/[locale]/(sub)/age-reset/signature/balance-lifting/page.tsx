@@ -82,10 +82,10 @@ const clockData = [
     ),
   },
   {
-    hourTxt: <>Age reset solution</>,
+    hourTxt: <>Balanced Smile</>,
     img: '/images/sub/img-clock-bg-sub04.png',
-    tit: 'Age reset solution',
-    subTit: '에이지 리셋 솔루션',
+    tit: 'Balanced Smile',
+    subTit: '밸런스드 스마일',
     desc: (
       <>
         골드제이 밸런스드 스마일(Balanced Smile) 은 <br className="only-pc" />
