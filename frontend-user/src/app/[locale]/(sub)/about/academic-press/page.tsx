@@ -496,7 +496,7 @@ export default function AcademicPressPage() {
               <button
                 className="remote-btn prev"
                 onClick={() => {
-                  setCurrentIndex((i) => Math.min(academicsByYear.length - 1, i + 1));
+                  setCurrentIndex((i) => Math.min(academicsByYear.length - 1, i - 1));
                   // scrollToSection();
                 }}
               ></button>
@@ -504,7 +504,7 @@ export default function AcademicPressPage() {
               <button
                 className="remote-btn next"
                 onClick={() => {
-                  setCurrentIndex((i) => Math.max(0, i - 1));
+                  setCurrentIndex((i) => Math.max(0, i + 1));
                   // scrollToSection();
                 }}
               ></button>
