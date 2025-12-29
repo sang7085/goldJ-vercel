@@ -192,9 +192,9 @@ const doctorsData = [
     ),
     clinicHours: [
       { day: '월', status: '진료' },
-      { day: '화', status: '휴진' },
+      { day: '화', status: '진료' },
       { day: '수', status: '진료' },
-      { day: '목', status: '진료' },
+      { day: '목', status: '휴진' },
       { day: '금', status: '진료' },
       { day: '토', status: '진료' },
     ],
