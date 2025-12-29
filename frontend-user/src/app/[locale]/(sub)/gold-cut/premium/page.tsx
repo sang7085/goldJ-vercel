@@ -391,7 +391,7 @@ export default function PremiumPage() {
             </div>
           </div>
           <div className="img-box">
-            <Image src={'/images/sub/img-gold-cut-syringe.png'} alt="" width={236} height={480} quality={90} />
+            <Image src={'/images/sub/img-gold-cut-syringe.png'} alt="" width={236} height={480} quality={100} />
           </div>
           <div className="right-box">
             <div className="tit-wrap">

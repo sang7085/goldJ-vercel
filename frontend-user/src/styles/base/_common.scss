@@ -3537,6 +3537,7 @@ body {
           margin-top: 0.8rem;
           width: 36rem;
           .tit {
+            margin-top: 1.8rem;
             font-size: 2rem;
             font-weight: 500;
             line-height: 150%;
@@ -3559,6 +3560,26 @@ body {
             line-height: 160%;
             letter-spacing: -0.36px;
             color: var(--Gray-700, #404040);
+          }
+          .tag {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.4rem 0.8rem;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 500;
+            line-height: 150%;
+            letter-spacing: -0.28px;
+            color: $color-gj-white;
+  
+            &.academic {
+              background: $color-sand;
+            }
+  
+            &.press {
+              background: $color-sienna;
+            }
           }
         }
       }
@@ -3612,6 +3633,7 @@ body {
           .info-box {
             width: 100%;
             .tit {
+              margin-top: 1rem;
               font-size: 1.6rem;
             }
             .date {
@@ -3621,6 +3643,9 @@ body {
             .txt {
               margin-top: 1.2rem;
               font-size: 1.5rem;
+            }
+            .tag {
+              font-size: 1.2rem;
             }
           }
           .item-wrap {

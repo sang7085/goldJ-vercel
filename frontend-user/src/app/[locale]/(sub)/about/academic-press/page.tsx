@@ -25,6 +25,8 @@ const academicsByYear = [
       {
         id: '25-1',
         images: ['/images/sub/img-academics-demo01.jpg'],
+        tag: "학술활동",
+        tagClass: "academic",
         tit: '2025 학술 활동 타이틀 1',
         date: '2025.01.15',
         txt: '2025년 학술 활동 본문 내용입니다.',
@@ -32,6 +34,8 @@ const academicsByYear = [
       {
         id: '25-2',
         images: ['/images/sub/img-academics-demo01.jpg', '/images/sub/img-academics-demo01.jpg'],
+        tag: "학술활동",
+        tagClass: "academic",
         tit: '2025 학술 활동 타이틀 2',
         date: '2025.05.09',
         txt: '2025년 학술 활동 본문 내용입니다.',
@@ -43,6 +47,8 @@ const academicsByYear = [
           '/images/sub/img-academics-demo01.jpg',
           '/images/sub/img-academics-demo01.jpg',
         ],
+        tag: "학술활동",
+        tagClass: "academic",
         tit: '2025 학술 활동 타이틀 3',
         date: '2025.08.30',
         txt: '2025년 학술 활동 본문 내용입니다.',
@@ -50,6 +56,8 @@ const academicsByYear = [
       {
         id: '25-4',
         images: ['/images/sub/img-academics-demo01.jpg'],
+        tag: "학술활동",
+        tagClass: "academic",
         tit: '2025 학술 활동 타이틀 4',
         date: '2025.11.10',
         txt: '2025년 학술 활동 본문 내용입니다.',
@@ -62,6 +70,8 @@ const academicsByYear = [
       {
         id: '24-1',
         images: ['/images/sub/img-academics-demo01.jpg'],
+        tag: "학술활동",
+        tagClass: "academic",
         tit: '2024 학술 활동 타이틀 1',
         date: '2024.03.12',
         txt: '2024년 학술 활동 본문 내용입니다.',
@@ -69,6 +79,8 @@ const academicsByYear = [
       {
         id: '24-2',
         images: ['/images/sub/img-academics-demo01.jpg', '/images/sub/img-academics-demo01.jpg'],
+        tag: "학술활동",
+        tagClass: "academic",
         tit: '2024 학술 활동 타이틀 2',
         date: '2024.07.05',
         txt: '2024년 학술 활동 본문 내용입니다.',
@@ -76,6 +88,8 @@ const academicsByYear = [
       {
         id: '24-3',
         images: ['/images/sub/img-academics-demo01.jpg'],
+        tag: "학술활동",
+        tagClass: "academic",
         tit: '2024 학술 활동 타이틀 3',
         date: '2024.10.21',
         txt: '2024년 학술 활동 본문 내용입니다.',
@@ -88,6 +102,8 @@ const academicsByYear = [
       {
         id: '23-1',
         images: ['/images/sub/img-academics-demo01.jpg', '/images/sub/img-academics-demo01.jpg'],
+        tag: "학술활동",
+        tagClass: "academic",
         tit: '2023 학술 활동 타이틀 1',
         date: '2023.02.10',
         txt: '2023년 학술 활동 본문 내용입니다.',
@@ -95,6 +111,8 @@ const academicsByYear = [
       {
         id: '23-2',
         images: ['/images/sub/img-academics-demo01.jpg'],
+        tag: "학술활동",
+        tagClass: "academic",
         tit: '2023 학술 활동 타이틀 2',
         date: '2023.04.18',
         txt: '2023년 학술 활동 본문 내용입니다.',
@@ -106,6 +124,8 @@ const academicsByYear = [
           '/images/sub/img-academics-demo01.jpg',
           '/images/sub/img-academics-demo01.jpg',
         ],
+        tag: "학술활동",
+        tagClass: "academic",
         tit: '2023 학술 활동 타이틀 3',
         date: '2023.08.01',
         txt: '2023년 학술 활동 본문 내용입니다.',
@@ -113,6 +133,8 @@ const academicsByYear = [
       {
         id: '23-4',
         images: ['/images/sub/img-academics-demo01.jpg'],
+        tag: "학술활동",
+        tagClass: "academic",
         tit: '2023 학술 활동 타이틀 4',
         date: '2023.11.20',
         txt: '2023년 학술 활동 본문 내용입니다.',
@@ -272,6 +294,7 @@ export default function AcademicPressPage() {
 
                       {/* 텍스트 영역 */}
                       <div className="info-box">
+                        <span className={`tag ${item.tagClass}`}>{item.tag}</span>
                         <div className="tit">{item.tit}</div>
                         <div className="date">{item.date}</div>
                         <p className="txt">{item.txt}</p>
