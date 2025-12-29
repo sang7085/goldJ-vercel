@@ -28,7 +28,6 @@ export const termsModalAtom = atom(false);
 export const patientModalAtom = atom(false);
 export const paymentModalAtom = atom(false);
 
-// ⭐ 스크롤 락 기준 atom (정답)
 export const isAnyModalOpenAtom = atom((get) => {
   return (
     get(mainPopupVisibleAtom) ||
