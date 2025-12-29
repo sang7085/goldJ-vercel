@@ -103,6 +103,8 @@ export default function AuthModal() {
       setFindIdFormData(null);
       setAlertType(null);
       setIsSignUpStep2Valid(false);
+      setIdChecked(false);
+      setEmailChecked(false);
       // 회원가입 폼 초기화
       setSignUpStep2Form({
         id: '',
@@ -119,12 +121,8 @@ export default function AuthModal() {
     }
   }, [isAuthOpen]);
 
-  // sign-up-step2로 이동할 때 중복확인 상태 초기화
-  useEffect(() => {
-    if (step === 'sign-up-step2') {
-      setIsSignUpStep2Valid(false);
-    }
-  }, [step]);
+  // sign-up-step2로 이동할 때 중복확인 상태는 유지 (모달 알림 후 돌아올 때 상태 유지)
+  // idChecked와 emailChecked가 변경될 때마다 유효성 검사는 위의 useEffect에서 처리됨
 
   // 회원가입 step2 중복확인 눌렀을 때 input 초기화 방지
   const [signUpStep2Form, setSignUpStep2Form] = useState({
@@ -145,6 +143,23 @@ export default function AuthModal() {
   
   // 회원가입 Step2 중복확인 완료 여부
   const [isSignUpStep2Valid, setIsSignUpStep2Valid] = useState(false);
+  // 중복확인 상태를 authModal에서 관리 (컴포넌트 언마운트 시 상태 유지)
+  const [idChecked, setIdChecked] = useState(false);
+  const [emailChecked, setEmailChecked] = useState(false);
+
+  // 중복확인 상태 변경 핸들러
+  const handleIdCheckedChange = useCallback((checked: boolean) => {
+    setIdChecked(checked);
+  }, []);
+
+  const handleEmailCheckedChange = useCallback((checked: boolean) => {
+    setEmailChecked(checked);
+  }, []);
+
+  // idChecked나 emailChecked가 변경될 때마다 유효성 검사
+  useEffect(() => {
+    setIsSignUpStep2Valid(idChecked && emailChecked);
+  }, [idChecked, emailChecked]);
 
   // onValidationChange를 useCallback으로 메모이제이션하여 안정적인 참조 유지
   const handleValidationChange = useCallback((isValid: boolean) => {
@@ -173,6 +188,7 @@ export default function AuthModal() {
             <FindIdContent
               ref={findIdContentRef}
               setStep={setStep}
+              openAuthAlert={openAuthAlert}
               onFindIdSuccess={(id, formData) => {
                 setFoundId(id);
                 setFindIdFormData(formData);
@@ -190,6 +206,10 @@ export default function AuthModal() {
               setForm={setSignUpStep2Form}
               openAuthAlert={openAuthAlert}
               onValidationChange={handleValidationChange}
+              idChecked={idChecked}
+              emailChecked={emailChecked}
+              onIdCheckedChange={handleIdCheckedChange}
+              onEmailCheckedChange={handleEmailCheckedChange}
             />
           )}
           {step === 'auth-alert' && alertType && <AuthAlert type={alertType} />}
@@ -239,8 +259,17 @@ export default function AuthModal() {
                     }
 
                     const response = await signUp(validated.data);
-                    if (response.success) {
-                      openAuthAlert('sign-up-complete');
+                    if (response.success && response.data) {
+                      // 회원가입 성공 시 토큰 저장 및 자동 로그인 처리
+                      if (response.data.accessToken) {
+                        localStorage.setItem('user-auth.session-token', response.data.accessToken);
+                        localStorage.setItem('user-auth.user', JSON.stringify(response.data.user));
+                        // 페이지 새로고침으로 인증 상태 업데이트
+                        window.location.reload();
+                      } else {
+                        // 토큰이 없는 경우 모달 알림 표시
+                        openAuthAlert('sign-up-complete');
+                      }
                     } else {
                       alert(response.message || '회원가입에 실패했습니다.');
                     }
@@ -267,7 +296,7 @@ export default function AuthModal() {
                     });
 
                     if (response.success && response.data) {
-                      alert(response.data.message || '임시 비밀번호가 이메일로 발송되었습니다.');
+                      // alert(response.data.message || '임시 비밀번호가 이메일로 발송되었습니다.');
                       openAuthAlert('temporary-password');
                     } else {
                       alert(response.message || '비밀번호 찾기에 실패했습니다.');

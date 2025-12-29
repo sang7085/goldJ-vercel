@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import './LoginContent.scss';
 import Image from 'next/image';
-import { signIn } from '@/lib/api/user';
+import { useAuth } from '@/hooks/useAuth';
 import { SignInSchema } from '@/schemas/auth.schemas';
 
 export default function LoginContent({ setStep }: { setStep: (s: any) => void }) {
@@ -14,6 +14,7 @@ export default function LoginContent({ setStep }: { setStep: (s: any) => void })
     id: false,
     password: false,
   });
+  const { login } = useAuth();
 
   const handleLogin = async () => {
     // 유효성 검사
@@ -41,19 +42,14 @@ export default function LoginContent({ setStep }: { setStep: (s: any) => void })
         return;
       }
 
-      // 백엔드 API 호출
-      const response = await signIn(validated.data, false);
+      // useAuth의 login 함수 사용
+      const result = await login(validated.data, false);
 
-      if (response.success && response.data) {
-        // 로그인 성공 - 토큰 저장 및 페이지 새로고침
-        if (response.data.accessToken) {
-          localStorage.setItem('accessToken', response.data.accessToken);
-          // 헤더에 로그인 상태 변경 알림
-          // window.dispatchEvent(new Event('authStateChanged'));
-        }
-        window.location.reload(); // 페이지 새로고침으로 세션 업데이트
+      if (result.success) {
+        // 로그인 성공 - 페이지 새로고침으로 상태 업데이트
+        window.location.reload();
       } else {
-        alert(response.message || '아이디 또는 비밀번호가 올바르지 않습니다.');
+        alert(result.error || '아이디 또는 비밀번호가 올바르지 않습니다.');
         setErrors({ id: true, password: true });
       }
     } catch (error) {

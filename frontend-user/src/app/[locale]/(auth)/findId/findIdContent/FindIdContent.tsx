@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { findId } from '@/lib/api/user';
 
 type Step = 'login' | 'find-id' | 'find-id-success' | 'sign-up-step1' | 'sign-up-step2' | 'auth-alert';
+type AlertType = 'temporary-password' | 'id-success' | "id-fail" | "email-success" | "email-fail" | 'sign-up-complete' | 'find-id-fail';
 
 export interface FindIdContentHandle {
   handleFindId: () => void;
@@ -12,8 +13,9 @@ export interface FindIdContentHandle {
 
 const FindIdContent = forwardRef<FindIdContentHandle, {
   setStep: (s: Step) => void;
+  openAuthAlert?: (type: AlertType) => void;
   onFindIdSuccess?: (id: string, formData: { name: string; hp: string; email: string }) => void;
-}>(({ setStep, onFindIdSuccess }, ref) => {
+}>(({ setStep, openAuthAlert, onFindIdSuccess }, ref) => {
   const [name, setName] = useState('');
   const [hp, setHp] = useState('');
   const [email, setEmail] = useState('');
@@ -60,11 +62,17 @@ const FindIdContent = forwardRef<FindIdContentHandle, {
         }
         setStep('find-id-success');
       } else {
-        alert(response.message || '일치하는 회원 정보를 찾을 수 없습니다.');
+        // 아이디 찾기 실패 - 모달 알림 사용
+        if (openAuthAlert) {
+          openAuthAlert('find-id-fail');
+        } else {
+          alert(response.message || '일치하는 회원 정보를 찾을 수 없습니다.');
+        }
         setErrors({ name: true, phone: true, email: true });
       }
     } catch (error) {
       console.error('Find ID error:', error);
+      // 네트워크 에러 등은 alert 사용
       alert('아이디 찾기 중 오류가 발생했습니다.');
       setErrors({ name: true, phone: true, email: true });
     } finally {

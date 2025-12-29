@@ -20,6 +20,10 @@ export default function SignUpStep2({
   setForm,
   openAuthAlert,
   onValidationChange,
+  idChecked: externalIdChecked,
+  emailChecked: externalEmailChecked,
+  onIdCheckedChange,
+  onEmailCheckedChange,
 }: {
   form: {
     id: string;
@@ -32,6 +36,10 @@ export default function SignUpStep2({
   setForm: React.Dispatch<React.SetStateAction<typeof form>>;
   openAuthAlert: (type: AlertType) => void;
   onValidationChange?: (isValid: boolean) => void;
+  idChecked?: boolean;
+  emailChecked?: boolean;
+  onIdCheckedChange?: (checked: boolean) => void;
+  onEmailCheckedChange?: (checked: boolean) => void;
 }) {
   const [errors, setErrors] = useState({
     id: false,
@@ -43,8 +51,29 @@ export default function SignUpStep2({
   });
   const [isCheckingId, setIsCheckingId] = useState(false);
   const [isCheckingEmail, setIsCheckingEmail] = useState(false);
-  const [idChecked, setIdChecked] = useState(false);
-  const [emailChecked, setEmailChecked] = useState(false);
+  
+  // 외부에서 상태를 관리하는 경우 외부 상태 사용, 아니면 내부 상태 사용
+  const [internalIdChecked, setInternalIdChecked] = useState(false);
+  const [internalEmailChecked, setInternalEmailChecked] = useState(false);
+  
+  const idChecked = externalIdChecked !== undefined ? externalIdChecked : internalIdChecked;
+  const emailChecked = externalEmailChecked !== undefined ? externalEmailChecked : internalEmailChecked;
+
+  const setIdChecked = (checked: boolean) => {
+    if (onIdCheckedChange) {
+      onIdCheckedChange(checked);
+    } else {
+      setInternalIdChecked(checked);
+    }
+  };
+
+  const setEmailChecked = (checked: boolean) => {
+    if (onEmailCheckedChange) {
+      onEmailCheckedChange(checked);
+    } else {
+      setInternalEmailChecked(checked);
+    }
+  };
 
   // 중복확인 완료 여부를 부모에게 알림
   useEffect(() => {
@@ -145,9 +174,10 @@ export default function SignUpStep2({
             placeholder="아이디를 입력하세요."
             value={form.id}
             onChange={(e) => {
-              setForm((prev) => ({ ...prev, id: e.target.value }));
+              const newId = e.target.value;
+              setForm((prev) => ({ ...prev, id: newId }));
               // 아이디가 변경되면 중복확인 상태 초기화
-              if (idChecked) {
+              if (idChecked && newId !== form.id) {
                 setIdChecked(false);
               }
             }}
@@ -157,7 +187,7 @@ export default function SignUpStep2({
           </button>
         </div>
       </div>
-      {errors.id && <p className="error-txt">아이디형식이 올바르지 않습니다.</p>}
+      {errors.id && <p className="error-txt">아이디 형식이 올바르지 않습니다.</p>}
 
       {/* 비밀번호 */}
       <div className={`inp-con id-inp ${errors.password ? 'error' : ''}`}>
@@ -170,13 +200,13 @@ export default function SignUpStep2({
           <input
             id="inp-password1 "
             type="password"
-            placeholder="영, 숫자 포함 8자리 이상 입력하세요."
+            placeholder="영문 대/소문자, 숫자, 특수문자 포함 8자리 이상 입력"
             value={form.password}
             onChange={(e) => setForm((prev) => ({ ...prev, password: e.target.value }))}
           />
         </div>
       </div>
-      {errors.password && <p className="error-txt">비밀번호형식이 올바르지 않습니다.</p>}
+      {errors.password && <p className="error-txt">비밀번호 형식이 올바르지 않습니다.</p>}
 
       {/* 비밀번호 확인 */}
       <div className={`inp-con id-inp ${errors.passwordConfirm ? 'error' : ''}`}>
@@ -195,7 +225,7 @@ export default function SignUpStep2({
           />
         </div>
       </div>
-      {errors.passwordConfirm && <p className="error-txt">비밀번호형식이 올바르지 않습니다.</p>}
+      {errors.passwordConfirm && <p className="error-txt">비밀번호 형식이 올바르지 않습니다.</p>}
 
       {/* 이름 */}
       <div className={`inp-con id-inp`}>
@@ -245,9 +275,10 @@ export default function SignUpStep2({
             placeholder="숫자만 입력하세요."
             value={form.email}
             onChange={(e) => {
-              setForm((prev) => ({ ...prev, email: e.target.value }));
+              const newEmail = e.target.value;
+              setForm((prev) => ({ ...prev, email: newEmail }));
               // 이메일이 변경되면 중복확인 상태 초기화
-              if (emailChecked) {
+              if (emailChecked && newEmail !== form.email) {
                 setEmailChecked(false);
                 // useEffect에서 자동으로 onValidationChange 호출됨
               }

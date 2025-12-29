@@ -29,14 +29,24 @@ export async function apiFetch<T>(url: string, options?: FetchOptions): Promise<
       fullUrl += `?${queryParams.toString()}`;
     }
     // fetch 옵션 구성
+    const headers: HeadersInit = {
+      'Content-Type': 'application/json',
+      ...fetchOptions.headers,
+    };
+
+    // 토큰이 있으면 Authorization 헤더에 추가
+    if (typeof window !== 'undefined') {
+      const token = localStorage.getItem('user-auth.session-token');
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+    }
+
     const fetchConfig: RequestInit = {
       method,
       // cache: method === 'GET' ? 'force-cache' : 'no-store',
       cache: 'no-store',
-      headers: {
-        'Content-Type': 'application/json',
-        ...fetchOptions.headers,
-      },
+      headers,
       ...fetchOptions,
     };
 
@@ -56,6 +66,19 @@ export async function apiFetch<T>(url: string, options?: FetchOptions): Promise<
 
     // HTTP 상태 에러 처리
     if (!res.ok) {
+      // 401 에러 시 토큰 삭제 및 인증 상태 초기화
+      if (res.status === 401 && typeof window !== 'undefined') {
+        localStorage.removeItem('user-auth.session-token');
+        localStorage.removeItem('user-auth.user');
+        // 로그인 페이지가 아닌 경우에만 리다이렉트 (무한 리다이렉트 방지)
+        const isAuthPage = window.location.pathname.includes('/sign-in') || 
+                          window.location.pathname.includes('/sign-up');
+        if (!isAuthPage) {
+          const locale = window.location.pathname.split('/')[1] || 'ko';
+          window.location.href = `/${locale}/sign-in`;
+        }
+      }
+
       let errorData: Record<string, unknown> = {};
       try {
         errorData = await res.json();
