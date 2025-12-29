@@ -280,41 +280,46 @@ const historyData = [
         {
           year: 2025,
           img: '/images/sub/img-history25-08.jpg',
-          txt: <>커스텀 리프팅 프로그램 개발 (스캔 울쎄라 / 웜업 써마지)</>,
+          txt: <>바임 글로벌 쥬베룩 주피터 심포지엄 쥬베룩 강연</>,
         },
       ],
       [
         {
           year: 2025,
           img: '/images/sub/img-history25-09.jpg',
-          txt: <>갈더마 "SKIN GALLERY“ 성수팝업 입술필러 대표 강연</>,
+          txt: <>가로확장입술필러, 터치업키스 특허 상표권 등록</>,
         },
         {
           year: 2025,
           img: '/images/sub/img-history25-10.jpg',
-          txt: <>갈더마 스킨부스터 런칭 멤버 참여 journey of glow SPEAKER</>,
+          txt: <>갈더마 HERO NIGHT 입술필러 대표 강연</>,
         },
         {
           year: 2025,
           img: '/images/sub/img-history25-11.jpg',
-          txt: <>갈더마 HERO NIGHT 입술필러 대표 강연</>,
+          txt: <>Atlas Aesthetics 저널 레스틸렌 스킨부스터 비탈라이트 스페셜 에디터</>,
         },
         {
           year: 2025,
           img: '/images/sub/img-history25-12.jpg',
-          txt: <>갈더마 HERO NIGHT 입술필러 대표 강연</>,
+          txt: <>브라이트아이즈 특허 상표권 등록</>,
         },
       ],
       [
         {
           year: 2025,
-          img: '/images/sub/img-history25-13.jpg',
-          txt: <>브라이트아이즈 특허 상표권 등록</>,
+          img: '/images/sub/img-history25-14.jpg',
+          txt: <>멀츠 벨로테로 엑스퍼트 심포지엄 필러 대표 강연</>,
         },
         {
           year: 2025,
-          img: '/images/sub/img-history25-14.jpg',
-          txt: <>멀츠 벨로테로 엑스퍼트 심포지엄 필러 대표 강연</>,
+          img: '/images/sub/img-history25-15.jpg',
+          txt: <>갈더마 레스틸렌 비탈라이트 그랜드런칭 심포지엄 강연</>,
+        },
+        {
+          year: 2025,
+          img: '/images/sub/img-history25-16.jpg',
+          txt: <>2025 MERZ Golden Record Award <br /> 멀츠 ‘벨로테로’ 필러 부문-Accelerated Growth 수상</>,
         },
       ],
     ],
@@ -336,12 +341,12 @@ const historyData = [
         {
           year: 2024,
           img: '/images/sub/img-history24-03.jpg',
-          txt: <>갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER</>,
+          txt: <>골드제이의원 이현주 대표원장, ‘탑어워즈 한국인물대상’ 수상 | 탑어워즈(Top Awards) 의료계·필러실리프팅부문 대상</>,
         },
         {
           year: 2024,
           img: '/images/sub/img-history24-04.jpg',
-          txt: <>골드제이의원 이현주 대표원장, ‘탑어워즈 한국인물대상’ 수상 | 탑어워즈(Top Awards) 의료계·필러실리프팅부문 대상</>,
+          txt: <>갈더마 레스틸렌 아이라이트 런칭 심포지엄 런칭 멤버 아이라이트 SPEAKER</>,
         },
       ],
       [
@@ -380,12 +385,12 @@ const historyData = [
         {
           year: 2023,
           img: '/images/sub/img-history23-01.jpg',
-          txt: <>휴젤 프로토콜 개발센터 파트너 선정 & 바이리즌 심포지엄 SPEAKER</>,
+          txt: <>갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER</>,
         },
         {
           year: 2023,
           img: '/images/sub/img-history23-02.jpg',
-          txt: <>갈더마 GAIN KOREA 레스틸렌 필러 LMT SPEAKER</>,
+          txt: <>휴젤 프로토콜 개발센터 파트너 선정 &  바이리즌 심포지엄 SPEAKER</>,
         },
         {
           year: 2023,
@@ -393,6 +398,13 @@ const historyData = [
           txt: <>가로확장입술필러 커스텀 입술필러 프로그램 개발</>,
         },
       ],
+      [
+        {
+          year: 2023,
+          img: '/images/sub/img-history23-04.jpg',
+          txt: <>필러 시술 월 500cc 돌파</>,
+        },
+      ]
     ],
   }
 ];
@@ -936,6 +948,17 @@ export default function ClinicPage() {
           </div>
         </div>
       </div> */}
+      {/* coreValue section start */}
+      <div className="tit-sec con-1440 core-value-section" data-aos="fade-up">
+        <div className="tit-wrap only-mob">
+          <div className="sub-tit">Core Values of Gold J Clinic</div>
+          <div className="tit">골드제이의원의 핵심가치</div>
+        </div>
+        <div className="content">
+          <CoreValueSection />
+        </div>
+      </div>
+      {/* coreValue section end */}
       <div className="history-section con-1440 tit-sec type2">
         <div className="tit-wrap">
           <div className="sub-tit">Gold J History</div>
@@ -1001,17 +1024,6 @@ export default function ClinicPage() {
         </div>
       </div>
       {/* sub History section end */}
-      {/* coreValue section start */}
-      <div className="tit-sec con-1440 core-value-section" data-aos="fade-up">
-        <div className="tit-wrap only-mob">
-          <div className="sub-tit">Core Values of Gold J Clinic</div>
-          <div className="tit">골드제이의원의 핵심가치</div>
-        </div>
-        <div className="content">
-          <CoreValueSection />
-        </div>
-      </div>
-      {/* coreValue section end */}
       {/* Brand Message section start */}
       <div className="brand-message-section con-1440">
         <div className="tit-wrap">
