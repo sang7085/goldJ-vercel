@@ -8,7 +8,9 @@ import {
   HttpStatus,
   Get,
   Req,
+  Res,
   UseGuards,
+  Redirect,
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { SignInDto } from './dto/sign-in.dto';
@@ -17,6 +19,7 @@ import { ApiTags, ApiOperation, ApiBody } from '@nestjs/swagger';
 import { AuthGuard } from '@nestjs/passport';
 import { FindIdDto } from './dto/find-id.dto';
 import { FindPwdDto } from './dto/find-pwd.dto';
+import { Response } from 'express';
 
 @ApiTags('Auth & Enrollment')
 @Controller('auth')
@@ -89,5 +92,73 @@ export class AuthController {
   @ApiOperation({ summary: '비밀번호 찾기' })
   findPwd(@Body() findPwdDto: FindPwdDto) {
     return this.authService.findPwd(findPwdDto);
+  }
+
+  /**
+   * 카카오 소셜 로그인 시작
+   */
+  @Get('kakao')
+  @UseGuards(AuthGuard('kakao'))
+  @ApiOperation({ summary: '카카오 소셜 로그인' })
+  async kakaoAuth() {
+    // Passport가 자동으로 카카오 인증 페이지로 리다이렉트
+  }
+
+  /**
+   * 카카오 소셜 로그인 콜백
+   */
+  @Get('kakao/callback')
+  @UseGuards(AuthGuard('kakao'))
+  @ApiOperation({ summary: '카카오 소셜 로그인 콜백' })
+  async kakaoAuthCallback(@Req() req, @Res() res: Response) {
+    try {
+      const socialUser = req.user;
+      const result = await this.authService.socialLogin(socialUser);
+      
+      // 프론트엔드로 리다이렉트 (토큰과 사용자 정보를 쿼리 파라미터로 전달)
+      const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+      const userData = encodeURIComponent(JSON.stringify(result.user));
+      const redirectUrl = `${frontendUrl}/auth/callback?token=${result.accessToken}&provider=kakao&user=${userData}`;
+      
+      res.redirect(redirectUrl);
+    } catch (error) {
+      console.error('Kakao login error:', error);
+      const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+      res.redirect(`${frontendUrl}/sign-in?error=social_login_failed`);
+    }
+  }
+
+  /**
+   * 네이버 소셜 로그인 시작
+   */
+  @Get('naver')
+  @UseGuards(AuthGuard('naver'))
+  @ApiOperation({ summary: '네이버 소셜 로그인' })
+  async naverAuth() {
+    // Passport가 자동으로 네이버 인증 페이지로 리다이렉트
+  }
+
+  /**
+   * 네이버 소셜 로그인 콜백
+   */
+  @Get('naver/callback')
+  @UseGuards(AuthGuard('naver'))
+  @ApiOperation({ summary: '네이버 소셜 로그인 콜백' })
+  async naverAuthCallback(@Req() req, @Res() res: Response) {
+    try {
+      const socialUser = req.user;
+      const result = await this.authService.socialLogin(socialUser);
+      
+      // 프론트엔드로 리다이렉트 (토큰과 사용자 정보를 쿼리 파라미터로 전달)
+      const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+      const userData = encodeURIComponent(JSON.stringify(result.user));
+      const redirectUrl = `${frontendUrl}/auth/callback?token=${result.accessToken}&provider=naver&user=${userData}`;
+      
+      res.redirect(redirectUrl);
+    } catch (error) {
+      console.error('Naver login error:', error);
+      const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+      res.redirect(`${frontendUrl}/sign-in?error=social_login_failed`);
+    }
   }
 }

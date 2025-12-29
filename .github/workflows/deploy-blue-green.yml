@@ -165,6 +165,15 @@ jobs:
             SMTP_FROM=dbwowls12345@naver.com
             MAIL_FROM="골드제이의원 <dbwowls12345@naver.com>"
 
+            # Social Login (Kakao & Naver)
+            KAKAO_CLIENT_ID=${{ secrets.KAKAO_CLIENT_ID }}
+            KAKAO_CLIENT_SECRET=${{ secrets.KAKAO_CLIENT_SECRET }}
+            KAKAO_CALLBACK_URL=https://api.\${DOMAIN}/api/auth/kakao/callback
+            NAVER_CLIENT_ID=${{ secrets.NAVER_CLIENT_ID }}
+            NAVER_CLIENT_SECRET=${{ secrets.NAVER_CLIENT_SECRET }}
+            NAVER_CALLBACK_URL=https://api.\${DOMAIN}/api/auth/naver/callback
+            FRONTEND_URL=https://\${DOMAIN}
+
             SWAGGER_ENABLED=false
             SWAGGER_PATH=api/docs
 

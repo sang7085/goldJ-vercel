@@ -37,7 +37,12 @@ export class UserService {
       throw new ConflictException('이미 존재하는 이메일입니다.');
     }
 
-    const hashedPassword = await bcrypt.hash(pwd, 10);
+    // 소셜 로그인 사용자가 아닌 경우 비밀번호 필수
+    if (!createUserDto.provider && !pwd) {
+      throw new ConflictException('비밀번호를 입력해주세요.');
+    }
+
+    const hashedPassword = pwd ? await bcrypt.hash(pwd, 10) : null;
 
     const newUser = await this.prisma.user.create({
       data: {
@@ -246,5 +251,56 @@ export class UserService {
 
   async findById(id: string) {
     return this.prisma.user.findUnique({ where: { id } });
+  }
+
+  /**
+   * @summary 소셜 로그인 사용자 조회
+   * @param provider 소셜 로그인 제공자 ('kakao', 'naver')
+   * @param providerId 소셜 로그인 제공자의 사용자 ID
+   */
+  async findBySocialId(provider: string, providerId: string) {
+    return this.prisma.user.findUnique({
+      where: {
+        provider_providerId: {
+          provider,
+          providerId,
+        },
+      },
+    });
+  }
+
+  /**
+   * @summary 이메일로 사용자 조회
+   * @param email 이메일
+   */
+  async findByEmail(email: string) {
+    return this.prisma.user.findUnique({
+      where: { email },
+    });
+  }
+
+  /**
+   * @summary 소셜 로그인 사용자 생성
+   * @param userData 소셜 로그인 사용자 정보
+   */
+  async createSocialUser(userData: {
+    id: string;
+    name: string;
+    email: string;
+    hp: string;
+    provider: string;
+    providerId: string;
+  }) {
+    const newUser = await this.prisma.user.create({
+      data: {
+        ...userData,
+        pwd: null, // 소셜 로그인 사용자는 비밀번호 없음
+        role: Role.USER,
+      },
+    });
+
+    // 비밀번호 제외하고 반환
+    const { pwd, ...userWithoutPwd } = newUser;
+    return userWithoutPwd;
   }
 }

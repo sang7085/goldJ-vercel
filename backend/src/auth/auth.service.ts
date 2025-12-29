@@ -53,6 +53,13 @@ export class AuthService {
       throw new UnauthorizedException('존재하지 않는 계정입니다.');
     }
 
+    // 소셜 로그인 사용자는 비밀번호가 없음
+    if (!user.pwd) {
+      throw new UnauthorizedException(
+        '소셜 로그인 계정입니다. 소셜 로그인을 이용해주세요.',
+      );
+    }
+
     const pwdOk = await bcrypt.compare(signInDto.pwd, user.pwd);
     if (!pwdOk) {
       throw new UnauthorizedException(
@@ -171,6 +178,69 @@ export class AuthService {
     await this.mailService.sendPwdResetEmail(user.email, tempPassword);
 
     return { message: '임시 비밀번호를 이메일로 발송했습니다.' };
+  }
+
+  /**
+   * @summary 소셜 로그인 처리
+   * @description 소셜 로그인 사용자를 찾거나 생성하고 JWT 토큰 발급
+   */
+  async socialLogin(socialUser: {
+    provider: string;
+    providerId: string;
+    email: string | null;
+    name: string;
+    hp: string | null;
+  }) {
+    const { provider, providerId, email, name, hp } = socialUser;
+
+    // 소셜 로그인 사용자 찾기
+    let user = await this.userService.findBySocialId(provider, providerId);
+
+    if (!user) {
+      // 신규 사용자인 경우 회원가입 처리
+      // 이메일이 있는 경우 이메일로도 확인
+      if (email) {
+        const existingUserByEmail = await this.userService.findByEmail(email);
+        if (existingUserByEmail) {
+          // 이미 같은 이메일로 가입된 사용자가 있는 경우
+          // 소셜 로그인 정보를 연결
+          user = await this.userService.update(existingUserByEmail.seq, {
+            provider,
+            providerId,
+          });
+        }
+      }
+
+      // 여전히 사용자가 없으면 새로 생성
+      if (!user) {
+        // 소셜 로그인 사용자 ID 생성 (provider_providerId 형식)
+        const socialId = `${provider}_${providerId}`;
+        
+        // 이메일이 없으면 임시 이메일 생성
+        const userEmail = email || `${socialId}@${provider}.local`;
+
+        user = await this.userService.createSocialUser({
+          id: socialId,
+          name,
+          email: userEmail,
+          hp: hp || '',
+          provider,
+          providerId,
+        });
+      }
+    }
+
+    if (!user || user.isActive === 0) {
+      throw new UnauthorizedException('비활성화된 계정입니다.');
+    }
+
+    // JWT 토큰 발급
+    const payload = { userId: user.id, sub: user.seq, role: user.role };
+    const accessToken = this.jwtService.sign(payload, {
+      expiresIn: process.env.JWT_EXPIRES_IN || '30d', // 소셜 로그인은 자동 로그인으로 처리
+    });
+
+    return { accessToken, user };
   }
 
   private generateTempPassword(length: number): string {

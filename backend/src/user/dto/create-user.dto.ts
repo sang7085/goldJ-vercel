@@ -17,7 +17,7 @@ export class CreateUserDto {
   @IsString()
   id: string;
 
-  @IsNotEmpty({ message: '비밀번호를 입력해주세요.' })
+  @IsOptional()
   @IsString()
   @Matches(
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>_\-+=\[\]\\\/`~]).{8,}$/,
@@ -26,7 +26,7 @@ export class CreateUserDto {
         '비밀번호는 최소 8자 이상 입력해주세요. (영문 대/소문자, 숫자, 특수문자 포함)',
     },
   )
-  pwd: string;
+  pwd?: string;
 
   @IsNotEmpty()
   @IsString()
@@ -36,12 +36,12 @@ export class CreateUserDto {
   @IsEmail({}, { message: '유효한 이메일을 입력해주세요' })
   email: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Matches(/^01([0|1|6|7|8|9])[0-9]{3,4}[0-9]{4}$/, {
     message: '유효한 휴대폰 번호 형식이 아닙니다.',
   })
-  hp: string;
+  hp?: string;
 
   @IsOptional()
   @IsEnum(Role)
@@ -55,4 +55,12 @@ export class CreateUserDto {
     return Number(value);
   })
   isActive?: number;
+
+  @IsOptional()
+  @IsString()
+  provider?: string;
+
+  @IsOptional()
+  @IsString()
+  providerId?: string;
 }
