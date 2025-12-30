@@ -550,7 +550,7 @@ export default function AcademicPressPage() {
                       <div className="info-box">
                         <span className={`tag ${item.tagClass}`}>{item.tag}</span>
                         <div className="tit">{item.tit}</div>
-                        {/* <div className="date">{item.date}</div> */}
+                        {item.date && <div className="date">{item.date}</div>}
                         {item.txt && <p className="txt">{item.txt}</p>}
                       </div>
                     </div>

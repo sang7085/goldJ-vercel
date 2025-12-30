@@ -712,7 +712,6 @@ input {
   width: 100%;
   background: $color-gj-white;
 
-  
   &.pdb-0 {
     padding-bottom: 0;
   }
@@ -737,7 +736,7 @@ input {
   .con-1440 {
     padding: 6rem 2rem;
     width: 100%;
-  
+
     &.patb-300 {
       padding: 6rem 0;
     }
@@ -857,7 +856,7 @@ input {
       .tit {
         margin-top: 0.8rem;
         font-size: 2rem;
-      
+
         &.small-tit {
           font-size: 2rem;
         }
@@ -1608,6 +1607,7 @@ body {
 
           .txt {
             margin-top: 2rem;
+            font-size: 1.5rem;
             color: $color-white;
           }
         }
@@ -1799,7 +1799,7 @@ body {
       .history-con {
         @include flex();
         margin-top: 6rem;
-        
+
         .history-box {
           padding-top: 2rem;
           overflow-x: auto;
@@ -1820,7 +1820,7 @@ body {
 
             &::before {
               @include pos($type: absolute, $left: 0);
-              content: "";
+              content: '';
               width: calc(100%);
               height: 1px;
               background: $color-shadow;
@@ -1832,7 +1832,7 @@ body {
 
               &::after {
                 @include pos($type: absolute, $top: -5px, $left: 50%, $transX: -50%);
-                content: "";
+                content: '';
                 display: block;
                 width: 1rem;
                 height: 1rem;
@@ -1841,11 +1841,11 @@ body {
               }
               &::before {
                 @include pos($type: absolute, $top: -9px, $left: 50%, $transX: -50%);
-                content: "";
+                content: '';
                 display: block;
                 width: 1.8rem;
                 height: 1.8rem;
-                background: rgba(152, 118, 84, 0.20);
+                background: rgba(152, 118, 84, 0.2);
                 border-radius: 9999px;
               }
 
@@ -2013,7 +2013,7 @@ body {
                 padding-left: 3.6rem;
                 margin-top: 0;
               }
-              
+
               .item {
                 width: 21rem;
                 .item-info {
@@ -2024,7 +2024,7 @@ body {
                     margin-top: 0.8rem;
                     width: 21rem;
                   }
-                  .txt{
+                  .txt {
                     margin-top: 0.8rem;
                     font-size: 1.5rem;
                   }
@@ -2488,7 +2488,7 @@ body {
                 }
                 .status {
                   padding: 1.1rem 0;
-  
+
                   span {
                     padding: 0.1rem 0.9rem;
                     font-size: 1.2rem;
@@ -3574,11 +3574,11 @@ body {
             line-height: 150%;
             letter-spacing: -0.28px;
             color: $color-gj-white;
-  
+
             &.academic {
               background: $color-sand;
             }
-  
+
             &.press {
               background: $color-sienna;
             }
@@ -3594,7 +3594,7 @@ body {
     .content {
       @include flex($direction: column);
       margin-top: 3rem;
-      
+
       .left-box {
         @include pos($type: relative);
         @include flex($justify: center);
@@ -4177,6 +4177,49 @@ body {
       margin-top: 6rem;
     }
 
+    &.info {
+      .info-box {
+        @include pos($type: absolute, $right: 18.2rem, $top: 14.9rem);
+        @include flex($direction: column);
+        gap: 3rem;
+        .info-list {
+          @include pos($type: relative);
+          padding-left: 14rem;
+
+          .tit {
+            font-family: $fahkwang;
+            font-size: 2rem;
+            font-weight: 300;
+            line-height: 130%;
+            color: $color-gray-800;
+          }
+          .txt {
+            font-size: 1.8rem;
+            font-weight: 400;
+            line-height: 160%;
+            letter-spacing: -0.36px;
+            color: $color-gray-700;
+          }
+
+          &::after {
+            @include pos($type: absolute, $top: 0.9rem, $left: 0);
+            content: '';
+            width: 0.8rem;
+            height: 0.8rem;
+            border-radius: 9999px;
+            background-color: $color-gray-800;
+          }
+          &::before {
+            @include pos($type: absolute, $top: 1.3rem, $left: 0);
+            content: '';
+            width: 12rem;
+            height: 1.2px;
+            background-color: $color-gray-800;
+          }
+        }
+      }
+    }
+
     img {
       width: 100%;
       height: auto;
@@ -4184,6 +4227,44 @@ body {
   }
 }
 
+@media (max-width: 1023px) {
+  .sub-hero-section {
+    .img-box {
+      &.info {
+        .only-pc {
+          display: none !important;
+        }
+        .only-mob {
+          display: block !important;
+        }
+        margin-top: 3rem;
+        .info-box {
+          @include pos($type: relative, $top:unset, $right: unset);
+          gap: 2rem;
+          .info-list {
+            @include pos($type: relative);
+            padding-left: 0;
+            text-align: center;
+  
+            .tit {
+              font-size: 1.4rem;
+            }
+            .txt {
+              font-size: 1.5rem;
+            }
+  
+            &::after {
+              display: none;
+            }
+            &::before {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+  }
+}
 @media (max-width: 767px) {
   .sub-hero-section {
     width: calc(100% - 4rem);
@@ -4941,6 +5022,10 @@ body {
         }
       }
 
+      .img-wrap {
+        gap: 0;
+      }
+
       .img-box {
         width: 22.2rem;
 
@@ -5147,6 +5232,7 @@ body {
 @media (max-width: 1023px) {
   .currection-section {
     .content {
+      margin-top: 3rem;
       .img-box {
         &::before {
           display: none;
@@ -5473,7 +5559,6 @@ body {
       width: 70.9rem;
 
       .img-box {
-        
         &.person {
           width: 51.1rem;
           filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.2));
@@ -5504,17 +5589,18 @@ body {
         }
 
         .sign-wrap {
+          @include flex($direction: column, $align: flex-end);
           margin-top: 4.8rem;
-          text-align: right;
         }
 
         .sign {
-          transform: skewX(-15deg);
-          font-family: $yleeMHIM;
-          font-size: 6rem;
-          font-weight: 400;
-          line-height: 100%;
-          color: $color-pencil;
+          width: 12.3rem;
+          // transform: skewX(-15deg);
+          // font-family: $yleeMHIM;
+          // font-size: 6rem;
+          // font-weight: 400;
+          // line-height: 100%;
+          // color: $color-pencil;
         }
 
         .sign-enter {
@@ -7686,12 +7772,12 @@ body {
             font-size: 1.6rem;
             text-align: center;
           }
-          
+
           .tit {
             font-size: 2rem;
             text-align: center;
           }
-          
+
           .info-txt {
             .txt {
               font-size: 1.5rem;
@@ -9112,9 +9198,17 @@ body {
             }
 
             .graph-list {
+              &:nth-child(1) {
+                .graph {
+                  .bar {
+                    height: 3.9rem;
+                  }
+                }
+              }
               &:nth-child(2) {
                 .graph {
                   .bar {
+                    height: 6.1rem;
                     background: linear-gradient(
                       180deg,
                       rgba(152, 118, 84, 0.5) 0%,
@@ -9129,6 +9223,7 @@ body {
               &:nth-child(3) {
                 .graph {
                   .bar {
+                    height: 100%;
                     background: linear-gradient(180deg, rgba(63, 25, 24, 0.5) 0%, #3f1918 100%);
                   }
                 }
@@ -10768,6 +10863,7 @@ body {
         .info-box {
           margin-top: 4rem;
           display: flex;
+          justify-content: center;
           width: 100%;
           overflow-x: auto;
           .card-list {
@@ -10809,8 +10905,8 @@ body {
     .float-item {
       @include pos($type: absolute, $top: unset, $bottom: 6rem, $left: 50%);
       transform: translateY(0) translateX(-50%);
-      width: 18rem;
-      height: 24rem;
+      width: 15rem;
+      height: 19.5rem;
       .img-box {
         @include pos($type: absolute, $top: 0, $left: 0);
 
@@ -10831,8 +10927,8 @@ body {
 
     .float-item {
       bottom: 3rem;
-      width: 14rem;
-      height: 21rem;
+      width: 15rem;
+      height: 19.5rem;
     }
   }
 }
@@ -10946,6 +11042,7 @@ body {
       .img-box {
         margin: 0 auto;
         width: 50%;
+        height: auto;
       }
       .tit-wrap {
         text-align: center;

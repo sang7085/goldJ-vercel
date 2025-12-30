@@ -452,9 +452,8 @@ export default function CustomSkinClinicPage() {
               <div className="tit">마크뷰(Mark-Vu) 촬영 시스템</div>
               <div className="info-txt">
                 <p className="txt">
-                  마크뷰(Mark-Vu)는 모공·피지·색소·주름·피부결·수분·탄력 등 8가지 피부 지표를
-                  세밀하게 진단하여, 매 회차 피부의 변화를 데이터로 기록합니다. 이 데이터를 바탕으로
-                  피부 타입, 컨디션, 생활습관까지 고려한 1:1 커스터마이징 설계가 이뤄집니다.
+                  마크뷰(Mark-Vu) 촬영은 다양한 광원을 통해 피부 깊숙한 곳의 
+                  잠재 색소와 혈관 상태를 3차원적으로 분석하며 색소 치료의 성공률을 높입니다.
                 </p>
               </div>
             </div>
