@@ -108,7 +108,7 @@ export default function LoginPage() {
                 priority
               />
             ) : (
-              <div className="logo-text">1st-eye.com</div>
+              <div className="logo-text">goldjclinic.com</div>
             )}
           </div>
           {/* <h1 className="login-title">ADMIN</h1> */}

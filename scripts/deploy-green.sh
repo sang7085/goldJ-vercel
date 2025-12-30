@@ -10,9 +10,16 @@ echo "================================================"
 echo "Starting Green Environment Deployment"
 echo "================================================"
 
-echo "→ Fetching latest code from GitHub..."
-git fetch --all
-git reset --hard origin/main
+# echo "→ Fetching latest code from GitHub..."
+# git fetch --all
+# git reset --hard origin/main
+if [ -d .git ]; then
+    echo "→ Fetching latest code from GitHub..."
+    git fetch --all || true
+    git reset --hard origin/main || true
+else
+    echo "→ Skipping git update (not a git repository)"
+fi
 
 chmod +x ./scripts/*.sh
 

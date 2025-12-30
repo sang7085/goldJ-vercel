@@ -17,7 +17,7 @@ export default function Util() {
       <h3>{user ? `${user.name}님 환영합니다.` : "환영합니다."}</h3>
       <ul className={styles.nav_btn_list}>
         <li>
-          <Link href="https://1st-eye.com/" target="_blank">
+          <Link href="https://goldjclinic.com/" target="_blank">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               height="24px"
