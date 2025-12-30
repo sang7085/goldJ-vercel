@@ -1146,7 +1146,7 @@ input {
       }
 
       .tit {
-        margin-top: 0;
+        margin-top: 0.8rem;
         font-size: 4.2rem;
         text-align: left;
         letter-spacing: -1.52px;
@@ -10827,6 +10827,12 @@ body {
   .gold-intro-section {
     .trans-list {
       max-width: 37.5rem;
+    }
+
+    .float-item {
+      bottom: 3rem;
+      width: 14rem;
+      height: 21rem;
     }
   }
 }
