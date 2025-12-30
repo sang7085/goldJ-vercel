@@ -376,8 +376,8 @@ header {
       .list {
         &.active {
           .list-tit {
-            background: url('/images/icons/icon-arrow-up.svg') no-repeat center right / 2.4rem
-              2.4rem;
+            background: url('/images/icons/icon-arrow-up.svg') no-repeat center right / 2.4rem 2.4rem;
+            background-position: right 1.2rem center;
 
             &.none {
               background: none;
@@ -400,6 +400,7 @@ header {
         line-height: 160%;
         color: $color-gray-700;
         background: url('/images/icons/icon-arrow-down.svg') no-repeat center right / 2.4rem 2.4rem;
+        background-position: right 1.2rem center;
 
         &.none {
           background: none;
@@ -440,7 +441,7 @@ header {
       @include flex($justify: space-between);
       gap: 1.2rem;
       margin-top: auto;
-      padding: 4rem 0;
+      padding: 4rem 2rem;
       width: 100%;
       background: $color-white;
 
