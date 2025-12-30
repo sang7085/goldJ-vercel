@@ -102,6 +102,8 @@ const getImageDomains = (): Array<{
 };
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
+  
   sassOptions: {
     sourceMap: true,
   },
