@@ -290,7 +290,7 @@ export class UserService {
     hp: string;
     provider: string;
     providerId: string;
-  }) {
+  }): Promise<Omit<User, 'pwd'>> {
     const newUser = await this.prisma.user.create({
       data: {
         ...userData,
