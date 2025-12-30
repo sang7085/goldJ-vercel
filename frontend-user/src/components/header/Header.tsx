@@ -328,7 +328,7 @@ export default function Header() {
             <Swiper
               modules={[Navigation, Autoplay]}
               slidesPerView={1}
-              loop
+              loop={promotionList.length > 1}
               autoplay={{
                 delay: 3000,
                 disableOnInteraction: false,
@@ -338,28 +338,44 @@ export default function Header() {
                 nextEl: '.btn.next',
               }}
             >
-              <SwiperSlide className="promo-list">
-                <Link href={'#'}>
-                  <Image
-                    src={'/images/common/img-head-promo01-mob.jpg'}
-                    alt=""
-                    width={284}
-                    height={100}
-                    quality={90}
-                  />
-                </Link>
-              </SwiperSlide>
-              <SwiperSlide className="promo-list">
-                <Link href={'#'}>
-                  <Image
-                    src={'/images/common/img-head-promo02-mob.jpg'}
-                    alt=""
-                    width={284}
-                    height={100}
-                    quality={90}
-                  />
-                </Link>
-              </SwiperSlide>
+              {isLoadingPromo ? (
+                <SwiperSlide className="promo-list">
+                  <div style={{ width: 284, height: 100, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    로딩 중...
+                  </div>
+                </SwiperSlide>
+              ) : promotionList.length === 0 ? (
+                <SwiperSlide className="promo-list">
+                  <div style={{ width: 284, height: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px' }}>
+                    등록된 프로모션이 없습니다.
+                  </div>
+                </SwiperSlide>
+              ) : (
+                promotionList.map((item, index) => (
+                  <SwiperSlide key={item.seq || index} className="promo-list">
+                    <Link href={`/${currentLocale}/promotion/${item.seq}`}>
+                      {item.thumbnail ? (
+                        <img
+                          src={convertImageUrl(item.thumbnail)}
+                          alt={item.title || `프로모션${index + 1}`}
+                          width={284}
+                          height={100}
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                          }}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div style={{ width: 284, height: 100, backgroundColor: '#f0f0f0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          이미지 없음
+                        </div>
+                      )}
+                    </Link>
+                  </SwiperSlide>
+                ))
+              )}
               <div className="btn-wrap">
                 <div className="btn prev"></div>
                 <div className="btn next"></div>

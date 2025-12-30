@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -13,6 +13,9 @@ import {
   mainPopupVisibleAtom,
   closeAllUiAtoms,
 } from '@/stores/uiAtoms';
+
+import { getPopupList, PopupData } from '@/lib/api/popup';
+import { BackendImage } from '@/lib/utils/BackendImage';
 
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -28,33 +31,6 @@ type MainPopupItem = {
   alt?: string;
 };
 
-const mainPopupData: MainPopupItem[] = [
-  {
-    id: 'popup-1',
-    title: '메인 팝업 1',
-    href: '#',
-    img: '/images/common/main-popup01.jpg',
-    // imgMob: '/images/popup/main-popup-01-mob.jpg',
-    alt: '메인 팝업 1',
-  },
-  {
-    id: 'popup-2',
-    title: '메인 팝업 2',
-    href: '#',
-    img: '/images/common/main-popup01.jpg',
-    // imgMob: '/images/popup/main-popup-02-mob.jpg',
-    alt: '메인 팝업 2',
-  },
-  {
-    id: 'popup-3',
-    title: '메인 팝업 3',
-    href: '#',
-    img: '/images/common/main-popup01.jpg',
-    // imgMob: '/images/popup/main-popup-03-mob.jpg',
-    alt: '메인 팝업 3',
-  },
-];
-
 const POPUP_COOKIE_NAME = 'hideMainPopup';
 
 export default function MainPopupSwiper() {
@@ -62,9 +38,82 @@ export default function MainPopupSwiper() {
   const nextRef = useRef<HTMLButtonElement | null>(null);
 
   const [open] = useAtom(mainPopupVisibleAtom);
+  const [popupData, setPopupData] = useState<MainPopupItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   const setMainPopup = useSetAtom(mainPopupAtom);
   const closeAll = useSetAtom(closeAllUiAtoms);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchPopupData = async () => {
+      setIsLoading(true);
+      try {
+        const response = await getPopupList({
+          page: 1,
+          itemsPerPage: 50, // 모든 활성 팝업 가져오기
+          isAdmin: false, // 사용자용 - 활성화된 팝업만 조회 (날짜 체크 포함)
+        });
+
+        if (!isMounted) return;
+
+        if (response.success && response.data?.items) {
+          const now = new Date();
+          
+          // PopupData를 MainPopupItem 형태로 변환
+          const mappedItems: MainPopupItem[] = response.data.items
+            .filter((item: PopupData) => {
+              // PC 이미지가 있는 것만 필터링
+              if (!item.imgPc) return false;
+              
+              // 기간 체크: 진행 중인 팝업만 표시
+              // startDate가 있으면 현재 시간보다 이전이거나 같아야 함
+              if (item.startDate) {
+                const startDate = new Date(item.startDate);
+                if (startDate > now) return false;
+              }
+              
+              // endDate가 있으면 현재 시간보다 이후이거나 같아야 함
+              if (item.endDate) {
+                const endDate = new Date(item.endDate);
+                if (endDate < now) return false;
+              }
+              
+              return true;
+            })
+            .map((item: PopupData) => ({
+              id: `popup-${item.seq}`,
+              ...(item.title && { title: item.title }),
+              ...(item.url && { href: item.url }),
+              img: item.imgPc || '/images/common/main-popup01.jpg', // 기본 이미지 fallback
+              ...(item.imgMo && { imgMob: item.imgMo }),
+              alt: item.title || '팝업',
+            }));
+
+          setPopupData(mappedItems);
+        } else {
+          console.error('팝업 데이터 조회 실패:', response.message);
+          setPopupData([]);
+        }
+      } catch (error) {
+        console.error('팝업 데이터 조회 오류:', error);
+        if (isMounted) {
+          setPopupData([]);
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    fetchPopupData();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleHideToday = () => {
     const maxAge = 60 * 60 * 24; // 24시간
@@ -72,7 +121,7 @@ export default function MainPopupSwiper() {
     setMainPopup(false);
   };
 
-  if (!open) return null;
+  if (!open || isLoading || popupData.length === 0) return null;
 
   return (
     <div className="main-popup">
@@ -97,10 +146,10 @@ export default function MainPopupSwiper() {
           nextEl: '.main-popup .swiper-btn.next',
         }}
       >
-        {mainPopupData.map((item) => {
+        {popupData.map((item) => {
           const content = (
             <div className="slide-inner">
-              <Image
+              <BackendImage
                 className="only-pc"
                 src={item.img}
                 alt={item.alt ?? ''}

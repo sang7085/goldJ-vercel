@@ -123,12 +123,12 @@ jobs:
             HOSTNAME=0.0.0.0
             
             # Database
-            DATABASE_URL=${{ secrets.DATABASE_URL }}
+            DATABASE_URL='${{ secrets.DATABASE_URL }}'
 
             #PostgreSQL
             POSTGRES_USER=dbmasteruser
             POSTGRES_PASSWORD='${{ secrets.POSTGRES_PASSWORD }}'
-            POSTGRES_DB=firsteye
+            POSTGRES_DB=goldJ
 
             # Security (JWT)
             JWT_SECRET=${{ secrets.JWT_SECRET }}
