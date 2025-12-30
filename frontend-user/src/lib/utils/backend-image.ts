@@ -69,9 +69,22 @@ export const convertContentImageUrls = (htmlContent: string | null | undefined):
   const baseUrl = apiUrl.replace(/\/api$/, '');
   
   // HTML 내부의 <img src="/uploads/..."> 패턴을 절대 경로로 변환
-  return htmlContent.replace(
-    /src="(\/uploads\/[^"]+)"/g,
-    `src="${baseUrl}$1"`
+  // 단일 따옴표와 이중 따옴표 모두 처리
+  // 이미 절대 URL(http://, https://)로 시작하는 경우는 그대로 유지
+  let converted = htmlContent;
+  
+  // 단일 따옴표 처리: 이미 절대 URL이 아닌 /uploads/로 시작하는 경로만 변환
+  converted = converted.replace(
+    /src='(?!https?:\/\/)(\/uploads\/[^']+)'/g,
+    `src='${baseUrl}$1'`
   );
+  
+  // background-image 스타일도 처리
+  converted = converted.replace(
+    /background-image:\s*url\(["']?(?!https?:\/\/)(\/uploads\/[^"')]+)["']?\)/g,
+    `background-image: url("${baseUrl}$1")`
+  );
+  
+  return converted;
 };
 

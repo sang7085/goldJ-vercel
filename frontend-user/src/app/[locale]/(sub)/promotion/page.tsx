@@ -1,10 +1,11 @@
 'use client';
 
 // hooks
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 
 // plugin
 import AOS from 'aos';
@@ -13,8 +14,32 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 
+// API & Utils
+import { getBoardList, BoardData } from '@/lib/api/board';
+import { convertImageUrl } from '@/lib/utils/backend-image';
+import Pagination from '@/components/common/Pagination';
+
 export default function PromotionPage() {
   const isDevice = useDevice();
+
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  
+  const [boardList, setBoardList] = useState<BoardData[]>([]);
+  const [totalCount, setTotalCount] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
+  const [searchKeyword, setSearchKeyword] = useState('');
+  const [pagination, setPagination] = useState({
+    page: 1,
+    total: 0,
+    itemsPerPage: 10,
+    pagingLimit: 10,
+  });
+
+  // URL에서 쿼리 파라미터 읽기
+  const currentPage = parseInt(searchParams.get('page') || '1', 10);
+  const currentSearch = searchParams.get('search') || '';
 
   // Aos
   useEffect(() => {
@@ -24,6 +49,65 @@ export default function PromotionPage() {
     });
   }, []);
 
+  // 프로모션 목록 조회
+  useEffect(() => {
+    const fetchPromotions = async () => {
+      setIsLoading(true);
+      try {
+        const response = await getBoardList({
+          code: 'PROMO',
+          page: currentPage,
+          itemsPerPage: 10,
+          pagingLimit: 10,
+          search: currentSearch || '',
+        });
+
+        if (response.success && response.data) {
+          setBoardList(response.data.items);
+          setTotalCount(response.data.pagination.total);
+          setPagination(response.data.pagination);
+        } else {
+          console.error('프로모션 목록 조회 실패:', response.message);
+          setBoardList([]);
+          setTotalCount(0);
+        }
+      } catch (error) {
+        console.error('프로모션 목록 조회 오류:', error);
+        setBoardList([]);
+        setTotalCount(0);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchPromotions();
+  }, [currentPage, currentSearch]);
+
+  // 검색 핸들러
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const params = new URLSearchParams(searchParams.toString());
+    if (searchKeyword.trim()) {
+      params.set('search', searchKeyword.trim());
+    } else {
+      params.delete('search');
+    }
+    params.set('page', '1'); // 검색 시 첫 페이지로 이동
+    router.push(`${pathname}?${params.toString()}`);
+  };
+
+  // 검색어 입력 핸들러
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchKeyword(e.target.value);
+  };
+
+  // Enter 키 처리
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      handleSearch(e);
+    }
+  };
+
   return (
     <>
       <div className="notice-sec type-gallery con-1440">
@@ -31,85 +115,79 @@ export default function PromotionPage() {
         <div className="content">
           <div className="board-top">
             <p className="total-count">
-              총 <span>3</span>건
+              총 <span>{totalCount}</span>건
             </p>
 
-            <div className="search-wrap">
-              <input type="text" className="search-input" placeholder="검색어를 입력해주세요" />
-              <button type="button" className="search-btn"></button>
-            </div>
+            <form className="search-wrap" onSubmit={handleSearch}>
+              <input
+                type="text"
+                className="search-input"
+                placeholder="검색어를 입력해주세요"
+                value={searchKeyword}
+                onChange={handleSearchChange}
+                onKeyPress={handleKeyPress}
+              />
+              <button type="submit" className="search-btn"></button>
+            </form>
           </div>
 
           {/* list */}
+          {isLoading ? (
+            <div className="board-wrap">
+              <p>로딩 중...</p>
+            </div>
+            ) : boardList.length === 0 ? (
+            <div className="board-wrap">
+              <ul className="board-body">
+                <li className="board-row">
+                  등록된 프로모션이 없습니다.
+                </li>
+              </ul>
+            </div>
+          ) : (
           <div className="board-wrap">
             <ul className="board-body">
-              <li className="board-row">
-                <Link href="/promotion/1" className="col-list">
-                  <div className="img-box">
-                    <Image src={"/images/sub/img-promo-demo01.jpg"} alt="" width={440} height={440} quality={90} />
-                  </div>
-                  <p className="txt">11월 금손 어벤져스</p>
-                </Link>
-              </li>
-              <li className="board-row">
-                <Link href="/promotion/2" className="col-list">
-                  <div className="img-box">
-                    <Image src={"/images/sub/img-promo-demo02.jpg"} alt="" width={440} height={440} quality={90} />
-                  </div>
-                  <p className="txt">에이지 리셋 솔루션 에이지 리셋 솔루션 에이지 리셋 솔루션 에이지 리셋 솔루션 에이지 리셋 솔루션 에이지 리셋 솔루션 에이지 리셋 솔루션 에이지 리셋 솔루션</p>
-                </Link>
-              </li>
-              <li className="board-row">
-                <Link href="/promotion/3" className="col-list">
-                  <div className="img-box">
-                    <Image src={"/images/sub/img-promo-demo03.jpg"} alt="" width={440} height={440} quality={90} />
-                  </div>
-                  <p className="txt">11월 금손 어벤져스</p>
-                </Link>
-              </li>
-              <li className="board-row">
-                <Link href="/promotion/4" className="col-list">
-                  <div className="img-box">
-                    <Image src={"/images/sub/img-promo-demo01.jpg"} alt="" width={440} height={440} quality={90} />
-                  </div>
-                  <p className="txt">11월 금손 어벤져스</p>
-                </Link>
-              </li>
-              <li className="board-row">
-                <Link href="/promotion/5" className="col-list">
-                  <div className="img-box">
-                    <Image src={"/images/sub/img-promo-demo02.jpg"} alt="" width={440} height={440} quality={90} />
-                  </div>
-                  <p className="txt">11월 금손 어벤져스</p>
-                </Link>
-              </li>
-              <li className="board-row">
-                <Link href="/promotion/6" className="col-list">
-                  <div className="img-box">
-                    <Image src={"/images/sub/img-promo-demo03.jpg"} alt="" width={440} height={440} quality={90} />
-                  </div>
-                  <p className="txt">11월 금손 어벤져스</p>
-                </Link>
-              </li>
+              {boardList.map((item) => (
+                <li key={item.seq} className="board-row">
+                  <Link href={`${pathname}/${item.seq}`} className="col-list">
+                    <div className="img-box">
+                      {item.thumbnail ? (() => {
+                        const imageUrl = convertImageUrl(item.thumbnail);
+                        return imageUrl ? (
+                          <img
+                            src={imageUrl}
+                            alt={item.title}
+                            width={440}
+                            height={440}
+                            style={{
+                              objectFit: 'cover',
+                              width: '100%',
+                              height: '100%',
+                            }}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div style={{ width: 440, height: 440, backgroundColor: '#f0f0f0' }} />
+                        );
+                      })() : (
+                        <div style={{ width: 440, height: 440, backgroundColor: '#f0f0f0' }} />
+                      )}
+                    </div>
+                    <p className="txt">{item.title}</p>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
+          )}
 
-          <div className="pagination-wrap">
-            <div className="prev-wrap">
-              {/* 더이상 페이지 없을 때 disabled 클래스 */}
-              <button className="prev more disabled"></button>
-              <button className="prev"></button>
-            </div>
-            <div className="num-wrap">
-              <button className="num active">1</button>
-              <button className="num">2</button>
-              <button className="num">3</button>
-            </div>
-            <div className="next-wrap">
-              <button className="prev more"></button>
-              <button className="prev"></button>
-            </div>
-          </div>
+          {!isLoading && pagination.total > 0 && (
+            <Pagination
+              pagination={pagination}
+              basePath={pathname}
+              searchParams={currentSearch ? { search: currentSearch } : {}}
+            />
+          )}
         </div>
       </div>
     </>

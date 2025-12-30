@@ -1,14 +1,14 @@
 'use client';
 
 // hooks
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDevice } from '@/hooks/useDevice';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLenis } from '@/provider/lenisProvider';
-
+import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 // plugin
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -16,34 +16,51 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
+// API & Utils
+import { getBoardList, BoardData } from '@/lib/api/board';
+import Pagination from '@/components/common/Pagination';
 
-const columnData = [
-  {
-    id: 1,
-    title: '브라이트아이즈란 무엇인가?',
-    txt: <>피곤하지 않아도 “요즘 피곤해 보여요”라는 말을 자주 듣는다면, 그림자형 다크서클이 원인일 수 있습니다. 특히 눈밑꺼짐과 지방 돌출이 만들어내는 단차 때문에 조명 아래서 그림자가 생기면, 실제보다 더 피곤하고 예민해 보이는 인상을 주죠. 오늘은 수술 없이도 개선 가능한 브라이트아이즈(눈밑 전용 제품) 시술을 대해 살펴볼게요.</>,
-    image: '/images/sub/img-column-detail-demo.jpg',
-  },
-  {
-    id: 2,
-    title: '브라이트아이즈란 무엇인가?',
-    txt: <>피곤하지 않아도 “요즘 피곤해 보여요”라는 말을 자주 듣는다면, 그림자형 다크서클이 원인일 수 있습니다. 특히 눈밑꺼짐과 지방 돌출이 만들어내는 단차 때문에 조명 아래서 그림자가 생기면, 실제보다 더 피곤하고 예민해 보이는 인상을 주죠. 오늘은 수술 없이도 개선 가능한 브라이트아이즈(눈밑 전용 제품) 시술을 대해 살펴볼게요.</>,
-    image: '/images/sub/img-column-detail-demo.jpg',
-  },
-  {
-    id: 3,
-    title: '브라이트아이즈란 무엇인가?',
-    txt: <>피곤하지 않아도 “요즘 피곤해 보여요”라는 말을 자주 듣는다면, 그림자형 다크서클이 원인일 수 있습니다. 특히 눈밑꺼짐과 지방 돌출이 만들어내는 단차 때문에 조명 아래서 그림자가 생기면, 실제보다 더 피곤하고 예민해 보이는 인상을 주죠. 오늘은 수술 없이도 개선 가능한 브라이트아이즈(눈밑 전용 제품) 시술을 대해 살펴볼게요.</>,
-    image: '/images/sub/img-column-detail-demo.jpg',
-  },
-];
+// const columnData = [
+//   {
+//     id: 1,
+//     title: '브라이트아이즈란 무엇인가?',
+//     txt: <>피곤하지 않아도 “요즘 피곤해 보여요”라는 말을 자주 듣는다면, 그림자형 다크서클이 원인일 수 있습니다. 특히 눈밑꺼짐과 지방 돌출이 만들어내는 단차 때문에 조명 아래서 그림자가 생기면, 실제보다 더 피곤하고 예민해 보이는 인상을 주죠. 오늘은 수술 없이도 개선 가능한 브라이트아이즈(눈밑 전용 제품) 시술을 대해 살펴볼게요.</>,
+//     image: '/images/sub/img-column-detail-demo.jpg',
+//   },
+//   {
+//     id: 2,
+//     title: '브라이트아이즈란 무엇인가?',
+//     txt: <>피곤하지 않아도 “요즘 피곤해 보여요”라는 말을 자주 듣는다면, 그림자형 다크서클이 원인일 수 있습니다. 특히 눈밑꺼짐과 지방 돌출이 만들어내는 단차 때문에 조명 아래서 그림자가 생기면, 실제보다 더 피곤하고 예민해 보이는 인상을 주죠. 오늘은 수술 없이도 개선 가능한 브라이트아이즈(눈밑 전용 제품) 시술을 대해 살펴볼게요.</>,
+//     image: '/images/sub/img-column-detail-demo.jpg',
+//   },
+//   {
+//     id: 3,
+//     title: '브라이트아이즈란 무엇인가?',
+//     txt: <>피곤하지 않아도 “요즘 피곤해 보여요”라는 말을 자주 듣는다면, 그림자형 다크서클이 원인일 수 있습니다. 특히 눈밑꺼짐과 지방 돌출이 만들어내는 단차 때문에 조명 아래서 그림자가 생기면, 실제보다 더 피곤하고 예민해 보이는 인상을 주죠. 오늘은 수술 없이도 개선 가능한 브라이트아이즈(눈밑 전용 제품) 시술을 대해 살펴볼게요.</>,
+//     image: '/images/sub/img-column-detail-demo.jpg',
+//   },
+// ];
 
 export default function ColumnPage() {
   const isDevice = useDevice();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  
+  const [boardList, setBoardList] = useState<BoardData[]>([]);
+  const [totalCount, setTotalCount] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
+  const [searchKeyword, setSearchKeyword] = useState('');
+  const [pagination, setPagination] = useState({
+    page: 1,
+    total: 0,
+    itemsPerPage: 10,
+    pagingLimit: 10,
+  });
 
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const tocRef = useRef<HTMLDivElement>(null);
+  // URL에서 쿼리 파라미터 읽기
+  const currentPage = parseInt(searchParams.get('page') || '1', 10);
+  const currentSearch = searchParams.get('search') || '';
 
   // Aos
   useEffect(() => {
@@ -53,18 +70,75 @@ export default function ColumnPage() {
     });
   }, []);
 
-  const lenis = useLenis();
+// 컬럼 목록 조회
+useEffect(() => {
+  const fetchColumns = async () => {
+    setIsLoading(true);
+    try {
+      const response = await getBoardList({
+        code: 'COLUMN',
+        page: currentPage,
+        itemsPerPage: 10,
+        pagingLimit: 10,
+        search: currentSearch || '',
+      });
 
-  const scrollToTab = (index: number) => {
-    const el = document.getElementById(`tab-${index}`);
-    if (!el || !lenis) return;
+      if (response.success && response.data) {
+        setBoardList(response.data.items);
+        setTotalCount(response.data.pagination.total);
+        setPagination(response.data.pagination);
+      } else {
+        console.error('컬럼 목록 조회 실패:', response.message);
+        setBoardList([]);
+        setTotalCount(0);
+      }
+    } catch (error) {
+      console.error('컬럼 목록 조회 오류:', error);
+      setBoardList([]);
+      setTotalCount(0);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
-    setActiveIndex(index);
+  fetchColumns();
+}, [currentPage, currentSearch]);
 
-    lenis.scrollTo(el, {
-      duration: 1.2,
-      easing: (t) => 1 - Math.pow(1 - t, 3),
-    });
+// 검색 핸들러
+const handleSearch = (e: React.FormEvent) => {
+  e.preventDefault();
+  const params = new URLSearchParams(searchParams.toString());
+  if (searchKeyword.trim()) {
+    params.set('search', searchKeyword.trim());
+  } else {
+    params.delete('search');
+  }
+  params.set('page', '1'); // 검색 시 첫 페이지로 이동
+  router.push(`${pathname}?${params.toString()}`);
+};
+
+// 검색어 입력 핸들러
+const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  setSearchKeyword(e.target.value);
+};
+
+    // Enter 키 처리
+    const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+      if (e.key === 'Enter') {
+        handleSearch(e);
+      }
+    };
+
+  // 날짜 포맷팅
+  const formatDate = (dateString?: string) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
+  };
+
+  // 번호 계산 (전체 개수에서 역순으로)
+  const getRowNumber = (index: number) => {
+    return totalCount - (currentPage - 1) * pagination.itemsPerPage - index;
   };
 
   return (
@@ -102,65 +176,56 @@ export default function ColumnPage() {
         <div className="content">
           <div className="board-top">
             <p className="total-count">
-              총 <span>3</span>건
+            총 <span>{totalCount}</span>건
             </p>
 
-            <div className="search-wrap">
-              <input type="text" className="search-input" placeholder="검색어를 입력해주세요" />
-              <button type="button" className="search-btn"></button>
-            </div>
+            <form className="search-wrap" onSubmit={handleSearch}>
+              <input
+                type="text"
+                className="search-input"
+                placeholder="검색어를 입력해주세요"
+                value={searchKeyword}
+                onChange={handleSearchChange}
+                onKeyPress={handleKeyPress}
+              />
+              <button type="submit" className="search-btn"></button>
+            </form>
           </div>
 
           {/* list */}
-          <div className="board-wrap">
-            <ul className="board-body">
-              <li className="board-row">
-                <span className="col-num">3</span>
-                <Link href="/column/3" className="col-title">
-                  제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
-                  들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
-                  들어갑니다. 제목이 들어갑니다.
-                </Link>
-                <span className="col-date">2025.11.10</span>
-              </li>
+          {isLoading ? (
+            <div className="board-wrap">
+              <p>로딩 중...</p>
+              </div>
+          ) : boardList.length === 0 ? (
+            <div className="board-wrap">
+              <p>등록된 칼럼이 없습니다.</p>
+              </div>
+          ) : (
+            <div className="board-wrap">
+              <ul className="board-body">
+                {boardList.map((item, index) => (
+                  <li key={item.seq} className="board-row">
+                    <span className="col-num">{getRowNumber(index)}</span>
+                    <Link href={`${pathname}/${item.seq}`} className="col-title">
+                      {item.title}
+                    </Link>
+                    <span className="col-date">
+                      {formatDate(item.etc10 || item.createdAt)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              </div>
+          )}
 
-              <li className="board-row">
-                <span className="col-num">2</span>
-                <Link href="/column/2" className="col-title">
-                  제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
-                  들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
-                  들어갑니다. 제목이 들어갑니다.
-                </Link>
-                <span className="col-date">2025.11.10</span>
-              </li>
-
-              <li className="board-row">
-                <span className="col-num">1</span>
-                <Link href="/column/1" className="col-title">
-                  제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
-                  들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이 들어갑니다. 제목이
-                  들어갑니다. 제목이 들어갑니다.
-                </Link>
-                <span className="col-date">2025.11.10</span>
-              </li>
-            </ul>
-          </div>
-          <div className="pagination-wrap">
-            <div className="prev-wrap">
-              {/* 더이상 페이지 없을 때 disabled 클래스 */}
-              <button className="prev more disabled"></button>
-              <button className="prev"></button>
-            </div>
-            <div className="num-wrap">
-              <button className="num active">1</button>
-              <button className="num">2</button>
-              <button className="num">3</button>
-            </div>
-            <div className="next-wrap">
-              <button className="prev more"></button>
-              <button className="prev"></button>
-            </div>
-          </div>
+          {!isLoading && pagination.total > 0 && (
+            <Pagination
+              pagination={pagination}
+              basePath={pathname}
+              searchParams={currentSearch ? { search: currentSearch } : {}}
+            />
+          )}
         </div>
       </div>
     </>

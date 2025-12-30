@@ -27,6 +27,22 @@ export default function Footer() {
   const [isScroll, setIsScroll] = useState(true);
   const lastScroll = useRef(0);
 
+  // footer-fixed-menu 폼 상태
+  const [fixedFormData, setFixedFormData] = useState({
+    name: '',
+    phone: '',
+    agree: false,
+  });
+
+  // quick-card 폼 상태
+  const [quickFormData, setQuickFormData] = useState({
+    name: '',
+    phone: '',
+    agree: false,
+  });
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   // 개인정보처리방침 불러오기
   const setPrivacyOpen = useSetAtom(privacyModalAtom);
 
@@ -40,6 +56,108 @@ export default function Footer() {
   const setPaymentOpen = useSetAtom(paymentModalAtom);
 
   const pathname = usePathname();
+
+  // 연락처 하이픈 형식으로 변환
+  const formatPhoneNumber = (phone) => {
+    const numbers = phone.replace(/[^0-9]/g, '');
+    if (numbers.length <= 3) return numbers;
+    if (numbers.length <= 7)
+      return `${numbers.slice(0, 3)}-${numbers.slice(3)}`;
+    return `${numbers.slice(0, 3)}-${numbers.slice(3, 7)}-${numbers.slice(7, 11)}`;
+  };
+
+  // footer-fixed-menu 폼 제출
+  const handleFixedFormSubmit = async () => {
+    if (!fixedFormData.agree) {
+      alert('개인정보 수집·이용 및 활용에 동의해주세요.');
+      return;
+    }
+
+    if (!fixedFormData.name.trim()) {
+      alert('이름을 입력해주세요.');
+      return;
+    }
+
+    if (!fixedFormData.phone.trim() || fixedFormData.phone.length < 10) {
+      alert('올바른 연락처를 입력해주세요.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const formattedPhone = formatPhoneNumber(fixedFormData.phone);
+      const referrer = typeof window !== 'undefined' ? document.referrer || '' : '';
+      const device = isDevice || 'unknown';
+      
+      const response = await submitForm({
+        code: 'QUICK',
+        name: fixedFormData.name.trim(),
+        hp: formattedPhone,
+        title: '빠른 상담 신청',
+        etc1: referrer,
+        etc2: device,
+      });
+
+      if (response.success) {
+        alert('상담 신청이 완료되었습니다. 빠른 시일 내에 연락드리겠습니다.');
+        setFixedFormData({ name: '', phone: '', agree: false });
+      } else {
+        alert(response.message || '상담 신청에 실패했습니다.');
+      }
+    } catch (error) {
+      console.error('상담 신청 오류:', error);
+      alert('상담 신청 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // quick-card 폼 제출
+  const handleQuickFormSubmit = async () => {
+    if (!quickFormData.agree) {
+      alert('개인정보 수집·이용 및 활용에 동의해주세요.');
+      return;
+    }
+
+    if (!quickFormData.name.trim()) {
+      alert('이름을 입력해주세요.');
+      return;
+    }
+
+    if (!quickFormData.phone.trim() || quickFormData.phone.length < 10) {
+      alert('올바른 연락처를 입력해주세요.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const formattedPhone = formatPhoneNumber(quickFormData.phone);
+      const referrer = typeof window !== 'undefined' ? document.referrer || '' : '';
+      const device = isDevice || 'unknown';
+      
+      const response = await submitForm({
+        code: 'QUICK',
+        name: quickFormData.name.trim(),
+        hp: formattedPhone,
+        title: '빠른 상담 신청',
+        etc1: referrer,
+        etc2: device,
+      });
+
+      if (response.success) {
+        alert('상담 신청이 완료되었습니다. 빠른 시일 내에 연락드리겠습니다.');
+        setQuickFormData({ name: '', phone: '', agree: false });
+        setIsClose(true); // 카드 닫기
+      } else {
+        alert(response.message || '상담 신청에 실패했습니다.');
+      }
+    } catch (error) {
+      console.error('상담 신청 오류:', error);
+      alert('상담 신청 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -148,23 +266,60 @@ export default function Footer() {
       </footer>
 
       <div className={`footer-fixed-menu ${isScroll ? 'scroll-down' : ''}`}>
-        <div className="inp-con">
+      <form
+          className="inp-con"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            await handleFixedFormSubmit();
+          }}
+        >
           <div className="inp-wrap name">
-            <label htmlFor="name"></label>
-            <input type="text" id="name" name="name" placeholder="이름" />
+          <label htmlFor="fixed-name"></label>
+            <input
+              type="text"
+              id="fixed-name"
+              name="name"
+              placeholder="이름"
+              value={fixedFormData.name}
+              onChange={(e) =>
+                setFixedFormData({ ...fixedFormData, name: e.target.value })
+              }
+              required
+            />
           </div>
           <div className="inp-wrap phone">
-            <label htmlFor="phone"></label>
-            <input type="tel" id="phone" name="phone" placeholder="연락처" />
+          <label htmlFor="fixed-phone"></label>
+            <input
+              type="tel"
+              id="fixed-phone"
+              name="phone"
+              placeholder="연락처"
+              value={fixedFormData.phone}
+              onChange={(e) => {
+                const value = e.target.value.replace(/[^0-9]/g, '');
+                setFixedFormData({ ...fixedFormData, phone: value });
+              }}
+              maxLength={11}
+              required
+            />
           </div>
-          <button className="agree-btn">
-            <span>상담 신청</span>
+          <button type="submit" className="agree-btn" disabled={isSubmitting}>
+            <span>{isSubmitting ? '처리 중...' : '상담 신청'}</span>
           </button>
-        </div>
+          </form>
         <div className="inp-agree">
           <div className="inp-wrap agree">
-            <input type="checkbox" id="agree" name="agree" required />
-            <label htmlFor="agree">
+          <input
+              type="checkbox"
+              id="fixed-agree"
+              name="agree"
+              checked={fixedFormData.agree}
+              onChange={(e) =>
+                setFixedFormData({ ...fixedFormData, agree: e.target.checked })
+              }
+              required
+            />
+            <label htmlFor="fixed-agree">
               <span>[필수] 개인정보 수집·이용 및 활용에 동의합니다</span>
             </label>
           </div>
@@ -217,25 +372,73 @@ export default function Footer() {
             <div className="card back"></div>
             <div className="card inner">
               <div className="tit">금손닥터에게 빠른 상담하기</div>
-              <div className="inp-con">
+              <form
+                className="inp-con"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  await handleQuickFormSubmit();
+                }}
+              >
                 <div className="inp-wrap name">
-                  <label htmlFor="name"></label>
-                  <input type="text" id="name" name="name" placeholder="이름" />
+                <label htmlFor="quick-name"></label>
+                  <input
+                    type="text"
+                    id="quick-name"
+                    name="name"
+                    placeholder="이름"
+                    value={quickFormData.name}
+                    onChange={(e) =>
+                      setQuickFormData({ ...quickFormData, name: e.target.value })
+                    }
+                    required
+                  />
                 </div>
                 <div className="inp-wrap phone">
-                  <label htmlFor="phone"></label>
-                  <input type="tel" id="phone" name="phone" placeholder="연락처" />
+                <label htmlFor="quick-phone"></label>
+                  <input
+                    type="tel"
+                    id="quick-phone"
+                    name="hp"
+                    placeholder="연락처"
+                    value={quickFormData.phone}
+                    onChange={(e) => {
+                      // 숫자만 입력 허용
+                      const value = e.target.value.replace(/[^0-9]/g, '');
+                      setQuickFormData({ ...quickFormData, phone: value });
+                    }}
+                    maxLength={11}
+                    required
+                  />
                 </div>
-              </div>
+                </form>
               <div className="inp-agree">
                 <div className="inp-wrap agree">
-                  <input type="checkbox" id="agree" name="agree" required />
-                  <label htmlFor="agree">
+                <input
+                    type="checkbox"
+                    id="quick-agree"
+                    name="agree"
+                    checked={quickFormData.agree}
+                    onChange={(e) =>
+                      setQuickFormData({
+                        ...quickFormData,
+                        agree: e.target.checked,
+                      })
+                    }
+                    required
+                  />
+                  <label htmlFor="quick-agree">
                     <span>[필수] 개인정보 수집·이용 및 활용에 동의합니다</span>
                   </label>
                 </div>
               </div>
-              <button className="txt">빠른 상담신청</button>
+              <button
+                type="button"
+                className="txt"
+                onClick={handleQuickFormSubmit}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? '처리 중...' : '빠른 상담신청'}
+              </button>
             </div>
             <div className="card front"></div>
           </div>
