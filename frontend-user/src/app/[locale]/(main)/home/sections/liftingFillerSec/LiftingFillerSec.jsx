@@ -280,7 +280,7 @@ export default function LiftingFillerSec() {
                 <Image className="only-pc" src="/images/common/img-txt-arrow.svg" alt="" fill quality={90} />
                 <Image
                   className="only-mob"
-                  src="/images/common/img-txt-arrow-mob.svg"
+                  src="/images/common/img-txt-arrow-white-mob.svg"
                   alt=""
                   fill quality={90} />
               </div>
@@ -295,7 +295,7 @@ export default function LiftingFillerSec() {
                   fill quality={90} />
                 <Image
                   className="only-mob"
-                  src="/images/common/img-txt-arrow-mob.svg"
+                  src="/images/common/img-txt-arrow-white-mob.svg"
                   alt=""
                   fill quality={90} />
               </div>
@@ -310,7 +310,7 @@ export default function LiftingFillerSec() {
                   fill quality={90} />
                 <Image
                   className="only-mob"
-                  src="/images/common/img-txt-arrow-mob.svg"
+                  src="/images/common/img-txt-arrow-white-mob.svg"
                   alt=""
                   fill quality={90} />
               </div>
@@ -325,7 +325,7 @@ export default function LiftingFillerSec() {
                   fill quality={90} />
                 <Image
                   className="only-mob"
-                  src="/images/common/img-txt-arrow-mob.svg"
+                  src="/images/common/img-txt-arrow-white-mob.svg"
                   alt=""
                   fill quality={90} />
               </div>
