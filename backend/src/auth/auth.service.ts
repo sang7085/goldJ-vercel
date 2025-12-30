@@ -194,7 +194,12 @@ export class AuthService {
     const { provider, providerId, email, name, hp } = socialUser;
 
     // 소셜 로그인 사용자 찾기
-    let user = await this.userService.findBySocialId(provider, providerId);
+    let user: Omit<User, 'pwd'> | null = null;
+    const foundUser = await this.userService.findBySocialId(provider, providerId);
+    if (foundUser) {
+      const { pwd, ...userWithoutPwd } = foundUser;
+      user = userWithoutPwd;
+    }
 
     if (!user) {
       // 신규 사용자인 경우 회원가입 처리
@@ -204,10 +209,12 @@ export class AuthService {
         if (existingUserByEmail) {
           // 이미 같은 이메일로 가입된 사용자가 있는 경우
           // 소셜 로그인 정보를 연결
-          user = await this.userService.update(existingUserByEmail.seq, {
+          const updatedUser = await this.userService.update(existingUserByEmail.seq, {
             provider,
             providerId,
           });
+          const { pwd, ...userWithoutPwd } = updatedUser;
+          user = userWithoutPwd;
         }
       }
 
