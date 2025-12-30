@@ -211,7 +211,12 @@ export default function Header() {
             >
               <button className="lang-box">
                 <div className="img-box">
-                  <Image src={`/images/icons/icon-lang-${currentLocale}.svg`} alt="" fill quality={90}></Image>
+                  <Image
+                    src={`/images/icons/icon-lang-${currentLocale}.svg`}
+                    alt=""
+                    fill
+                    quality={90}
+                  ></Image>
                 </div>
                 <div className="lang-btn">{localeTextMatcher(currentLocale)}</div>
               </button>
@@ -246,7 +251,11 @@ export default function Header() {
             >
               <div className="img-box">
                 <Image
-                  src={isAuthenticated ? '/images/icons/icon-logout.svg' : '/images/icons/icon-mypage.svg'}
+                  src={
+                    isAuthenticated
+                      ? '/images/icons/icon-logout.svg'
+                      : '/images/icons/icon-mypage.svg'
+                  }
                   alt={isAuthenticated ? '로그아웃' : '마이페이지'}
                   fill
                   quality={90}
@@ -285,9 +294,49 @@ export default function Header() {
             )}
           </div>
           <div className="promo-box">
-            <Link href={'/ko/promotion'} className="primary-btn">
+            <Swiper
+              modules={[Navigation, Autoplay]}
+              slidesPerView={1}
+              loop
+              autoplay={{
+                delay: 3000,
+                disableOnInteraction: false,
+              }}
+              navigation={{
+                prevEl: '.btn.prev',
+                nextEl: '.btn.next',
+              }}
+            >
+              <SwiperSlide className="promo-list">
+                <Link href={'#'}>
+                  <Image
+                    src={'/images/common/img-head-promo01-mob.jpg'}
+                    alt=""
+                    width={284}
+                    height={100}
+                    quality={90}
+                  />
+                </Link>
+              </SwiperSlide>
+              <SwiperSlide className="promo-list">
+                <Link href={'#'}>
+                  <Image
+                    src={'/images/common/img-head-promo02-mob.jpg'}
+                    alt=""
+                    width={284}
+                    height={100}
+                    quality={90}
+                  />
+                </Link>
+              </SwiperSlide>
+              <div className="btn-wrap">
+                <div className="btn prev"></div>
+                <div className="btn next"></div>
+              </div>
+            </Swiper>
+            {/* <Link href={'/ko/promotion'} className="primary-btn">
               <span>PROMOTION</span>
-            </Link>
+            </Link> */}
           </div>
           <div className="menu-wrap">
             {menus.map((menu, i) => (
@@ -374,7 +423,12 @@ export default function Header() {
           >
             <button className="lang-box">
               <div className="img-box">
-                <Image src={`/images/icons/icon-lang-${currentLocale}.svg`} alt="" fill quality={90}></Image>
+                <Image
+                  src={`/images/icons/icon-lang-${currentLocale}.svg`}
+                  alt=""
+                  fill
+                  quality={90}
+                ></Image>
               </div>
               <div className="lang-btn">{localeTextMatcher(currentLocale)}</div>
             </button>
@@ -410,7 +464,11 @@ export default function Header() {
           >
             <div className="img-box">
               <Image
-                src={isAuthenticated ? '/images/icons/icon-logout.svg' : '/images/icons/icon-mypage.svg'}
+                src={
+                  isAuthenticated
+                    ? '/images/icons/icon-logout.svg'
+                    : '/images/icons/icon-mypage.svg'
+                }
                 alt={isAuthenticated ? '로그아웃' : '마이페이지'}
                 fill
               />
