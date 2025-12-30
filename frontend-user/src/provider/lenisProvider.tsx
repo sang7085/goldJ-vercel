@@ -196,7 +196,7 @@ export default function LenisProvider({ children, options }: LenisProviderProps)
     //     document.documentElement.style.overflow = '';
     //     document.body.style.overflow = '';
     //   }
-    // }, [isAnyModalOpen, lenis]);
+    // }, [isAnyModalOpen, lenis]);;
 
   // 부드러운 스크롤 헬퍼 함수
   const smoothScrollTo = (target: ScrollTarget, opts?: Partial<LenisConstructorOptions>) => {
