@@ -4,7 +4,7 @@
 import HandsSwiper from '@/components/sub/HandsSwiper/page';
 import SubCardSection from '@/components/sub/SubCardSection/page';
 import CoreValueSection from '@/components/sub/CoreValueSection/page';
-import SubReview from '@/components/common/SubReview';
+
 
 // hooks
 import { useEffect, useRef, useState } from 'react';
@@ -198,8 +198,8 @@ export default function CustomSkinBoosterPage() {
         </div>
         <div className="content" data-aos="fade-up">
           <div className="img-box">
-            <Image className="only-pc" src={'/images/sub/img-sub-intro-custom-skinbooster01.png'} alt="" width={1440} height={360} quality={90}/>
-            <Image className="only-mob" src={'/images/sub/img-sub-intro-custom-skinbooster01-mob.png'} alt="" width={332} height={414} quality={90}/>
+            <Image className="only-pc" src={'/images/sub/img-sub-intro-custom-skinbooster01.png'} alt="" width={1440} height={360}/>
+            <Image className="only-mob" src={'/images/sub/img-sub-intro-custom-skinbooster01-mob.png'} alt="" width={332} height={414}/>
           </div>
         </div>
       </div>
@@ -232,7 +232,7 @@ export default function CustomSkinBoosterPage() {
             </div>
             <div className="pentagon-wrap">
               <div className="img-box">
-                <Image src={'/images/sub/img-pentagon.png'} alt="" width={396} height={360} quality={90}/>
+                <Image src={'/images/sub/img-pentagon.png'} alt="" width={396} height={360}/>
               </div>
               <div className="path-wrap">
                 <div className="path"></div>
@@ -258,7 +258,7 @@ export default function CustomSkinBoosterPage() {
               {equipData.map((item, idx) => (
                 <SwiperSlide key={idx}>
                   <div className="img-box">
-                    <Image src={item.img} alt={item.btn} width={400} height={310} quality={90} />
+                    <Image src={item.img} alt={item.btn} width={400} height={310} />
                   </div>
                   <div className="info-box">
                     <div className="tit">{item.btn}</div>
@@ -279,7 +279,7 @@ export default function CustomSkinBoosterPage() {
       <div className="custom-skin-banner">
         <div className="content" data-aos="fade-up">
           <div className="img-box">
-            <Image src={'/images/sub/img-skin-booster-dropper.png'} alt="" width={375} height={272} quality={90}/>  
+            <Image src={'/images/sub/img-skin-booster-dropper.png'} alt="" width={375} height={272}/>  
           </div>
           <div className="left-box">
             <div className="tit-wrap">
@@ -310,7 +310,7 @@ export default function CustomSkinBoosterPage() {
         <div className="content" data-aos="fade-up">
           <div className="step-list">
             <div className="img-box">
-              <Image src={'/images/sub/icon-skin-step01.svg'} alt="" width={150} height={150} quality={90}/>  
+              <Image src={'/images/sub/icon-skin-step01.svg'} alt="" width={150} height={150}/>  
             </div>
             <div className="tit-wrap">
               <div className="tit">Precision Layer</div>
@@ -324,7 +324,7 @@ export default function CustomSkinBoosterPage() {
           </div>
           <div className="step-list">
             <div className="img-box">
-              <Image src={'/images/sub/icon-skin-step02.svg'} alt="" width={150} height={150} quality={90}/>  
+              <Image src={'/images/sub/icon-skin-step02.svg'} alt="" width={150} height={150}/>  
             </div>
             <div className="tit-wrap">
               <div className="tit">Solution Mapping</div>
@@ -338,7 +338,7 @@ export default function CustomSkinBoosterPage() {
           </div>
           <div className="step-list">
             <div className="img-box">
-              <Image src={'/images/sub/icon-skin-step03.svg'} alt="" width={150} height={150} quality={90}/>  
+              <Image src={'/images/sub/icon-skin-step03.svg'} alt="" width={150} height={150}/>  
             </div>
             <div className="tit-wrap">
               <div className="tit">Optimal Blending</div>
@@ -384,7 +384,108 @@ export default function CustomSkinBoosterPage() {
       </div>
       {/* coreValue section end */}
       {/* review section start */}
-      <SubReview category="피부교정" />
+      <div className="tit-sec review-section">
+        <div className="tit-wrap" data-aos="fade-up">
+          <div className="sub-tit">Before & After</div>
+        </div>
+        <div className="content" data-aos="fade-up">
+          <Swiper className="review-swiper" slidesPerView={'auto'}>
+            <SwiperSlide className="review-list login">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+          </Swiper>
+          <Link href={"/ko/review"} className="primary-btn big center">
+            <span>비포 & 애프터 전체보기</span>
+          </Link>
+        </div>
+      </div>
       {/* review section end */}
     </>
   );

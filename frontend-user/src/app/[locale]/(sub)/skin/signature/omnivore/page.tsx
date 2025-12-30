@@ -4,7 +4,6 @@
 import SubCardSection from '@/components/sub/SubCardSection/page';
 import HandsSwiper from '@/components/sub/HandsSwiper/page';
 import CoreValueSection from '@/components/sub/CoreValueSection/page';
-import SubReview from '@/components/common/SubReview';
 
 // hooks
 import { useEffect, useRef, useState } from 'react';
@@ -230,7 +229,7 @@ export default function OmnivorePage() {
           </div>
         </div>
         <div className="condition-bg">
-          <Image src={'/images/sub/img-sub-condition-bg.png'} alt="" width={640} height={610} quality={90} />
+          <Image src={'/images/sub/img-sub-condition-bg.png'} alt="" width={640} height={610} />
         </div>
       </div>
       {/* skin condition end */}
@@ -257,7 +256,7 @@ export default function OmnivorePage() {
               <div className="sub-tit">Acne Omnivore</div>
               <div className="tit">여드름 옴니보어 프로그램</div>
               <div className="hide-box">
-                <Image src={'/images/sub/img-receipt-mob01.jpg'} alt="" width={220} height={245} quality={90} />
+                <Image src={'/images/sub/img-receipt-mob01.jpg'} alt="" width={220} height={245} />
               </div>
               <div className="info-txt">
                 <div className="txt color-shadow">
@@ -309,7 +308,7 @@ export default function OmnivorePage() {
           </div>
           <div className="right-box" data-aos="fade-up">
             <div className="img-box">
-              <Image src={'/images/sub/img-receipt01.jpg'} alt="" width={588} height={656} quality={90} />
+              <Image src={'/images/sub/img-receipt01.jpg'} alt="" width={588} height={656} />
             </div>
           </div>
         </div>
@@ -319,7 +318,7 @@ export default function OmnivorePage() {
               <div className="sub-tit">Premium Omnivore</div>
               <div className="tit">프리미엄 옴니보어</div>
               <div className="hide-box">
-                <Image src={'/images/sub/img-receipt-mob02.jpg'} alt="" width={220} height={245} quality={90} />
+                <Image src={'/images/sub/img-receipt-mob02.jpg'} alt="" width={220} height={245} />
               </div>
               <div className="info-txt">
                 <div className="txt color-shadow">
@@ -369,7 +368,7 @@ export default function OmnivorePage() {
           </div>
           <div className="right-box" data-aos="fade-up">
             <div className="img-box">
-              <Image src={'/images/sub/img-receipt02.jpg'} alt="" width={588} height={656} quality={90} />
+              <Image src={'/images/sub/img-receipt02.jpg'} alt="" width={588} height={656} />
             </div>
           </div>
         </div>
@@ -391,12 +390,12 @@ export default function OmnivorePage() {
               </div>
             </div>
             <div className="img-box">
-              <Image src={'/images/sub/img-mark-vu-process.png'} alt="" width={588} height={212} quality={90} />
+              <Image src={'/images/sub/img-mark-vu-process.png'} alt="" width={588} height={212} />
             </div>
           </div>
           <div className="right-box" data-aos="fade-up">
             <div className="img-box">
-              <Image src={'/images/sub/img-mark-vu.png'} alt="" width={710} height={408} quality={90} />
+              <Image src={'/images/sub/img-mark-vu.png'} alt="" width={710} height={408} />
             </div>
           </div>
         </div>
@@ -462,8 +461,108 @@ export default function OmnivorePage() {
       </div>
       {/* coreValue section end */}
       {/* review section start */}
-      <SubReview category="피부교정" />
-
+      <div className="tit-sec review-section">
+        <div className="tit-wrap" data-aos="fade-up">
+          <div className="sub-tit">Before & After</div>
+        </div>
+        <div className="content" data-aos="fade-up">
+          <Swiper className="review-swiper" slidesPerView={'auto'}>
+            <SwiperSlide className="review-list login">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+          </Swiper>
+          <Link href={"/ko/review"} className="primary-btn big center">
+            <span>비포 & 애프터 전체보기</span>
+          </Link>
+        </div>
+      </div>
       {/* review section end */}
     </>
   );

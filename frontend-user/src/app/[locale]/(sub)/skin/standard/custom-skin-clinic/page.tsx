@@ -3,7 +3,6 @@
 // component
 import HandsSwiper from '@/components/sub/HandsSwiper/page';
 import CoreValueSection from '@/components/sub/CoreValueSection/page';
-import SubReview from '@/components/common/SubReview';
 
 // hooks
 import { useEffect, useRef, useState } from 'react';
@@ -439,7 +438,7 @@ export default function CustomSkinClinicPage() {
             <div className="bubble txt opa-2">색소침착</div>
           </div>
           <div className="img-box">
-            <Image src={'/images/sub/img-bubble-intro01.png'} alt="" width={500} height={500} quality={90} />
+            <Image src={'/images/sub/img-bubble-intro01.png'} alt="" width={500} height={500} />
           </div>
         </div>
       </div>
@@ -453,18 +452,19 @@ export default function CustomSkinClinicPage() {
               <div className="tit">마크뷰(Mark-Vu) 촬영 시스템</div>
               <div className="info-txt">
                 <p className="txt">
-                  마크뷰(Mark-Vu) 촬영은 다양한 광원을 통해 피부 깊숙한 곳의 
-                  잠재 색소와 혈관 상태를 3차원적으로 분석하며 색소 치료의 성공률을 높입니다.
+                  마크뷰(Mark-Vu)는 모공·피지·색소·주름·피부결·수분·탄력 등 8가지 피부 지표를
+                  세밀하게 진단하여, 매 회차 피부의 변화를 데이터로 기록합니다. 이 데이터를 바탕으로
+                  피부 타입, 컨디션, 생활습관까지 고려한 1:1 커스터마이징 설계가 이뤄집니다.
                 </p>
               </div>
             </div>
             <div className="img-box">
-              <Image src={'/images/sub/img-mark-vu-process3.png'} alt="" width={588} height={212} quality={90} />
+              <Image src={'/images/sub/img-mark-vu-process3.png'} alt="" width={588} height={212} />
             </div>
           </div>
           <div className="right-box" data-aos="fade-up">
             <div className="img-box">
-              <Image src={'/images/sub/img-mark-vu.png'} alt="" width={710} height={408} quality={90} />
+              <Image src={'/images/sub/img-mark-vu.png'} alt="" width={710} height={408} />
             </div>
           </div>
         </div>
@@ -486,7 +486,7 @@ export default function CustomSkinClinicPage() {
             <div className="tab-img-box">
               {colorTabs.map((tab, i) => (
                 <div key={i} className={`img-box ${activeIndex === i ? 'active' : ''}`}>
-                  <Image src={tab.img} alt="" width={250} height={300} quality={90} />
+                  <Image src={tab.img} alt="" width={250} height={300} />
                 </div>
               ))}
             </div>
@@ -513,7 +513,7 @@ export default function CustomSkinClinicPage() {
             <div className="bg-wrap">
               {colorTabs.map((tab, i) => (
                 <div className={`bg ${activeIndex === i ? 'active' : ''}`} key={i}>
-                  <Image src={tab.bg} alt="" width={435} height={620} quality={90} />
+                  <Image src={tab.bg} alt="" width={435} height={620} />
                 </div>
               ))}
             </div>
@@ -574,7 +574,7 @@ export default function CustomSkinClinicPage() {
           </div>
           <div className="right-box" data-aos="fade-up">
             <div className="img-box">
-              <Image src={'/images/sub/img-color-process01.png'} alt="" width={344} height={344} quality={90} />
+              <Image src={'/images/sub/img-color-process01.png'} alt="" width={344} height={344} />
             </div>
             <div className="txt">
               
@@ -583,7 +583,7 @@ export default function CustomSkinClinicPage() {
               some time
             </div>
             <div className="img-box">
-              <Image src={'/images/sub/img-color-process02.png'} alt="" width={344} height={344} quality={90} />
+              <Image src={'/images/sub/img-color-process02.png'} alt="" width={344} height={344} />
             </div>
           </div>
         </div>
@@ -643,7 +643,7 @@ export default function CustomSkinClinicPage() {
               {equipData.map((item, idx) => (
                 <SwiperSlide key={idx}>
                   <div className="img-box">
-                    <Image src={item.img} alt={item.btn} width={400} height={310} quality={90} />
+                    <Image src={item.img} alt={item.btn} width={400} height={310} />
                   </div>
                   <div className="info-box">
                     <div className="tit">{item.btn}</div>
@@ -691,8 +691,108 @@ export default function CustomSkinClinicPage() {
       </div>
       {/* coreValue section end */}
       {/* review section start */}
-            <SubReview category="피부교정" />
-
+      <div className="tit-sec review-section">
+        <div className="tit-wrap" data-aos="fade-up">
+          <div className="sub-tit">Before & After</div>
+        </div>
+        <div className="content" data-aos="fade-up">
+          <Swiper className="review-swiper" slidesPerView={'auto'}>
+            <SwiperSlide className="review-list login">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+          </Swiper>
+          <Link href={"/ko/review"} className="primary-btn big center">
+            <span>비포 & 애프터 전체보기</span>
+          </Link>
+        </div>
+      </div>
       {/* review section end */}
     </>
   );

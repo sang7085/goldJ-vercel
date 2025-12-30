@@ -3,7 +3,6 @@
 // component
 import SubCardSection from '@/components/sub/SubCardSection/page';
 import CoreValueSection from '@/components/sub/CoreValueSection/page';
-import SubReview from '@/components/common/SubReview';
 
 // hooks
 import { useEffect, useRef, useState } from 'react';
@@ -371,7 +370,7 @@ export default function BrightEyesPage() {
             </div>
             <div className="process-list">
               <div className="img-box">
-                <Image src={'/images/sub/img-beneath02.jpg'} alt="" width={400} height={180} quality={90} />
+                <Image src={'/images/sub/img-beneath01.jpg'} alt="" width={400} height={180} quality={90} />
               </div>
               <div className="info-box">
                 <div className="tit">눈밑 꺼짐 2단계</div>
@@ -382,7 +381,7 @@ export default function BrightEyesPage() {
             </div>
             <div className="process-list">
               <div className="img-box">
-                <Image src={'/images/sub/img-beneath03.jpg'} alt="" width={400} height={180} quality={90} />
+                <Image src={'/images/sub/img-beneath01.jpg'} alt="" width={400} height={180} quality={90} />
               </div>
               <div className="info-box">
                 <div className="tit">눈밑 꺼짐 3단계</div>
@@ -592,8 +591,114 @@ export default function BrightEyesPage() {
       </div>
       {/* coreValue section end */}
       {/* review section start */}
-      <SubReview category="시그니처 필러" />
-
+      <div className="tit-sec review-section">
+        <div className="tit-wrap" data-aos="fade-up">
+          <div className="sub-tit">Before & After</div>
+        </div>
+        <div className="content" data-aos="fade-up">
+          <Swiper className="review-swiper" slidesPerView={'auto'}>
+            <SwiperSlide className="review-list login">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                      quality={90}
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                      quality={90}
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                      quality={90}
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                      quality={90}
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                      quality={90}
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                      quality={90}
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+          </Swiper>
+          <Link href={'/ko/review'} className="primary-btn big center">
+            <span>비포 & 애프터 전체보기</span>
+          </Link>
+        </div>
+      </div>
       {/* review section end */}
     </>
   );

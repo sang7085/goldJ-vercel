@@ -7,7 +7,6 @@ import HandsSwiper from '@/components/sub/HandsSwiper/page';
 import SubMaskSection from '@/components/sub/SubMaskSection/page';
 import SynergySwiper from '@/components/sub/SynergySwiper/page';
 import CoreValueSection from '@/components/sub/CoreValueSection/page';
-import SubReview from '@/components/common/SubReview';
 
 // hooks
 import { useEffect, useRef, useState } from 'react';
@@ -656,7 +655,7 @@ export default function BalanceLiftingPage() {
             <div className="tab-panel">
               {clockData.map((item, i) => (
                 <div key={i} className={`tab-list ${activeIndex === i ? 'active' : ''}`}>
-                  <Image src={item.img} alt="" width={393} height={393} quality={90} />
+                  <Image src={item.img} alt="" width={393} height={393} />
                 </div>
               ))}
             </div>
@@ -793,7 +792,7 @@ export default function BalanceLiftingPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-sub-process01.jpg'} alt="" width={1440} height={520} quality={90} />
+                <Image src={'/images/sub/img-sub-process01.jpg'} alt="" width={1440} height={520} />
               </div>
             </div>
           </>
@@ -811,7 +810,7 @@ export default function BalanceLiftingPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-sub-process-mob01.jpg'} alt="" width={333} height={220} quality={90} />
+                <Image src={'/images/sub/img-sub-process-mob01.jpg'} alt="" width={333} height={220} />
               </div>
             </div>
           </>
@@ -868,7 +867,7 @@ export default function BalanceLiftingPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} quality={90} />
+          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}
@@ -942,8 +941,108 @@ export default function BalanceLiftingPage() {
       </div>
       {/* coreValue section end */}
       {/* review section start */}
-      <SubReview category="에이지 리셋 솔루션" />
-
+      <div className="tit-sec review-section">
+        <div className="tit-wrap" data-aos="fade-up">
+          <div className="sub-tit">Before & After</div>
+        </div>
+        <div className="content" data-aos="fade-up">
+          <Swiper className="review-swiper" slidesPerView={'auto'}>
+            <SwiperSlide className="review-list login">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+          </Swiper>
+          <Link href={"/ko/review"} className="primary-btn big center">
+            <span>비포 & 애프터 전체보기</span>
+          </Link>
+        </div>
+      </div>
       {/* review section end */}
     </>
   );

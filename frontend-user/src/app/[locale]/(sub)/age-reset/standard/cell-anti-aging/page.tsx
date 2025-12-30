@@ -7,7 +7,6 @@ import HandsSwiper from '@/components/sub/HandsSwiper/page';
 import SubMaskSection from '@/components/sub/SubMaskSection/page';
 import SynergySwiper from '@/components/sub/SynergySwiper/page';
 import CoreValueSection from '@/components/sub/CoreValueSection/page';
-import SubReview from '@/components/common/SubReview';
 
 // hooks
 import { useEffect, useRef, useState } from 'react';
@@ -389,7 +388,7 @@ export default function CellAntiAginPage() {
           </div>
           <div className="clock-wrap">
             <div className="clock">
-              <Image src={"/images/sub/img-anti-clock-circle.png"} alt="" width={392} height={392} quality={90} />
+              <Image src={"/images/sub/img-anti-clock-circle.png"} alt="" width={392} height={392} />
               <div className="clock-hands">
                 <div className="hour-hand"></div>
                 <div className="minute-hand"></div>
@@ -437,8 +436,8 @@ export default function CellAntiAginPage() {
           <p className="txt">골드제이의원 셀 안티에이징은 재생에 필수적인 5가지 세포를 모두 함께 이식합니다.</p>
         </div>
         <div className="img-box">
-          <Image className="only-pc" src={"/images/sub/img-anti-process.png"} alt="" width={1366} height={300} quality={90} />
-          <Image className="only-mob" src={"/images/sub/img-anti-process-mob.png"} alt="" width={1366} height={300} quality={90} />
+          <Image className="only-pc" src={"/images/sub/img-anti-process.png"} alt="" width={1366} height={300} />
+          <Image className="only-mob" src={"/images/sub/img-anti-process-mob.png"} alt="" width={1366} height={300} />
         </div>
       </div>
       {/* anti process section end */}
@@ -474,7 +473,7 @@ export default function CellAntiAginPage() {
                 ))}
               </div>
               <div className="img-box">
-                <Image src={'/images/sub/img-sub-process08.jpg'} alt="" width={1440} height={520} quality={90} />
+                <Image src={'/images/sub/img-sub-process08.jpg'} alt="" width={1440} height={520} />
               </div>
             </div>
           </>
@@ -568,7 +567,7 @@ export default function CellAntiAginPage() {
           </div>
           <div className="right-box">
             <div className="img-box">
-              <Image src={'/images/sub/img-after-care.png'} alt="" width={600} height={600} quality={90} />
+              <Image src={'/images/sub/img-after-care.png'} alt="" width={600} height={600} />
             </div>
           </div>
         </div>
@@ -581,7 +580,7 @@ export default function CellAntiAginPage() {
             <div className="tit-wrap">
               <div className="tit">Gold J Heritage</div>
               <div className="img-box">
-                <Image src={'/images/sub/icon-heritage-type2.svg'} alt="" width={90} height={90} quality={90} />
+                <Image src={'/images/sub/icon-heritage-type2.svg'} alt="" width={90} height={90} />
               </div>
               <p className="txt">
                 골드제이는 볼륨만 10년 이상 연구한 이현주 원장님의 노하우를
@@ -598,7 +597,7 @@ export default function CellAntiAginPage() {
             </div>
           </div>
           <div className="right-box" data-aos="fade-up">
-            <Image src={'/images/sub/img-heritage-type2.png'} alt="" width={705} height={622} quality={90} />
+            <Image src={'/images/sub/img-heritage-type2.png'} alt="" width={705} height={622} />
           </div>
         </div>
       </div>
@@ -624,7 +623,7 @@ export default function CellAntiAginPage() {
           </div>
         </div>
         <div className="img-box" data-aos="fade-up">
-          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} quality={90} />
+          <Image src={'/images/sub/img-sub-recommend02.jpg'} alt="" width={488} height={620} />
         </div>
       </div>
       {/* recommend section end */}
@@ -695,8 +694,108 @@ export default function CellAntiAginPage() {
       </div>
       {/* coreValue section end */}
       {/* review section start */}
-      <SubReview category="에이지 리셋 솔루션" />
-
+      <div className="tit-sec review-section">
+        <div className="tit-wrap" data-aos="fade-up">
+          <div className="sub-tit">Before & After</div>
+        </div>
+        <div className="content" data-aos="fade-up">
+          <Swiper className="review-swiper" slidesPerView={'auto'}>
+            <SwiperSlide className="review-list login">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+          </Swiper>
+          <Link href={"/ko/review"} className="primary-btn big center">
+            <span>비포 & 애프터 전체보기</span>
+          </Link>
+        </div>
+      </div>
       {/* review section end */}
     </>
   );

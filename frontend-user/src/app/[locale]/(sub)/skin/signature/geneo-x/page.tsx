@@ -4,7 +4,6 @@
 import SubCardSection from '@/components/sub/SubCardSection/page';
 import SynergySwiper from '@/components/sub/SynergySwiper/page';
 import CoreValueSection from '@/components/sub/CoreValueSection/page';
-import SubReview from '@/components/common/SubReview';
 
 // hooks
 import { useEffect, useRef, useState } from 'react';
@@ -301,7 +300,7 @@ export default function GeneoXPage() {
           <div className="info-box" data-aos="fade-up">
             <div className="left-box">
               <div className="img-box">
-                <Image src={'/images/sub/img-bohr.png'} alt="" width={466} height={553} quality={90} />
+                <Image src={'/images/sub/img-bohr.png'} alt="" width={466} height={553} />
               </div>
               <p className="txt">Christian Harald Lauritz Peter Emil Bohr</p>
             </div>
@@ -328,13 +327,13 @@ export default function GeneoXPage() {
                 <div className="process">
                   <div className="process-list">
                     <div className="img-box">
-                      <Image src={'/images/sub/img-bohr01.jpg'} alt="" width={213} height={160} quality={90} />
+                      <Image src={'/images/sub/img-bohr01.jpg'} alt="" width={213} height={160} />
                     </div>
                     <p className="txt">이산화탄소 버블을 생성</p>
                   </div>
                   <div className="process-list">
                     <div className="img-box">
-                      <Image src={'/images/sub/img-bohr02.jpg'} alt="" width={213} height={160} quality={90} />
+                      <Image src={'/images/sub/img-bohr02.jpg'} alt="" width={213} height={160} />
                     </div>
                     <p className="txt">
                       이산화탄소 증가에 대한 균형을 맞추기 위해 피부에 산소를 공급
@@ -342,7 +341,7 @@ export default function GeneoXPage() {
                   </div>
                   <div className="process-list">
                     <div className="img-box">
-                      <Image src={'/images/sub/img-bohr03.jpg'} alt="" width={213} height={160} quality={90} />
+                      <Image src={'/images/sub/img-bohr03.jpg'} alt="" width={213} height={160} />
                     </div>
                     <p className="txt">증가된 산소는 피부의 영양분 흡수를 도움</p>
                   </div>
@@ -383,7 +382,7 @@ export default function GeneoXPage() {
                 onClick={() => setActiveTab(i)}
               >
                 <div className="img-box">
-                  <Image src={tab.btnImg} alt="" width={60} height={60} quality={90} />
+                  <Image src={tab.btnImg} alt="" width={60} height={60} />
                 </div>
               </button>
             ))}
@@ -409,7 +408,7 @@ export default function GeneoXPage() {
             {skinTabs.map((tab, i) => (
               <div className={`tab-list ${activeTab === i ? 'active' : ''}`} key={i}>
                 <div className="img-box">
-                  <Image src={tab.panelImg} alt="" width={710} height={480} quality={90} />
+                  <Image src={tab.panelImg} alt="" width={710} height={480} />
                 </div>
               </div>
             ))}
@@ -492,8 +491,108 @@ export default function GeneoXPage() {
       </div>
       {/* coreValue section end */}
       {/* review section start */}
-      <SubReview category="피부교정" />
-
+      <div className="tit-sec review-section">
+        <div className="tit-wrap" data-aos="fade-up">
+          <div className="sub-tit">Before & After</div>
+        </div>
+        <div className="content" data-aos="fade-up">
+          <Swiper className="review-swiper" slidesPerView={'auto'}>
+            <SwiperSlide className="review-list login">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+            <SwiperSlide className="review-list">
+              <button>
+                <div className="img-box">
+                  <div className="before">
+                    <Image
+                      src={'/images/sub/img-review-before-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                  <div className="after">
+                    <div className="filter-txt">
+                      <p>골드제이의원은 의료법을 준수합니다. 로그인 후 확인할 수 있습니다.</p>
+                    </div>
+                    <Image
+                      src={'/images/sub/img-review-after-demo.jpg'}
+                      alt=""
+                      width={233}
+                      height={233}
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="info-box">
+                  <div className="tit">시그니처 리프팅</div>
+                </div>
+              </button>
+            </SwiperSlide>
+          </Swiper>
+          <Link href={"/ko/review"} className="primary-btn big center">
+            <span>비포 & 애프터 전체보기</span>
+          </Link>
+        </div>
+      </div>
       {/* review section end */}
     </>
   );

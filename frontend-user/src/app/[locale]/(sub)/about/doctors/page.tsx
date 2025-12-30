@@ -176,37 +176,37 @@ const doctorsData = [
       '알마 티타늄리프팅 마스터',
     ],
   },
-  // {
-  //   button: '박성영 원장',
-  //   name: '박성영',
-  //   position: '원장',
-  //   title: '레이저, 스킨부스터 집중 진료',
-  //   img: '/images/sub/img-doctors05.jpg',
-  //   imgMob: '/images/sub/img-doctors05-mob.jpg',
-  //   desc: (
-  //     <>
-  //       진료는 상담을 거쳐 완성도를 쌓는 과정입니다. 빠른 변화를 권하지 않습니다.{' '}
-  //       <br className="only-pc" />
-  //       대신, 충분한 상담을 통해 오래 만족할 선택을 함께 고민합니다.
-  //     </>
-  //   ),
-  //   clinicHours: [
-  //     { day: '월', status: '진료' },
-  //     { day: '화', status: '진료' },
-  //     { day: '수', status: '진료' },
-  //     { day: '목', status: '휴진' },
-  //     { day: '금', status: '진료' },
-  //     { day: '토', status: '진료' },
-  //   ],
-  //   profile: [
-  //     '경북대학교 의과대학 졸업',
-  //     '연세대학교 졸업',
-  //     '닥터에버스의원 부원장',
-  //     '스노우의원 부원장',
-  //     '파머리서치 리쥬란 엑스퍼트',
-  //     '알마 티타늄리프팅 마스터',
-  //   ],
-  // },
+  {
+    button: '박성영 원장',
+    name: '박성영',
+    position: '원장',
+    title: '레이저, 스킨부스터 집중 진료',
+    img: '/images/sub/img-doctors05.jpg',
+    imgMob: '/images/sub/img-doctors05-mob.jpg',
+    desc: (
+      <>
+        진료는 상담을 거쳐 완성도를 쌓는 과정입니다. 빠른 변화를 권하지 않습니다.{' '}
+        <br className="only-pc" />
+        대신, 충분한 상담을 통해 오래 만족할 선택을 함께 고민합니다.
+      </>
+    ),
+    clinicHours: [
+      { day: '월', status: '진료' },
+      { day: '화', status: '휴진' },
+      { day: '수', status: '진료' },
+      { day: '목', status: '진료' },
+      { day: '금', status: '진료' },
+      { day: '토', status: '진료' },
+    ],
+    profile: [
+      '경북대학교 의과대학 졸업',
+      '연세대학교 졸업',
+      '닥터에버스의원 부원장',
+      '스노우의원 부원장',
+      '파머리서치 리쥬란 엑스퍼트',
+      '알마 티타늄리프팅 마스터',
+    ],
+  },
 ];
 
 export default function DoctorsPage() {
@@ -307,8 +307,8 @@ export default function DoctorsPage() {
           {doctorsData.map((item, i) => (
             <div className={`doctor-list ${activeTab === i ? 'active' : ''}`} key={i}>
               <div className="img-box">
-                <Image className="only-pc" src={item.img} alt="" width={610} height={730} quality={90} />
-                <Image className="only-mob" src={item.imgMob} alt="" width={333} height={240} quality={90} />
+                <Image className="only-pc" src={item.img} alt="" width={610} height={730} />
+                <Image className="only-mob" src={item.imgMob} alt="" width={333} height={240} />
               </div>
               <div className="info-box">
                 <div className="name">
@@ -371,7 +371,7 @@ export default function DoctorsPage() {
             <Link href={""} className="more">
               <span>Read More</span>
               <div className="img-box">
-                <Image src={"/images/sub/icon-sub-more.svg"} alt="" width={48} height={48} quality={90} />
+                <Image src={"/images/sub/icon-sub-more.svg"} alt="" width={48} height={48} />
               </div>
             </Link>
           </SwiperSlide>
@@ -383,7 +383,7 @@ export default function DoctorsPage() {
             <Link href={""} className="more">
               <span>Read More</span>
               <div className="img-box">
-                <Image src={"/images/sub/icon-sub-more.svg"} alt="" width={48} height={48} quality={90} />
+                <Image src={"/images/sub/icon-sub-more.svg"} alt="" width={48} height={48} />
               </div>
             </Link>
           </SwiperSlide>
@@ -395,7 +395,7 @@ export default function DoctorsPage() {
             <Link href={""} className="more">
               <span>Read More</span>
               <div className="img-box">
-                <Image src={"/images/sub/icon-sub-more.svg"} alt="" width={48} height={48} quality={90} />
+                <Image src={"/images/sub/icon-sub-more.svg"} alt="" width={48} height={48} />
               </div>
             </Link>
           </SwiperSlide>
@@ -415,7 +415,7 @@ export default function DoctorsPage() {
         <div className="content">
           <Link href={""} className="item-list">
             <div className="img-box">
-              <Image src={"/images/sub/img-academics01.jpg"} alt="" width={240} height={150} quality={90} />
+              <Image src={"/images/sub/img-academics01.jpg"} alt="" width={240} height={150} />
             </div>
             <div className="info-box">
               <div className="sub-tit">이현주 대표원장</div>
@@ -425,7 +425,7 @@ export default function DoctorsPage() {
           </Link>
           <Link href={""} className="item-list">
             <div className="img-box">
-              <Image src={"/images/sub/img-academics01.jpg"} alt="" width={240} height={150} quality={90} />
+              <Image src={"/images/sub/img-academics01.jpg"} alt="" width={240} height={150} />
             </div>
             <div className="info-box">
               <div className="sub-tit">이현주 대표원장</div>
@@ -435,7 +435,7 @@ export default function DoctorsPage() {
           </Link>
           <Link href={""} className="item-list">
             <div className="img-box">
-              <Image src={"/images/sub/img-academics02.jpg"} alt="" width={240} height={150} quality={90} />
+              <Image src={"/images/sub/img-academics02.jpg"} alt="" width={240} height={150} />
             </div>
             <div className="info-box">
               <div className="sub-tit">이현주 대표원장</div>
@@ -445,7 +445,7 @@ export default function DoctorsPage() {
           </Link>
           <Link href={""} className="item-list">
             <div className="img-box">
-              <Image src={"/images/sub/img-academics03.jpg"} alt="" width={240} height={150} quality={90} />
+              <Image src={"/images/sub/img-academics03.jpg"} alt="" width={240} height={150} />
             </div>
             <div className="info-box">
               <div className="sub-tit">이현주 대표원장</div>
@@ -455,7 +455,7 @@ export default function DoctorsPage() {
           </Link>
           <Link href={""} className="item-list">
             <div className="img-box">
-              <Image src={"/images/sub/img-academics04.jpg"} alt="" width={240} height={150} quality={90} />
+              <Image src={"/images/sub/img-academics04.jpg"} alt="" width={240} height={150} />
             </div>
             <div className="info-box">
               <div className="sub-tit">이현주 대표원장</div>
@@ -465,7 +465,7 @@ export default function DoctorsPage() {
           </Link>
           <Link href={""} className="item-list">
             <div className="img-box">
-              <Image src={"/images/sub/img-academics05.jpg"} alt="" width={240} height={150} quality={90} />
+              <Image src={"/images/sub/img-academics05.jpg"} alt="" width={240} height={150} />
             </div>
             <div className="info-box">
               <div className="sub-tit">이현주 대표원장</div>
