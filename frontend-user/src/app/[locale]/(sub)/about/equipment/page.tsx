@@ -23,12 +23,12 @@ const tabs = [
     button: '리프팅 (Lifting)',
     tit: 'Lifting',
     slides: [
-      {
-        img: '/images/sub/img-equipment1-01.png',
-        title: '울쎄라 (Ulthera)',
-        tags: ['HIFU', '근막층리프팅'],
-        desc: '고강도 집속 초음파(HIFU)를 이용해 근막층(SMAS)에 에너지를 전달하는 기존 리프팅 장비입니다.',
-      },
+      // {
+      //   img: '/images/sub/img-equipment1-01.png',
+      //   title: '울쎄라 (Ulthera)',
+      //   tags: ['HIFU', '근막층리프팅'],
+      //   desc: '고강도 집속 초음파(HIFU)를 이용해 근막층(SMAS)에 에너지를 전달하는 기존 리프팅 장비입니다.',
+      // },
       {
         img: '/images/sub/img-equipment1-02.png',
         title: '울쎄라 프라임 (Ultherapy Prime)',
@@ -45,7 +45,7 @@ const tabs = [
         img: '/images/sub/img-equipment1-04.png',
         title: '악센트 프라임 (Accent Prime)',
         tags: ['고주파(RF)', '초음파', '윤곽개선'],
-        desc: '고주파(RF)와 초음파 에너지를 복합적으로 사용하여 톤페이스 리프팅 등 얼굴 윤곽과 탄력을 개선합니다.',
+        desc: '고주파(RF)와 초음파 에너지를 복합적으로 사용하여 튠페이스 리프팅 등 얼굴 윤곽과 탄력을 개선합니다.',
       },
       {
         img: '/images/sub/img-equipment1-05.png',
@@ -61,7 +61,7 @@ const tabs = [
       },
       {
         img: '/images/sub/img-equipment1-07.png',
-        title: '리니어Z (LinearZ)',
+        title: '리니어지 (LinearZ)',
         tags: ['HIFU', '집적 리프팅'],
         desc: '선형 및 집적 타입의 HIFU를 사용하여 빠르고 통증을 줄여 여러 깊이의 층을 정밀하게 리프팅합니다.',
       },
@@ -91,7 +91,7 @@ const tabs = [
       },
       {
         img: '/images/sub/img-equipment2-03.png',
-        title: '하이드라페이셜 (HydraFacial) 시스템',
+        title: '하이드라페이셜 (HydraFacial)',
         tags: ['약물 기술', '딥 클렌징'],
         desc: '독보적인 약물 기술을 사용해 피부 노폐물 및 각질을 제거하고 항산화제를 주입하는 딥 클렌징 관리입니다.',
       },
@@ -99,7 +99,7 @@ const tabs = [
         img: '/images/sub/img-equipment2-04.png',
         title: '제네오엑스 (Geneo X)',
         tags: ['복합 기술', '산소 공급', '재생'],
-        desc: '복합 기술(RF, Ultrasound, OxyGeneo)을 결합하여 산소 공급 및 약물 침투를 촉진하고 피부 재생을 돕습니다.',
+        desc: '복합 기술(OxyGeneo, Ultrasound)을 결합하여 산소 공급 및 약물 침투를 촉진하고 피부 재생을 돕습니다.',
       },
       {
         img: '/images/sub/img-equipment2-05.png',

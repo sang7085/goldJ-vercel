@@ -35,7 +35,7 @@ const tabs = [
   },
   {
     button: '신뢰를 디자인하는 1:1 맞춤 플랜',
-    text: <>숙련된 전문의와 함께, 미세한 고민까지 나누다.<br /> 철저히 독립된 상담 공간에서 당신의 피부 상태와 니즈를 심층적으로 파악합니다.<br /> Restylane, JUVÉLOOK 등 최고 수준의 시술 노하우를 바탕으로, 가장 정확하고 안전한 맞춤 솔루션을 제시합니다.</>,
+    text: <>숙련된 전문의와 함께, 미세한 고민까지 나눠보세요.<br /> 철저히 독립된 상담 공간에서 당신의 피부 상태와 니즈를 심층적으로 파악합니다.<br /> Restylane, Belotero, Juvelook, Ultherapy Prime 등 최고 수준의 시술 노하우를 바탕으로, 가장 정확하고 안전한 맞춤 솔루션을 제시합니다.</>,
     images: [
       '/images/sub/img-interior2-01.jpg',
       '/images/sub/img-interior2-02.jpg',

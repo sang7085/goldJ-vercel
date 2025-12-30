@@ -89,10 +89,10 @@ const doctorsData = [
     ),
     clinicHours: [
       { day: '월', status: '진료' },
-      { day: '화', status: '진료' },
+      { day: '화', status: '휴진' },
       { day: '수', status: '휴진' },
-      { day: '목', status: '휴진' },
-      { day: '금', status: '진료' },
+      { day: '목', status: '진료' },
+      { day: '금', status: '휴진' },
       { day: '토', status: '진료' },
     ],
     profile: [
@@ -176,37 +176,37 @@ const doctorsData = [
       '알마 티타늄리프팅 마스터',
     ],
   },
-  {
-    button: '박성영 원장',
-    name: '박성영',
-    position: '원장',
-    title: '레이저, 스킨부스터 집중 진료',
-    img: '/images/sub/img-doctors05.jpg',
-    imgMob: '/images/sub/img-doctors05-mob.jpg',
-    desc: (
-      <>
-        진료는 상담을 거쳐 완성도를 쌓는 과정입니다. 빠른 변화를 권하지 않습니다.{' '}
-        <br className="only-pc" />
-        대신, 충분한 상담을 통해 오래 만족할 선택을 함께 고민합니다.
-      </>
-    ),
-    clinicHours: [
-      { day: '월', status: '진료' },
-      { day: '화', status: '휴진' },
-      { day: '수', status: '진료' },
-      { day: '목', status: '진료' },
-      { day: '금', status: '진료' },
-      { day: '토', status: '진료' },
-    ],
-    profile: [
-      '경북대학교 의과대학 졸업',
-      '연세대학교 졸업',
-      '닥터에버스의원 부원장',
-      '스노우의원 부원장',
-      '파머리서치 리쥬란 엑스퍼트',
-      '알마 티타늄리프팅 마스터',
-    ],
-  },
+  // {
+  //   button: '박성영 원장',
+  //   name: '박성영',
+  //   position: '원장',
+  //   title: '레이저, 스킨부스터 집중 진료',
+  //   img: '/images/sub/img-doctors05.jpg',
+  //   imgMob: '/images/sub/img-doctors05-mob.jpg',
+  //   desc: (
+  //     <>
+  //       진료는 상담을 거쳐 완성도를 쌓는 과정입니다. 빠른 변화를 권하지 않습니다.{' '}
+  //       <br className="only-pc" />
+  //       대신, 충분한 상담을 통해 오래 만족할 선택을 함께 고민합니다.
+  //     </>
+  //   ),
+  //   clinicHours: [
+  //     { day: '월', status: '진료' },
+  //     { day: '화', status: '휴진' },
+  //     { day: '수', status: '진료' },
+  //     { day: '목', status: '진료' },
+  //     { day: '금', status: '진료' },
+  //     { day: '토', status: '진료' },
+  //   ],
+  //   profile: [
+  //     '경북대학교 의과대학 졸업',
+  //     '연세대학교 졸업',
+  //     '닥터에버스의원 부원장',
+  //     '스노우의원 부원장',
+  //     '파머리서치 리쥬란 엑스퍼트',
+  //     '알마 티타늄리프팅 마스터',
+  //   ],
+  // },
 ];
 
 export default function DoctorsPage() {

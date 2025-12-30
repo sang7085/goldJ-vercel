@@ -172,31 +172,31 @@ export default function LenisProvider({ children, options }: LenisProviderProps)
     //   }
     // }, [pathname, isIntroFinished, lenis]);
 
-    useEffect(() => {
-      if (!lenis) return;
+    // useEffect(() => {
+    //   if (!lenis) return;
     
-      if (isAnyModalOpen) {
-        // 1. Lenis 정지
-        lenis.stop();
+    //   if (isAnyModalOpen) {
+    //     // 1. Lenis 정지
+    //     lenis.stop();
     
-        // 2. ScrollTrigger 완전 정지
-        ScrollTrigger.disable(true);
+    //     // 2. ScrollTrigger 완전 정지
+    //     ScrollTrigger.disable(true);
     
-        // 3. 네이티브 스크롤 차단
-        document.documentElement.style.overflow = 'hidden';
-        document.body.style.overflow = 'hidden';
-      } else {
-        // 1. Lenis 재시작
-        lenis.start();
+    //     // 3. 네이티브 스크롤 차단
+    //     document.documentElement.style.overflow = 'hidden';
+    //     document.body.style.overflow = 'hidden';
+    //   } else {
+    //     // 1. Lenis 재시작
+    //     lenis.start();
     
-        // 2. ScrollTrigger 다시 활성화
-        ScrollTrigger.enable();
+    //     // 2. ScrollTrigger 다시 활성화
+    //     ScrollTrigger.enable();
     
-        // 3. overflow 복구
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-      }
-    }, [isAnyModalOpen, lenis]);
+    //     // 3. overflow 복구
+    //     document.documentElement.style.overflow = '';
+    //     document.body.style.overflow = '';
+    //   }
+    // }, [isAnyModalOpen, lenis]);
 
   // 부드러운 스크롤 헬퍼 함수
   const smoothScrollTo = (target: ScrollTarget, opts?: Partial<LenisConstructorOptions>) => {

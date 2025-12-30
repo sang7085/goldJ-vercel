@@ -562,7 +562,7 @@ export default function ClinicPage() {
               <div className="sub-tit">Gold J Clinic</div>
               <div className="tit">금손의 섬세한 디자인을 더하다.</div>
               <p className="txt">
-                아름다운은 기술이 아닌 ‘금손닥터의 섬세한 노하우'로 완성됩니다.
+                아름다움은 기술이 아닌 ‘금손닥터의 섬세한 노하우'로 완성됩니다.
                 <br className="only-pc" />
                 골드제이는 ‘금손의료진'의 정교한 디자인으로 당신의 아름다움을
                 <br className="only-pc" />
@@ -762,7 +762,7 @@ export default function ClinicPage() {
           </div>
           <div className="right-box">
             <div className="tit-wrap">
-              <div className="sub-tit">Gold J’s Philsophy</div>
+              <div className="sub-tit">Gold J’s Philosophy</div>
               <div className="tit">골드제이의 철학</div>
               <p className="txt">: 고객의 삶을 빛내는 네 가지 약속</p>
             </div>
