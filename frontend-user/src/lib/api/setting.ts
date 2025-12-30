@@ -6,11 +6,11 @@ const DEFAULT_SETTING = {
   logo: '',
   keywords: '골드제이의원, 골드제이의원, 골드제이의원, 골드제이의원',
   addr: '서울 강남구 테헤란로 332 (역삼동, HJ타워) 5층',
-  hp: '02-576-0022',
-  fax: '02-6959-1310',
-  sanum: '196-99-01134 ',
-  representative: '윤삼영',
-  copyright: 'ⓒ 2025 첫눈애안과의원',
+  hp: '',
+  fax: '',
+  sanum: '821-23-01332',
+  representative: '이현주',
+  copyright: 'Copyright@2022 by GOLD J SKIN DESIGN CLINIC. All Rights reserved.',
 };
 
 export async function getSetting() {
