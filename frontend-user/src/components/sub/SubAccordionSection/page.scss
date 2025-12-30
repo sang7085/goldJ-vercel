@@ -191,7 +191,8 @@
       .content {
         .box-area {
           &.right-box {
-            width: 100%;
+            margin: 0 auto;
+            width: 33rem;
             height: 33rem;
 
             .img-box {

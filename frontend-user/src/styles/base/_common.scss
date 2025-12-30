@@ -4210,7 +4210,7 @@ body {
             background-color: $color-gray-800;
           }
           &::before {
-            @include pos($type: absolute, $top: 1.3rem, $left: 0);
+            @include pos($type: absolute, $top: 1.2rem, $left: 0);
             content: '';
             width: 12rem;
             height: 1.2px;
@@ -4271,6 +4271,7 @@ body {
 
     .img-box {
       margin-top: 4rem;
+      width: 100%;
     }
   }
 }

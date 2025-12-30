@@ -289,7 +289,7 @@ export default function HydraFacialPage() {
       {/* skin intro start */}
       <div className="con-1440 tit-sec skin-intro-section">
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">내게 가장 중요한 순간에</div>
+          <div className="sub-tit ko">내게 가장 중요한 순간에</div>
           <div className="tit">
             수분·영양·광채를 동시에 : <span>Hydra Facial</span>
           </div>
@@ -304,10 +304,18 @@ export default function HydraFacialPage() {
         <div className="content" data-aos="fade-up">
           <div className="img-box">
             <Image
+              className='only-pc'
               src={'/images/sub/img-sub-intro-hydra-facial.jpg'}
               alt=""
               width={1440}
               height={600}
+            />
+            <Image
+              className='only-mob'
+              src={'/images/sub/img-sub-intro-hydra-facial-mob.jpg'}
+              alt=""
+              width={332}
+              height={220}
             />
           </div>
         </div>

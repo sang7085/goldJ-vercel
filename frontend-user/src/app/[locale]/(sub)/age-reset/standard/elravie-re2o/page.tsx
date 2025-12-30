@@ -398,8 +398,8 @@ export default function ElravieRe2oPage() {
       {/* mask section start */}
       <div className="tit-sec sub-mask-section">
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">RADIESSE Treatment</div>
-          <div className="tit">레디어스 시술 가능 부위</div>
+          <div className="sub-tit">ELRAVIE RE2O Treatment</div>
+          <div className="tit">엘라비에 리투오 시술 가능 부위</div>
         </div>
         <div className="content" data-aos="fade-up">
           <SubMaskSection data={maskData} />

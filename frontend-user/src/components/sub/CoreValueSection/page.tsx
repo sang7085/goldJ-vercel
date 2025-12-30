@@ -89,9 +89,9 @@ export default function CoreValueSection() {
               <div className="sub-tit">Core Values of Gold J Clinic</div>
               <div className="tit">골드제이의원의 핵심가치</div>
             </div>
-            <div className="img-box">
+            {/* <div className="img-box">
               <Image src={item.iconImg} alt="" fill quality={90} />
-            </div>
+            </div> */}
             <div className="txt-box">
               <div className="tit">{item.tit}</div>
               <p className="txt">{item.txt}</p>
