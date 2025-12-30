@@ -5,7 +5,7 @@ services:
   # Backend Blue (활성)
   # =====================================================
   backend-blue:
-    image: ghcr.io/wacusseoul/1st-eye-backend:latest
+    image: ghcr.io/wacusseoul/goldjclinic-backend:latest
     container_name: backend-blue
     # ports 섹션 제거 (외부 직접 접속 차단)
     expose:
@@ -36,7 +36,7 @@ services:
   # Backend Green (대기)
   # =====================================================
   backend-green:
-    image: ghcr.io/wacusseoul/1st-eye-backend:latest
+    image: ghcr.io/wacusseoul/goldjclinic-backend:latest
     container_name: backend-green
     # ports 섹션 제거
     expose:
@@ -69,7 +69,7 @@ services:
   # Frontend User Blue (활성)
   # =====================================================
   frontend-user-blue:
-    image: ghcr.io/wacusseoul/1st-eye-frontend-user:latest
+    image: ghcr.io/wacusseoul/goldjclinic-frontend-user:latest
     container_name: frontend-user-blue
     # ports 섹션 제거 (중요: 3000포트 직접 접속 차단)
     expose:
@@ -92,7 +92,7 @@ services:
   # Frontend User Green (대기)
   # =====================================================
   frontend-user-green:
-    image: ghcr.io/wacusseoul/1st-eye-frontend-user:latest
+    image: ghcr.io/wacusseoul/goldjclinic-frontend-user:latest
     container_name: frontend-user-green
     # ports 섹션 제거
     expose:
@@ -117,7 +117,7 @@ services:
   # Frontend Admin Blue (활성)
   # =====================================================
   frontend-admin-blue:
-    image: ghcr.io/wacusseoul/1st-eye-frontend-admin:latest
+    image: ghcr.io/wacusseoul/goldjclinic-frontend-admin:latest
     container_name: frontend-admin-blue
     # ports 섹션 제거
     expose:
@@ -140,7 +140,7 @@ services:
   # Frontend Admin Green (대기)
   # =====================================================
   frontend-admin-green:
-    image: ghcr.io/wacusseoul/1st-eye-frontend-admin:latest
+    image: ghcr.io/wacusseoul/goldjclinic-frontend-admin:latest
     container_name: frontend-admin-green
     # ports 섹션 제거
     expose:
