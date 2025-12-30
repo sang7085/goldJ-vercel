@@ -571,14 +571,14 @@ export default function PremiumPage() {
       {/* sub hero section start */}
       <div className={`tit-sec sub-hero-section`}>
         <div className="tit-wrap" data-aos="fade-up">
-          <div className="sub-tit">골드제이 골드핏 프로그램</div>
+          <div className="sub-tit ko">골드제이 골드핏 프로그램</div>
           <div className="tit">빼고 조이고! 2 in 1 완성형 디자인</div>
           <p className="txt">
             스테로이드 없는 안전한 지방분해 골드컷 주사와 프리미엄 3D 리프팅 레비나스의 결합!<br/>
             슬림함과 탄력을 동시에 잡는 골드제이만의 완성형 복합 솔루션입니다.
           </p>
         </div>
-        <div className="img-box" data-aos="fade-up">
+        <div className="img-box info" data-aos="fade-up">
           <Image
             className="only-pc"
             src={'/images/sub/img-premium01.png'}
@@ -591,10 +591,24 @@ export default function PremiumPage() {
             className="only-mob"
             src={'/images/sub/img-premium01-mob.png'}
             alt=""
-            width={335}
-            height={173}
+            width={332}
+            height={190}
             quality={90}
           />
+          <div className="info-box">
+            <div className="info-list">
+              <div className="tit">Point 1</div>
+              <p className="txt">스테로이드, PPC 등 논란 성분 없이<br/> 안전한 FDA 승인 물질로 안심</p>
+            </div>
+            <div className="info-list">
+              <div className="tit">Point 2</div>
+              <p className="txt">스테로이드, PPC 등 논란 성분 없이<br/> 안전한 FDA 승인 물질로 안심</p>
+            </div>
+            <div className="info-list">
+              <div className="tit">Point 3</div>
+              <p className="txt">스테로이드, PPC 등 논란 성분 없이<br/> 안전한 FDA 승인 물질로 안심</p>
+            </div>
+          </div>
         </div>
       </div>
       {/* sub here section end */}

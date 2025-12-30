@@ -65,7 +65,7 @@ export default function SubAccordionSection({ data }: SubAccordionSectionProps) 
         {titleKo && <div className="tit ko">{titleKo}</div>}
 
         {hasTabs && (
-          <div className="tab-btn-wrap">
+          <div className={`tab-btn-wrap ${tabs.length < 3 ? 'center' : ''}`}>
             {tabs.map((tab, index) => (
               <button
                 key={index}

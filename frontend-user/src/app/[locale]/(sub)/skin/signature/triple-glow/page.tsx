@@ -163,8 +163,10 @@ const itemList = gsap.utils.toArray('.skin-pin-section .item-list') as HTMLEleme
                 반짝이는 아름다움이 아닌 지속가능한 광채, 그것이 골드제이의 약속입니다.
               </p>
               <div className="sign-wrap">
-                <p className="sign">HyunJoo</p>
-                {/* <p className="sign-enter">(임시 자필서명)</p> */}
+                <p className="sign">
+                  <Image src={"/images/sub/img-sign.svg"} alt='' width={123} height={60} />
+                </p>
+                <p className="sign-enter">이현주 대표원장 자필 서명</p>
               </div>
             </div>
           </div>

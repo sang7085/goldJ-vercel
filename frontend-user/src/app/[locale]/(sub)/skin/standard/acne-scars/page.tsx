@@ -616,7 +616,7 @@ export default function AcneScarsPage() {
               </div>
               <div className="txt-box">
                 <span>
-                  색소의 '층'과 '원인'에 맞춰 여러 파장대의 레이저와 관리 장비를 갖추고 있습니다.
+                  여드름 병변의 깊이와 원인에 맞춰 다양한 레이저를 조합하여 치료합니다.
                 </span>
               </div>
             </div>

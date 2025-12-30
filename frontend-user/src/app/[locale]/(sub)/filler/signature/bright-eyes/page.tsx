@@ -371,7 +371,7 @@ export default function BrightEyesPage() {
             </div>
             <div className="process-list">
               <div className="img-box">
-                <Image src={'/images/sub/img-beneath01.jpg'} alt="" width={400} height={180} quality={90} />
+                <Image src={'/images/sub/img-beneath02.jpg'} alt="" width={400} height={180} quality={90} />
               </div>
               <div className="info-box">
                 <div className="tit">눈밑 꺼짐 2단계</div>
@@ -382,7 +382,7 @@ export default function BrightEyesPage() {
             </div>
             <div className="process-list">
               <div className="img-box">
-                <Image src={'/images/sub/img-beneath01.jpg'} alt="" width={400} height={180} quality={90} />
+                <Image src={'/images/sub/img-beneath03.jpg'} alt="" width={400} height={180} quality={90} />
               </div>
               <div className="info-box">
                 <div className="tit">눈밑 꺼짐 3단계</div>
